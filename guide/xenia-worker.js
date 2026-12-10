@@ -434,12 +434,25 @@ async function handleMargin(request, env, url, ctx) {
       'Read the publication, retention, reuse, rate-limit, and removal terms.',
   };
 
+  if (
+    (request.method === 'GET' || request.method === 'HEAD') &&
+    parts.length === 1
+  ) {
+    const chosen = negotiate(
+      request.headers.get('accept'),
+      ['application/json'],
+      'application/json'
+    );
+    if (!chosen) return notAcceptable(ORIGIN + '/margin');
+  }
+
   if (!env.MARGINS) {
     if (
       (request.method === 'GET' || request.method === 'HEAD') &&
       parts.length === 1
     ) {
       return marginJson({
+        schema_version: 'mindicraft.margin-index/1',
         what: 'the margins of mindicraft — where readers write back',
         available: false,
         total: null,
@@ -804,6 +817,12 @@ async function handleMargin(request, env, url, ctx) {
           detail: `"${slug.slice(0, 64)}" is not a guide slug.`,
           next_actions: [{ rel: 'discover', href: ORIGIN + '/api/tree.json', method: 'GET', accept: 'application/json', description: 'Every guide and its slug.' }],
         });
+      const chosen = negotiate(
+        request.headers.get('accept'),
+        ['application/json'],
+        'application/json'
+      );
+      if (!chosen) return notAcceptable(ORIGIN + '/margin/' + slug);
       const listed = await env.MARGINS.list({ prefix: `margin:${slug}:`, limit: 100 });
       const settled = await Promise.allSettled(listed.keys.map((k) => env.MARGINS.get(k.name, 'json')));
       const notes = settled
@@ -811,6 +830,7 @@ async function handleMargin(request, env, url, ctx) {
         .map((result) => publicMarginEntry(result.value))
         .filter(Boolean);
       return marginJson({
+        schema_version: 'mindicraft.margin-notes/1',
         slug,
         returned: notes.length,
         complete: listed.list_complete !== false,
@@ -828,6 +848,7 @@ async function handleMargin(request, env, url, ctx) {
     const cache = globalThis.caches?.default;
     const cacheUrl = new URL('/margin', url.origin);
     cacheUrl.searchParams.set('terms', MARGIN_TERMS.schema_version);
+    cacheUrl.searchParams.set('schema', 'mindicraft.margin-index/1');
     const cacheKey = new Request(cacheUrl.toString(), { method: 'GET' });
     const cached = cache ? await cache.match(cacheKey) : null;
     if (cached) return cached;
@@ -846,6 +867,7 @@ async function handleMargin(request, env, url, ctx) {
     }
     const resp = marginJson(
       {
+        schema_version: 'mindicraft.margin-index/1',
         what: 'the margins of mindicraft — where readers write back',
         total,
         complete,

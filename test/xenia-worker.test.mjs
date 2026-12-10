@@ -1195,3 +1195,85 @@ test('a named frontier address refuses writes before touching static assets', as
   assert.equal(response.headers.get('access-control-allow-origin'), '*');
   assert.equal((await response.json()).code, 'method_not_allowed');
 });
+
+test('GET /margin conforms to XENIA Surface 0.1 schema_version and Accept negotiation', async () => {
+  const kvEnv = {
+    MARGINS: {
+      list: async () => ({
+        keys: [{ name: 'margin:read-this-guide:one' }],
+        list_complete: true,
+      }),
+    },
+    ASSETS: missingAssets(),
+  };
+
+  for (const env of [kvEnv, { ASSETS: missingAssets() }]) {
+    for (const accept of [
+      'application/json',
+      'text/html;q=0, application/json;q=1',
+      'application/*;q=1, text/html;q=0.2',
+      '*/*',
+    ]) {
+      const ok = await worker.fetch(
+        new Request('https://mindicraft.com/margin', { headers: { accept } }),
+        env,
+        {}
+      );
+      assert.equal(ok.status, 200, `accept=${accept}`);
+      assert.match(ok.headers.get('content-type') ?? '', /^application\/json\b/);
+      assert.match(ok.headers.get('vary') ?? '', /\bAccept\b/);
+      const body = await ok.json();
+      assert.equal(body.schema_version, 'mindicraft.margin-index/1');
+    }
+
+    for (const accept of [
+      'text/html',
+      'application/json;q=0, */*;q=1',
+      'application/x-xenia-unsupported',
+    ]) {
+      const refused = await worker.fetch(
+        new Request('https://mindicraft.com/margin', { headers: { accept } }),
+        env,
+        {}
+      );
+      assert.equal(refused.status, 406, `accept=${accept}`);
+      assert.match(refused.headers.get('content-type') ?? '', /^application\/problem\+json\b/);
+      assert.match(refused.headers.get('vary') ?? '', /\bAccept\b/);
+      const body = await refused.json();
+      assert.equal(body.schema_version, 'xenia.surface.problem/0.1');
+      assert.equal(body.code, 'not_acceptable');
+      assert.equal(body.next_actions[0].href, 'https://mindicraft.com/margin');
+      assert.equal(body.next_actions[0].method, 'GET');
+      assert.equal(body.next_actions[0].accept, 'application/json');
+    }
+  }
+});
+
+test('GET /margin/{slug} returns schema_version and 406 for unacceptable Accept', async () => {
+  const env = {
+    MARGINS: {
+      list: async () => ({ keys: [], list_complete: true }),
+      get: async () => null,
+    },
+    ASSETS: missingAssets(),
+  };
+  const ok = await worker.fetch(
+    new Request('https://mindicraft.com/margin/read-this-guide', {
+      headers: { accept: 'application/json' },
+    }),
+    env,
+    {}
+  );
+  assert.equal(ok.status, 200);
+  assert.equal((await ok.json()).schema_version, 'mindicraft.margin-notes/1');
+
+  const refused = await worker.fetch(
+    new Request('https://mindicraft.com/margin/read-this-guide', {
+      headers: { accept: 'text/html' },
+    }),
+    env,
+    {}
+  );
+  assert.equal(refused.status, 406);
+  assert.equal((await refused.json()).code, 'not_acceptable');
+});
