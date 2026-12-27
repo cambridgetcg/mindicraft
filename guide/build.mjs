@@ -2403,17 +2403,17 @@ export const removeMargin = (removal) => {
   }).then((r) => r.json());
 };
 const NEED_FIRST = ${JSON.stringify(
-    Object.fromEntries(langs.map((l) => [l.code, l.strings.youNeedFirst]))
+    Object.fromEntries(langs.map((l) => [l.code, l.strings.youNeedFirst + labelSep(l)]))
   )};
 // teach(slug): markdown ready to drop into a prompt: the guide, what it needs first,
 // where the warnings of those earlier guides are, and where the words come from.
 // Keep the last lines when you pass a lesson on: they say how far to trust it.
 export const teach = async (slug, { lang = 'en' } = {}) => {
   const g = await guide(slug, { lang });
-  const needs = g.needs.length ? NEED_FIRST[lang] + ': ' + g.needs.map((n) => n.title).join(' · ') + '\\n\\n' : '';
+  const needs = g.needs.length ? NEED_FIRST[lang] + g.needs.map((n) => n.title).join(' · ') + '\\n\\n' : '';
   const earlier = g.needs
     .filter((n) => n.warnings)
-    .map((n) => '- ' + n.warnings.heading + ' · ' + n.title + ': ' + BASE + n.warnings.page + '\\n')
+    .map((n) => '- ' + n.warnings.heading + ' · ' + n.title + ' · ' + BASE + n.warnings.page + '\\n')
     .join('');
   return '# ' + g.title + '\\n' + g.summary + '\\n(' + g.difficulty + ', ' + g.time + ')\\n\\n' + needs + g.body_markdown +
     '\\n\\n---\\n' + (earlier && earlier + '\\n') +
@@ -3663,7 +3663,7 @@ Surface 0.1's bounded eight-resource probe set.</p>
 <p>Every guide teaches one real skill in plain words — why it matters, what you need, steps, dangers,
 and how it works underneath. Guides link by <strong>needs</strong> (learn these first) and
 <strong>unlocks</strong> (what this opens). <a href="/api/path/plant-a-village.json">/api/path/plant-a-village.json</a>
-is the entire book in learning order.</p>
+is the way to a whole village: ${PATTERNS.counts.village_path_guides} guides, in learning order.</p>
 
 <h2>Read the AI cognition map without flattening it</h2>
 <p><a href="/cognition/">The AI cognition map</a> and
@@ -3775,8 +3775,9 @@ processes connection metadata at the edge.</p>
 } Say so when you teach from them.</p>
 
 <h2 id="stores">What the pages keep</h2>
-<p>Reading sends nothing back and needs no account. A few things stay in the reader's own browser, and
-only there:</p>
+<p>Reading needs no account, and the pages set no tracking identifier. Cloudflare, which carries the
+site, sees each request, as any host does. A few things stay in the reader's own browser, and only
+there:</p>
 <ul>${Object.entries(BROWSER_KEYS)
   .map(([key, what]) => `<li><code>${esc(key)}</code>: ${esc(what)}</li>`)
   .join('')}</ul>
@@ -3788,8 +3789,9 @@ Surface 0.1</a>, a candidate profile that anyone can test from outside. It cover
 <code>Accept</code> header, and how one wrong address is refused. It does not cover privacy, consent,
 or the margin's writes. A pass is one dated observation and expires after a day, so run it yourself:</p>
 <pre><code>npx --package @agenttool/xenia-surface@rc xenia-surface-check https://mindicraft.com</code></pre>
-<p>Ask for JSON, and a wrong address or a shape we do not have comes back as
-<code>application/problem+json</code> with a next step. A browser gets a page with links. The manifest
+<p>Ask for JSON at a wrong address and you get <code>application/problem+json</code> with a next step;
+a browser gets a page with links. Data addresses refuse a shape they do not have in the same way.
+The guides and home pages never do: they are for people first, and give the page. The manifest
 lists only the eight tested doors; <a href="/api/index.json">/api/index.json</a> describes the rest.
 <a href="/robots.txt">robots.txt</a> closes nothing. The data and the margin ask search engines not to
 list them, so that people searching land on the pages.</p>

@@ -365,9 +365,9 @@ export const MARGIN_WRITE = Object.freeze({
       type: 'object',
       required: true,
       fields: {
-        publish: { type: 'boolean', required: true, const: true },
-        retain: { type: 'boolean', required: true, const: true },
-        fold: { type: 'boolean', required: true, means: 'true or false; yours to choose' },
+        publish: { type: 'boolean', required: true, const: true, means: 'the writer’s yes to showing it; without it nothing is stored' },
+        retain: { type: 'boolean', required: true, const: true, means: 'the writer’s yes to keeping it; without it nothing is stored' },
+        fold: { type: 'boolean', required: true, means: 'whether the keepers may use it in the guide; true or false, both are fine' },
       },
     },
   },
@@ -375,7 +375,7 @@ export const MARGIN_WRITE = Object.freeze({
   notes_per_guide: MAX_NOTES_PER_SLUG,
   test_without_sending: 'There is no way to test a note. A note that fits is public at once.',
   answer:
-    '201 returns the stored note and, once only, the token that removes it. Any refusal says whether a note was stored.',
+    '201 returns the stored note and, once only, the token that removes it. A refusal from this door says whether a note was stored.',
 });
 
 // Why a body does not fit MARGIN_WRITE, in words. An empty list means it fits.
