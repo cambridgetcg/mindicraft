@@ -555,31 +555,47 @@ const seasonSvg = (d, anomaly) => `<svg viewBox="0 0 440 212" role="img" aria-la
 
 function seasonHtml(lang) {
   if (!SEASON.current) return '';
-  const { words: W, anomaly, month, published, nextUpdate, checkBy } = seasonWords(SEASON, lang.code);
+  const { words: W, anomaly, relative, month, published, nextUpdate, checkBy } = seasonWords(SEASON, lang.code);
   const code = lang.code;
-  const cite = (sources) =>
-    `<small>(${sources
-      .map((source) => `<a href="${esc(source.url)}" rel="external">${esc(source.name)}</a>`)
-      .join(' · ')})</small>`;
-  // Each reader opens their own place; the sources travel inside it.
-  const place = (p) => `<li><details><summary>${esc(p.place)}</summary><p>${esc(p.tends)} ${cite(p.sources)}</p>${
+  // The dot stays with the words before it, so no line starts with one.
+  const DOT = '\u00a0· ';
+  const link = (source) => `<a href="${esc(source.url)}" rel="external">${esc(source.name)}</a>`;
+  // A Chinese colon carries its own space.
+  const label = (words) => `<b>${esc(words)}</b>${words.endsWith('：') ? '' : ' '}`;
+  const lean = (key) => `<span>${esc(W.leans[key])}</span>`;
+  // Each reader opens their own place. Closed, it still says which way the
+  // outlook leans; open, what is expected and what has happened stay apart.
+  const place = (p) => `<li><details><summary><span>${esc(p.place)}</span>${
+    p.leans.length ? ` <span class="season-lean">${p.leans.map(lean).join(DOT)}</span>` : ''
+  }</summary>
+<div class="season-place">
+<p>${label(W.ahead)}${esc(p.ahead)}</p>
+<div>
+${p.so_far === null ? '' : `<p>${label(W.so_far)}${esc(p.so_far)}</p>\n`}<p class="season-cite">${p.sources
+    .map(link)
+    .join(DOT)}</p>${
     p.guides.length
-      ? `<span class="season-go">${esc(W.go)}${W.go.endsWith('：') ? '' : ' '}${p.guides
-          .map((slug) => seasonGuide(code, slug))
-          .join(' · ')}</span>`
+      ? `\n<p class="season-go">${label(W.go)}${p.guides.map((slug) => seasonGuide(code, slug)).join(DOT)}</p>`
       : ''
-  }</details></li>`;
+  }
+</div>
+</div></details></li>`;
   const outlook = `<a href="${esc(SEASON.outlook.url)}" rel="external">${esc(SEASON.outlook.publisher)}</a>`;
   return `<section class="season" id="season" aria-labelledby="season-title" data-check-by="${esc(SEASON.check_by)}">
 <p class="season-stale" role="note" hidden>${esc(fill(W.stale, { check_by: checkBy }))}</p>
 <div class="season-body">
 <div class="season-head">
-<p class="season-kicker">${esc(W.kicker)}</p>
+<p class="season-kicker">${esc(W.kicker.replace(' · ', DOT))}</p>
 <h2 id="season-title">${esc(W.title)}</h2>
 <p class="season-lede">${esc(W.lede)}</p>
-<figure class="season-figure">${seasonSvg(W.diagram, anomaly)}
-<figcaption>${esc(fill(W.diagram.caption, { anomaly, month }))}</figcaption></figure>
 </div>
+<figure class="season-figure">${seasonSvg(W.diagram, anomaly)}
+<figcaption>${fill(esc(W.diagram.caption), {
+    anomaly: esc(anomaly),
+    relative: esc(relative),
+    month: esc(month),
+    source: link({ name: W.diagram.source, url: SEASON.sea_anomaly_url }),
+  })}</figcaption></figure>
 <div class="season-where">
 <h3>${esc(W.where)}</h3>
 <ul class="season-places">
@@ -590,7 +606,11 @@ ${W.places.map(place).join('\n')}
 <h3>${esc(W.print_title)}</h3>
 <p>${esc(W.print_lede)}</p>
 <ul>${SEASON.print.map((slug) => `<li>${seasonGuide(code, slug)}</li>`).join('')}</ul>
-<p class="season-co"><strong>${esc(W.co_lead)}</strong> ${esc(W.co_text)} ${cite(SEASON.carbon_monoxide_sources)}</p>
+</div>
+<div class="season-co">
+<h3>${esc(W.co_lead)}</h3>
+<p>${esc(W.co_text)}</p>
+<p class="season-cite">${SEASON.carbon_monoxide_sources.map(link).join(DOT)}</p>
 </div>
 </div>
 <p class="season-source">${fill(esc(W.source_line), {

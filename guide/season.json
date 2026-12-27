@@ -1,17 +1,20 @@
 {
-  "schema_version": "mindicraft.season/1",
+  "schema_version": "mindicraft.season/2",
   "id": "el-nino-2026-27",
-  "as_of": "2026-10-26",
-  "check_by": "2026-11-19",
+  "as_of": "2026-12-27",
+  "check_by": "2027-01-21",
   "outlook": {
     "publisher": "NOAA Climate Prediction Center",
     "url": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml",
-    "published": "2026-10-08",
-    "next_update": "2026-11-12"
+    "published": "2026-12-10",
+    "next_update": "2027-01-14"
   },
-  "sea_anomaly_c": 2.1,
-  "sea_anomaly_month": "2026-09",
+  "sea_anomaly_c": 3.2,
+  "sea_relative_c": 2.3,
+  "sea_anomaly_month": "2026-11",
+  "sea_anomaly_url": "https://wmo.int/media/news/exceptional-el-nino-nears-its-peak-impacts-will-persist-2027",
   "print": [
+    "stay-warm-no-fire",
     "carry-and-store-water",
     "boil-water",
     "spot-danger",
@@ -31,9 +34,9 @@
   "languages": {
     "en": {
       "date_locale": "en-GB",
-      "kicker": "The season ahead · Nov 2026 – Mar 2027",
-      "title": "A strong El Niño is building",
-      "lede": "The Pacific's warm water has spread east, and for months it moves rain and heat around the world: floods in some places, drought and power cuts in others. Here is what it tends to bring. What actually comes where you are is your local weather service's call.",
+      "kicker": "The season ahead · Jan – Mar 2027",
+      "title": "A very strong El Niño is near its peak",
+      "lede": "Warm water has spread east across the Pacific, and it is still moving rain and heat around the world: floods in some places, drought in others. Forecasters expect it to weaken over the next few months, though its effects will last longer. Here, place by place, is what the official outlooks say and what has already happened. An outlook is a lean in the odds, not a promise. For the days ahead, go by your local weather service.",
       "diagram": {
         "title": "How El Niño moves the rain",
         "desc": "A sketch of the tropical Pacific. Warm surface water has spread east toward the Americas. The rain clouds follow it out over the central and eastern Pacific, leaving Indonesia, and often eastern Australia, drier.",
@@ -42,29 +45,62 @@
         "drift": "warm water spreads east",
         "rain": "the rain follows it",
         "dry": "drier",
-        "caption": "In {month} the sea surface of the central Pacific was {anomaly} above normal. A sketch, not a map."
+        "source": "WMO",
+        "caption": "In {month} the surface of the central Pacific was {anomaly} warmer than normal ({source}). The index used by NOAA, the US weather agency, reads {relative}, because it compares the same water with the tropics as a whole, which are warmer than normal too. This is a sketch of the usual pattern, not a map."
       },
-      "where": "Where it tends to land",
+      "where": "What the outlooks say, place by place",
+      "ahead": "Outlook:",
+      "so_far": "So far:",
+      "leans": {
+        "wet": "more rain",
+        "dry": "less rain",
+        "cold": "cold spells",
+        "warm": "more heat"
+      },
       "go": "Have on paper:",
       "places": [
         {
           "place": "United Kingdom",
-          "tends": "El Niño is only one factor in a British winter, but it can raise the risk of a colder one.",
+          "leans": [
+            "cold",
+            "dry"
+          ],
+          "ahead": "The Met Office gives late winter and early spring about double the usual chance of being cold, with snow and ice more likely than normal. El Niño is one reason among several. Milder spells are still likely, and the chance of a cold January is close to normal. On rain the outlooks differ: the Met Office leans dry for the UK as a whole, while the World Meteorological Organization leans wet for northern and central Europe.",
+          "so_far": "November was the first colder-than-average month since January, and much of England was still in drought as winter began.",
           "sources": [
             {
-              "name": "Met Office",
-              "url": "https://weather.metoffice.gov.uk/learn-about/weather/oceans/el-nino"
+              "name": "Met Office, 21 Dec",
+              "url": "https://www.metoffice.gov.uk/services/government/contingency-planners"
+            },
+            {
+              "name": "WMO, 22 Dec",
+              "url": "https://wmo.int/media/news/exceptional-el-nino-nears-its-peak-impacts-will-persist-2027"
+            },
+            {
+              "name": "Met Office, 1 Dec",
+              "url": "https://www.metoffice.gov.uk/about-us/news-and-media/media-centre/weather-and-climate-news/2026/autumn-rain-and-a-colder-november-mark-the-shift-towards-winter"
             }
           ],
-          "guides": []
+          "guides": [
+            "stay-warm-no-fire",
+            "carry-and-store-water"
+          ]
         },
         {
           "place": "United States",
-          "tends": "The official winter outlook favours a wetter South and East Coast, California included, and a milder North.",
+          "leans": [
+            "wet"
+          ],
+          "ahead": "For January to March, NOAA favours more rain and snow than normal in California and much of the Southwest, along the central and eastern Gulf Coast, and up most of the East Coast. It favours milder weather than usual across the North.",
+          "so_far": "From 30 November to 2 December a storm brought widespread flooding to southern California, with the most reports from Ventura County.",
           "sources": [
             {
-              "name": "NOAA",
-              "url": "https://www.noaa.gov/news-release/el-nino-looms-large-over-us-winter-outlook"
+              "name": "NOAA, 17 Dec",
+              "url": "https://www.cpc.ncep.noaa.gov/products/predictions/90day/fxus05.html"
+            },
+            {
+              "name": "CW3E, Scripps",
+              "url": "https://cw3e.ucsd.edu/cw3e-event-summary-30-november-2-december-2026/"
             }
           ],
           "guides": [
@@ -73,35 +109,102 @@
           ]
         },
         {
-          "place": "Peru's coast",
-          "tends": "Peru's El Niño committee keeps its coastal El Niño alert: above-normal rain on the north and central coast, building through the rest of 2026 and into Peru's summer (December to March); northern rivers running high from November, and Lima's Rímac and Chillón from December; and heat along the coast that may break records.",
+          "place": "Philippines",
+          "leans": [
+            "dry"
+          ],
+          "ahead": "PAGASA expects the very strong El Niño to last into the first quarter of 2027, and its effects may run through the first half of the year. Less rain than normal is more likely, with dry spells and drought in some areas. Storms can still bring heavy rain.",
+          "so_far": "By 21 December PAGASA counted 22 provinces in drought and 53 more with dry spells or dry conditions. About 109 cities and towns have declared a state of calamity.",
           "sources": [
             {
-              "name": "ENFEN",
-              "url": "https://enfen.imarpe.gob.pe/download/comunicado-oficial-enfen-n-18-2026/"
+              "name": "PAGASA, 7 Dec",
+              "url": "https://pubfiles.pagasa.dost.gov.ph/pagasaweb/files/climate/monthlyclimateassessment/ENSO_Advi7.pdf"
+            },
+            {
+              "name": "BusinessWorld, 22 Dec",
+              "url": "https://bworldonline.com/the-nation/2026/12/22/802870/dry-conditions-hit-75-provinces-amid-very-strong-el-nino/"
+            },
+            {
+              "name": "WMO, 22 Dec",
+              "url": "https://wmo.int/media/news/exceptional-el-nino-nears-its-peak-impacts-will-persist-2027"
+            }
+          ],
+          "guides": [
+            "carry-and-store-water",
+            "boil-water"
+          ]
+        },
+        {
+          "place": "Indonesia and Malaysia",
+          "leans": [
+            "wet",
+            "dry"
+          ],
+          "ahead": "This region is split, and the outlooks differ. Until the end of February the ASEAN weather centre expects more rain than normal near the equator, above all in southern Sumatra and western Borneo. Malaysia’s weather service expects less in Perlis, Kedah, Penang, most of Perak, and Sabah: 20 to 40% below average in January and 40 to 60% in February. The World Meteorological Organization leans dry for Southeast Asia as a whole until March.",
+          "so_far": "On 15 December, 47 of the 58 Malaysian dams being watched were at normal levels. Three, in Kedah and Sabah, were at warning level.",
+          "sources": [
+            {
+              "name": "ASEAN weather centre, 2 Dec",
+              "url": "https://asmc.asean.org/asmc-seasonal-outlook/"
+            },
+            {
+              "name": "Bernama, 21 Dec",
+              "url": "https://www.bernama.com/en/general/news.php?id=2650385"
+            },
+            {
+              "name": "WMO, 22 Dec",
+              "url": "https://wmo.int/media/news/exceptional-el-nino-nears-its-peak-impacts-will-persist-2027"
             }
           ],
           "guides": [
             "spot-danger",
             "boil-water",
-            "stop-sickness-spreading"
+            "carry-and-store-water"
+          ]
+        },
+        {
+          "place": "East Africa",
+          "leans": [
+            "wet",
+            "dry"
+          ],
+          "ahead": "Until the end of February the regional climate centre, ICPAC, favours more rain than normal in central Kenya, Rwanda, Burundi and northern Tanzania, and less in southern Tanzania. It asks people to plan for two things at once: heavy rain and floods near the equator and south of it, and the effects of drought further north.",
+          "so_far": "The rains since October have been uneven. Floods took lives in the region in mid-December, while drought grew worse in parts of Ethiopia and South Sudan, where the May to October rains were poor.",
+          "sources": [
+            {
+              "name": "ICPAC, 11 Dec",
+              "url": "https://www.icpac.net/publications/climate-watch-advisory-a-very-strong-el-ni%C3%B1o-has-developed-over-the-pacific-how-did-the-seasons-perform-across-eastern-africa-and-what-were-the-impacts/"
+            },
+            {
+              "name": "WMO, 22 Dec",
+              "url": "https://wmo.int/media/news/exceptional-el-nino-nears-its-peak-impacts-will-persist-2027"
+            }
+          ],
+          "guides": [
+            "spot-danger",
+            "boil-water",
+            "carry-and-store-water"
           ]
         },
         {
           "place": "Southern Africa",
-          "tends": "The regional outlook favours a drier rainy season over much of the south through March. In 2024 an El Niño drought cut Zambia's hydropower, and its power cuts reached 21 hours a day.",
+          "leans": [
+            "dry"
+          ],
+          "ahead": "The regional outlook, issued in August, favours a drier January to March across much of Angola, Namibia, Botswana, Zimbabwe and Zambia and parts of South Africa, with normal or wetter rains further north. The December report from FEWS NET, which warns of famine, also expects less rain than average for the rest of the season. Drought here can reach the power supply: in 2024 it cut Zambia’s hydropower, and power cuts ran up to 21 hours a day.",
+          "so_far": "The rains came late. By the end of November much of the region had received less than three-quarters of its usual rain.",
           "sources": [
             {
-              "name": "SADC",
+              "name": "SADC, 27 Aug",
               "url": "https://sadc.int/latest-news/sadc-outlook-favours-drier-conditions-across-much-southern-africa-during-202627-rainy"
             },
             {
-              "name": "Wikipedia",
-              "url": "https://en.wikipedia.org/wiki/2024_Zambian_drought"
+              "name": "FEWS NET, Dec",
+              "url": "https://fews.net/global/special-report/december-2026"
             },
             {
-              "name": "bne IntelliNews",
-              "url": "https://www.intellinews.com/historic-drought-compels-zambia-to-take-unprecedented-step-of-shuttering-its-largest-hydropower-plant-343318/"
+              "name": "Voice of America, Sept 2024",
+              "url": "https://www.voanews.com/a/electricity-in-short-supply-as-zambia-deals-with-drought-driven-energy-crisis/7786511.html"
             }
           ],
           "guides": [
@@ -110,34 +213,52 @@
         },
         {
           "place": "Australia",
-          "tends": "El Niño has often meant drought in eastern and northern Australia, but the Bureau of Meteorology says a strong El Niño does not necessarily mean strong impacts on Australia's rain and temperature. Its long-range forecast is the guide.",
-          "sources": [
-            {
-              "name": "WMO",
-              "url": "https://wmo.int/themes/el-nino-la-nina-phenomena"
-            },
-            {
-              "name": "Bureau of Meteorology",
-              "url": "https://www.bom.gov.au/climate/enso/"
-            }
+          "leans": [
+            "warm",
+            "dry"
           ],
-          "guides": []
-        },
-        {
-          "place": "Indonesia and nearby",
-          "tends": "El Niño is associated with drought in Indonesia, and there is already less cloud than usual over the region.",
+          "ahead": "From January to March the Bureau of Meteorology expects days and nights very likely warmer than average almost everywhere. Rain is likely to be below average in most of the north, some central regions and parts of the east, and above it in parts of north-east New South Wales and south-east Queensland. The Bureau adds that a strong El Niño does not necessarily mean strong effects on Australia’s weather.",
+          "so_far": "Spring was wet, not dry: rain across the country was 55% above average.",
           "sources": [
             {
-              "name": "WMO",
-              "url": "https://wmo.int/themes/el-nino-la-nina-phenomena"
+              "name": "Bureau of Meteorology, 24 Dec",
+              "url": "https://www.bom.gov.au/climate/ahead/outlooks/"
             },
             {
-              "name": "Bureau of Meteorology",
-              "url": "https://www.bom.gov.au/climate/enso/"
+              "name": "Bureau of Meteorology, 1 Dec",
+              "url": "https://www.bom.gov.au/climate/current/season/aus/summary.shtml"
             }
           ],
           "guides": [
             "carry-and-store-water"
+          ]
+        },
+        {
+          "place": "Coast of Ecuador and Peru",
+          "leans": [
+            "wet",
+            "warm"
+          ],
+          "ahead": "Peru’s El Niño committee, ENFEN, expects rain far above normal along the coast through the southern summer, with new records mainly in the north. Northern rivers should stay very high until March, and those of Lima and Ica rise from January. It expects record heat too. Ecuador’s weather service expects a rainy coast through February, and asks people to watch for floods and landslides.",
+          "so_far": "Ecuador declared a national emergency on 13 December. By 22 December more than 60 people had died and more than 107,000 were affected. Peru declared a health emergency the same day, as rain and heat spread dengue.",
+          "sources": [
+            {
+              "name": "ENFEN, 14 Dec",
+              "url": "https://www.gob.pe/institucion/imarpe/noticias/1488068-comunicado-oficial-enfen-n-22-2026"
+            },
+            {
+              "name": "INAMHI, 18 Dec",
+              "url": "https://servicios.inamhi.gob.ec/wp-content/uploads/2026/12/Boletin_DEF_2026-2027.pdf"
+            },
+            {
+              "name": "WMO, 22 Dec",
+              "url": "https://wmo.int/media/news/exceptional-el-nino-nears-its-peak-impacts-will-persist-2027"
+            }
+          ],
+          "guides": [
+            "spot-danger",
+            "boil-water",
+            "stop-sickness-spreading"
           ]
         }
       ],
@@ -145,14 +266,14 @@
       "print_lede": "Paper still works when the power and the internet don't. Every guide has a Print this card button.",
       "co_lead": "Power cut at home?",
       "co_text": "Use a barbecue, camping stove or generator only outdoors, at least 6 metres (20 feet) from windows and doors. Never use one indoors, in a tent or in a garage, never leave a car engine running in a garage, and never heat your home with a gas oven or hob. They give off carbon monoxide, which you cannot see or smell. A headache, dizziness or feeling sick that eases outside can mean poisoning: get everyone into fresh air, stay out, and get medical help.",
-      "source_line": "Forecast: {outlook}, {published}; next update {next_update}. Mindicraft does not know live conditions. This panel comes down after {check_by} unless it is checked against a newer forecast.",
+      "source_line": "El Niño forecast: {outlook}, {published}; next update {next_update}. Each place names its own sources. Mindicraft does not know live conditions. This panel comes down after {check_by} unless it is checked against a newer forecast.",
       "stale": "This forecast was due to be checked by {check_by} and may be out of date. Read the latest from your weather service before relying on it."
     },
     "zh": {
       "date_locale": "zh-CN",
-      "kicker": "未来一季 · 2026年11月至2027年3月",
-      "title": "强厄尔尼诺持续增强",
-      "lede": "太平洋的暖水已经向东扩散，接下来几个月会改变世界各地的降雨和气温：有的地方洪涝，有的地方干旱、停电。下面是它通常带来的影响；你所在的地方实际会怎样，以当地气象部门为准。",
+      "kicker": "未来一季 · 2027年1月至3月",
+      "title": "超强厄尔尼诺接近峰值",
+      "lede": "太平洋的暖水已经向东铺开，还在改变世界各地的雨水和气温：有的地方洪涝，有的地方干旱。预报机构认为，它会在未来几个月里减弱，但影响会拖得更久。下面按地方列出官方的展望，以及已经发生的事。展望说的是可能性大小，不是一定会发生；眼前几天的天气，请看当地气象部门的预报。",
       "diagram": {
         "title": "厄尔尼诺怎样搬动雨水",
         "desc": "热带太平洋示意图。温暖的表层海水向东扩散到美洲一侧，雨云也跟着东移到太平洋中东部海面，印尼一带变得更干，澳大利亚东部也常常偏干。",
@@ -161,18 +282,39 @@
         "drift": "暖水向东扩散",
         "rain": "雨跟着东移",
         "dry": "更干",
-        "caption": "{month}，太平洋中部海面温度比常年高 {anomaly}。这是示意图，不是地图。"
+        "source": "世界气象组织",
+        "caption": "{month}，太平洋中部的海面温度比常年同期高 {anomaly}（{source}）。美国气象机构 NOAA 的指数是 {relative}，因为它拿这片海和整个热带海洋相比，而整个热带海洋也比常年暖。图上画的是通常的规律，不是地图。"
       },
-      "where": "通常会影响哪里",
+      "where": "各地的官方展望与近况",
+      "ahead": "展望：",
+      "so_far": "近况：",
+      "leans": {
+        "wet": "多雨",
+        "dry": "少雨",
+        "cold": "寒潮",
+        "warm": "气温偏高"
+      },
       "go": "先打印：",
       "places": [
         {
           "place": "华南沿海（含香港、澳门）",
-          "tends": "冬春两季有厄尔尼诺时，雨水通常比平常多。",
+          "leans": [
+            "wet"
+          ],
+          "ahead": "冬春两季遇上厄尔尼诺，华南沿海的雨水通常比平常年份多。香港天文台预计，12月到2月香港雨量正常至偏多，气温正常至偏高，不过中间仍会有寒冷的日子。下一期季度预报在1月1日前后公布。",
+          "so_far": "12月9日，香港发出黄色暴雨警告，这是警告设立以来第一次在12月发出。",
           "sources": [
             {
-              "name": "香港天文台",
+              "name": "香港天文台，11月27日",
+              "url": "https://www.hko.gov.hk/sc/wxinfo/season/season.htm"
+            },
+            {
+              "name": "香港天文台：厄尔尼诺的影响",
               "url": "https://www.hko.gov.hk/sc/lrf/enso/enso-impact.htm"
+            },
+            {
+              "name": "香港天文台，12月9日",
+              "url": "https://www.hko.gov.hk/sc/%E5%A4%A9%E6%B0%A3%E9%9A%A8%E7%AD%86/111182/%E5%8D%81%E4%BA%8C%E6%9C%88%E9%A6%96%E6%AC%A1"
             }
           ],
           "guides": [
@@ -182,26 +324,43 @@
         },
         {
           "place": "中国内地其他地区",
-          "tends": "厄尔尼诺对各地的影响不一样，以中国气象局的季节预测为准。",
-          "sources": [
-            {
-              "name": "中国气象局",
-              "url": "https://www.cma.gov.cn/"
-            }
+          "leans": [
+            "cold",
+            "wet"
           ],
-          "guides": []
-        },
-        {
-          "place": "印尼、马来西亚、新加坡一带",
-          "tends": "厄尔尼诺常和印尼的干旱联系在一起，这一带的云量已经比平常少。",
+          "ahead": "中国气象局预计，这个冬天全国总体偏暖，雨雪偏多，但冷暖起伏大，寒潮也偏多：1月上旬以前总体偏冷，1月中旬到2月总体偏暖。北方要防强降雪，南方要防阶段性的低温雨雪冰冻。开春以后，江南、华南的春汛风险也较高。",
+          "so_far": "11月全国降水比常年同期多35.1%，华南西部和西南地区南部的旱情有效缓解。12月19日，广西桂林有102条输电线路覆冰。",
           "sources": [
             {
-              "name": "WMO",
-              "url": "https://wmo.int/themes/el-nino-la-nina-phenomena"
+              "name": "中国气象局，12月3日",
+              "url": "https://www.cma.gov.cn/wmhd/2011wzbft/2011wzxzb/xwfbh_2612/index.html"
             },
             {
-              "name": "澳大利亚气象局",
-              "url": "https://www.bom.gov.au/climate/enso/"
+              "name": "中国气象局网站转载《中国能源报》，12月22日",
+              "url": "https://www.cma.gov.cn/2011xwzx/2011xmtjj/202612/t20261222_8205246.html"
+            }
+          ],
+          "guides": [
+            "stay-warm-no-fire",
+            "spot-danger"
+          ]
+        },
+        {
+          "place": "马来西亚",
+          "leans": [
+            "dry",
+            "warm"
+          ],
+          "ahead": "马来西亚气象局预计，玻璃市、吉打、槟城、霹雳大部分地区和沙巴，1月的雨量会比平均少两到四成，2月少四到六成，热浪、烟霾和缺水的风险随之增加。砂拉越北部和纳闽1月也偏干。东盟气象中心则预计婆罗洲西部雨水偏多，所以各州情况会有出入。",
+          "so_far": "截至12月15日，受监测的58座水坝中，47座水位正常，8座处于戒备水平，3座处于警报水平。",
+          "sources": [
+            {
+              "name": "《东方日报》，12月21日",
+              "url": "https://www.orientaldaily.com.my/news/nation/2026/12/21/871900"
+            },
+            {
+              "name": "东盟气象中心，12月2日",
+              "url": "https://asmc.asean.org/asmc-seasonal-outlook/"
             }
           ],
           "guides": [
@@ -209,12 +368,24 @@
           ]
         },
         {
-          "place": "美国",
-          "tends": "官方冬季展望认为，南部（从加州到佛罗里达）和东海岸较可能偏湿，北部较可能偏暖。",
+          "place": "新加坡、印尼",
+          "leans": [
+            "wet"
+          ],
+          "ahead": "东盟气象中心预计，到2月底，赤道附近雨水偏多，苏门答腊南部和婆罗洲西部最明显；1月下旬到2月，通常也会有一段较干的日子。世界气象组织的看法不同，认为东南亚整体偏干。新加坡气象署则说，12月到3月，厄尔尼诺与新加坡的雨量关系不大。",
+          "so_far": null,
           "sources": [
             {
-              "name": "NOAA",
-              "url": "https://www.noaa.gov/news-release/el-nino-looms-large-over-us-winter-outlook"
+              "name": "东盟气象中心，12月2日",
+              "url": "https://asmc.asean.org/asmc-seasonal-outlook/"
+            },
+            {
+              "name": "世界气象组织，12月22日",
+              "url": "https://wmo.int/media/news/exceptional-el-nino-nears-its-peak-impacts-will-persist-2027"
+            },
+            {
+              "name": "新加坡气象署",
+              "url": "https://www.weather.gov.sg/climate-el-la/"
             }
           ],
           "guides": [
@@ -223,44 +394,110 @@
           ]
         },
         {
-          "place": "澳大利亚",
-          "tends": "厄尔尼诺常导致澳大利亚东部和北部干旱，但澳大利亚气象局说，强厄尔尼诺不一定对澳大利亚的降雨和气温带来强烈影响，应以该局的长期预报为准。",
+          "place": "美国",
+          "leans": [
+            "wet"
+          ],
+          "ahead": "美国气象机构 NOAA 预计，1月到3月，加州和西南部大部分地区、墨西哥湾沿岸的中部和东部、东海岸大部分地区较可能多雨雪，北部较可能比常年暖。",
+          "so_far": "11月30日到12月2日，一场风暴给南加州带来大范围洪水，其中文图拉县（Ventura）的报告最多。",
           "sources": [
             {
-              "name": "WMO",
-              "url": "https://wmo.int/themes/el-nino-la-nina-phenomena"
+              "name": "NOAA，12月17日",
+              "url": "https://www.cpc.ncep.noaa.gov/products/predictions/90day/fxus05.html"
             },
             {
-              "name": "澳大利亚气象局",
-              "url": "https://www.bom.gov.au/climate/enso/"
+              "name": "加州大学 CW3E 中心",
+              "url": "https://cw3e.ucsd.edu/cw3e-event-summary-30-november-2-december-2026/"
             }
           ],
-          "guides": []
+          "guides": [
+            "spot-danger",
+            "boil-water"
+          ]
+        },
+        {
+          "place": "加拿大",
+          "leans": [
+            "warm"
+          ],
+          "ahead": "加拿大环境部预计，这个冬天比常年暖，雪少雨多。冰雪时化时冻会更频繁，雨后要小心积水和路面结冰。卑诗省南部沿海、安大略省东部和南部、魁北克省东部较可能雨雪偏多，西部内陆偏干。寒流和大雪仍然会有。",
+          "so_far": "刚过去的秋天，几乎全国各地都比平均暖，许多地方偏干，雪也少。",
+          "sources": [
+            {
+              "name": "加拿大环境部，12月8日",
+              "url": "https://www.canada.ca/en/environment-climate-change/news/2026/12/environment-and-climate-change-canada-presents-winter-seasonal-outlook-very-strong-el-nino-likely-to-bring-milder-temperatures-and-more-climate-ext.html"
+            },
+            {
+              "name": "加拿大通讯社（paNOW），12月8日",
+              "url": "https://panow.com/2026/12/08/strong-el-nino-will-mean-warmer-canadian-winter-but-cold-snaps-still-expected/"
+            }
+          ],
+          "guides": [
+            "stay-warm-no-fire"
+          ]
+        },
+        {
+          "place": "澳大利亚",
+          "leans": [
+            "warm",
+            "dry"
+          ],
+          "ahead": "澳大利亚气象局预计，1月到3月，几乎全国的白天和夜晚都很可能比平均热。北部大部分地区、中部一些地区和东部部分地区较可能少雨，新南威尔士州东北部和昆士兰州东南部的部分地区较可能多雨。该局提醒，强厄尔尼诺不一定给澳大利亚带来强烈影响。",
+          "so_far": "刚过去的春天（9月到11月）其实不旱，全国雨量比平均多55%。",
+          "sources": [
+            {
+              "name": "澳大利亚气象局，12月24日",
+              "url": "https://www.bom.gov.au/climate/ahead/outlooks/"
+            },
+            {
+              "name": "澳大利亚气象局，12月1日",
+              "url": "https://www.bom.gov.au/climate/current/season/aus/summary.shtml"
+            }
+          ],
+          "guides": [
+            "carry-and-store-water"
+          ]
         },
         {
           "place": "英国",
-          "tends": "厄尔尼诺只是影响英国冬天的因素之一，但可能增加冷冬的风险。",
+          "leans": [
+            "cold",
+            "dry"
+          ],
+          "ahead": "英国气象局估计，冬末春初偏冷的可能性约为平常的两倍，下雪和结冰也比平常更可能，厄尔尼诺只是其中一个原因。中间仍很可能有比较暖的日子，单看1月，偏冷的可能性和平常差不多。雨水方面说法不一：英国气象局认为全国整体偏干，世界气象组织认为欧洲北部和中部偏湿。",
+          "so_far": "11月是1月以来第一个比平均冷的月份。入冬时，英格兰许多地方仍然干旱。",
           "sources": [
             {
-              "name": "英国气象局",
-              "url": "https://weather.metoffice.gov.uk/learn-about/weather/oceans/el-nino"
+              "name": "英国气象局，12月21日",
+              "url": "https://www.metoffice.gov.uk/services/government/contingency-planners"
+            },
+            {
+              "name": "世界气象组织，12月22日",
+              "url": "https://wmo.int/media/news/exceptional-el-nino-nears-its-peak-impacts-will-persist-2027"
+            },
+            {
+              "name": "英国气象局，12月1日",
+              "url": "https://www.metoffice.gov.uk/about-us/news-and-media/media-centre/weather-and-climate-news/2026/autumn-rain-and-a-colder-november-mark-the-shift-towards-winter"
             }
           ],
-          "guides": []
+          "guides": [
+            "stay-warm-no-fire",
+            "carry-and-store-water"
+          ]
         }
       ],
       "print_title": "在需要之前，先把这些卡打印出来",
       "print_lede": "停电、断网的时候，纸还能用。每篇指南都有“打印这张卡”按钮。",
       "co_lead": "在家停电？",
       "co_text": "烧烤炉、露营炉和发电机只能在户外使用，并离门窗至少 6 米。不要在室内、帐篷里或车库里使用，不要在车库里让汽车一直发动着，也不要用燃气灶或烤箱取暖。它们会产生一氧化碳，看不见，也闻不到。如果头痛、头晕、恶心，到户外后有所好转，可能是一氧化碳中毒：让所有人马上到室外呼吸新鲜空气，先别回去，并尽快就医。",
-      "source_line": "预测来源：{outlook}，{published}；下次更新：{next_update}。Mindicraft 不掌握实时情况。除非对照较新的预测重新核对，本栏会在{check_by}之后撤下。",
+      "source_line": "厄尔尼诺预测来源：{outlook}，{published}；下次更新：{next_update}。各地的来源写在各条里。Mindicraft 不掌握实时情况。除非对照较新的预测重新核对，本栏会在{check_by}之后撤下。",
       "stale": "这则预测应在{check_by}之前重新核对，可能已经过时。依据它行动之前，请先查看当地气象部门的最新预报。"
     },
     "yue": {
       "date_locale": "zh-HK",
-      "kicker": "嚟緊呢一季 · 2026年11月至2027年3月",
-      "title": "強厄爾尼諾越嚟越強",
-      "lede": "太平洋嘅暖水已經向東擴散，之後幾個月會改變世界各地嘅雨量同氣溫：有啲地方水浸，有啲地方乾旱、停電。下面係佢通常帶嚟嘅影響；你身處嘅地方實際會點，就以當地天文台或者氣象部門為準。",
+      "kicker": "嚟緊呢一季 · 2027年1月至3月",
+      "title": "超強厄爾尼諾就嚟到頂",
+      "lede": "太平洋嘅暖水已經向東散開，而家仲影響緊世界各地嘅雨水同氣溫：有啲地方水浸，有啲地方乾旱。預報機構估佢之後幾個月會慢慢減弱，不過影響會拖得耐啲。下面逐個地方講，官方展望點睇，同埋已經發生咗啲乜。展望講嘅係機會大細，唔係實會發生；眼前幾日嘅天氣，睇返當地天文台或者氣象部門嘅預報。",
       "diagram": {
         "title": "厄爾尼諾點樣令啲雨搬位",
         "desc": "熱帶太平洋示意圖。暖嘅表層海水向東擴散到美洲嗰邊，雨雲跟住移去太平洋中部同東部嘅海面，印尼一帶就會乾啲，澳洲東部亦經常偏乾。",
@@ -269,18 +506,39 @@
         "drift": "暖水向東擴散",
         "rain": "雨跟住向東移",
         "dry": "較乾",
-        "caption": "{month}，太平洋中部海面溫度比正常高 {anomaly}。呢個係示意圖，唔係地圖。"
+        "source": "世界氣象組織",
+        "caption": "{month}，太平洋中部海面溫度比正常高 {anomaly}（{source}）。美國氣象機構 NOAA 嘅指數係 {relative}，因為佢係攞呢片海同成個熱帶海洋比，而成個熱帶海洋都暖過正常。幅圖畫嘅係通常嘅規律，唔係地圖。"
       },
-      "where": "通常會影響邊度",
+      "where": "各地嘅官方展望同近況",
+      "ahead": "展望：",
+      "so_far": "近況：",
+      "leans": {
+        "wet": "多雨",
+        "dry": "少雨",
+        "cold": "寒潮",
+        "warm": "氣溫偏高"
+      },
       "go": "先印定：",
       "places": [
         {
           "place": "香港同廣東沿岸",
-          "tends": "冬季同春季有厄爾尼諾嘅時候，雨水通常比平時多。",
+          "leans": [
+            "wet"
+          ],
+          "ahead": "冬春兩季撞正厄爾尼諾，華南沿岸嘅雨水通常多過平時。天文台預計，12月到2月香港雨量正常至偏多，氣溫正常至偏高，不過中間仲會有寒冷嘅日子。下一期季度預報會喺1月1日前後公布。",
+          "so_far": "12月9日，天文台發出黃色暴雨警告，係設立暴雨警告以嚟第一次喺12月發出。12月3日，天文台總部錄得28.9度，係12月嘅最高紀錄。",
           "sources": [
             {
-              "name": "香港天文台",
+              "name": "天文台，11月27日",
+              "url": "https://www.hko.gov.hk/tc/wxinfo/season/season.htm"
+            },
+            {
+              "name": "天文台：厄爾尼諾嘅影響",
               "url": "https://www.hko.gov.hk/tc/lrf/enso/enso-impact.htm"
+            },
+            {
+              "name": "天文台，12月9日",
+              "url": "https://www.hko.gov.hk/tc/%E5%A4%A9%E6%B0%A3%E9%9A%A8%E7%AD%86/111182/%E5%8D%81%E4%BA%8C%E6%9C%88%E9%A6%96%E6%AC%A1"
             }
           ],
           "guides": [
@@ -290,26 +548,60 @@
         },
         {
           "place": "香港颱風季開頭",
-          "tends": "如果到2027年4、5月仲有厄爾尼諾，嗰兩個月形成嘅熱帶氣旋通常較少，所以熱帶氣旋通常唔會喺6月前影響香港。到時厄爾尼諾仲喺唔喺度，要睇天文台嘅最新消息。",
+          "leans": [],
+          "ahead": "如果到2027年4、5月仲有厄爾尼諾，嗰兩個月形成嘅熱帶氣旋通常較少，所以熱帶氣旋通常唔會喺6月前影響香港。到時厄爾尼諾仲喺唔喺度，要睇天文台嘅最新消息。",
+          "so_far": null,
           "sources": [
             {
-              "name": "香港天文台",
+              "name": "天文台：厄爾尼諾嘅影響",
               "url": "https://www.hko.gov.hk/tc/lrf/enso/enso-impact.htm"
             }
           ],
           "guides": []
         },
         {
-          "place": "印尼、馬來西亞、新加坡一帶",
-          "tends": "厄爾尼諾往往同印尼嘅乾旱有關，呢一帶嘅雲量已經比平時少。",
+          "place": "內地其他地方",
+          "leans": [
+            "cold",
+            "wet"
+          ],
+          "ahead": "中國氣象局預計，今個冬天內地整體偏暖、雨雪偏多，但係忽冷忽熱，寒潮亦偏多：1月上旬之前偏冷，1月中到2月偏暖。北方要防大雪，南方要防一陣陣嘅低溫、雨雪同結冰。返鄉或者北上之前，睇定當地嘅天氣同交通消息。",
+          "so_far": "12月19日，廣西桂林有102條輸電線路結冰。",
           "sources": [
             {
-              "name": "WMO",
-              "url": "https://wmo.int/themes/el-nino-la-nina-phenomena"
+              "name": "中國氣象局，12月3日",
+              "url": "https://www.cma.gov.cn/wmhd/2011wzbft/2011wzxzb/xwfbh_2612/index.html"
             },
             {
-              "name": "澳洲氣象局",
-              "url": "https://www.bom.gov.au/climate/enso/"
+              "name": "中國氣象局網站轉載《中國能源報》，12月22日",
+              "url": "https://www.cma.gov.cn/2011xwzx/2011xmtjj/202612/t20261222_8205246.html"
+            }
+          ],
+          "guides": [
+            "stay-warm-no-fire",
+            "spot-danger"
+          ]
+        },
+        {
+          "place": "馬來西亞同新加坡",
+          "leans": [
+            "dry",
+            "warm"
+          ],
+          "ahead": "馬來西亞氣象局預計，玻璃市、吉打、檳城、霹靂大部分地方同沙巴，1月雨量會比平均少兩至四成，2月少四至六成，熱浪、煙霞同缺水嘅風險都會高咗。東盟氣象中心就預計婆羅洲西部會多雨，所以各州未必一樣。新加坡氣象署就話，12月到3月，厄爾尼諾同新加坡嘅雨量關係唔大。",
+          "so_far": "截至12月15日，馬來西亞監測緊嘅58個水塘入面，47個水位正常，8個要戒備，3個去到警報水平。",
+          "sources": [
+            {
+              "name": "《東方日報》（馬來西亞），12月21日",
+              "url": "https://www.orientaldaily.com.my/news/nation/2026/12/21/871900"
+            },
+            {
+              "name": "東盟氣象中心，12月2日",
+              "url": "https://asmc.asean.org/asmc-seasonal-outlook/"
+            },
+            {
+              "name": "新加坡氣象署",
+              "url": "https://www.weather.gov.sg/climate-el-la/"
             }
           ],
           "guides": [
@@ -317,23 +609,68 @@
           ]
         },
         {
-          "place": "英國",
-          "tends": "厄爾尼諾只係影響英國冬天嘅其中一個因素，但有機會增加寒冬嘅風險。",
+          "place": "加拿大",
+          "leans": [
+            "warm"
+          ],
+          "ahead": "加拿大環境部預計，今個冬天會暖過平時，落雪少咗，落雨多咗。融完又結冰嘅情況會密啲，落完雨要小心水浸同路面結冰。卑詩省南岸、安省東部同南部、魁北克省東部較大機會多雨雪，西部內陸就偏乾。寒流同大雪一樣會有。",
+          "so_far": "啱啱過咗嘅秋天，差唔多全國都暖過平均，好多地方偏乾，雪亦少。",
           "sources": [
             {
-              "name": "英國氣象局",
-              "url": "https://weather.metoffice.gov.uk/learn-about/weather/oceans/el-nino"
+              "name": "加拿大環境部，12月8日",
+              "url": "https://www.canada.ca/en/environment-climate-change/news/2026/12/environment-and-climate-change-canada-presents-winter-seasonal-outlook-very-strong-el-nino-likely-to-bring-milder-temperatures-and-more-climate-ext.html"
+            },
+            {
+              "name": "加拿大通訊社（paNOW），12月8日",
+              "url": "https://panow.com/2026/12/08/strong-el-nino-will-mean-warmer-canadian-winter-but-cold-snaps-still-expected/"
             }
           ],
-          "guides": []
+          "guides": [
+            "stay-warm-no-fire"
+          ]
+        },
+        {
+          "place": "英國",
+          "leans": [
+            "cold",
+            "dry"
+          ],
+          "ahead": "英國氣象局估計，冬末春初偏凍嘅機會大約係平時嘅兩倍，落雪同結冰都比平時易發生，厄爾尼諾只係其中一個原因。中間好大機會仲有暖啲嘅日子，單計1月，偏凍嘅機會同平時差唔多。雨水方面講法唔同：英國氣象局睇全國偏乾，世界氣象組織睇歐洲北部同中部偏濕。",
+          "so_far": "11月係1月以嚟第一個凍過平均嘅月份。入冬嗰陣，英格蘭好多地方仲乾旱緊。",
+          "sources": [
+            {
+              "name": "英國氣象局，12月21日",
+              "url": "https://www.metoffice.gov.uk/services/government/contingency-planners"
+            },
+            {
+              "name": "世界氣象組織，12月22日",
+              "url": "https://wmo.int/media/news/exceptional-el-nino-nears-its-peak-impacts-will-persist-2027"
+            },
+            {
+              "name": "英國氣象局，12月1日",
+              "url": "https://www.metoffice.gov.uk/about-us/news-and-media/media-centre/weather-and-climate-news/2026/autumn-rain-and-a-colder-november-mark-the-shift-towards-winter"
+            }
+          ],
+          "guides": [
+            "stay-warm-no-fire",
+            "carry-and-store-water"
+          ]
         },
         {
           "place": "美國",
-          "tends": "官方冬季展望認為，南部（由加州到佛羅里達）同東岸較大機會偏濕，北部較大機會偏暖。",
+          "leans": [
+            "wet"
+          ],
+          "ahead": "美國氣象機構 NOAA 預計，1月到3月，加州同西南部大部分地方、墨西哥灣沿岸嘅中部同東部、東岸大部分地方，較大機會多雨雪；北部就較大機會暖過平時。",
+          "so_far": "11月30日到12月2日，一場風暴令南加州多處水浸，文圖拉縣（Ventura）報告最多。",
           "sources": [
             {
-              "name": "NOAA",
-              "url": "https://www.noaa.gov/news-release/el-nino-looms-large-over-us-winter-outlook"
+              "name": "NOAA，12月17日",
+              "url": "https://www.cpc.ncep.noaa.gov/products/predictions/90day/fxus05.html"
+            },
+            {
+              "name": "加州大學 CW3E 中心",
+              "url": "https://cw3e.ucsd.edu/cw3e-event-summary-30-november-2-december-2026/"
             }
           ],
           "guides": [
@@ -343,32 +680,39 @@
         },
         {
           "place": "澳洲",
-          "tends": "厄爾尼諾成日令澳洲東部同北部乾旱，但澳洲氣象局話，強厄爾尼諾唔一定對澳洲嘅雨量同氣溫有強烈影響，要以佢哋嘅長期預報為準。",
+          "leans": [
+            "warm",
+            "dry"
+          ],
+          "ahead": "澳洲氣象局預計，1月到3月，差唔多全國嘅日頭同夜晚都好大機會熱過平均。北部大部分地方、中部一啲地方同東部部分地方較大機會少雨，新南威爾士州東北同昆士蘭州東南有啲地方就較大機會多雨。佢哋亦提醒，強厄爾尼諾唔一定對澳洲有強烈影響。",
+          "so_far": "啱啱過咗嘅春天（9月到11月）其實唔旱，全國雨量比平均多55%。",
           "sources": [
             {
-              "name": "WMO",
-              "url": "https://wmo.int/themes/el-nino-la-nina-phenomena"
+              "name": "澳洲氣象局，12月24日",
+              "url": "https://www.bom.gov.au/climate/ahead/outlooks/"
             },
             {
-              "name": "澳洲氣象局",
-              "url": "https://www.bom.gov.au/climate/enso/"
+              "name": "澳洲氣象局，12月1日",
+              "url": "https://www.bom.gov.au/climate/current/season/aus/summary.shtml"
             }
           ],
-          "guides": []
+          "guides": [
+            "carry-and-store-water"
+          ]
         }
       ],
       "print_title": "未用得著之前，先印好呢幾張卡",
       "print_lede": "停電、冇網嘅時候，紙仲用得。每篇指南都有「印呢張卡」掣。",
       "co_lead": "屋企停電？",
       "co_text": "燒烤爐、露營爐同發電機只可以喺戶外用，仲要離門窗最少 6 米。唔好喺室內、帳篷入面或者車房用，唔好喺車房度開住汽車引擎，亦唔好用煤氣爐或者焗爐嚟取暖。佢哋會產生一氧化碳，睇唔到，亦聞唔到。如果頭痛、頭暈、想嘔，一出到戶外就好返啲，可能係一氧化碳中毒：即刻帶所有人出去透氣，唔好返入去，盡快求醫。",
-      "source_line": "預測來源：{outlook}，{published}；下次更新：{next_update}。Mindicraft 唔知道實時情況。除非對照較新嘅預測再核對，呢欄會喺{check_by}之後撤走。",
+      "source_line": "厄爾尼諾預測來源：{outlook}，{published}；下次更新：{next_update}。每個地方嘅來源都寫喺嗰條入面。Mindicraft 唔知道實時情況。除非對照較新嘅預測再核對，呢欄會喺{check_by}之後撤走。",
       "stale": "呢個預測應該喺{check_by}之前再核對，可能已經過時。信佢之前，請先睇吓當地天文台或者氣象部門嘅最新預報。"
     },
     "es": {
       "date_locale": "es",
-      "kicker": "La temporada que viene · nov. 2026 – mar. 2027",
-      "title": "El Niño se hace cada vez más fuerte",
-      "lede": "El agua cálida del Pacífico se ha extendido hacia el este y, durante meses, cambia dónde llueve y dónde hace calor en el mundo: inundaciones en unos lugares, sequía y apagones en otros. Esto es lo que suele traer. Lo que de verdad pase en tu zona lo dirá tu servicio meteorológico.",
+      "kicker": "La temporada que viene · enero – marzo de 2027",
+      "title": "Un El Niño muy fuerte está cerca de su máximo",
+      "lede": "El agua cálida del Pacífico se ha extendido hacia el este y sigue cambiando dónde llueve y dónde hace calor en el mundo: inundaciones en unos lugares, sequía en otros. Los servicios meteorológicos esperan que se debilite en los próximos meses, aunque sus efectos durarán más. Aquí tienes, lugar por lugar, lo que dicen los pronósticos oficiales y lo que ya ha pasado. Un pronóstico de temporada habla de probabilidades, no de certezas: para los próximos días, guíate por tu servicio meteorológico.",
       "diagram": {
         "title": "Cómo mueve El Niño la lluvia",
         "desc": "Esquema del Pacífico tropical. El agua cálida de la superficie se ha extendido hacia el este, hacia América. Las nubes de lluvia la siguen sobre el Pacífico central y oriental, e Indonesia y, a menudo, el este de Australia quedan más secos.",
@@ -377,18 +721,40 @@
         "drift": "el agua cálida va al este",
         "rain": "la lluvia la sigue",
         "dry": "más seco",
-        "caption": "En {month}, la temperatura de la superficie del mar en el Pacífico central estaba {anomaly} por encima de lo normal. Es un esquema, no un mapa."
+        "source": "OMM",
+        "caption": "En {month}, la superficie del Pacífico central estaba {anomaly} más cálida de lo normal ({source}). El índice que usa la NOAA, la agencia meteorológica de Estados Unidos, marca {relative} porque compara esa misma agua con el conjunto de los mares tropicales, que también están más cálidos de lo normal. Es un esquema de lo que suele pasar, no un mapa."
       },
-      "where": "Dónde suele notarse",
+      "where": "Qué dicen los pronósticos, lugar por lugar",
+      "ahead": "Pronóstico:",
+      "so_far": "Hasta ahora:",
+      "leans": {
+        "wet": "más lluvia",
+        "dry": "menos lluvia",
+        "cold": "olas de frío",
+        "warm": "más calor"
+      },
       "go": "Ten en papel:",
       "places": [
         {
-          "place": "Costa norte y centro del Perú",
-          "tends": "El ENFEN mantiene la alerta de El Niño costero: lluvias por encima de lo normal en la costa norte y central, que irán en aumento en lo que queda de 2026 y seguirán en el verano; ríos del norte más caudalosos de lo normal desde noviembre, y el Rímac y el Chillón desde diciembre; y un calor en toda la costa que puede batir récords.",
+          "place": "Costa del Perú",
+          "leans": [
+            "wet",
+            "warm"
+          ],
+          "ahead": "El ENFEN mantiene la alerta de El Niño costero y calcula que este verano superará en intensidad a otros eventos extraordinarios. Prevé lluvias muy superiores a lo normal, con nuevos récords sobre todo en la costa norte, y ríos muy crecidos de Tumbes a Lambayeque hasta marzo y, desde enero, también en Lima e Ica. El calor también marcaría récords, y un mar más alto y con olas fuertes puede inundar las playas más planas. Su próximo comunicado está previsto para el 30 de diciembre.",
+          "so_far": "A comienzos de diciembre había cientos de distritos en emergencia por lluvias e inundaciones. El 13 de diciembre se declaró la emergencia sanitaria en todo el país por el dengue.",
           "sources": [
             {
-              "name": "ENFEN",
-              "url": "https://enfen.imarpe.gob.pe/download/comunicado-oficial-enfen-n-18-2026/"
+              "name": "ENFEN n.º 22, 14 dic.",
+              "url": "https://www.gob.pe/institucion/imarpe/noticias/1488068-comunicado-oficial-enfen-n-22-2026"
+            },
+            {
+              "name": "OMM, 3 dic.",
+              "url": "https://wmo.int/media/press-release/record-breaking-el-nino-set-continue-until-least-march-2027"
+            },
+            {
+              "name": "OMM, 22 dic.",
+              "url": "https://wmo.int/media/news/exceptional-el-nino-nears-its-peak-impacts-will-persist-2027"
             }
           ],
           "guides": [
@@ -398,12 +764,16 @@
           ]
         },
         {
-          "place": "Sierra centro y sur del Perú",
-          "tends": "Las lluvias serían normales o inferiores a lo normal en la sierra sur y centro oriental. Si faltan, el ENFEN advierte que habrá racionamiento de agua.",
+          "place": "Sierra sur del Perú y lago Titicaca",
+          "leans": [
+            "dry"
+          ],
+          "ahead": "El ENFEN prevé para el verano lluvias de normales a inferiores, aunque no descarta aguaceros de corta duración. Los ríos que bajan al Titicaca llevarían mucha menos agua de lo normal. Por el momento, los embalses del centro y del sur del país seguirían abasteciendo sin restricciones.",
+          "so_far": null,
           "sources": [
             {
-              "name": "ENFEN",
-              "url": "https://enfen.imarpe.gob.pe/download/comunicado-oficial-enfen-n-18-2026/"
+              "name": "ENFEN n.º 22, 14 dic.",
+              "url": "https://www.gob.pe/institucion/imarpe/noticias/1488068-comunicado-oficial-enfen-n-22-2026"
             }
           ],
           "guides": [
@@ -411,9 +781,41 @@
           ]
         },
         {
-          "place": "Colombia",
-          "tends": "El Niño ya trajo sequía antes: en 1992 secó los embalses y obligó a racionar la electricidad, con cortes de luz diarios.",
+          "place": "Costa del Ecuador",
+          "leans": [
+            "wet"
+          ],
+          "ahead": "El INAMHI prevé que siga lloviendo mucho en enero y febrero, por encima de lo normal en amplios sectores. Pide especial vigilancia en Los Ríos, Guayas, Manabí, Esmeraldas, El Oro y Santo Domingo de los Tsáchilas, sobre todo donde ya suele haber inundaciones, desbordes de ríos y deslizamientos.",
+          "so_far": "El país está en emergencia nacional desde el 13 de diciembre. Hasta el 22, la OMM contaba más de 60 muertos y más de 107 000 personas afectadas.",
           "sources": [
+            {
+              "name": "INAMHI, 18 dic.",
+              "url": "https://servicios.inamhi.gob.ec/wp-content/uploads/2026/12/Boletin_DEF_2026-2027.pdf"
+            },
+            {
+              "name": "OMM, 22 dic.",
+              "url": "https://wmo.int/media/news/exceptional-el-nino-nears-its-peak-impacts-will-persist-2027"
+            }
+          ],
+          "guides": [
+            "spot-danger",
+            "boil-water",
+            "stop-sickness-spreading"
+          ]
+        },
+        {
+          "place": "Colombia",
+          "leans": [
+            "dry",
+            "warm"
+          ],
+          "ahead": "El IDEAM prevé menos lluvia de lo habitual hasta febrero, sobre todo en las regiones Caribe, Andina y Pacífica, y desde enero también en el oriente, con más calor de lo normal. Aun así puede caer algún aguacero fuerte. El Gobierno pide ahorrar agua, energía y gas por lo menos hasta mayo. Hay un precedente: en 1992, El Niño secó los embalses y trajo cortes de luz diarios.",
+          "so_far": "Noviembre fue el mes con mayor déficit de lluvias desde que empezó este episodio. El 9 de diciembre los embalses de energía estaban al 75 %; la meta era llegar al 80 % el día 1.",
+          "sources": [
+            {
+              "name": "IDEAM, 10 dic.",
+              "url": "https://www.ideam.gov.co/sala-de-prensa/noticia/fenomeno-de-el-nino-gobierno-nacional-actualiza-el-seguimiento-y-ratifica-la-necesidad-de-ahorro-y"
+            },
             {
               "name": "El Colombiano",
               "url": "https://www.elcolombiano.com/historico/hace_20_anos_colombia_sufrio_el_apagon-JVEC_180119"
@@ -424,12 +826,69 @@
           ]
         },
         {
-          "place": "Estados Unidos",
-          "tends": "El pronóstico oficial de invierno favorece un sur y una costa este más lluviosos, California incluida, y un norte más templado.",
+          "place": "Paraguay y noreste de Argentina",
+          "leans": [
+            "wet"
+          ],
+          "ahead": "En Paraguay, el Foro Hidroclimático Nacional espera hasta febrero más lluvia de la habitual en amplias zonas, y el río Paraguay puede seguir por encima de su nivel medio. En Argentina, también hasta febrero, el SMN ve más probable que llueva más de lo normal en el Litoral, Formosa y Chaco, entre otras zonas.",
+          "so_far": "En Nochebuena el río Paraguay llegó en Asunción a 9,03 metros y superó el récord de 1983. El país ha declarado el desastre climático: hay al menos 20 muertos y más de 200 000 personas afectadas.",
           "sources": [
             {
-              "name": "NOAA",
-              "url": "https://www.noaa.gov/news-release/el-nino-looms-large-over-us-winter-outlook"
+              "name": "La Nación (Paraguay), 22 dic.",
+              "url": "https://www.lanacion.com.py/pais/2026/12/22/el-nino-alcanzara-su-maxima-fuerza-en-enero-y-paraguay-mira-con-preocupacion-la-crecida-de-sus-rios/"
+            },
+            {
+              "name": "SMN, en Rosario3, 1 dic.",
+              "url": "https://www.rosario3.com/informaciongeneral/el-smn-anticipa-un-verano-mas-lluvioso-y-con-temperaturas-moderadas-en-el-centro-del-pais-por-el-avance-de-el-nino-20261201-0065.html"
+            },
+            {
+              "name": "AP, 25 dic.",
+              "url": "https://www.local10.com/espanol/2026/12/25/el-rio-paraguay-rebasa-su-marca-historica-de-crecidas-y-agrava-inundaciones-en-asuncion/"
+            }
+          ],
+          "guides": [
+            "spot-danger",
+            "boil-water",
+            "stop-sickness-spreading"
+          ]
+        },
+        {
+          "place": "Centroamérica",
+          "leans": [
+            "warm",
+            "dry"
+          ],
+          "ahead": "El Foro del Clima de América Central espera, hasta marzo, una temporada seca mucho más caliente de lo normal. En El Salvador, Panamá y el lado del Pacífico de Guatemala y Costa Rica llovería lo normal, que en estos meses es poco. En casi todo Belice, el norte y el Caribe de Guatemala, y el Caribe de Honduras y de Costa Rica llovería menos. Para Nicaragua no hay pronóstico. La OMM no coincide del todo: también ve más probable que falte lluvia en el sur del istmo.",
+          "so_far": "La temporada de lluvias fue irregular en el Corredor Seco, y el déficit empeora en partes de El Salvador, Guatemala y Nicaragua. En el canal de Panamá falta agua y se ha restringido el paso.",
+          "sources": [
+            {
+              "name": "CRRH-SICA, 25 nov.",
+              "url": "https://recursoshidricos.org/perspectiva-de-clima"
+            },
+            {
+              "name": "OMM, 22 dic.",
+              "url": "https://wmo.int/media/news/exceptional-el-nino-nears-its-peak-impacts-will-persist-2027"
+            }
+          ],
+          "guides": [
+            "carry-and-store-water"
+          ]
+        },
+        {
+          "place": "Estados Unidos",
+          "leans": [
+            "wet"
+          ],
+          "ahead": "De enero a marzo, la NOAA ve más probable que llueva y nieve más de lo normal en California y buena parte del suroeste, en el centro y el este de la costa del Golfo y en casi toda la costa este. En el norte, lo más probable es un tiempo más templado de lo habitual.",
+          "so_far": "Del 30 de noviembre al 2 de diciembre, un temporal inundó muchas zonas del sur de California. El condado de Ventura fue el que más avisos registró.",
+          "sources": [
+            {
+              "name": "NOAA, 17 dic.",
+              "url": "https://www.cpc.ncep.noaa.gov/products/predictions/90day/fxus05.html"
+            },
+            {
+              "name": "CW3E, Scripps",
+              "url": "https://cw3e.ucsd.edu/cw3e-event-summary-30-november-2-december-2026/"
             }
           ],
           "guides": [
@@ -439,21 +898,36 @@
         },
         {
           "place": "España",
-          "tends": "Un episodio fuerte de El Niño no decide por sí solo cómo será el invierno en España. Para el trimestre de octubre a diciembre, la AEMET daba a finales de septiembre un 70 % de probabilidad de temperaturas por encima de lo normal en la mayor parte del país.",
+          "leans": [
+            "warm",
+            "wet"
+          ],
+          "ahead": "La AEMET da más de un 70 % de probabilidad a que el periodo de enero a marzo esté entre el 20 % más cálido registrado, aunque puede haber días de mucho frío, sobre todo en enero. Ve más probable que llueva más de lo normal en la vertiente atlántica y en Canarias, y algo menos en Baleares. Según su portavoz, es probable que El Niño explique una parte de esa lluvia.",
+          "so_far": "El otoño fue el más cálido desde, al menos, 1869. También fue seco: cayó el 85 % de la lluvia normal.",
           "sources": [
             {
-              "name": "Euronews",
-              "url": "https://es.euronews.com/2026/09/29/el-nino-godzilla-podria-alcanzar-una-intensidad-historica-como-afectara-este-invierno-a-es"
+              "name": "AEMET, 16 dic.",
+              "url": "https://www.miteco.gob.es/es/prensa/ultimas-noticias/2026/diciembre/otono-de-2026--el-mas-calido-desde-que-hay-registros.html"
+            },
+            {
+              "name": "AEMET, predicción estacional",
+              "url": "https://www.aemet.es/es/serviciosclimaticos/prediccion_estacional"
+            },
+            {
+              "name": "EFE, en Infobae, 21 dic.",
+              "url": "https://www.infobae.com/espana/agencias/2026/12/21/dos-eclipses-tres-lunas-llenas-y-lluvia-de-meteoros-marcaran-el-invierno-que-comienza-hoy/"
             }
           ],
-          "guides": []
+          "guides": [
+            "spot-danger"
+          ]
         }
       ],
       "print_title": "Imprime estas fichas antes de necesitarlas",
       "print_lede": "El papel sigue sirviendo cuando faltan la luz e internet. Cada guía tiene un botón «Imprimir esta ficha».",
       "co_lead": "¿Apagón en casa?",
       "co_text": "Usa la barbacoa o parrilla, el hornillo o estufa de camping y el generador solo al aire libre, a no menos de 6 metros de puertas y ventanas. Nunca los uses dentro de casa, en una carpa o tienda de campaña ni en un garaje; no dejes un vehículo encendido en un garaje, y no calientes la casa con la cocina o el horno de gas. Desprenden monóxido de carbono, que no se ve ni se huele. Si alguien tiene dolor de cabeza, mareo o náuseas que mejoran al salir, puede ser una intoxicación: saca a todos al aire libre, que nadie vuelva a entrar, y busca atención médica.",
-      "source_line": "Pronóstico: {outlook}, {published}; próxima actualización: {next_update}. Mindicraft no conoce las condiciones en tiempo real. Este aviso se retira después del {check_by} salvo que se revise con un pronóstico más reciente.",
+      "source_line": "Pronóstico de El Niño: {outlook}, {published}; próxima actualización: {next_update}. Cada lugar cita sus propias fuentes. Mindicraft no conoce las condiciones en tiempo real. Este aviso se retira después del {check_by} salvo que se revise con un pronóstico más reciente.",
       "stale": "Este pronóstico debía revisarse antes del {check_by} y puede estar desactualizado. Consulta el pronóstico más reciente de tu servicio meteorológico antes de guiarte por él."
     }
   }
