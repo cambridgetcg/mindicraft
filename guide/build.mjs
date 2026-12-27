@@ -360,6 +360,8 @@ function page({
     : '';
   const themeClient = learning ? `<script>${THEME_CLIENT}</script>` : '';
   const hasLanguages = showLanguageSwitch && !englishOnly;
+  // The rooms beside the shelves share the hall's paper, margins and cards.
+  const bodyClasses = [englishOnly && 'hall-room', bodyClass].filter(Boolean).join(' ');
   return `<!doctype html>
 <html lang="${lang.code}">
 <head>
@@ -371,7 +373,7 @@ function page({
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔥</text></svg>">
 ${themeHead}${head}
 </head>
-<body${bodyClass ? ` class="${esc(bodyClass)}"` : ''}${learningAttrs}>
+<body${bodyClasses ? ` class="${esc(bodyClasses)}"` : ''}${learningAttrs}>
 <a class="skip" href="#main">${esc(S.nav.skip)}</a>
 <header class="top">
   <a class="brand" href="${englishOnly ? '/' : `/${lang.code}/`}">${esc(S.siteTitle)}</a>
@@ -2586,7 +2588,7 @@ write(
 // learner state, score, write door, or automatic action.
 const PATTERN_MAP_WIDTH = 1240;
 const PATTERN_NODE_WIDTH = 124;
-const PATTERN_NODE_HEIGHT = 98;
+const PATTERN_NODE_HEIGHT = 112;
 const patternRanks = new Map();
 for (const domain of PATTERNS.domains) {
   if (!patternRanks.has(domain.rank)) patternRanks.set(domain.rank, []);
@@ -2663,7 +2665,7 @@ const patternNodeHtml = PATTERNS.domains
           : ''
       }`
     )}">
-      <span class="pattern-domain-mark"><b>${domain.index}</b><span aria-hidden="true">${esc(
+      <span class="pattern-domain-mark"><b>${shelfOf.get(domain.id)}</b><span aria-hidden="true">${esc(
       domain.emoji
     )}</span></span>
       <strong>${esc(domain.title)}</strong>
@@ -2701,7 +2703,7 @@ const patternPlainHtml = PATTERNS.domains
     const incoming = PATTERNS.cross_domain_edges.filter(({ to }) => to === domain.id);
     return `<li class="pattern-plain-domain"><a href="/en/${esc(
       domain.id
-    )}/"><strong>${domain.index}. ${esc(
+    )}/"><b>${shelfOf.get(domain.id)}</b> <strong>${esc(
       domain.emoji
     )} ${esc(domain.title)}</strong></a>
       <span>${domain.guides} guides${
@@ -2772,9 +2774,9 @@ into proof that the work will succeed.</p>
 <section aria-labelledby="patterns-map-title">
   <p class="patterns-kicker">the existing Mindicraft core</p>
   <h2 id="patterns-map-title">${PATTERNS.counts.domains} domains, one inspectable record of declared links</h2>
-  <p>Pale lines form a ${PATTERNS.counts.backbone_domain_edges}-link readable backbone. It preserves
-  which domains can lead to which later domains, while leaving out repeated routes. Ember lines
-  add direct joins used by the ${PATTERNS.counts.village_path_guides}-guide reading path ending at
+  <p>Thin lines form a ${PATTERNS.counts.backbone_domain_edges}-link readable backbone. It preserves
+  which domains can lead to which later domains, while leaving out repeated routes. Thick
+  ember lines add direct joins used by the ${PATTERNS.counts.village_path_guides}-guide reading path ending at
   <a href="/en/living-together/plant-a-village/">Plant a village</a>. The complete
   ${PATTERNS.counts.prerequisite_edges} guide links remain in <a href="/api/tree.json">the full recorded tree</a>.</p>
   <p class="pattern-legend"><span><i class="pattern-key-backbone"></i> readable backbone</span>
@@ -2792,7 +2794,7 @@ into proof that the work will succeed.</p>
       ${patternNodeHtml}
     </div>
   </div>
-  <p class="pattern-scroll-cue">↔ Focus and scroll the map on a narrow screen.</p>
+  <p class="pattern-scroll-cue">↔ The map is wider than this screen. Scroll it sideways, or read the same joins below.</p>
   <section class="pattern-plain" aria-labelledby="pattern-plain-title">
     <h3 id="pattern-plain-title">All ${PATTERNS.counts.cross_domain_pairs} direct domain joins in words</h3>
     <ol>${patternPlainHtml}</ol>
@@ -2842,36 +2844,28 @@ write(
     path: '',
     head: `<style>
 .castle-door {
-  --castle-gold: #9a721f;
+  --castle-gold: var(--amber);
+  --room: var(--amber);
   --castle-gold-soft: color-mix(in srgb, var(--castle-gold) 18%, transparent);
   position: relative;
-  padding: 1.8rem 0 1rem 1.5rem;
+  padding: .2rem 0 1rem 1.5rem;
 }
 .castle-door::before {
   content: "";
   position: absolute;
-  inset: 2.2rem auto 0 .2rem;
+  inset: .5rem auto 0 .2rem;
   width: 2px;
   background: linear-gradient(var(--castle-gold), var(--castle-gold-soft) 78%, transparent);
 }
-.castle-kicker {
-  margin: 0 0 .35rem;
-  color: var(--castle-gold);
-  font-size: .78rem;
-  font-weight: 700;
-  letter-spacing: .13em;
-  text-transform: uppercase;
-}
-.castle-door h1 { margin: 0; font-size: clamp(2rem, 7vw, 3.25rem); }
+.castle-kicker { margin: 0; color: var(--castle-gold); }
 .castle-lede { max-width: 38rem; margin: .65rem 0 1rem; color: var(--muted); font-size: 1.06rem; }
 .castle-truth {
   margin: 1.5rem 0;
   padding: .85rem 1rem;
-  border: 1px solid var(--castle-gold-soft);
-  border-left: 3px solid var(--castle-gold);
-  border-radius: .7rem;
-  background: var(--panel);
-  box-shadow: var(--shadow);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--castle-gold);
+  border-radius: .2rem;
+  background: color-mix(in srgb, var(--castle-gold) 6%, var(--panel));
   font-size: .92rem;
 }
 .castle-truth p { margin: .25rem 0; }
@@ -2880,8 +2874,9 @@ write(
 #castle-search {
   width: 100%;
   padding: .7rem .85rem;
-  border: 1.5px solid var(--line);
-  border-radius: .55rem;
+  border: 1px solid var(--line);
+  border-bottom: 3px double var(--gilt);
+  border-radius: .2rem;
   background: var(--panel);
   color: var(--ink);
   font: inherit;
@@ -2892,37 +2887,24 @@ write(
 .castle-filters input { accent-color: var(--castle-gold); }
 .castle-status { min-height: 1.5em; margin: .7rem 0; color: var(--muted); font-size: .9rem; }
 .castle-results { display: grid; gap: .65rem; margin: 0; padding: 0; list-style: none; }
-.castle-card {
-  display: block;
-  padding: .8rem .95rem;
-  border: 1px solid var(--line);
-  border-left: 2px solid var(--castle-gold);
-  border-radius: .65rem;
-  background: var(--panel);
-  box-shadow: var(--shadow);
-  color: var(--ink);
-}
-.castle-card:hover { border-color: var(--castle-gold); text-decoration: none; }
-.castle-card strong { font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size: 1.05rem; }
+.castle-card { display: block; padding: .7rem .95rem .8rem; color: var(--ink); }
+.castle-card:hover { border-color: var(--castle-gold); background: var(--panel); text-decoration: none; }
+.castle-card strong { display: block; font-family: var(--book); font-size: 1.05rem; line-height: 1.4; }
 .castle-card p { margin: .25rem 0 0; color: var(--muted); font-size: .88rem; line-height: 1.5; }
 .castle-kind {
   float: right;
   margin-left: .6rem;
   color: var(--castle-gold);
-  font-size: .72rem;
-  letter-spacing: .08em;
-  text-transform: uppercase;
+  font-size: .88rem; font-weight: 700; line-height: 1.45;
+  font-variant-caps: all-small-caps; letter-spacing: .08em;
 }
 .castle-more {
   display: block; width: 100%; min-height: 2.75rem; margin: .8rem 0 0; padding: .5rem 1rem;
-  border: 1px solid var(--castle-gold); border-radius: .55rem;
+  border: 1px solid var(--castle-gold); border-radius: .2rem;
   background: none; color: var(--ink); font: inherit; cursor: pointer;
 }
-.castle-empty { padding: 1rem; border: 1px dashed var(--line); border-radius: .65rem; color: var(--muted); }
+.castle-empty { padding: 1rem; border: 1px dashed var(--line); border-radius: .2rem; color: var(--muted); }
 .castle-door :focus-visible { outline: 3px solid var(--castle-gold); outline-offset: 3px; }
-@media (prefers-color-scheme: dark) {
-  .castle-door { --castle-gold: #d3a94e; }
-}
 @media (max-width: 480px) {
   .castle-door { padding-left: 1.05rem; }
   .castle-door::before { left: 0; }

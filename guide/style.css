@@ -200,9 +200,8 @@ main { max-width: 46rem; margin: 0 auto; padding: 0 1.1rem 3rem; }
 
 /* root cover — an obvious door dressed like a working book */
 .root-page,
-body[data-learning-page="home"],
-body[data-learning-page="domain"],
-body[data-learning-page="guide"] {
+.hall-room,
+body[data-learning-page] {
   background:
     radial-gradient(circle at 15% 8%, color-mix(in srgb, var(--amber) 8%, transparent), transparent 28rem),
     repeating-linear-gradient(90deg, transparent 0 4rem, color-mix(in srgb, var(--line) 20%, transparent) 4rem calc(4rem + 1px)),
@@ -210,15 +209,41 @@ body[data-learning-page="guide"] {
 }
 body[data-learning-page="home"] main,
 body[data-learning-page="home"] .top { max-width: 60rem; }
-body[data-learning-page="domain"] main,
-body[data-learning-page="domain"] .top,
-body[data-learning-page="guide"] main,
-body[data-learning-page="guide"] .top { max-width: 50rem; }
-body[data-learning-page="domain"] main,
-body[data-learning-page="guide"] main {
+:is(.hall-room, [data-learning-page="domain"], [data-learning-page="guide"], [data-learning-page="system"]) :is(main, .top) { max-width: 50rem; }
+:is(.hall-room, [data-learning-page="domain"], [data-learning-page="guide"], [data-learning-page="system"]) main {
   min-height: calc(100vh - 8rem); padding-top: 0.7rem;
   background: color-mix(in srgb, var(--panel) 82%, transparent);
   border-inline: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+}
+/* the rooms beside the shelves: the same paper, with a book's margins, one
+   size of title, and a gilt rule under the opening lines */
+:is(.hall-room, [data-learning-page="system"]) main { padding-inline: clamp(1.1rem, (100vw - 36rem) * 0.25, 4.7rem); }
+.hall-room { --room: var(--ember); }
+:is(.hall-room, [data-learning-page="system"]) main h1 { margin: 0.1rem 0 0.4rem; font-size: clamp(1.7rem, 5vw, 2.6rem); letter-spacing: -0.02em; }
+.hall-room .remedy-detail h1 { font-size: clamp(1.5rem, 4vw, 2rem); }
+:is(.hall-room, [data-learning-page="system"]) .lede { margin-bottom: 1.1rem; padding-bottom: 1rem; border-bottom: 3px double color-mix(in srgb, var(--gilt) 55%, transparent); }
+/* what a room wants said first: a tinted slip with a bar in the room's colour */
+.patterns-field, .patterns-contract, .cognition-truth, .frontier-boundary, .remedy-boundary, .healing-door {
+  margin: 1.5rem 0; padding: 0.9rem 1.1rem; color: var(--ink);
+  background: color-mix(in srgb, var(--slip) 6%, var(--panel));
+  border: 1px solid var(--line); border-left: 4px solid var(--slip); border-radius: 0.2rem;
+}
+.hall-room :is(.patterns-field, .patterns-contract, .cognition-truth, .healing-door) h2 {
+  margin: 0.1rem 0 0.4rem; padding: 0; border: 0; font-size: 1.3rem;
+}
+:is(.patterns-field, .patterns-contract, .cognition-truth, .frontier-boundary, .remedy-boundary, .healing-door) > :first-child { margin-top: 0; }
+:is(.patterns-field, .patterns-contract, .cognition-truth, .frontier-boundary, .remedy-boundary, .healing-door) > :last-child { margin-bottom: 0; }
+/* everything a room keeps is a catalogue card, like the guides on a shelf's page */
+.pattern-plain > ol > li, .relational-readings li, .frontier-trails li, .frontier-card, .remedy-principles article,
+.remedy-index-card, .healing-jump li, .cognition-counts div, .cognition-observation, .castle-card {
+  background: var(--label); border: 1px solid var(--line);
+  border-top: 2px solid color-mix(in srgb, var(--room) 60%, var(--line));
+  border-radius: 0.18rem; box-shadow: var(--shadow);
+}
+/* a plate too wide for the page folds out past its edges */
+.pattern-map-scroll, .cognition-map-scroll {
+  position: relative; left: 50%; transform: translateX(-50%);
+  width: min(var(--plate, 76rem), calc(100vw - 1.25rem)); overflow-x: auto;
 }
 .root-page { min-height: 100vh; }
 .root-top { max-width: 60rem; padding-top: 1.15rem; }
@@ -238,7 +263,8 @@ body[data-learning-page="guide"] main {
   box-shadow: inset 0 0 0 5px var(--panel), inset 0 0 0 6px var(--gilt), 0 1.4rem 3rem rgba(54, 38, 18, 0.12);
 }
 .root-cover > .root-kicker, .root-cover > h1, .root-cover > .root-lede { text-align: center; }
-.root-kicker, .book-kicker {
+.root-kicker, .book-kicker, .card-kicker, .patterns-kicker, .cognition-kicker,
+.frontier-kicker, .remedy-kicker, .castle-kicker, .system-kicker {
   color: var(--ember); font-weight: 700; font-size: 0.95rem; line-height: 1.5;
   font-variant-caps: all-small-caps; letter-spacing: 0.16em;
 }
@@ -337,35 +363,10 @@ html[lang="yue"] :is(.book-kicker, .card-kicker, .system-kicker, .catalogue-kick
 .not-found li a { display: inline-block; padding: 0.25rem 0; }
 
 /* How the pieces connect — a derived view over the real tree. */
-.patterns-body main, .patterns-body .top { max-width: 76rem; }
-.patterns-body {
-  background:
-    radial-gradient(circle at 50% 12%, color-mix(in srgb, var(--leaf) 8%, transparent), transparent 34rem),
-    var(--bg);
-}
-.patterns-page { padding-top: 1rem; }
-.patterns-page > h1 { margin: 0.15rem 0 0.4rem; font-size: clamp(2.25rem, 6vw, 4.5rem); }
-.patterns-page > .lede { max-width: 52rem; font-size: 1.25rem; }
-.patterns-page > p { max-width: 56rem; }
-.patterns-page > section { margin-top: 3rem; }
-.patterns-page h2 { margin: 0.15rem 0 0.55rem; font-size: clamp(1.55rem, 3vw, 2.35rem); }
-.patterns-kicker {
-  margin: 0; color: var(--ember); font: 750 0.74rem/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
-  letter-spacing: 0.12em; text-transform: uppercase;
-}
-.patterns-field {
-  position: relative; overflow: hidden; max-width: 62rem; margin: 2rem auto 0;
-  padding: clamp(1.15rem, 4vw, 2.2rem); background:
-    radial-gradient(circle at 88% 18%, color-mix(in srgb, var(--plum) 12%, transparent), transparent 18rem),
-    linear-gradient(135deg, color-mix(in srgb, var(--leaf) 7%, var(--panel)), var(--panel));
-  border: 1px solid var(--line); border-radius: 1.2rem; box-shadow: var(--shadow);
-}
-.patterns-field::after {
-  content: "○"; position: absolute; right: -0.05em; bottom: -0.46em; pointer-events: none;
-  color: color-mix(in srgb, var(--leaf) 9%, transparent); font: 15rem/1 Georgia, serif;
-}
-.patterns-field > * { position: relative; z-index: 1; max-width: 48rem; }
-.patterns-field h2 { font-size: clamp(1.45rem, 3vw, 2.15rem); }
+.patterns-page > section { margin-top: 2.6rem; }
+.patterns-page h2 { margin: 0.1rem 0 0.55rem; font-size: clamp(1.4rem, 3vw, 1.8rem); }
+.patterns-kicker { margin: 0; }
+.patterns-field { --slip: var(--leaf); }
 .patterns-field a { font-weight: 700; }
 .pattern-legend {
   display: flex; flex-wrap: wrap; gap: 0.55rem 1rem; margin: 1rem 0 0.55rem;
@@ -375,21 +376,12 @@ html[lang="yue"] :is(.book-kicker, .card-kicker, .system-kicker, .catalogue-kick
 .pattern-legend i { display: inline-block; width: 1.8rem; height: 0; border-top: 2px solid var(--muted); }
 .pattern-legend .pattern-key-village { border-color: var(--ember); border-width: 3px; }
 .pattern-legend .pattern-key-node { width: 1rem; height: 0.75rem; border: 2px solid var(--ember); border-radius: 0.2rem; }
-.pattern-map-scroll {
-  position: relative; left: 50%; transform: translateX(-50%);
-  overflow-x: auto; width: min(1260px, calc(100vw - 2rem)); max-width: none;
-  padding: 0.35rem; border-radius: 1rem;
-  scrollbar-color: var(--ember) var(--line);
-}
+.pattern-map-scroll { --plate: 1260px; padding: 0.35rem; scrollbar-color: var(--ember) var(--line); }
 .pattern-map-scroll:focus-visible { outline: 3px solid var(--ember); outline-offset: 2px; }
 .pattern-map-canvas {
   position: relative; width: 1240px; height: var(--pattern-map-height, 720px); overflow: hidden;
-  background:
-    radial-gradient(circle at 91% 50%, color-mix(in srgb, var(--ember) 9%, transparent), transparent 18rem),
-    repeating-linear-gradient(0deg, transparent 0 5rem, color-mix(in srgb, var(--line) 30%, transparent) 5rem calc(5rem + 1px)),
-    var(--panel);
-  border: 1px solid var(--line); border-radius: 0.9rem;
-  box-shadow: inset 0 0 4rem color-mix(in srgb, var(--leaf) 5%, transparent);
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--corner);
+  box-shadow: inset 0 0 0 5px var(--panel), inset 0 0 0 6px var(--gilt);
 }
 .pattern-map-canvas svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .pattern-map-canvas marker#pattern-arrow path { fill: var(--muted); }
@@ -401,61 +393,60 @@ html[lang="yue"] :is(.book-kicker, .card-kicker, .system-kicker, .catalogue-kick
 .pattern-edge-village { stroke: var(--ember); stroke-width: 2.5; opacity: 1; }
 .pattern-domain {
   position: absolute; display: flex; flex-direction: column; justify-content: center; gap: 0.22rem;
-  width: 124px; height: 98px; padding: 0.55rem 0.62rem; color: var(--ink);
-  background: color-mix(in srgb, var(--panel) 94%, var(--bg)); border: 1px solid var(--line);
-  border-radius: 0.7rem; box-shadow: 0 0.25rem 0.8rem rgba(45, 35, 20, 0.09);
-  font-size: 0.76rem; line-height: 1.2;
+  width: 124px; height: 112px; padding: 0.4rem 0.6rem; color: var(--ink);
+  background: var(--label); border: 1px solid var(--line);
+  border-radius: 0.18rem; box-shadow: var(--shadow);
+  font-size: 0.78rem; line-height: 1.2;
 }
 .pattern-domain:hover { z-index: 2; border-color: var(--ember); text-decoration: none; }
-.pattern-domain strong { font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size: 0.86rem; }
-.pattern-domain small { color: var(--muted); font-size: 0.65rem; }
+.pattern-domain strong { font-family: var(--book); font-size: 0.86rem; }
+.pattern-domain small { color: var(--muted); font-size: 0.75rem; }
 .pattern-domain-mark { display: flex; align-items: center; justify-content: space-between; color: var(--muted); }
-.pattern-domain-mark b { font: 700 0.65rem/1 ui-monospace, monospace; }
+.pattern-domain-mark b, .pattern-plain-domain b {
+  color: var(--amber); font: 700 0.86rem/1 var(--book); letter-spacing: 0.03em;
+}
 .pattern-domain.is-village-path {
   border: 2px solid var(--ember);
   background: color-mix(in srgb, var(--ember) 7%, var(--panel));
 }
-.pattern-scroll-cue { margin: 0.35rem 0 0; color: var(--muted); font-size: 0.78rem; text-align: right; }
-.pattern-plain { max-width: 62rem; margin: 1.5rem auto 0; }
+.pattern-scroll-cue { margin: 0.35rem 0 0; color: var(--muted); font-size: 0.82rem; text-align: right; }
+@media (min-width: 1280px) { .pattern-scroll-cue { display: none; } }
+.pattern-plain { margin: 1.5rem 0 0; }
 .pattern-plain h3 { margin-bottom: 0.5rem; }
 .pattern-plain ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.55rem; padding: 0; list-style: none; }
-.pattern-plain > ol > li { padding: 0.7rem 0.8rem; background: var(--panel); border: 1px solid var(--line); border-radius: 0.65rem; }
+.pattern-plain > ol > li { padding: 0.7rem 0.8rem; }
 .pattern-plain-domain > a, .pattern-plain-domain > span { display: block; }
-.pattern-plain-domain > span { margin-top: 0.18rem; color: var(--muted); font-size: 0.78rem; }
+.pattern-plain-domain > span { margin-top: 0.18rem; color: var(--muted); font-size: 0.8rem; }
 .pattern-edge-list { margin: 0.45rem 0 0; padding: 0; list-style: none; }
-.pattern-edge-list li { padding: 0.32rem 0; color: var(--muted); border-top: 1px solid var(--line); font-size: 0.74rem; line-height: 1.45; }
+.pattern-edge-list li { padding: 0.32rem 0; color: var(--muted); border-top: 1px solid var(--line); font-size: 0.8rem; line-height: 1.45; }
 .pattern-edge-list li > span:last-child { color: var(--ink); }
-.patterns-village { max-width: 62rem; margin-inline: auto; }
 .relational-readings { position: relative; display: grid; gap: 0.7rem; margin: 1.2rem 0 0; padding: 0; list-style: none; }
 .relational-readings::before {
-  content: ""; position: absolute; left: 2.05rem; top: 2rem; bottom: 2rem;
-  width: 2px; background: linear-gradient(var(--leaf), var(--ember), var(--plum));
+  content: ""; position: absolute; left: 3.1rem; top: 2rem; bottom: 2rem;
+  width: 1px; background: var(--gilt);
 }
 .relational-readings li {
   position: relative; display: grid; grid-template-columns: 4.2rem 1fr; gap: 0.9rem; align-items: center;
-  padding: 0.85rem 1rem; background: var(--panel); border: 1px solid var(--line); border-radius: 0.8rem;
+  padding: 0.85rem 1rem;
 }
 .pattern-shape {
   z-index: 1; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; margin: auto;
   color: var(--ember); background: var(--panel); border: 1px solid var(--ember); border-radius: 50%;
   font: 1.35rem/1 Georgia, serif;
 }
-.relational-readings p { margin: 0; color: var(--ember); font-size: 0.72rem; font-weight: 750; letter-spacing: 0.08em; text-transform: uppercase; }
+.relational-readings p { margin: 0; color: var(--ember); }
 .relational-readings h3 { margin: 0.08rem 0 0.15rem; font-size: 1.1rem; }
-.relational-readings span:not(.pattern-shape) { color: var(--muted); font-size: 0.88rem; }
-.relational-readings small { display: block; margin-top: 0.35rem; color: var(--muted); font-size: 0.78rem; }
+.relational-readings span:not(.pattern-shape) { display: block; color: var(--muted); font-size: 0.9rem; line-height: 1.55; }
+.relational-readings small { display: block; margin-top: 0.35rem; color: var(--muted); font-size: 0.8rem; }
 .relational-readings small strong { color: var(--ink); }
-.patterns-contract {
-  max-width: 62rem; margin-inline: auto; padding: 1.2rem 1.35rem;
-  background: var(--panel); border: 1px dashed var(--leaf); border-radius: 0.9rem;
-}
+.patterns-contract { --slip: var(--leaf); }
 .patterns-contract ul { padding-left: 1.2rem; }
 .patterns-limit { padding-top: 0.8rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; }
 
 @media (max-width: 640px) {
   .pattern-plain ol { grid-template-columns: 1fr; }
   .relational-readings li { grid-template-columns: 3.2rem 1fr; padding-inline: 0.65rem; }
-  .relational-readings::before { left: 1.68rem; }
+  .relational-readings::before { left: 2.25rem; }
 }
 
 /* home: an emergency door, the season ahead, the book, and its contents */
@@ -1235,23 +1226,16 @@ html[data-learning-mode="quiet"] .learning-card-mark { display: none !important;
 .evid-hand-tested { color: var(--leaf); border-color: var(--leaf); }
 
 /* Frontier Walk — the map ends honestly, and the edge stays readable. */
-.frontier-page { --frontier: var(--plum); }
-.frontier-kicker {
-  margin: 1.2rem 0 0.25rem; color: var(--frontier); font-size: 0.78rem;
-  font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
-}
-.frontier-boundary {
-  margin: 1.4rem 0; padding: 0.85rem 1rem; color: var(--muted);
-  background: var(--panel); border: 1px dashed var(--frontier);
-  border-radius: 0.75rem;
-}
+.frontier-page { --frontier: var(--plum); --room: var(--plum); }
+.frontier-kicker { margin: 1rem 0 0.15rem; color: var(--frontier); }
+.frontier-boundary { --slip: var(--frontier); }
 .frontier-walk {
-  margin: 2rem 0; padding: 1rem 1.1rem 1.1rem;
-  background: linear-gradient(135deg, var(--panel), color-mix(in srgb, var(--frontier) 7%, var(--panel)));
-  border: 1px solid var(--line); border-left: 3px solid var(--frontier);
-  border-radius: 0.8rem; box-shadow: var(--shadow);
+  margin: 2rem 0; padding: 1rem 1.1rem 1.1rem; background: var(--panel);
+  border: 1px solid var(--line); border-top: 6px solid var(--wood);
+  border-radius: 0.3rem 0.3rem 0.2rem 0.2rem; box-shadow: inset 0 1px 0 var(--gilt), var(--shadow);
 }
-.frontier-walk h2 { margin-top: 0.2rem; }
+.frontier-walk > .frontier-kicker { margin-top: 0; }
+.frontier-walk h2 { margin-top: 0.1rem; }
 .frontier-bridge {
   padding-left: 0.75rem; border-left: 2px solid var(--frontier);
   color: var(--muted);
@@ -1259,46 +1243,30 @@ html[data-learning-mode="quiet"] .learning-card-mark { display: none !important;
 .frontier-stop { margin-bottom: 0; color: var(--muted); font-style: italic; }
 .frontier-grid { display: grid; gap: 0.85rem; }
 .frontier-sequence { margin: 1rem 0; padding: 0; list-style: none; }
-.frontier-sequence > li { min-width: 0; }
+.frontier-sequence > li { min-width: 0; margin: 0; }
 .frontier-trails {
   display: grid; gap: 0.65rem; margin: 0 0 2rem; padding: 0; list-style: none;
 }
-.frontier-trails li {
-  padding: 0.75rem 0.85rem; background: var(--panel);
-  border: 1px solid var(--line); border-radius: 0.7rem;
-}
-.frontier-trails a { font-family: "Iowan Old Style", Georgia, serif; font-weight: 700; }
+.frontier-trails li { margin: 0; padding: 0.75rem 0.9rem; }
+.frontier-trails a { font-family: var(--book); font-weight: 700; }
 .frontier-trails a[aria-current="page"] { text-decoration: underline; text-underline-offset: 0.2em; }
 .frontier-trails p { margin: 0.2rem 0; color: var(--muted); }
-.frontier-trails small { color: var(--muted); }
+.frontier-trails small { display: block; color: var(--muted); }
 .frontier-edition {
-  margin-left: 0.45rem; padding: 0.08rem 0.45rem;
-  color: var(--frontier); border: 1px solid var(--frontier);
-  border-radius: 999px; font-size: 0.7rem; font-weight: 700;
-  letter-spacing: 0.05em; text-transform: uppercase;
+  padding: 0 0.5rem 0.1rem; color: var(--frontier);
+  border: 1px solid var(--frontier); border-radius: 999px; white-space: nowrap;
 }
 .frontier-shelf { margin: 2rem 0; }
 .frontier-shelf > summary {
   color: var(--frontier); cursor: pointer; font-size: 1.2rem; font-weight: 700;
 }
 .frontier-shelf[open] > summary { margin-bottom: 0.8rem; }
-.frontier-card {
-  scroll-margin-top: 1rem; padding: 0.9rem 1rem;
-  background: var(--panel); border: 1px solid var(--line); border-radius: 0.8rem;
-  box-shadow: var(--shadow);
-}
-.frontier-position {
-  float: right; margin: 0 0 0.25rem 0.75rem; color: var(--frontier);
-  font-size: 0.76rem; font-weight: 700; letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
+.frontier-card { scroll-margin-top: 1rem; padding: 0.9rem 1rem; }
+.frontier-position { float: right; margin: 0 0 0.25rem 0.75rem; color: var(--frontier); }
 .frontier-card:target { border-color: var(--frontier); }
 .frontier-card h3 { margin: 0.1rem 0 0.15rem; font-size: 1.18rem; }
 .frontier-title { margin: 0 0 0.65rem; color: var(--muted); font-style: italic; }
-.frontier-kind {
-  margin: 0; color: var(--frontier); font-size: 0.73rem; font-weight: 700;
-  letter-spacing: 0.08em; text-transform: uppercase;
-}
+.frontier-kind { margin: 0; color: var(--frontier); }
 .frontier-card details { border-top: 1px solid var(--line); padding-top: 0.6rem; }
 .frontier-card summary { color: var(--frontier); cursor: pointer; font-weight: 650; }
 .frontier-card summary:hover { text-decoration: underline; }
@@ -1309,8 +1277,7 @@ html[data-learning-mode="quiet"] .learning-card-mark { display: none !important;
 .frontier-links li span { display: block; font-size: 0.8rem; }
 .frontier-carry {
   margin: 1.5rem 0; padding: 0.85rem 1rem; background: var(--panel);
-  border: 1px solid var(--line); border-left: 3px solid var(--frontier);
-  border-radius: 0.75rem;
+  border: 1px solid var(--line); border-left: 4px solid var(--frontier); border-radius: 0.2rem;
 }
 .frontier-api {
   margin-top: 1.6rem; padding-top: 1rem; color: var(--muted);
@@ -1322,45 +1289,29 @@ html[data-learning-mode="quiet"] .learning-card-mark { display: none !important;
 }
 
 /* Roots to remedies — warm botany, hard evidence, no false equivalence. */
-.remedy-page, .remedy-detail { --remedy: var(--leaf); }
-.remedy-kicker {
-  display: block; margin: 1.1rem 0 0.25rem; color: var(--remedy);
-  font-size: 0.75rem; font-weight: 750; letter-spacing: 0.11em;
-  text-transform: uppercase;
-}
-.remedy-boundary {
-  margin: 1.3rem 0; padding: 0.9rem 1rem; color: var(--muted);
-  background: var(--panel); border: 1px dashed var(--ember);
-  border-left: 4px solid var(--ember); border-radius: 0.75rem;
-}
+.remedy-page, .remedy-detail { --remedy: var(--leaf); --room: var(--leaf); }
+.remedy-kicker { display: block; margin: 1rem 0 0.15rem; color: var(--remedy); }
+.remedy-boundary { --slip: var(--ember); }
 .remedy-principles > div {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
   gap: 0.7rem;
 }
-.remedy-principles article {
-  padding: 0.75rem 0.85rem; background: var(--panel);
-  border: 1px solid var(--line); border-top: 3px solid var(--remedy);
-  border-radius: 0.7rem;
-}
+.remedy-principles article { padding: 0.75rem 0.85rem; }
 .remedy-principles h3 { margin: 0; font-size: 1rem; }
 .remedy-principles p { margin: 0.35rem 0 0; color: var(--muted); font-size: 0.88rem; }
 .remedy-index {
-  display: grid; gap: 0.75rem; margin: 0; padding: 0 !important; list-style: none;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 0.75rem;
+  margin: 0; padding: 0; list-style: none;
 }
-.remedy-index-card {
-  display: grid; gap: 0.25rem; padding: 0.85rem 1rem; color: var(--ink);
-  background: var(--panel); border: 1px solid var(--line);
-  border-left: 3px solid var(--remedy); border-radius: 0.75rem;
-  box-shadow: var(--shadow);
-}
-.remedy-index-card:hover { border-color: var(--remedy); text-decoration: none; }
-.remedy-index-card strong {
-  font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size: 1.15rem;
-}
+.remedy-index li { margin: 0; }
+.remedy-index-card { display: grid; align-content: start; gap: 0.25rem; height: 100%; padding: 0.7rem 1rem 0.85rem; color: var(--ink); }
+.remedy-index-card:hover { border-color: var(--remedy); background: var(--panel); text-decoration: none; }
+.remedy-index-card .remedy-kicker { margin: 0; font-size: 0.88rem; letter-spacing: 0.08em; }
+.remedy-index-card strong { font-family: var(--book); font-size: 1.1rem; line-height: 1.35; text-wrap: balance; }
 .remedy-index-card > span:not(.remedy-kicker) { color: var(--muted); font-size: 0.9rem; }
 .remedy-index-card small { margin-top: 0.25rem; color: var(--remedy); line-height: 1.45; }
 .remedy-method { margin: 2rem 0; }
-.remedy-method > summary { color: var(--remedy); cursor: pointer; font-weight: 750; }
+.remedy-method > summary { color: var(--remedy); cursor: pointer; font-weight: 700; }
 .remedy-method dl, .remedy-facts { margin: 0.5rem 0; }
 .remedy-method dl > div, .remedy-facts > div {
   display: grid; grid-template-columns: minmax(9rem, 0.38fr) 1fr;
@@ -1370,37 +1321,33 @@ html[data-learning-mode="quiet"] .learning-card-mark { display: none !important;
 .remedy-method dd, .remedy-facts dd { margin: 0; color: var(--muted); }
 .remedy-medicine, .remedy-natural, .remedy-compare {
   margin: 1.5rem 0; padding: 0.95rem 1.05rem; background: var(--panel);
-  border: 1px solid var(--line); border-radius: 0.8rem; box-shadow: var(--shadow);
+  border: 1px solid var(--line); border-radius: var(--corner); box-shadow: var(--shadow);
 }
 .remedy-medicine { border-top: 4px solid var(--ember); }
 .remedy-natural { border-top: 4px solid var(--remedy); }
 .remedy-compare { border-left: 4px solid var(--amber); }
 .remedy-medicine h2, .remedy-natural h3 { margin: 0.15rem 0 0.25rem; }
-.remedy-medicine h3, .remedy-natural h4 {
-  margin: 1.15rem 0 0.2rem; color: var(--muted); font-family: inherit;
-  font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase;
-}
+.remedy-medicine h3, .remedy-natural h4 { margin: 1.15rem 0 0.1rem; color: var(--muted); }
 .remedy-medicine h3 + p, .remedy-natural h4 + p { margin-top: 0.15rem; }
 .remedy-latin, .remedy-aliases { margin: 0.1rem 0; color: var(--muted); }
 .remedy-tags { display: flex; flex-wrap: wrap; gap: 0.3rem; }
 .remedy-tags span, .remedy-evidence, .remedy-match {
   display: inline-block; padding: 0.08rem 0.48rem; border: 1px solid var(--line);
-  border-radius: 999px; color: var(--muted); font-size: 0.7rem;
-  letter-spacing: 0.03em; text-transform: lowercase;
+  border-radius: 999px; color: var(--muted); font-size: 0.78rem; text-transform: lowercase;
 }
-.remedy-evidence { color: var(--remedy); border-color: var(--remedy); font-weight: 750; }
+.remedy-evidence { color: var(--remedy); border-color: var(--remedy); font-weight: 700; }
 .evidence-evidence-of-harm { color: var(--ember); border-color: var(--ember); }
 .evidence-not-established-or-conflicting,
 .evidence-preclinical-only,
 .evidence-traditional-use-recorded { color: var(--amber); border-color: var(--amber); }
-.remedy-refs { font-size: 0.68rem; vertical-align: super; }
+.remedy-refs { font-size: 0.75rem; }
 .remedy-refs a {
-  display: inline-block; white-space: nowrap; margin-left: 0.16rem;
-  padding: 0.02rem 0.2rem; border: 1px solid var(--line);
-  border-radius: 0.25rem; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  display: inline-block; white-space: nowrap; margin: 0.05rem 0.25rem 0.05rem 0; padding: 0.24rem 0.35rem;
+  background: var(--label); border: 1px solid var(--line); border-radius: 0.15rem;
+  font: 0.75rem/1.35 ui-monospace, SFMono-Regular, Menlo, Consolas, "Courier New", monospace;
 }
 .remedy-safety, .remedy-replacement, .remedy-bottom-line {
-  padding: 0.65rem 0.75rem; border-radius: 0.55rem;
+  padding: 0.65rem 0.75rem; border-radius: var(--corner);
 }
 .remedy-safety { background: color-mix(in srgb, var(--ember) 7%, var(--panel)); }
 .remedy-replacement {
@@ -1413,32 +1360,24 @@ html[data-learning-mode="quiet"] .learning-card-mark { display: none !important;
 }
 .remedy-sources ol { padding-left: 1.4rem; }
 .remedy-sources li { margin: 0.6rem 0; overflow-wrap: anywhere; }
-.remedy-sources li span { display: block; color: var(--muted); font-size: 0.78rem; }
+.remedy-sources li span { display: block; color: var(--muted); font-size: 0.8rem; }
 .remedy-api { margin-top: 1.5rem; color: var(--muted); font-size: 0.88rem; }
-.healing-door {
-  margin: 1.4rem 0; padding: 0.9rem 1rem; background: var(--panel);
-  border: 1px solid var(--line); border-left: 4px solid var(--plum);
-  border-radius: 0.75rem; box-shadow: var(--shadow);
-}
-.healing-door h2 { margin-top: 0.15rem; }
+.healing-door { --slip: var(--plum); }
 .healing-door p:last-child { margin-bottom: 0; font-weight: 700; }
-.healing-page { --remedy: var(--plum); }
-.healing-history-boundary { border-color: var(--plum); border-left-color: var(--plum); }
+.healing-page { --remedy: var(--plum); --room: var(--plum); }
+.healing-history-boundary { --slip: var(--plum); }
 .healing-history-boundary p, .healing-history-boundary ul { margin: 0.55rem 0; }
 .healing-jump ol {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
   gap: 0.55rem; margin: 1.5rem 0 2rem; padding: 0; list-style: none;
 }
-.healing-jump li {
-  margin: 0; padding: 0.65rem 0.75rem; background: var(--panel);
-  border: 1px solid var(--line); border-radius: 0.65rem;
-}
+.healing-jump li { margin: 0; padding: 0.65rem 0.75rem; }
 .healing-jump a { display: block; font-weight: 700; }
 .healing-jump small { display: block; margin-top: 0.2rem; color: var(--muted); }
 .healing-tradition {
   scroll-margin-top: 1rem; margin: 2rem 0; padding: 1rem 1.1rem;
   background: var(--panel); border: 1px solid var(--line);
-  border-top: 4px solid var(--plum); border-radius: 0.8rem; box-shadow: var(--shadow);
+  border-top: 4px solid var(--plum); border-radius: var(--corner); box-shadow: var(--shadow);
 }
 .healing-tradition:target { border-color: var(--plum); }
 .healing-tradition h2 { margin: 0.2rem 0 0.35rem; }
@@ -1447,19 +1386,20 @@ html[data-learning-mode="quiet"] .learning-card-mark { display: none !important;
   display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
   gap: 0.7rem; margin-top: 1rem;
 }
-.healing-claims section { padding: 0.65rem 0.75rem; border: 1px solid var(--line); border-radius: 0.65rem; }
-.healing-claims h3, .healing-boundary h3 { margin: 0; font-size: 0.95rem; }
+.healing-claims section { padding: 0.65rem 0.75rem; border: 1px solid var(--line); border-radius: 0.18rem; }
+.healing-claims section:nth-child(3):last-child { grid-column: 1 / -1; }
+.healing-claims h3, .healing-boundary h3 { margin: 0; font-size: 1rem; }
+.healing-claims li, .healing-boundary p { font-size: 0.92rem; }
+/* a place and its dates are a sentence, not a label */
+.healing-tradition > .remedy-kicker { margin-top: 0; font-size: 0.88rem; font-weight: 600; font-variant-caps: normal; letter-spacing: 0; }
 .healing-claims ul { margin: 0.4rem 0 0; padding-left: 1.15rem; }
 .healing-claims li { margin: 0.55rem 0; }
-.healing-claims li small, .healing-boundary > small {
-  display: block; margin-top: 0.2rem; color: var(--muted);
-  font-size: 0.68rem; letter-spacing: 0.05em; text-transform: uppercase;
-}
+.healing-claims li small, .healing-boundary > small { display: block; margin-top: 0.2rem; color: var(--muted); }
 .healing-harms { background: color-mix(in srgb, var(--ember) 6%, var(--panel)); }
 .healing-boundary {
   margin-top: 0.8rem; padding: 0.7rem 0.8rem;
   background: color-mix(in srgb, var(--plum) 6%, var(--panel));
-  border-left: 3px solid var(--plum); border-radius: 0.55rem;
+  border-left: 3px solid var(--plum); border-radius: var(--corner);
 }
 .healing-boundary p { margin: 0.35rem 0; }
 .healing-sources { margin-top: 2.5rem; }
@@ -1837,5 +1777,4 @@ html[data-learning-mode="quiet"] .learning-card-mark { display: none !important;
     --wildfire-calm: #2d6f68;
     --wildfire-gold: #9a681c;
   }
-  :root:not([data-theme="print"]) .castle-door { --castle-gold: #9a721f; }
 }
