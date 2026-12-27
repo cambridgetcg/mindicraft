@@ -893,6 +893,8 @@ function validateSourceRoot(source, today) {
   }
 }
 
+export const WILDFIRE_SOURCE_AGE_DAYS = MAX_SOURCE_AGE_DAYS;
+
 export function prepareWildfireHelp(source, options) {
   exactKeys(options, ['sourceBytes', 'today'], [], 'options');
   calendarDate(options.today, 'options.today');
