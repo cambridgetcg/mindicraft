@@ -122,9 +122,17 @@ function parseFrontmatter(raw) {
   return { meta, body: m[2] };
 }
 
-function write(path, html) {
+// Caches keep the stylesheet for hours and the pages for none, so its address
+// carries a mark of what is in it. A new page never meets an old stylesheet.
+const STYLE_BYTES = readFileSync(join(ROOT, 'style.css'));
+const STYLE_HREF = `/style.css?v=${createHash('sha256').update(STYLE_BYTES).digest('hex').slice(0, 8)}`;
+
+function write(path, text) {
   mkdirSync(dirname(path), { recursive: true });
-  writeFileSync(path, html);
+  writeFileSync(
+    path,
+    path.endsWith('.html') ? text.replace('href="/style.css"', `href="${STYLE_HREF}"`) : text
+  );
 }
 
 // ---------- index the tree ----------
@@ -448,7 +456,8 @@ const markKey = (domain, gi) => `${shelfOf.get(domain.key).toLowerCase()}.${gi +
 const labelSep = (lang) => (lang.code === 'zh' || lang.code === 'yue' ? '：' : ': ');
 
 // A small engraving of the hall: an arched bookcase under a ribbed dome.
-// Decorative only; the same drawing every build.
+// Decorative only; the same drawing every build. Its size and colours are set
+// here too, so it stays a small line drawing when the stylesheet is missing.
 const HALL_SPINES = [7, 5, 9, 6, 8, 5, 7, 10, 6, 8, 5, 9];
 const HALL_HEIGHTS = [22, 19, 24, 17, 23, 20, 25, 18, 21, 24, 19, 22];
 const hallSvg = (className) => {
@@ -474,13 +483,13 @@ const hallSvg = (className) => {
       ).toFixed(1)}"/>`;
     })
     .join('');
-  return `<svg class="${className}" viewBox="0 0 240 162" aria-hidden="true" focusable="false">
+  return `<svg class="${className}" viewBox="0 0 240 162" width="168" height="113" fill="none" stroke="currentColor" aria-hidden="true" focusable="false">
   <g class="hv-ribs">${ribs}</g>
   <path class="hv-oculus" d="M104 100a16 16 0 0 1 32 0z"/>
   <path class="hv-arch" d="M20 160V100a100 100 0 0 1 200 0v60"/>
   <path class="hv-arch hv-inner" d="M30 160V100a90 90 0 0 1 180 0v60"/>
   <path class="hv-shelf" d="M30 100h180M30 128h180M30 156h180"/>
-  <g>${books.join('')}</g>
+  <g fill="currentColor" fill-opacity="0.5" stroke="none">${books.join('')}</g>
 </svg>`;
 };
 
@@ -1061,7 +1070,7 @@ write(
 <a href="/agent.txt">Agent text</a></nav></main></body></html>`
 );
 
-cpSync(join(ROOT, 'style.css'), join(DIST, 'style.css'));
+write(join(DIST, 'style.css'), STYLE_BYTES);
 cpSync(join(ROOT, 'learning-system.mjs'), join(DIST, 'learning-system.mjs'));
 cpSync(join(ROOT, 'learning-ui.mjs'), join(DIST, 'learning-ui.mjs'));
 
