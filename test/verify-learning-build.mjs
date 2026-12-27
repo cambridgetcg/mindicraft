@@ -150,7 +150,8 @@ assert.match(read(join(DIST, 'mindicraft.mjs')), /export const learningSystem/u)
 
 assert.equal(
   robots,
-  'User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /margin\n\nSitemap: https://mindicraft.com/sitemap.xml\n'
+  '# People and programs may read everything here. Agents can start at https://mindicraft.com/agent.txt\nUser-agent: *\nAllow: /\n\nSitemap: https://mindicraft.com/sitemap.xml\n',
+  'robots.txt closes nothing; the worker keeps raw data out of search results'
 );
 assert.match(sitemap, /^<\?xml version="1\.0" encoding="UTF-8"\?>/u);
 assert.match(sitemap, /<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">/u);

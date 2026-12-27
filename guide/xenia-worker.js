@@ -8,6 +8,8 @@
 //   3. CORS + caching headers for the API (Pages ignores _headers in this mode)
 //   4. the margin (POST /margin/{slug}) — the one door where the book RECEIVES:
 //      reader notes into the MARGINS KV, guarded against floods and giants
+//   5. /api/season.json worked out on the day it is read, because a forecast
+//      goes stale between builds
 // Everything not special-cased falls through to the static assets untouched.
 // Reviewed by a three-lens adversarial panel on 2026-07-13; the guards below
 // (body cap, rate caps, slug cache, allSettled, sanitization) are its findings.
@@ -36,7 +38,24 @@ const RESOURCES = {
   '/api/remedies/index.json': { reps: ['application/json'], def: 'application/json' },
   '/remedies/healing-arts/': { reps: ['text/html', 'application/json'], def: 'text/html', jsonAsset: '/api/remedies/healing-arts/index.json' },
   '/api/remedies/healing-arts/index.json': { reps: ['application/json'], def: 'application/json' },
+  '/api/season.json': { reps: ['application/json'], def: 'application/json' },
 };
+// The pages people hand to agents: a guide, a language's home, the Castle map,
+// the Frontier walk. Each answers JSON when JSON is asked for. They are pages
+// for people first, so an Accept header that names neither shape still gets
+// the page (RFC 9110 allows it), never a refusal.
+const openPage = (jsonAsset) => ({
+  reps: ['text/html', 'application/json'],
+  def: 'text/html',
+  jsonAsset,
+  neverRefuse: true,
+});
+const OPEN_PAGES = {
+  '/castle/': openPage('/api/castle/index.json'),
+  '/frontier/': openPage('/api/frontier/index.json'),
+};
+const GUIDE_PAGE = /^\/(en|zh|yue|es)\/([a-z0-9-]+)\/([a-z0-9-]+)\/$/;
+const LANGUAGE_HOME = /^\/(en|zh|yue|es)\/$/;
 const LEARNING_SYSTEM_PAGE = /^\/(en|zh|yue|es)\/system\/$/;
 export const FRONTIER_TRAIL_IDS = new Set([
   'hands-words-learners',
@@ -53,6 +72,11 @@ const REMEDY_API = /^\/api\/remedies\/([a-z0-9]+(?:-[a-z0-9]+)*)\.json$/;
 
 function resourceFor(path) {
   if (RESOURCES[path]) return RESOURCES[path];
+  if (OPEN_PAGES[path]) return OPEN_PAGES[path];
+  const guide = path.match(GUIDE_PAGE);
+  if (guide) return openPage(`/api/guides/${guide[1]}/${guide[2]}/${guide[3]}.json`);
+  const home = path.match(LANGUAGE_HOME);
+  if (home) return openPage(`/api/search/${home[1]}.json`);
   if (LEARNING_SYSTEM_PAGE.test(path)) {
     return {
       reps: ['text/html', 'application/json'],
@@ -162,16 +186,28 @@ function problem({ status, code, title, detail, next_actions, retryable = false,
   );
 }
 
-const routeNotFound = (path) =>
-  problem({
+// A wrong guide or path address is told how a right one is built and where the
+// names are; any other wrong address is pointed at the manifest and the index.
+const GUIDE_DATA = /^\/api\/(?:guides|path)\/|^\/(?:en|zh|yue|es)\/[^/]+\/[^/]+\/$/;
+const routeNotFound = (path) => {
+  const wantedGuide = GUIDE_DATA.test(path);
+  return problem({
     status: 404,
     code: 'route_not_found',
     title: 'No door here',
-    detail: `Nothing lives at ${path.slice(0, 200)}. Every public door is listed in the manifest.`,
+    detail: `Nothing lives at ${path.slice(0, 200)}. ${
+      wantedGuide
+        ? 'A guide is at /api/guides/{lang}/{domain}/{slug}.json and the way to it at /api/path/{lang}/{slug}.json. Languages: en, zh, yue, es. The tree has every domain and slug.'
+        : 'The manifest lists eight doors; /api/index.json describes the rest.'
+    }`,
     next_actions: [
-      { rel: 'discover', href: MANIFEST_URL, method: 'GET', accept: 'application/json', description: 'Read the manifest — every public door is listed there.' },
+      ...(wantedGuide
+        ? [{ rel: 'tree', href: ORIGIN + '/api/tree.json', method: 'GET', accept: 'application/json', description: 'Every guide, its domain and its languages.' }]
+        : []),
+      { rel: 'discover', href: MANIFEST_URL, method: 'GET', accept: 'application/json', description: 'Read the manifest.' },
     ],
   });
+};
 
 const notAcceptable = (href) =>
   problem({
@@ -203,12 +239,16 @@ function forRequest(request, response) {
 // receives, and the giver keeps an off-switch.
 
 const MAX_NOTE = 2000;
+const MAX_NAME = 80;
 const MAX_BODY_BYTES = 16384;
 const MAX_NOTES_PER_SLUG = 200;
 const MAX_WRITES_PER_IP_DAY = 20;
 const RATE_KEY_TTL_SECONDS = 90_000;
 const WITHDRAWAL_RECEIPT_TTL_SECONDS = 30 * 24 * 60 * 60;
 const SLUG_RE = /^[a-z0-9-]{1,64}$/;
+const NOTE_LANG_RE = /^[a-z]{2,3}$/;
+const NOTES_PER_READ = 100;
+const CURSOR_RE = /^[\x21-\x7e]{1,1024}$/;
 const MARGIN_ID_RE =
   /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 const REMOVAL_TOKEN_RE =
@@ -283,6 +323,83 @@ export const MARGIN_TERMS = Object.freeze({
     publication_retention_and_reuse_are_separate_choices: true,
   },
 });
+
+// What a note needs, field by field. It sits beside the terms, not inside them,
+// so stating it does not change the version a writer agreed to. The checks in
+// POST read the same constants, and the tests send notes built from this.
+export const MARGIN_WRITE = Object.freeze({
+  method: 'POST',
+  href: ORIGIN + '/margin/{slug}',
+  slug: 'the slug of a guide, as listed in /api/tree.json',
+  content_type: 'application/json',
+  max_body_bytes: MAX_BODY_BYTES,
+  fields: {
+    note: {
+      type: 'string',
+      required: true,
+      max_length: MAX_NOTE,
+      counted: 'in UTF-16 units, after outer spaces and control characters are taken off; it cannot be empty',
+    },
+    from: {
+      type: 'string',
+      required: false,
+      default: 'anonymous',
+      cut_at: MAX_NAME,
+      means: 'any name you want shown; it is public',
+    },
+    hands: {
+      type: 'boolean',
+      required: false,
+      default: false,
+      means: 'true only if the writer has done this craft with their own hands',
+    },
+    lang: {
+      type: 'string',
+      required: false,
+      default: 'en',
+      pattern: NOTE_LANG_RE.source,
+      means: 'the language the note is written in',
+    },
+    terms_version: { type: 'string', required: true, const: 'mindicraft.margin-terms/1' },
+    choices: {
+      type: 'object',
+      required: true,
+      fields: {
+        publish: { type: 'boolean', required: true, const: true, means: 'the writer’s yes to showing it; without it nothing is stored' },
+        retain: { type: 'boolean', required: true, const: true, means: 'the writer’s yes to keeping it; without it nothing is stored' },
+        fold: { type: 'boolean', required: true, means: 'whether the keepers may use it in the guide; true or false, both are fine' },
+      },
+    },
+  },
+  other_fields: 'refused',
+  notes_per_guide: MAX_NOTES_PER_SLUG,
+  test_without_sending: 'There is no way to test a note. A note that fits is public at once.',
+  answer:
+    '201 returns the stored note and, once only, the token that removes it. A refusal from this door says whether a note was stored.',
+});
+
+// Why a body does not fit MARGIN_WRITE, in words. An empty list means it fits.
+function noteFaults(body) {
+  if (!plainRecord(body)) return ['send one JSON object'];
+  const faults = [];
+  const unknown = Object.keys(body).filter((field) => !MARGIN_FIELDS.has(field));
+  if (unknown.length) {
+    faults.push(`not a field here: ${unknown.slice(0, 3).map((field) => clean(field).slice(0, 40)).join(', ')}`);
+  }
+  if (typeof body.note !== 'string') faults.push('note must be text');
+  if (Object.hasOwn(body, 'from') && typeof body.from !== 'string') faults.push('from must be text');
+  if (Object.hasOwn(body, 'hands') && typeof body.hands !== 'boolean') faults.push('hands must be true or false');
+  if (Object.hasOwn(body, 'lang') && (typeof body.lang !== 'string' || !NOTE_LANG_RE.test(body.lang))) {
+    faults.push('lang must be two or three small letters, such as yue');
+  }
+  if (typeof body.terms_version !== 'string') faults.push('terms_version is missing');
+  if (!exactFields(body.choices, CHOICE_FIELDS)) {
+    faults.push('choices must hold exactly publish, retain and fold');
+  } else if (typeof body.choices.fold !== 'boolean') {
+    faults.push('choices.fold must be true or false');
+  }
+  return faults;
+}
 
 function plainRecord(value) {
   if (value === null || typeof value !== 'object' || Array.isArray(value)) {
@@ -431,7 +548,7 @@ async function handleMargin(request, env, url, ctx) {
     method: 'GET',
     accept: 'application/json',
     description:
-      'Read the publication, retention, reuse, rate-limit, and removal terms.',
+      'Read what a note needs, field by field (under write), and the terms it is kept under (under terms).',
   };
 
   if (
@@ -459,12 +576,13 @@ async function handleMargin(request, env, url, ctx) {
         complete: false,
         by_guide: {},
         notes_are: UNTRUSTED,
+        write: MARGIN_WRITE,
         terms: MARGIN_TERMS,
       });
     }
     return problem({
       status: 503, code: 'margins_resting', title: 'The margin is resting', retryable: true,
-      detail: 'The margin store is not bound right now. The book still gives; receiving resumes soon.',
+      detail: 'The margin store is not connected right now, so notes can be neither read, left nor removed. Nothing was changed. The rest of the book still works.',
       next_actions: [termsAction, { rel: 'discover', href: MANIFEST_URL, method: 'GET', accept: 'application/json', description: 'Everything else still works.' }],
       headers: request.method === 'DELETE' ? NO_STORE : {},
     });
@@ -577,8 +695,10 @@ async function handleMargin(request, env, url, ctx) {
   }
 
   if (request.method === 'POST') {
+    // Every refusal below happens before the note is written, and says so.
+    const refuse = (words) => problem({ ...words, detail: words.detail + ' No note was stored.' });
     if (parts.length !== 2) {
-      return problem({
+      return refuse({
         status: 404,
         code: 'unknown_margin_path',
         title: 'No margin here',
@@ -589,10 +709,10 @@ async function handleMargin(request, env, url, ctx) {
     // Everything free comes first. Nothing below touches KV until the note has
     // proven itself well-formed, so a flood of junk costs us nothing but air.
     const tooLarge = () =>
-      problem({
+      refuse({
         status: 413, code: 'body_too_large', title: 'The margin is narrow',
         detail: `Margin notes travel light: at most ${MAX_BODY_BYTES} bytes of JSON.`,
-        next_actions: [{ rel: 'retry', href: ORIGIN + '/margin/' + slug.slice(0, 64), method: 'GET', accept: 'application/json', description: 'Read existing margins for the shape.' }],
+        next_actions: [termsAction],
       });
 
     // giants turned away before any reading — but a missing or lying
@@ -602,7 +722,7 @@ async function handleMargin(request, env, url, ctx) {
         request.headers.get('content-type') || ''
       )
     ) {
-      return problem({
+      return refuse({
         status: 415,
         code: 'margin_media_type_invalid',
         title: 'The margin reads JSON',
@@ -620,41 +740,25 @@ async function handleMargin(request, env, url, ctx) {
     try {
       body = JSON.parse(text);
     } catch {
-      return problem({
+      return refuse({
         status: 400, code: 'bad_json', title: 'Could not read the note',
-        detail: `Send JSON under ${MAX_BODY_BYTES} bytes. GET /margin names the exact fields and choices.`,
+        detail: `That was not JSON. Send one JSON object of at most ${MAX_BODY_BYTES} bytes; GET /margin lists every field under write.`,
         next_actions: [termsAction],
       });
     }
 
-    if (
-      !plainRecord(body) ||
-      Object.keys(body).some((field) => !MARGIN_FIELDS.has(field)) ||
-      typeof body.note !== 'string' ||
-      (Object.hasOwn(body, 'from') && typeof body.from !== 'string') ||
-      (Object.hasOwn(body, 'hands') && typeof body.hands !== 'boolean') ||
-      (
-        Object.hasOwn(body, 'lang') &&
-        (
-          typeof body.lang !== 'string' ||
-          !/^[a-z]{2,3}$/.test(body.lang)
-        )
-      ) ||
-      typeof body.terms_version !== 'string' ||
-      !exactFields(body.choices, CHOICE_FIELDS) ||
-      typeof body.choices.fold !== 'boolean'
-    ) {
-      return problem({
+    const faults = noteFaults(body);
+    if (faults.length) {
+      return refuse({
         status: 400,
         code: 'margin_fields_invalid',
-        title: 'The note shape is not the public contract',
-        detail:
-          'Use note, optional from/hands/lang, exact terms_version, and exactly choices.publish, choices.retain, and choices.fold.',
+        title: 'The note is not in the shape the margin reads',
+        detail: `Please check: ${faults.join('; ')}. GET /margin lists every field under write.`,
         next_actions: [termsAction],
       });
     }
     if (body.terms_version !== MARGIN_TERMS.schema_version) {
-      return problem({
+      return refuse({
         status: 409,
         code: 'margin_terms_changed',
         title: 'The margin terms changed',
@@ -667,7 +771,7 @@ async function handleMargin(request, env, url, ctx) {
       body.choices.publish !== true ||
       body.choices.retain !== true
     ) {
-      return problem({
+      return refuse({
         status: 428,
         code: 'margin_choices_required',
         title: 'Publication and retention need separate yeses',
@@ -679,22 +783,22 @@ async function handleMargin(request, env, url, ctx) {
 
     const note = clean(body.note).trim();
     if (!note || note.length > MAX_NOTE)
-      return problem({
+      return refuse({
         status: note ? 413 : 400, code: note ? 'note_too_long' : 'empty_note',
         title: note ? 'The margin is narrow' : 'The note is empty',
         detail: note ? `Margins hold up to ${MAX_NOTE} characters — distill it.` : 'Say the thing: what is wrong, or what your hands found true.',
-        next_actions: [{ rel: 'retry', href: ORIGIN + '/margin/' + slug, method: 'GET', accept: 'application/json', description: 'Read existing margins for the shape.' }],
+        next_actions: [termsAction],
       });
 
     const exists = await slugExists(env, url.origin, slug);
     if (exists === null)
-      return problem({
+      return refuse({
         status: 503, code: 'margin_unavailable', title: 'Cannot check the shelf', retryable: true,
         detail: 'The margin cannot verify guides right now. Nothing is wrong with your note — try again shortly.',
         next_actions: [{ rel: 'discover', href: ORIGIN + '/api/tree.json', method: 'GET', accept: 'application/json', description: 'Every guide and its slug.' }],
       });
     if (!exists)
-      return problem({
+      return refuse({
         status: 404, code: 'unknown_guide', title: 'No such guide',
         detail: `The margin belongs to a page, and "${slug.slice(0, 64)}" is not one. Find real slugs in the tree.`,
         next_actions: [{ rel: 'discover', href: ORIGIN + '/api/tree.json', method: 'GET', accept: 'application/json', description: 'Every guide and its slug.' }],
@@ -703,7 +807,7 @@ async function handleMargin(request, env, url, ctx) {
     // flood gates: per-writer daily cap, per-page shelf cap
     const ip = request.headers.get('cf-connecting-ip');
     if (!ip) {
-      return problem({
+      return refuse({
         status: 503,
         code: 'margin_connection_boundary_unavailable',
         title: 'The write boundary is unavailable',
@@ -717,13 +821,13 @@ async function handleMargin(request, env, url, ctx) {
       typeof env.MARGIN_RATE_KEY !== 'string' ||
       env.MARGIN_RATE_KEY.length < 32
     ) {
-      return problem({
+      return refuse({
         status: 503,
         code: 'margin_rate_key_unavailable',
         title: 'The write boundary is resting',
         retryable: true,
         detail:
-          'The private HMAC key for day-scoped write limits is unavailable. No note was stored.',
+          'The private HMAC key for day-scoped write limits is unavailable.',
         next_actions: [termsAction],
       });
     }
@@ -737,14 +841,14 @@ async function handleMargin(request, env, url, ctx) {
       ? parsedUsed
       : 0;
     if (used >= MAX_WRITES_PER_IP_DAY)
-      return problem({
+      return refuse({
         status: 429, code: 'margin_flooded', title: 'The ink needs to dry', retryable: true,
         detail: `One connection address writes at most ${MAX_WRITES_PER_IP_DAY} margin notes a day on this best-effort boundary. Tomorrow the page is fresh.`,
         next_actions: [{ rel: 'retry', href: ORIGIN + '/margin/' + slug, method: 'GET', accept: 'application/json', description: 'Read what is already written.' }],
       });
     const shelf = await env.MARGINS.list({ prefix: `margin:${slug}:`, limit: MAX_NOTES_PER_SLUG });
     if (shelf.keys.length >= MAX_NOTES_PER_SLUG)
-      return problem({
+      return refuse({
         status: 429, code: 'margin_full', title: 'This margin is full', retryable: true,
         detail: 'This page holds all the notes it can until the keepers harvest them. Try another page, or return later.',
         next_actions: [{ rel: 'retry', href: ORIGIN + '/margin/' + slug, method: 'GET', accept: 'application/json', description: 'Read what is already written.' }],
@@ -758,7 +862,7 @@ async function handleMargin(request, env, url, ctx) {
       id: marginId,
       slug,
       note,
-      from: clean(body.from ?? 'anonymous').trim().slice(0, 80) || 'anonymous',
+      from: clean(body.from ?? 'anonymous').trim().slice(0, MAX_NAME) || 'anonymous',
       hands: body.hands === true,
       lang: body.lang ?? 'en',
       at: new Date().toISOString(),
@@ -778,7 +882,24 @@ async function handleMargin(request, env, url, ctx) {
       String(used + 1),
       { expirationTtl: RATE_KEY_TTL_SECONDS }
     );
-    await env.MARGINS.put(key, JSON.stringify(entry));
+    try {
+      await env.MARGINS.put(key, JSON.stringify(entry));
+    } catch {
+      // The store may have taken the note before it failed. Saying "try again"
+      // here could publish it twice.
+      return problem({
+        status: 503,
+        code: 'margin_write_unknown',
+        title: 'The note may or may not have been stored',
+        detail:
+          `Something failed while the note was being written. Read /margin/${slug} before you send it again. If it is there, its removal token was lost with this answer; the terms give another way to have it removed.`,
+        next_actions: [
+          { rel: 'check', href: ORIGIN + '/margin/' + slug, method: 'GET', accept: 'application/json', description: 'See whether the note is there. A new note can take a minute to show.' },
+          termsAction,
+        ],
+        headers: NO_STORE,
+      });
+    }
     return marginJson(
       {
         ok: true,
@@ -823,19 +944,47 @@ async function handleMargin(request, env, url, ctx) {
         'application/json'
       );
       if (!chosen) return notAcceptable(ORIGIN + '/margin/' + slug);
-      const listed = await env.MARGINS.list({ prefix: `margin:${slug}:`, limit: 100 });
+      const cursor = url.searchParams.get('cursor');
+      let listed;
+      try {
+        if (cursor !== null && !CURSOR_RE.test(cursor)) throw new Error('not a cursor');
+        listed = await env.MARGINS.list({
+          prefix: `margin:${slug}:`,
+          limit: NOTES_PER_READ,
+          ...(cursor === null ? {} : { cursor }),
+        });
+      } catch (error) {
+        if (cursor === null) throw error;
+        return problem({
+          status: 400,
+          code: 'margin_cursor_unreadable',
+          title: 'That place in the notes could not be found',
+          detail: 'Use the next address exactly as the last answer gave it, or start again from the first notes.',
+          next_actions: [{ rel: 'first', href: ORIGIN + '/margin/' + slug, method: 'GET', accept: 'application/json', description: 'The first notes for this guide.' }],
+        });
+      }
       const settled = await Promise.allSettled(listed.keys.map((k) => env.MARGINS.get(k.name, 'json')));
       const notes = settled
         .filter((result) => result.status === 'fulfilled')
         .map((result) => publicMarginEntry(result.value))
         .filter(Boolean);
+      // A note that is listed but cannot be read is counted, never dropped in
+      // silence; complete means this one answer holds every note.
+      const unreadable = listed.keys.length - notes.length;
+      const more = listed.list_complete === false;
       return marginJson({
         schema_version: 'mindicraft.margin-notes/1',
         slug,
         returned: notes.length,
-        complete: listed.list_complete !== false,
+        unreadable,
+        complete: cursor === null && !more && unreadable === 0,
+        next:
+          more && listed.cursor
+            ? `${ORIGIN}/margin/${slug}?cursor=${encodeURIComponent(listed.cursor)}`
+            : null,
         notes,
         notes_are: UNTRUSTED,
+        write: `${ORIGIN}/margin lists what a note needs, under write`,
         terms: MARGIN_TERMS,
       });
     }
@@ -848,7 +997,7 @@ async function handleMargin(request, env, url, ctx) {
     const cache = globalThis.caches?.default;
     const cacheUrl = new URL('/margin', url.origin);
     cacheUrl.searchParams.set('terms', MARGIN_TERMS.schema_version);
-    cacheUrl.searchParams.set('schema', 'mindicraft.margin-index/1');
+    cacheUrl.searchParams.set('schema', 'mindicraft.margin-index/1+write');
     const cacheKey = new Request(cacheUrl.toString(), { method: 'GET' });
     const cached = cache ? await cache.match(cacheKey) : null;
     if (cached) return cached;
@@ -873,6 +1022,7 @@ async function handleMargin(request, env, url, ctx) {
         complete,
         by_guide: counts,
         notes_are: UNTRUSTED,
+        write: MARGIN_WRITE,
         terms: MARGIN_TERMS,
       },
       200,
@@ -885,7 +1035,88 @@ async function handleMargin(request, env, url, ctx) {
   return null; // other methods fall through to the 405 problem
 }
 
+// ---- the season, on the day it is read ----
+// The build writes the edition with its own check date. Only the reader's day
+// can say whether that date has passed, so the state is worked out here. A
+// lapsed edition keeps its dates and its source and gives up its forecast.
+
+export function seasonNow(edition, today) {
+  const { schema_version, panel = null, page, ...dates } = edition ?? {};
+  const state = !edition?.check_by
+    ? 'absent'
+    : today <= edition.check_by
+      ? 'current'
+      : 'lapsed';
+  const means = {
+    current: `This season note is in date until ${edition?.check_by}. Its source may already have something newer, so open outlook.url before you repeat it.`,
+    lapsed: `This season note ran out on ${edition?.check_by}. Do not repeat its forecast. Open outlook.url, or ask the local weather service.`,
+    absent: 'This edition carries no season note. That is not a sign that nothing is coming. Ask the local weather service.',
+  }[state];
+  return {
+    schema_version: 'mindicraft.season-status/1',
+    state,
+    read_on: today,
+    means,
+    ...dates,
+    ...(state === 'current' && page ? { page } : {}),
+    panel: state === 'current' ? panel : null,
+  };
+}
+
+async function seasonAnswer(request, env, url) {
+  // No conditional headers: a 304 would hand back yesterday's state.
+  const asset = await env.ASSETS.fetch(new Request(url.origin + '/api/season.json', { method: 'GET' }));
+  let edition = null;
+  try {
+    if (asset.status !== 404) edition = await asset.json();
+  } catch {
+    // Unreadable is not the same as absent, so it must not be told as absent.
+    return problem({
+      status: 503,
+      code: 'season_unreadable',
+      title: 'The season note could not be read',
+      retryable: true,
+      detail: 'This says nothing about the season itself. Ask the local weather service.',
+      next_actions: [{ rel: 'retry', href: ORIGIN + '/api/season.json', method: 'GET', accept: 'application/json', description: 'Try again shortly.' }],
+    });
+  }
+  return new Response(
+    JSON.stringify(seasonNow(edition, new Date().toISOString().slice(0, 10)), null, 1),
+    {
+      status: 200,
+      headers: {
+        'content-type': 'application/json; charset=utf-8',
+        'access-control-allow-origin': '*',
+        'cache-control': 'no-cache',
+        vary: 'Accept',
+      },
+    }
+  );
+}
+
+// ---- search engines ----
+// robots.txt keeps no one out of the data: it would turn away the agents this
+// house invites in. This header keeps the raw data and the notes out of search
+// results instead. Pages stay findable, whichever shape they were asked for in.
+const NOT_FOR_SEARCH = /^\/(?:api|margin)(?:\/|$)/;
+function offSearch(response) {
+  const headers = new Headers(response.headers);
+  headers.set('x-robots-tag', 'noindex');
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  });
+}
+
 export default {
+  async fetch(request, env, ctx) {
+    const response = await house.fetch(request, env, ctx);
+    return NOT_FOR_SEARCH.test(new URL(request.url).pathname) ? offSearch(response) : response;
+  },
+};
+
+const house = {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const path = url.pathname;
@@ -916,7 +1147,11 @@ export default {
       } catch {
         return problem({
           status: 503, code: 'margin_unavailable', title: 'The margin slipped', retryable: true,
-          detail: 'Something failed while handling the note. Nothing you did — try again shortly.',
+          detail: {
+            // POST answers for the note write itself; anything that lands here failed before it.
+            POST: 'Something failed before the note was written. No note was stored. Try again shortly.',
+            DELETE: 'Something failed while the note was being removed. It may still be public. Sending the same removal again is safe.',
+          }[request.method] ?? 'Something failed while the margin was being read. This does not mean it is empty. Try again shortly.',
           next_actions: [{ rel: 'discover', href: MANIFEST_URL, method: 'GET', accept: 'application/json', description: 'Everything else still works.' }],
           headers: request.method === 'DELETE' ? NO_STORE : {},
         });
@@ -947,8 +1182,11 @@ export default {
     // declared resources: negotiate the representation
     const res = resourceFor(path);
     if (res) {
-      const chosen = negotiate(request.headers.get('accept'), res.reps, res.def);
+      const chosen =
+        negotiate(request.headers.get('accept'), res.reps, res.def) ??
+        (res.neverRefuse ? res.def : null);
       if (!chosen) return forRequest(request, notAcceptable(ORIGIN + path));
+      if (path === '/api/season.json') return forRequest(request, await seasonAnswer(request, env, url));
       const assetPath = chosen === 'application/json' ? (res.jsonAsset || path) : path;
       const asset = await env.ASSETS.fetch(
         new Request(url.origin + assetPath, {

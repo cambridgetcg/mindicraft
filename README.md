@@ -327,6 +327,11 @@ Canonical static API:
 
 ```text
 GET /api/index.json                         — every canonical endpoint
+GET /api/search/{lang}.json                 — every guide in one language, the lightest way to find one
+GET /api/guides/{lang}/{domain}/{slug}.json — one guide, its card, and links to the warnings before it
+GET /{lang}/{domain}/{slug}/ + Accept: application/json — the same guide at its human address
+GET /api/path/{lang}/{slug}.json            — the way to a guide from zero, named in that language
+GET /api/season.json                        — current, lapsed or absent, on the day it is read
 GET /api/tree.json                          — the civilisation guide tree
 GET /api/patterns.json                      — the same tree at domain scale, with claim limits
 GET /patterns/                              — human graph, village reading path, and care questions
@@ -339,11 +344,11 @@ GET /api/remedies/index.json                — reviewed medicine lineages
 GET /api/remedies/{id}.json                 — one sourced comparison
 GET /api/remedies/healing-arts/index.json    — sourced, non-operational history
 GET /remedies/{id}/ + Accept: application/json — the same comparison as data
-GET /api/wildfire/index.json                — reviewed static evacuation and recovery help
+GET /api/wildfire/index.json                — static evacuation and recovery help, with its review dates
 GET /wildfire/ + Accept: application/json   — the same wildfire edition as data
 GET /wildfire/leave-now.txt                 — small first-action card
 GET /wildfire/quick.txt                     — printable/offline plain text
-GET /margin                                 — public-margin terms and counts
+GET /margin                                 — what a note needs, the terms, and counts
 POST /margin/{slug}                         — public note; publish and retain require separate yeses
 DELETE /margin/{slug}/{id}                  — request removal with its one-time bearer token
 ```

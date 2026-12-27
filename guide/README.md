@@ -53,6 +53,11 @@ the whole thing — content, builder, and site.
 - `learning-ui.mjs` — the optional browser layer for book pages: three-part
   study reflection, local binder, quiet mode, export/import, erase, and undo.
   It sends no learner state anywhere.
+- `card-data.mjs` — the field card as data: which heading holds what you need,
+  the steps, the warnings and the rest, with the shelf mark and edition code.
+- `xenia-worker.js` — the thin worker in front of the static files: JSON at a
+  page's own address, typed refusals, the season on the day it is read, and
+  the public margin.
 - `build.mjs` — turns all of the above into a static site in `dist/`.
 - `style.css` — the one stylesheet.
 - `../index/castle-*.json` — generated map cards for the Castle shelf. They
@@ -100,8 +105,10 @@ Mindicraft.
 
 The build also derives `robots.txt` and `sitemap.xml` from the finished human
 HTML pages. New chapters and shelves therefore join public discovery without a
-second route list. Search crawlers are pointed away from duplicate API data and
-dynamic public-margin routes; those interfaces remain directly available.
+second route list. `robots.txt` closes nothing: the same file would turn away
+the agents that `/agents/` invites into `/api/` and `/margin`. The worker sends
+`x-robots-tag: noindex` on those two instead, so search engines list the pages
+and not the raw data behind them.
 
 ## The AI cognition map
 
@@ -340,6 +347,68 @@ putting it in this repository:
 
 ```sh
 npx wrangler pages secret put MARGIN_RATE_KEY --project-name=mindicraft
+```
+
+`GET /margin` lists what a note needs under `write`: every field, its type and
+its limit, taken from the same constants the checks use. It sits beside the
+terms, so stating it does not change the version a writer agreed to. A refusal
+says whether a note was stored. If the write itself fails, the answer says the
+note may or may not be there and to look before sending it again.
+`GET /margin/{slug}` counts notes it could not read, says `complete` only when
+the one answer holds every note, and gives a `next` address when there are more.
+
+## How the site receives an agent
+
+People hand agents links to pages, so the page is the door. A guide's own
+address, `/{lang}/{domain}/{slug}/`, answers `Accept: application/json` with
+that guide's data, sends `Vary: Accept`, and names the data in a
+`rel="alternate"` link. The language homes, `/castle/` and `/frontier/` do the
+same. These are pages for people first: an `Accept` header that names neither
+shape gets the page, never a refusal.
+
+Each guide's data carries:
+
+- `card` — the heading of each part in the guide's own language (`need`,
+  `steps`, `watch`, and `other` for the rest), split into the card's front and
+  back, with the shelf mark. Nothing is reworded; it says where to cut
+  `body_markdown`.
+- `card.edition` — the code on the printed card and at the foot of the page:
+  the first eight hex digits of the SHA-256 of `body_markdown`.
+- `needs[].warnings` — the heading, count and address of the warnings in each
+  guide that comes first, because a warning can be written only there.
+- `provenance.evidence_state` and `evidence_label` — how the guide is known, in
+  one word and in the words the page shows. The corpus carries the state for
+  every guide, and the client's `teach()` ends a lesson with its source,
+  edition and state.
+
+Shelf marks are in `/api/tree.json` and `/api/search/{lang}.json`. They can move
+when a guide is added; slugs do not. `/api/path/{lang}/{slug}.json` names the
+way to a guide in each language.
+
+The files agents read first (`/api/index.json`, `llms.txt`, `agent.txt`, the
+manifest and `/agents/`) give the wildfire review date, the day the next review
+is due, and what to do after it. The build takes both dates from
+`wildfire.json`; never write them by hand.
+
+`/api/season.json` is worked out by the worker when it is read: `current`
+through the check date, `lapsed` after it with the forecast taken out, or
+`absent` when an edition has no season. The built file underneath holds the
+edition with its check date.
+
+`/api/index.json` and `/agents/` name every key the pages keep in a reader's
+browser: `mindicraft-theme` for night reading, and
+`mindicraft.learning-state/1` and `mindicraft.learning-mode/1` for the learning
+System. `test/verify-agents-build.mjs` reads the finished pages and stops on a
+key that is not named, so a new one has to be added to `BROWSER_KEYS` in
+`build.mjs`.
+
+XENIA Surface 0.1 is one candidate profile. It covers the manifest, how eight
+declared doors answer an `Accept` header, and how one wrong address is refused.
+A pass is one dated observation, not a badge for the whole site. After a deploy,
+run it against the live site:
+
+```sh
+npx --package @agenttool/xenia-surface@rc xenia-surface-check https://mindicraft.com
 ```
 
 ## The front door is the book cover
