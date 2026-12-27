@@ -954,7 +954,7 @@ html[data-learning-mode="quiet"] .learning-card-mark { display: none !important;
 .wildfire-care strong { color: var(--wildfire-calm); }
 .wildfire-hero > p:last-child { color: var(--muted); }
 .wildfire-now {
-  margin: 1rem 0 1.2rem; padding: 1.05rem 1.1rem 1.15rem;
+  margin: 0 0 1.2rem; padding: 1.05rem 1.1rem 1.15rem;
   border: 2px solid var(--wildfire-urgent); border-radius: 0.85rem;
   background: var(--wildfire-urgent-soft); box-shadow: var(--shadow);
 }
@@ -963,7 +963,26 @@ html[data-learning-mode="quiet"] .learning-card-mark { display: none !important;
   font-weight: 850; letter-spacing: 0.08em; text-transform: uppercase;
 }
 .wildfire-now h1 { margin: 0.15rem 0 0.35rem; font-size: 1.55rem; }
-.wildfire-now > p { margin: 0.35rem 0; }
+.wildfire-now > p { margin: 0.35rem 0; line-height: 1.5; }
+.wildfire-now-shelter a {
+  display: block; padding: 0.6rem 0.75rem; border: 2px solid var(--wildfire-urgent);
+  border-radius: 0.55rem; background: var(--panel); color: var(--ink);
+}
+.wildfire-now-shelter strong { color: var(--wildfire-urgent); }
+.wildfire-now-call { margin-top: 0.75rem; }
+.wildfire-now-call p { margin: 0; }
+.wildfire-now-call ul {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 0.4rem;
+  margin: 0.35rem 0 0; padding: 0; list-style: none;
+}
+.wildfire-now-call li { margin: 0; font-size: 0.9rem; line-height: 1.3; }
+.wildfire-now-call li:last-child { grid-column: 1 / -1; padding: 0.15rem 0; }
+.wildfire-now-call li a {
+  min-height: 2.8rem; height: 100%; display: flex; flex-direction: column;
+  justify-content: center; padding: 0.35rem 0.65rem; border: 1px solid var(--wildfire-urgent); border-radius: 0.55rem;
+  background: var(--panel); color: var(--ink);
+}
+.wildfire-now-call li a strong { color: var(--wildfire-urgent); font-size: 1.05rem; }
 .wildfire-now-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 0.9rem; }
 .wildfire-now-actions a {
   min-height: 2.8rem; display: inline-flex; align-items: center;
@@ -1031,6 +1050,16 @@ html[data-learning-mode="quiet"] .learning-card-mark { display: none !important;
 }
 .wildfire-path-urgent > ol > li::before {
   border-color: var(--wildfire-urgent); color: var(--wildfire-urgent);
+}
+.wildfire-path > ol > li { scroll-margin-top: 1rem; }
+.wildfire-path > ol > .wildfire-step-instead {
+  border-left: 4px solid var(--wildfire-urgent); background: var(--wildfire-urgent-soft);
+}
+.wildfire-step-instead > span > strong { display: block; color: var(--wildfire-urgent); }
+.wildfire-path > ol > li:target { outline: 3px solid var(--wildfire-urgent); outline-offset: -3px; }
+.wildfire-path-sources {
+  display: flex; flex-wrap: wrap; gap: 0.35rem 1.2rem; margin: 0 1rem 1rem;
+  color: var(--muted); font-size: 0.72rem;
 }
 .wildfire-citations {
   display: block; color: var(--muted); font-size: 0.72rem; line-height: 1.5;
@@ -1110,9 +1139,32 @@ html[data-learning-mode="quiet"] .learning-card-mark { display: none !important;
     box-shadow: none; break-inside: avoid;
   }
   .wildfire-region:not([open]) > :not(summary) { display: block !important; }
+  /* Newer browsers hide closed sections another way. Without this line every
+     emergency number and official link is missing on paper. */
+  .wildfire-region::details-content { content-visibility: visible; display: block; }
   .wildfire-page a[href^="http"]::after {
     content: " (" attr(href) ")"; color: #333; font-size: 8pt; overflow-wrap: anywhere;
   }
+  /* The box and the leave-now steps share the first sheet, close together. */
+  .wildfire-now { margin-bottom: 0.5rem; padding: 0.5rem 0.8rem 0.6rem; }
+  .wildfire-now h1 { font-size: 1.35rem; }
+  .wildfire-now > p, .wildfire-now-call li, .wildfire-path-urgent { line-height: 1.35; }
+  .wildfire-now-shelter a { padding: 0.25rem 0.6rem; }
+  .wildfire-now-call { margin-top: 0.35rem; }
+  .wildfire-now-call ul { grid-template-columns: repeat(3, 1fr); gap: 0.2rem 0.4rem; }
+  .wildfire-now-call li a { min-height: 0; padding: 0.1rem 0.4rem; }
+  .wildfire-path-urgent { break-inside: auto; margin-top: 0.5rem; }
+  .wildfire-path-urgent .wildfire-path-heading { padding: 0.35rem 0.8rem; }
+  .wildfire-path-urgent .wildfire-path-heading h2 { margin: 0; font-size: 1.15rem; }
+  .wildfire-path-urgent > ol > li { break-inside: avoid; padding: 0.25rem 0.8rem; }
+  .wildfire-path-urgent > ol > li::before { width: 1.6rem; height: 1.6rem; }
+  .wildfire-path-urgent .wildfire-say {
+    break-inside: avoid; margin: 0.35rem 0.8rem; padding: 0.35rem 0.6rem;
+  }
+  .wildfire-path-urgent .wildfire-citations { display: inline; }
+  .wildfire-path-urgent .wildfire-citations a { min-width: 0; min-height: 0; border: 0; }
+  /* The numbers in brackets point to the numbered list, which prints each address. */
+  .wildfire-page .wildfire-citations a::after { content: none; }
 }
 
 /* AI cognition — many local rulers, never one intelligence score. */
