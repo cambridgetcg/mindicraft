@@ -455,9 +455,9 @@ ${
         .map(({ html, whole }, i) => `<li><a href="#step-${i + 1}"${whole ? '' : ' class="cut"'}>${html}</a></li>`)
         .join('')}</ol>\n`
     : ''
-}<p class="card-jumps"><a href="#need">${esc(fill(F.needCount, { n: countItems(of('need')) }))}</a> · <a href="#steps">${esc(
+}<p class="card-jumps"><a href="#need">${esc(fill(F.needCount, { n: countItems(of('need')) }))}</a> <a href="#steps">${esc(
     fill(F.stepsCount, { n: steps.count })
-  )}</a> · <a class="card-watch-jump" href="#watch">${esc(fill(F.watchCount, { n: countItems(of('watch')) }))}</a></p>
+  )}</a> <a class="card-watch-jump" href="#watch">${esc(fill(F.watchCount, { n: countItems(of('watch')) }))}</a></p>
 <button class="card-print" type="button" hidden>${esc(F.print)}</button>
 </nav>
 ${marked.parse(card.intro)}${card.front.map(section).join('\n')}
@@ -1188,10 +1188,12 @@ const notFoundPage = (lang, others) => {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(S.notFound.title)} · ${esc(S.siteTitle)}</title>
 <link rel="stylesheet" href="/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔥</text></svg>">
 </head>
 <body class="root-page">
 <header class="top root-top"><a class="brand" href="/">mindicraft</a></header>
 <main class="root-main not-found">
+${hallSvg('hall-mark')}
 <h1>${esc(S.notFound.title)}</h1>
 <p>${esc(S.notFound.text)}</p>
 <p class="not-found-doors">${notFoundDoors(lang)}</p>
