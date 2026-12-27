@@ -312,6 +312,24 @@ const learningWordsFor = ({ strings }) => ({
   difficultyWords: strings.difficultyWords,
 });
 
+// A comment at the end of a line of code is off the edge of a phone, and off
+// the sheet on paper. Each goes on its own line, above the call it explains.
+const layCode = (html) =>
+  html.replace(/(<pre><code>)([\s\S]*?)(<\/code><\/pre>)/gu, (all, open, code, close) =>
+    [
+      open,
+      code
+        .split('\n')
+        .map((line) =>
+          line
+            .replace(/^(\s*)(\S.*?)\s+(\/\/ .*)$/u, '$1$3\n$1$2')
+            .replace(/^\s*\/\/ .*$/mu, '<span class="note">$&</span>')
+        )
+        .join('\n'),
+      close,
+    ].join('')
+  );
+
 function page({
   lang,
   title,
@@ -380,7 +398,7 @@ ${themeHead}${head}
   <div class="top-actions">${hasLanguages ? langSwitch(lang.code, path) : ''}${themeToggle}${learningDoor}</div>
 </header>
 <main id="main">
-${hasLanguages ? '' : `${greetings()}\n`}${englishOnly ? `${englishNote()}\n` : ''}${body}
+${hasLanguages ? '' : `${greetings()}\n`}${englishOnly ? `${englishNote()}\n` : ''}${layCode(body)}
 </main>
 <footer class="foot">${esc(S.footer)}</footer>
 ${themeClient}${learningClient}

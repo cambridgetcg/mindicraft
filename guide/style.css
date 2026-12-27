@@ -810,8 +810,18 @@ html[lang="zh"] .hero .book-truth, html[lang="yue"] .hero .book-truth { font-sty
 .guide ol, .guide ul { padding-left: 1.4rem; }
 .guide li { margin: 0.35rem 0; }
 .guide img { max-width: 100%; }
-.guide pre { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 0.5rem; padding: 0.8rem 1rem; }
-.guide blockquote { margin: 1rem 0; padding: 0.1rem 1rem; border-left: 3px solid var(--amber); color: var(--muted); background: var(--panel); border-radius: 0 0.5rem 0.5rem 0; }
+/* code is read to its end: long lines wrap, on a phone and on paper */
+.guide pre {
+  margin: 1rem 0; padding: 0.8rem 1rem; background: var(--panel);
+  border: 1px solid var(--line); border-radius: var(--corner);
+  font-size: 0.82rem; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.guide pre .note { color: var(--muted); }
+/* where a browser can, the rest of a wrapped line hangs a little to the right */
+.guide pre code { display: block; text-indent: 1.6em hanging each-line; }
+.guide code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Courier New", monospace; font-size: 0.86em; overflow-wrap: anywhere; }
+.guide pre code { font-size: inherit; }
+.guide blockquote { margin: 1rem 0; padding: 0.1rem 1rem; border-left: 3px solid var(--amber); color: var(--muted); background: var(--panel); border-radius: 0 var(--corner) var(--corner) 0; }
 .guide table { border-collapse: collapse; display: block; overflow-x: auto; }
 .guide th, .guide td { border: 1px solid var(--line); padding: 0.35rem 0.7rem; text-align: left; }
 html[lang="zh"] .lede, html[lang="yue"] .lede { font-style: normal; }
@@ -957,6 +967,7 @@ html[lang="zh"] .lede, html[lang="yue"] .lede { font-style: normal; }
 }
 
 @media (max-width: 480px) {
+  .guide pre { padding: 0.7rem; font-size: 0.75rem; }
   .hero h1 { font-size: 1.55rem; }
   .hero { border-radius: 50% 50% 0.3rem 0.3rem / 4.5rem 4.5rem 0.3rem 0.3rem; }
   .root-cover { border-radius: 50% 50% 0.3rem 0.3rem / 5rem 5rem 0.3rem 0.3rem; }
