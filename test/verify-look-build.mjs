@@ -27,6 +27,7 @@ assert.match(bare, /:lang\(yue\) \{\s*--book: [^;]*"Songti TC"[^;]*;\s*\}/u, 'Ca
 for (const { selector, body } of rules)
   if (/Songti SC/u.test(body)) assert.equal(selector, ':root', `${selector} must ask for var(--book)`);
 assert.match(bare, /:is\(h1, h2, h3, p, li,[^{]*\):is\(:lang\(zh\), :lang\(yue\)\) \{ text-wrap: pretty; \}/u, 'no character left alone on a line');
+assert.match(bare, /:is\(\.root-languages span, \.hero h1,[^{]*\{\s*text-wrap: balance; word-break: keep-all; overflow-wrap: anywhere;/u, 'the title page breaks at its commas');
 for (const code of ['zh', 'yue']) {
   const guide = read(`${code}/fire/bow-drill/index.html`);
   assert.match(guide, /<div class="box needs"><strong>[^<]+：<\/strong>/u, `${code}: a full-width colon`);
@@ -77,6 +78,7 @@ for (const path of ['404.html', 'zh/404.html', 'yue/404.html', 'es/404.html'])
 // ---------- paper ----------
 const paper = css.slice(css.indexOf('/* The rooms on paper'));
 assert.match(paper, /\.hall-room details::details-content \{ content-visibility: visible; display: block; \}/u, 'folded parts print');
+assert.match(paper, /:is\(\.hall-room, \.field-card, \.card-back\) :is\(h2, h3, h4, summary\) \{ break-after: avoid; \}/u, 'a warning heading is never left alone at the foot of a page');
 assert.match(paper, /\[lang="yue"\], html\[lang="yue"\] \.sv-label \{\s*font-family: [^;]*"Songti TC", "Heiti TC"/u, 'Cantonese keeps its bold words on paper');
 
 console.log(`verified the look: ${rooms.length} rooms in the hall, Chinese at full size, code that wraps, nothing under 12px`);

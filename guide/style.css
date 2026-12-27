@@ -123,19 +123,21 @@ h1, h2, h3 {
 /* short lines under a name: no word left alone on the last line */
 :is(.hero-intro, .book-truth, .intro, .lede, .toc .card strong, .room span,
   .craft-law span, .wildfire-home-door div > span, .root-languages span, .search-label,
-  .root-lede, .root-kicker, .book-kicker, .root-page .foot) { text-wrap: balance; }
+  .root-lede, .root-kicker, .book-kicker, .root-page .foot, .cognition-map caption) { text-wrap: balance; }
 .card .sum, .root-shelves span { text-wrap: pretty; }
 /* Chinese has no slanted letters: a browser only shears the upright ones, and
    they blur. Stress is weight instead. */
 :lang(zh), :lang(yue) { font-synthesis-style: none; }
 :is(em, i, cite):is(:lang(zh), :lang(yue)) { font-style: normal; }
 em:is(:lang(zh), :lang(yue)) { font-weight: 600; }
-/* a title in two halves breaks at its colon, never inside a word */
-.root-languages span:is(:lang(zh), :lang(yue)), .hero h1:is(:lang(zh), :lang(yue)) { word-break: keep-all; overflow-wrap: anywhere; }
 /* Chinese can break after any character, so a line could end with one alone.
    Even lines would cut words in half; a longer last line seldom does. */
 :is(h1, h2, h3, p, li, dd, summary, figcaption, .card strong, .card .sum, .bay-name, .room span, .search-label,
   .prevnext a, .craft-law span, .wildfire-home-door div > span):is(:lang(zh), :lang(yue)) { text-wrap: pretty; }
+/* the title page breaks only where there is a comma or a colon */
+:is(.root-languages span, .hero h1, .hero .hero-intro, .hero .book-truth):is(:lang(zh), :lang(yue)) {
+  text-wrap: balance; word-break: keep-all; overflow-wrap: anywhere;
+}
 :lang(yue) .season-places summary { font-family: var(--book); }
 a { color: var(--ember); text-decoration: none; }
 a:hover { text-decoration: underline; }
@@ -384,6 +386,7 @@ html[lang="yue"] :is(.book-kicker, .card-kicker, .system-kicker, .catalogue-kick
 .pattern-map-scroll { --plate: 1260px; padding: 0.35rem; scrollbar-color: var(--ember) var(--line); }
 .pattern-map-scroll:focus-visible { outline: 3px solid var(--ember); outline-offset: 2px; }
 .pattern-map-canvas {
+  margin-inline: auto;
   position: relative; width: 1240px; height: var(--pattern-map-height, 720px); overflow: hidden;
   background: var(--panel); border: 1px solid var(--line); border-radius: var(--corner);
   box-shadow: inset 0 0 0 5px var(--panel), inset 0 0 0 6px var(--gilt);
@@ -1743,7 +1746,7 @@ html[data-learning-mode="quiet"] .learning-card-mark { display: none !important;
   .hall-room details::details-content { content-visibility: visible; display: block; }
   .hall-room .frontier-card summary, .castle-door :is(.castle-controls, .castle-more) { display: none; }
   .hall-room .frontier-card details { padding: 0; border: 0; }
-  .hall-room :is(h2, h3, h4, summary) { break-after: avoid; }
+  :is(.hall-room, .field-card, .card-back) :is(h2, h3, h4, summary) { break-after: avoid; }
   .frontier-trails li, .remedy-index li, .castle-card, .castle-truth, .patterns-field, div.frontier-links { break-inside: avoid; }
   .guide pre { border: 1px solid #999; }
   .not-found { margin: 0; }
