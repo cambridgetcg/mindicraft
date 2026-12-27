@@ -41,7 +41,7 @@ for (const { selector, body } of rules) {
   // Furniture is square. Only an arch, a pill or a stamp is round.
   for (const [, radius] of body.matchAll(/border-radius: ([^;]+)/gu))
     for (const value of radius.split(/[\s/]+/u))
-      assert.ok(/^(?:0|999px|50%|var\(--corner\)|0\.[123]\d?rem)$/u.test(value) || /^(?:50% 50%|999px|0)/u.test(radius), `${selector}: corner ${radius}`);
+      assert.ok(/^(?:0|999px|50%|var\(--corner\)|0\.[123]\d?r?em)$/u.test(value) || /^50% 50% /u.test(radius), `${selector}: corner ${radius}`);
 }
 
 // ---------- the rooms ----------
