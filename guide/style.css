@@ -446,12 +446,12 @@ html[lang="yue"] :is(.book-kicker, .catalogue-kicker, .bay-kicker, .season-kicke
   box-shadow: var(--shadow);
 }
 .season-kicker {
-  margin: 0; color: var(--sea); font-size: 0.95rem; font-weight: 700; line-height: 1.5;
+  margin: 0; text-wrap: balance; color: var(--sea); font-size: 0.95rem; font-weight: 700; line-height: 1.5;
   font-variant-caps: all-small-caps; letter-spacing: 0.14em;
 }
-.season h2 { margin: 0.2rem 0 0.55rem; font-size: clamp(1.65rem, 4.4vw, 2.45rem); letter-spacing: -0.02em; }
+.season h2 { margin: 0.2rem 0 0.55rem; font-size: clamp(1.65rem, 4.4vw, 2.45rem); letter-spacing: -0.02em; text-wrap: balance; }
 .season-lede { max-width: 38rem; margin: 0; }
-.season-figure { margin: 1.1rem 0 0.2rem; }
+.season-figure { margin: 1.1rem 0 0; }
 .season-figure svg { display: block; width: 100%; height: auto; max-width: 30rem; overflow: visible; }
 .season-figure figcaption { max-width: 38rem; margin-top: 0.35rem; color: var(--muted); font-size: 0.8rem; }
 .sv-sea { fill: var(--sea); fill-opacity: 0.14; stroke: var(--sea); stroke-opacity: 0.4; }
@@ -470,12 +470,10 @@ html[lang="yue"] :is(.book-kicker, .catalogue-kicker, .bay-kicker, .season-kicke
   fill: var(--ink); stroke: var(--panel); stroke-width: 5px; stroke-linejoin: round; paint-order: stroke;
   font: 800 18px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
 }
-.season-where h3, .season-print h3 {
-  margin: 0 0 0.5rem; font-size: 1.05rem;
-}
+.season-where { margin-top: 1.4rem; padding-top: 1.1rem; border-top: 1px solid var(--line); }
+.season-where h3, .season-print h3, .season-co h3 { margin: 0 0 0.5rem; font-size: 1.05rem; }
 .season-places { margin: 0; padding: 0; list-style: none; }
 .season-places li { border-top: 1px solid var(--line); }
-.season-places li:first-child { border-top: 0; }
 .season-places summary {
   display: flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0.3rem 0;
   cursor: pointer; list-style: none; font-weight: 700;
@@ -487,25 +485,32 @@ html[lang="yue"] :is(.book-kicker, .catalogue-kicker, .bay-kicker, .season-kicke
 }
 .season-places details[open] > summary::before { transform: rotate(90deg); }
 .season-places summary:hover { color: var(--sea); }
-.season-places details > :not(summary) { margin-left: 1.5rem; }
-.season-places details[open] { padding-bottom: 0.7rem; }
-.season-places p { margin: 0; font-size: 0.93rem; }
-.season-places small { color: var(--muted); font-size: 0.8rem; }
-.season-places .season-go { display: block; margin-top: 0.2rem; font-size: 0.85rem; }
-.season-print {
+/* which way the outlook leans, read without opening the place */
+.season-lean {
+  margin-left: auto; color: var(--muted); font-size: 0.85rem; font-weight: 400; text-align: right;
+}
+.season-lean > span { white-space: nowrap; }
+.season-place { margin-left: 1.5rem; }
+.season-places details[open] { padding-bottom: 0.9rem; }
+.season-places p { margin: 0 0 0.45rem; font-size: 0.93rem; }
+.season-place > div > p:last-child { margin-bottom: 0; }
+.season-places .season-cite, .season-cite { color: var(--muted); font-size: 0.8rem; }
+.season-places .season-go { font-size: 0.85rem; }
+.season-print, .season-co {
   margin: 1.4rem 0 0; padding: 0.9rem 1rem;
   background: color-mix(in srgb, var(--amber) 5%, var(--panel));
   border-left: 4px solid var(--amber); border-radius: 0.2rem;
 }
-.season-print p { margin: 0 0 0.55rem; font-size: 0.93rem; }
+.season-print p { margin: 0 0 0.7rem; font-size: 0.93rem; }
 .season-print ul { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0; padding: 0; list-style: none; }
 .season-print li a {
   display: inline-flex; align-items: center; min-height: 2.4rem; padding: 0.3rem 0.7rem;
   border: 1px solid var(--line); border-radius: 0.2rem; background: var(--panel); color: var(--ink);
 }
 .season-print li a:hover { border-color: var(--ember); text-decoration: none; }
-.season-co { margin: 0.9rem 0 0; padding-top: 0.7rem; border-top: 1px solid var(--line); font-size: 0.93rem; }
-.season-co strong { color: var(--ink); }
+.season-co { background: color-mix(in srgb, var(--ember) 5%, var(--panel)); border-left-color: var(--ember); }
+.season-co p { margin: 0; font-size: 0.93rem; }
+.season-co .season-cite { margin-top: 0.45rem; font-size: 0.8rem; }
 .season-source { margin: 1rem 0 0; color: var(--muted); font-size: 0.8rem; }
 .season-stale {
   margin: 0 0 1rem; padding: 0.7rem 0.85rem; border: 2px solid var(--ember); border-radius: 0.2rem;
@@ -515,16 +520,17 @@ html[lang="yue"] :is(.book-kicker, .catalogue-kicker, .bay-kicker, .season-kicke
 .is-searching :is(.hall-plan, .season-pin, .season, .craft-law) { display: none; }
 .season.is-stale .season-figure { opacity: 0.55; }
 @media (min-width: 52rem) {
-  .season-body {
-    display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-    grid-template-areas: "head where" "print where"; column-gap: 2.2rem; align-items: start;
-  }
-  .season-head { grid-area: head; }
-  .season-print { grid-area: print; }
-  .season-where { grid-area: where; padding-left: 1.6rem; border-left: 1px solid var(--line); }
-}
-@media (max-width: 51.99rem) {
-  .season-where { margin-top: 1.4rem; padding-top: 1.1rem; border-top: 1px solid var(--line); }
+  /* Three bands on one pair of columns: the news beside its sketch, each place
+     beside its lean, the cards beside the power-cut warning. An open place
+     fills both columns too, so no state leaves a side empty. */
+  .season-body, .season-place { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2.2rem; }
+  .season-figure { align-self: center; margin: 0; }
+  .season-figure svg { max-width: none; }
+  .season-where { grid-column: 1 / -1; }
+  .season-place { margin-left: 0; }
+  .season-place > p { padding-left: 1.5rem; }
+  .season-places summary > span:first-child { flex: 0 0 calc(50% - 2.6rem); }
+  .season-lean { margin-left: 1.7rem; text-align: left; }
 }
 
 /* the book: a title page under the dome, after the State Hall of an old
@@ -964,6 +970,7 @@ html[lang="zh"] .card-kicker, html[lang="yue"] .card-kicker { letter-spacing: 0.
   .hall .domain { box-shadow: none; border-top: 1px solid #999; }
   .season { box-shadow: none; }
   .wildfire-home-door, .season-figure, .season-places li, .season-print { break-inside: avoid; }
+  .season-co { break-inside: avoid; }
   .pattern-map-scroll, .pattern-legend, .pattern-scroll-cue { display: none; transform: none; }
   .patterns-field, .patterns-contract, .relational-readings li { box-shadow: none; }
   .pattern-plain ol { display: block; }
