@@ -56,4 +56,5 @@ El saber que se da vuelve a llegar. El saber que se toma deja de llegar. Una cas
 ## Para ir más lejos
 
 - **Pruébalo en pequeño esta semana.** Pregúntale a un vecino una cosa que sepa — qué tan hondo es su pozo, o qué semilla rindió mejor con las lluvias del año pasado. Dile exactamente por qué, anota a qué dijo que sí, y vuelve a mostrarle qué hiciste con ello. Un no también te enseña a preguntar.
+- **Cuando preguntar te lleva a otra aldea**, llegas como huésped: [Recibe a un desconocido, y sé un buen huésped](/es/living-together/welcome-a-stranger/).
 - **Las mismas reglas, escritas para sitios web, datos y agentes de IA**, son el Transparent Data Playbook (el manual de los datos transparentes): <https://github.com/cambridgetcg/transparent-data-playbook>. Está dedicado al dominio público (CC0), así que cualquiera puede usarlo, copiarlo y compartirlo. Es una autoevaluación, no asesoría legal.

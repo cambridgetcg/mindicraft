@@ -56,4 +56,5 @@ Knowledge that is given comes again. Knowledge that is taken stops coming. A hou
 ## Go further
 
 - **Try it small this week.** Ask one neighbour for one thing they know — how deep their well is, or which seed did best in last year's rain. Say exactly why, write down what they agreed to, and go back to show them what you did with it. A no teaches you how to ask, too.
+- **When asking takes you to another village,** you arrive as a guest: [Welcome a stranger, and be a good guest](/en/living-together/welcome-a-stranger/).
 - **The same rules, written out for websites, data and AI agents,** are the Transparent Data Playbook: <https://github.com/cambridgetcg/transparent-data-playbook>. It is given to the public domain (CC0), so anyone may use, copy and share it. It is a self-audit, not legal advice.
