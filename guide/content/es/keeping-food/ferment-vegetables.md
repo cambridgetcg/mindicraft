@@ -6,7 +6,7 @@ time: dos semanas, casi todo de espera
 needs: [make-salt, cook-in-pots]
 ---
 
-Un repollo no se puede secar. Las verduras jugosas se ríen del sol y del viento — pero hay otro camino, y es casi magia. Apriétalas con sal bajo su propio jugo, espera dos semanas, y un ejército de ayudantes invisibles y amistosos volverá el jugo agradablemente agrio. Esa acidez es una muralla que ninguna podredumbre puede trepar. Las verduras agrias duran todo el invierno en un lugar fresco, se mantienen crujientes y, de hecho, le hacen a tu barriga más bien que las frescas.
+Un repollo no se puede secar. Las verduras jugosas se ríen del sol y del viento — pero hay otro camino, y es casi magia. Apriétalas con sal bajo su propio jugo, espera dos semanas, y un ejército de ayudantes invisibles y amistosos volverá el jugo agradablemente agrio. Esa acidez es una muralla que ninguna podredumbre puede trepar. Las verduras agrias duran todo el invierno en un lugar fresco, se mantienen crujientes y saben bien.
 
 Así sobrevivieron los inviernos pueblos enteros: el chucrut, los pepinillos agrios, el kimchi — todos son el mismo truco. Sal, más jugo, más tiempo, más mantenerlo todo bajo el líquido.
 
@@ -42,4 +42,4 @@ Así sobrevivieron los inviernos pueblos enteros: el chucrut, los pepinillos agr
 
 ## Cómo funciona
 
-Sobre cada verdura viven criaturas invisibles e inofensivas que comen el azúcar de la planta y sueltan acidez. La sal, a una parte por cincuenta, deja fuera de combate a los que pudren, pero no a estas amigas que aguantan la sal. Ellas comen, el jugo se agría, y pronto la salmuera es un lugar donde nada dañino puede vivir — un encurtido que se guarda solo, a salvo en su propio foso agrio.
+Sobre cada verdura viven criaturas invisibles e inofensivas que comen el azúcar de la planta y sueltan acidez. La sal, a una parte por cincuenta, deja fuera de combate a los que pudren, pero no a estas amigas que aguantan la sal. Ellas comen, el jugo se agría, y pronto la salmuera es un lugar donde casi nada dañino puede crecer — un encurtido que se guarda solo, a salvo en su propio foso agrio.

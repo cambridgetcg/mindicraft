@@ -1,14 +1,14 @@
 ---
 title: Make vinegar
-summary: Let fruit juice ferment and then sour in open air into vinegar for keeping food and cleaning.
+summary: Let fruit juice ferment and then sour in open air into vinegar for cooking and cleaning.
 difficulty: steady
 time: a month, mostly waiting
 needs: [cook-in-pots]
 ---
 
-Vinegar is sour water with a quiet power: nothing that makes food rot can grow in it. A splash keeps vegetables for months, cleans pots and surfaces, softens tough meat, and brightens a dull meal. (For a wound, use clean water, not vinegar — acid stings and harms the flesh.) And you can grow it yourself from almost any sweet fruit, using nothing but time, air, and patience.
+Vinegar is sour water with a quiet power: very little that makes food rot can grow in it. It brightens a dull meal, softens tough meat, and cleans pots and surfaces. (For a wound, use clean water, not vinegar — acid stings and harms the flesh.) And you can grow it yourself from almost any sweet fruit, using nothing but time, air, and patience.
 
-The trick is that vinegar is made in two steps by two invisible helpers. First, tiny living specks called yeast eat the sugar in fruit juice and turn it into alcohol — the same way wine or cider is made. Then a second kind of tiny life, living in the open air, eats that alcohol and turns it into acid. Acid is what makes vinegar sour and safe. You do not add either helper by hand; they arrive on their own if you set the table for them.
+The trick is that vinegar is made in two steps by two invisible helpers. First, tiny living specks called yeast eat the sugar in fruit juice and turn it into alcohol — the same way wine or cider is made. Then a second kind of tiny life, living in the open air, eats that alcohol and turns it into acid. Acid is what makes vinegar sour, and what makes it keep. You do not add either helper by hand; they arrive on their own if you set the table for them.
 
 ## You need
 
@@ -35,9 +35,9 @@ The trick is that vinegar is made in two steps by two invisible helpers. First, 
 - **Fuzzy or coloured mould means stop.** The good mother is smooth and pale. If you see fuzzy green, black, or pink growth, or it smells rotten rather than sharp, throw the whole batch out and start clean. Do not eat it.
 - **A sealed lid can burst.** The first stage makes gas. Always use cloth, never a tight lid, until fermenting is fully done.
 - **Too cold and nothing happens; too hot and it spoils.** Keep it in that warm-ish room. If a batch just sits still and sweet for a week, it is too cold — move it somewhere warmer.
-- **Weak sour is weak keeping power.** Watery, barely-sour vinegar will not preserve food safely. For pickling that must last, use a vinegar that tastes strongly, unmistakably sour.
+- **Do not use homemade vinegar to preserve food.** Jars are only safe when the acid is strong enough, and you cannot judge that by taste. Use your own vinegar on meals and in cooking. For jars that must last, use bought vinegar marked 5% acidity, or salt the vegetables instead, as "Ferment vegetables in brine" shows.
 - **Metal pots corrode.** Vinegar's acid eats iron and copper over time. Ferment and store in clay, glass, or wood.
 
 ## How it works
 
-Sugar is food that many living things fight over. By inviting the right two — yeast, then the air-loving acid-makers — in the right order, you march the juice past every kind of life that would make it rot, and land it in a state where almost nothing can live at all. That is why a sour so mild it merely tickles the tongue can guard a jar of vegetables through a whole winter.
+Sugar is food that many living things fight over. By inviting the right two — yeast, then the air-loving acid-makers — in the right order, you march the juice past every kind of life that would make it rot, and land it in a state where almost nothing can live at all. That is why strength matters. A sour so mild it merely tickles the tongue is good to eat, and too weak to keep a jar of vegetables safe.

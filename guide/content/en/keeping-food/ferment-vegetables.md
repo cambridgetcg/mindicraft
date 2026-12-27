@@ -6,7 +6,7 @@ time: two weeks, mostly waiting
 needs: [make-salt, cook-in-pots]
 ---
 
-You cannot dry a cabbage. Juicy vegetables laugh at sun and wind — but there is another way, and it is close to magic. Pack them with salt under their own juice, wait two weeks, and an army of friendly invisible helpers turns the juice pleasantly sour. That sourness is a wall no rot can climb. Sour vegetables keep all winter in a cool place, stay crisp, and are actually better for your belly than fresh.
+You cannot dry a cabbage. Juicy vegetables laugh at sun and wind — but there is another way, and it is close to magic. Pack them with salt under their own juice, wait two weeks, and an army of friendly invisible helpers turns the juice pleasantly sour. That sourness is a wall no rot can climb. Sour vegetables keep all winter in a cool place, stay crisp, and are good to eat.
 
 This is how whole peoples survived winters: sauerkraut, sour pickles, kimchi — all the same trick. Salt plus juice plus time plus keeping everything under the liquid.
 
@@ -42,4 +42,4 @@ This is how whole peoples survived winters: sauerkraut, sour pickles, kimchi —
 
 ## How it works
 
-On every vegetable live harmless invisible creatures that eat plant sugar and give off sourness. Salt at one part in fifty knocks out the rot-makers but not these salt-hardy friends. They eat, the juice grows sour, and soon the brine is a place where nothing harmful can live — a pickle, keeping itself safe in its own sour moat.
+On every vegetable live harmless invisible creatures that eat plant sugar and give off sourness. Salt at one part in fifty knocks out the rot-makers but not these salt-hardy friends. They eat, the juice grows sour, and soon the brine is a place where very little that is harmful can grow — a pickle, keeping itself safe in its own sour moat.
