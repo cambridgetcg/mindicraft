@@ -617,7 +617,7 @@
     {
      "slug": "make-vinegar",
      "title": "Make vinegar",
-     "summary": "Let fruit juice ferment and then sour in open air into vinegar for keeping food and cleaning.",
+     "summary": "Let fruit juice ferment and then sour in open air into vinegar for cooking and cleaning.",
      "needs": [
       "cook-in-pots"
      ],
@@ -1049,7 +1049,7 @@
     {
      "slug": "butter-and-cheese",
      "title": "Make butter and simple cheese",
-     "summary": "Shake cream until it turns to butter, and let milk sour and drain into soft cheese that keeps longer than milk.",
+     "summary": "Shake cream until it turns to butter, then boil milk, sour it, and drain it into soft cheese that keeps longer than milk.",
      "needs": [
       "milk-an-animal",
       "make-salt"

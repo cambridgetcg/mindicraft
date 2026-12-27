@@ -6,7 +6,7 @@ time: una semana
 needs: [keep-goats, keep-clean]
 ---
 
-La leche es comida que se renueva sola cada día. Una buena cabra lechera da de 2 a 4 litros diarios en su mejor momento — bébela fresca, o conviértela en yogur y queso, que duran más. El trabajo de las manos es simple: una semana de mañanas torpes y ya lo aprendiste. Lo que hace que la leche sea segura o peligrosa no es el apretón: es la limpieza.
+La leche es comida que se renueva sola cada día. Una buena cabra lechera da de 2 a 4 litros diarios en su mejor momento — dale un hervor y bébela, o conviértela en yogur y queso, que duran más. El trabajo de las manos es simple: una semana de mañanas torpes y ya lo aprendiste. Lo que hace segura la leche no es el apretón: es la limpieza, y darle un hervor antes de beberla.
 
 Un animal solo da leche después de parir, y el flujo va bajando a lo largo de unos 8 a 10 meses. Mientras su cría es pequeña, compartes: el cabrito bebe y tú tomas lo que sobra; después del destete, toda la producción es tuya si sigues ordeñando a diario.
 
@@ -32,11 +32,11 @@ Un animal solo da leche después de parir, y el flujo va bajando a lo largo de u
    - **Nunca jales ni tires hacia abajo** — jalar la lastima y no saca leche.
 6. **Ordeña hasta que la ubre quede suave y vacía**, luego masajéala con suavidad hacia arriba y exprime los últimos chorros. Una ubre que se queda medio llena le dice al cuerpo que mañana haga menos — y la leche que se queda dentro invita a la infección.
 7. **Tapa la olla en cuanto termines** y enfría la leche rápido. La leche tibia se echa a perder en horas; fría dura un día o dos.
-8. **Si no puedes mantenerla fría, haz que se conserve sola:** dale un solo hervor (esto mata los gérmenes — la versión casera de pasteurizar), o conviértela el mismo día en yogur o queso.
+8. **Dale un hervor a la leche antes de que alguien la beba.** Esto mata los gérmenes — es la versión casera de pasteurizar. Si no puedes mantenerla fría, hiérvela enseguida y bébela ese mismo día, o conviértela en yogur o queso. Agriarla hace que dure más; no vuelve segura la leche cruda.
 
 ## Cuidado
 
-- **La leche sucia es el verdadero peligro.** La leche cruda puede llevar gérmenes que causan enfermedades serias. Sé estricto: manos limpias, ubre limpia, olla escaldada, primeros chorros a la basura, leche enfriada rápido. El hábito más seguro es darle a la leche un hervor breve antes de beberla, sobre todo si es para niños, enfermos o embarazadas.
+- **La leche limpia también puede enfermarte.** La leche cruda, la que no se ha hervido, puede llevar gérmenes que causan enfermedades serias, aunque el animal se vea sano. Sé estricto: manos limpias, ubre limpia, olla escaldada, primeros chorros a la basura, leche enfriada rápido. Y aun así dale un hervor (paso 8), sobre todo si es para niños, ancianos, enfermos o embarazadas.
 - **La mastitis** — una infección de la ubre. Señales: una ubre caliente, dura y adolorida, o leche con grumos, hilos o sangre en tu taza de prueba. No bebas ni mezcles esa leche. Ordeña el lado infectado con suavidad y seguido (eso la ayuda a sanar), mantén su cama limpia y seca, y busca ayuda con experiencia o veterinaria en cuanto puedas.
 - **Una olla pateada.** Átala corto, mantén la olla un poco adelantada respecto de sus patas traseras y sostenla con la mano si ella es nueva en esto.
 - **Pezones adoloridos o agrietados** significan que tu agarre está mal o que tus uñas están largas. Sé más suave, vuelve al atrapa-y-aprieta, y úntales un poco de grasa limpia después de ordeñar.

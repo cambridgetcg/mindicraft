@@ -8,7 +8,7 @@ needs: [dry-food, keep-fire-alive, make-salt]
 
 Secar al sol funciona, pero necesita sol, a las moscas les encanta, y el pescado graso se echa a perder de todos modos. El humo arregla las tres cosas. El humo es aire tibio y seco, cargado de sustancias que las criaturas de la podredumbre detestan, así que la comida ahumada se seca más rápido, dura más — semanas en vez de días — y de regalo gana un sabor profundo y delicioso.
 
-El truco que hay que entender desde el principio: no estás cocinando la comida. La estás secando despacio en una nube de humo fresco. Llama caliente bajo la comida hace una cena; humo fresco alrededor de la comida hace provisiones.
+El truco que hay que entender desde el principio: el humo no cocina la comida. La seca despacio, en una nube fresca. Llama caliente bajo la comida hace una cena; humo fresco alrededor de la comida hace provisiones.
 
 Y justo por eso este oficio tiene un paso que nunca puedes saltarte. A la comida que nunca se calienta, el calor nunca le mata los gérmenes — así que algo más tiene que mantenerlos a raya durante los largos días lentos del secado, y ese algo es la sal. El humo da sabor, y ayuda. La sal y la sequedad son lo que de verdad te mantiene a salvo. **Sin sal, no hay ahumado en frío.** Si todavía no tienes sal, ahúmala en caliente — hay una sección corta para eso más abajo — y cómetela en pocos días.
 
@@ -23,12 +23,12 @@ Y justo por eso este oficio tiene un paso que nunca puedes saltarte. A la comida
 
 ## Pasos
 
-1. Limpia la comida por completo. Destripa el pescado, quítale la cabeza y las agallas, y ábrelo plano como un libro. Corta la carne en tiras o en planchas planas de no más de dos dedos de grosor. Las piezas delgadas se secan de lado a lado; las gruesas se quedan húmedas por dentro, y el adentro es donde vive el peligro.
+1. Limpia la comida por completo. Destripa el pescado, quítale la cabeza y las agallas, y ábrelo plano como un libro. Corta la carne en tiras o en planchas planas de no más de dos dedos de grosor. Las piezas delgadas se secan de lado a lado; las gruesas se quedan húmedas por dentro, y el adentro es donde vive el peligro. Hierve la carne cinco minutos — más si pasa de 6 mm de grosor, más o menos un lápiz — hasta que por dentro no quede nada rosado, porque la sal y el humo no matan los parásitos.
 2. **Sálala, y en serio.** Frota la sal con fuerza sobre toda la superficie — en cada rendija, en los dos lados de un pescado abierto, en toda la cara de cada tira. Acomoda las piezas en una olla o sobre una tabla, tápalas y déjalas unas horas; toda la noche es mejor. El agua va a salir y a juntarse abajo: esa es la sal haciendo su trabajo. Seca las piezas antes de que vayan al armazón. Escatimar en este paso es lo que convierte al pescado ahumado de provisión en peligro.
 3. Arma el armazón de ahumado. Cuelga las piezas en alto — al menos a un brazo de distancia de donde estará el fuego. Las piezas no deben tocarse entre sí.
 4. Enciende un fuego pequeño y deja que baje a brasas. Después aliméntalo con madera dura verde o mojada, de a poco.
    - Quieres humo blanco y espeso, y casi nada de llama.
-   - Prueba con la mano el calor a la altura donde cuelga la comida. Debe sentirse apenas tibio — como una mano puesta en un sol débil, no como una mano en agua de baño. Si está francamente tibio al tacto, el fuego es muy grande o la comida está muy cerca: comida sostenida a la temperatura de la sangre durante dos días es comida guardada exactamente donde a los gérmenes más les gusta. Si tienes que apartar la mano, está muchísimo más caliente de la cuenta — la comida que se cocina ahora se pudre después. Más frío y más lento siempre es el error más seguro aquí.
+   - Prueba con la mano el calor a la altura donde cuelga la comida. Debe sentirse apenas tibio — como una mano puesta en un sol débil, no como una mano en agua de baño. Si está francamente tibio al tacto, el fuego es muy grande o la comida está muy cerca: comida sostenida a la temperatura de la sangre durante dos días es comida guardada exactamente donde a los gérmenes más les gusta. Si tienes que apartar la mano, está muchísimo más caliente de la cuenta — por fuera se endurece, por dentro sigue húmeda, y después se pudre. Más frío y más lento siempre es el error más seguro aquí.
 5. Envuelve los lados del armazón para atrapar el humo, dejando una abertura arriba para que el aire tire y el humo circule.
 6. Mantén el humo todo el día. Añade un palo cuando el humo se afine. Apaga cualquier llama con un chorrito de agua o ahogándola con más madera verde.
 7. Deja descansar el fuego durante la noche si hace falta, y ahúma de nuevo todo el segundo día.
@@ -40,7 +40,7 @@ Y justo por eso este oficio tiene un paso que nunca puedes saltarte. A la comida
 El humo fresco sin sal no es una provisión — es apostarte la vida. Pero el fuego y el humo todavía pueden darte una buena comida que dura unos días.
 
 1. Arma el mismo armazón, pero cuelga la comida más cerca de un fuego más vivo. Esta vez quieres la comida francamente caliente, no apenas ahumada.
-2. **Cocínala hasta el centro.** El pescado se deshace en lascas y está blanco opaco hasta la espina; la carne está firme y ya no roja en el centro. Esto es cocinar de verdad, y cocinar es lo que mata los gérmenes de una vez.
+2. **Cocínala hasta el centro.** El pescado se deshace en lascas y está blanco opaco hasta la espina; la carne está firme y sin nada rosado en el centro. Esto es cocinar de verdad, y cocinar es lo que mata los gérmenes de una vez.
 3. Mantén madera dura verde sobre las brasas mientras se cocina, por el sabor y por una superficie más seca.
 4. Cómela en dos o tres días, guardada fresca y tapada. La comida ahumada en caliente es una buena cena y una provisión corta — nunca un invierno.
 
@@ -48,7 +48,8 @@ Cuando tengas sal, vuelve y hazlo en frío y como se debe.
 
 ## Cuidado
 
-- **El pescado ahumado en frío sin sal puede matarte.** Este es el único aviso de aquí que no se trata de arruinar comida. El humo fresco nunca se calienta lo suficiente para matar nada, así que el pescado sin sal sostenido tibio durante dos días puede criar un germen que produce uno de los venenos más mortales que se conocen — la enfermedad se llama botulismo. No da olor, ni sabor, ni baba, ni color, ni aviso de ninguna clase. No se anuncia como se anuncia la podredumbre honesta — y la comida ahumada se come tal cual, fría, así que no hay nada entre el veneno y tú. Ninguno de tus sentidos alcanza a detectarlo. Solo la sal, y el acabado duro y seco, se interponen entre él y tú. Sala cada pieza, cada vez — o ahúmala en caliente y cómela fresca.
+- **El pescado ahumado en frío sin sal puede matarte.** Este es el único aviso de aquí que no se trata de arruinar comida. El humo fresco nunca se calienta lo suficiente para matar nada, así que el pescado sin sal sostenido tibio durante dos días puede criar un germen que produce uno de los venenos más mortales que se conocen — la enfermedad se llama botulismo. No da olor, ni sabor, ni baba, ni color, ni aviso de ninguna clase. No se anuncia como se anuncia la podredumbre honesta — y la comida ahumada muchas veces se come tal cual, fría, así que no hay nada entre el veneno y tú. Ninguno de tus sentidos alcanza a detectarlo. Solo la sal, y el acabado duro y seco, se interponen entre él y tú. Sala cada pieza, cada vez — o ahúmala en caliente y cómela fresca.
+- **La sal y el humo no matan los parásitos que viven en la carne y el pescado.** Por eso la carne se hierve primero (paso 1). Importa sobre todo con el jabalí, el oso y otros animales que comen carne: pueden llevar un gusano llamado triquina, y congelar la carne no siempre lo mata. El pescado también puede llevar parásitos, así que cocina por completo el pescado ahumado en frío antes de comerlo.
 - **Demasiado calor es el fallo clásico.** Las llamas o el calor fuerte cocinan el exterior hasta formar una costra mientras el interior sigue húmedo — parece lista y se pudre desde adentro. Mantén el fuego diminuto y la comida en alto.
 - **La madera de árboles de agujas deja la comida amarga y con hollín.** Lo mismo hacen la madera pintada, la madera traída por el mar con costras de cosas desconocidas, y cualquier cosa con moho. Solo madera dura y limpia.
 - **Ahumar no es protección total.** La comida ahumada dura semanas en aire fresco y seco, no para siempre. La grasa sigue poniéndose rancia con el calor. Come primero las piezas más grasas.

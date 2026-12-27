@@ -31,7 +31,7 @@ Pick by your land: goats browse bushes, brambles, and leaves and thrive on rough
 4. **Move them to fresh ground often** — rotate pastures or tether spots every few days. Gut worms picked up from droppings are the biggest slow killer, and fresh ground breaks the cycle.
 5. **Trim hooves every 6–8 weeks.** Hooves grow like fingernails; overgrown ones fold under, trap muck, and lame her. Tie her short, lift one foot, and pare the overgrown wall flat to the sole in thin slices — stop before any pink shows (blood is close).
 6. **Breed in autumn if you want milk and young.** Borrow a male (buck or ram) for a few weeks rather than keeping one — males are smelly, strong, and can be dangerous. Pregnancy runs about 5 months, so autumn breeding means spring babies, born with the grass.
-7. **At birthing, mostly stand back** — a healthy mother manages alone. Have clean dry bedding ready; see each newborn breathe, get licked dry, and drink within an hour or two — the first thick yellow milk (colostrum) carries disease protection it cannot live without.
+7. **At birthing, mostly stand back** — a healthy mother manages alone. Have clean dry bedding ready; see each newborn breathe, get licked dry, and drink within an hour or two — the first thick yellow milk (colostrum) carries disease protection it cannot live without. Anyone pregnant must stay away from the birth, the newborns, and the wet bedding: infections there can harm an unborn baby.
 8. **Shear sheep once a year, in late spring,** after cold nights end.
 
 ## Watch out

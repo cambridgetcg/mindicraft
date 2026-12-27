@@ -13,7 +13,7 @@ Una regla antes que todo lo demás: **un filtro limpia, no desinfecta.** Los gé
 ## Necesitas
 
 - **Un recipiente alto con un agujero pequeño en el fondo** — un tronco ahuecado o una sección de bambú grueso, un cono de corteza enrollado y atado, o una botella con la base cortada, colgada boca abajo. La altura de la rodilla es buen tamaño.
-- **Carbón** — carbón de leña de verdad, salido de tu propio fuego (mira "Haz carbón"): negro, liviano y brillante al romperse. Nunca uses ceniza, madera a medio quemar ni briquetas de tienda, que vienen pegadas con químicos.
+- **Carbón** — carbón de leña de verdad, salido de tu propio fuego (mira "Haz carbón vegetal"): negro, liviano y brillante al romperse. Nunca uses ceniza, madera a medio quemar ni briquetas de tienda, que vienen pegadas con químicos.
 - **Arena** — limpia y lavada, del lecho de un arroyo o excavada por debajo de la superficie. Enjuágala en agua hasta que el enjuague salga claro.
 - **Grava o piedritas** — del tamaño de una arveja al de un pulgar, también enjuagadas.
 - **Tela de tejido apretado** — dos piezas: una para dentro del filtro, otra para colar el agua antes de que entre.

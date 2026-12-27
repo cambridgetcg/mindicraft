@@ -37,7 +37,7 @@ El monte está lleno de comida — y, regadas entre ella, unas cuantas plantas q
 - **El hambre es el verdadero vendedor de venenos.** Casi todas las muertes por recolección empiezan con "teníamos hambre y se veía bien". Decide ahora, con el estómago lleno, que la regla se cumple hasta en el peor de los días. Un día de hambre se sobrevive; la cicuta no.
 - **Los niños comen con los ojos.** Las bayas brillantes parecen dulces. Enséñales la regla como un juego: nómbrala completa, o llévasela a un adulto — nunca la boca primero.
 - **"Me siento bien" puede ser una trampa.** Algunos venenos — sobre todo los de los hongos mortales — no muestran nada durante horas.
-- **Si sospechas un envenenamiento:** que la persona deje de comer, mantenla en reposo tomando sorbos de agua segura, guarda una muestra de la planta y consigue atención médica de verdad, rápido — un doctor, una línea de envenenamientos, cualquier ayuda entrenada. Nada de antídotos caseros; llegar rápido a la atención real es lo que salva a la gente.
+- **Si sospechas un envenenamiento, busca ayuda médica de inmediato,** aunque la persona se sienta bien — un doctor, una línea de envenenamientos, cualquier ayuda entrenada. No la hagas vomitar. No le des nada de comer ni de beber. Que siempre haya alguien a su lado. Lleva una muestra de la planta, y del vómito si lo hay. Nada de antídotos caseros; llegar rápido a la atención real es lo que salva a la gente.
 
 ## Cómo funciona
 

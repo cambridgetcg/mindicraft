@@ -1,14 +1,14 @@
 ---
 title: Haz vinagre
-summary: Deja que el jugo de fruta fermente y luego se agrie al aire libre hasta volverse vinagre, para conservar comida y limpiar.
+summary: Deja que el jugo de fruta fermente y luego se agrie al aire libre hasta volverse vinagre, para cocinar y limpiar.
 difficulty: steady
 time: un mes, casi todo de espera
 needs: [cook-in-pots]
 ---
 
-El vinagre es agua agria con un poder callado: nada de lo que pudre la comida puede crecer en él. Un chorrito conserva verduras durante meses, limpia ollas y superficies, ablanda la carne dura y le da vida a una comida sosa. (Para una herida, usa agua limpia, no vinagre — el ácido arde y daña la carne.) Y puedes cultivarlo tú mismo a partir de casi cualquier fruta dulce, sin más que tiempo, aire y paciencia.
+El vinagre es agua agria con un poder callado: muy poco de lo que pudre la comida puede crecer en él. Le da vida a una comida sosa, ablanda la carne dura y limpia ollas y superficies. (Para una herida, usa agua limpia, no vinagre — el ácido arde y daña la carne.) Y puedes cultivarlo tú mismo a partir de casi cualquier fruta dulce, sin más que tiempo, aire y paciencia.
 
-El truco está en que el vinagre se hace en dos pasos, con dos ayudantes invisibles. Primero, unas motitas vivas diminutas llamadas levaduras se comen el azúcar del jugo de fruta y lo convierten en alcohol — igual que se hace el vino o la sidra. Luego, otro tipo de vida diminuta, que vive en el aire libre, se come ese alcohol y lo convierte en ácido. El ácido es lo que hace que el vinagre sea agrio y seguro. Ninguno de los dos ayudantes lo pones tú: llegan solos si les tiendes la mesa.
+El truco está en que el vinagre se hace en dos pasos, con dos ayudantes invisibles. Primero, unas motitas vivas diminutas llamadas levaduras se comen el azúcar del jugo de fruta y lo convierten en alcohol — igual que se hace el vino o la sidra. Luego, otro tipo de vida diminuta, que vive en el aire libre, se come ese alcohol y lo convierte en ácido. El ácido es lo que hace que el vinagre sea agrio, y que dure. Ninguno de los dos ayudantes lo pones tú: llegan solos si les tiendes la mesa.
 
 ## Necesitas
 
@@ -35,9 +35,9 @@ El truco está en que el vinagre se hace en dos pasos, con dos ayudantes invisib
 - **Moho peludo o de colores: detente.** La madre buena es lisa y pálida. Si ves crecer algo peludo verde, negro o rosado, o si huele a podrido en vez de a agrio, tira toda la tanda y empieza de nuevo con todo limpio. No lo comas.
 - **Una tapa sellada puede reventar.** La primera etapa produce gas. Usa siempre trapo, nunca una tapa apretada, hasta que la fermentación termine del todo.
 - **Con frío no pasa nada; con calor se echa a perder.** Mantenlo en ese cuarto tibio. Si una tanda se queda quieta y dulce durante una semana, le falta calor — muévela a un lugar más tibio.
-- **Un agrio débil conserva poco.** Un vinagre aguado, apenas agrio, no protegerá la comida de forma segura. Para encurtidos que deban durar, usa un vinagre que sepa fuerte, inconfundiblemente agrio.
+- **No uses vinagre casero para conservar comida.** Un frasco solo es seguro si el ácido es bastante fuerte, y eso no se puede juzgar por el sabor. Usa tu propio vinagre en la mesa y en la cocina. Para frascos que deban durar, usa vinagre comprado que diga 5% de acidez, o usa sal, como enseña "Fermentar verduras en salmuera".
 - **Las ollas de metal se corroen.** Con el tiempo, el ácido del vinagre se come el hierro y el cobre. Fermenta y guarda en barro, vidrio o madera.
 
 ## Cómo funciona
 
-El azúcar es un alimento que muchos seres vivos se disputan. Al invitar a los dos correctos — primero la levadura, luego los fabricantes de ácido que aman el aire — en el orden correcto, llevas el jugo más allá de toda la vida que lo pudriría, y lo dejas en un estado donde casi nada puede vivir. Por eso un agrio tan suave que apenas hace cosquillas en la lengua puede custodiar un frasco de verduras durante todo un invierno.
+El azúcar es un alimento que muchos seres vivos se disputan. Al invitar a los dos correctos — primero la levadura, luego los fabricantes de ácido que aman el aire — en el orden correcto, llevas el jugo más allá de toda la vida que lo pudriría, y lo dejas en un estado donde casi nada puede vivir. Por eso importa la fuerza. Un agrio tan suave que apenas hace cosquillas en la lengua es rico, pero demasiado débil para mantener seguro un frasco de verduras.

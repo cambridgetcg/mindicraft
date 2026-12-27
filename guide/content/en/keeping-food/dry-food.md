@@ -8,7 +8,7 @@ needs: [easy-wild-foods]
 
 Rot is alive. Mould and the tiny living things that spoil food all need water to grow. Take the water out, and food stops being a home for them. It just sits there, safe, sometimes for months.
 
-Drying is the oldest way to keep food, and the simplest. You need no fire, no salt, no pot — only sun, moving air, and patience. A basket of berries rots in three days. The same berries, dried, feed you in midwinter.
+Drying is the oldest way to keep food, and the simplest. For berries, fruit, roots, and greens you need no fire, no salt, no pot — only sun, moving air, and patience. Meat needs a short boil first. A basket of berries rots in three days. The same berries, dried, feed you in midwinter.
 
 ## You need
 
@@ -25,7 +25,7 @@ Drying is the oldest way to keep food, and the simplest. You need no fire, no sa
 3. Slice everything thin — as thick as your little finger at most, and thinner is better.
    - Fruit: cut into flat slices or split berries open.
    - Roots: thin round slices.
-   - Meat and fish: cut along the grain into long strips no thicker than a finger. Cut away all fat you can see — fat does not dry, it goes rancid (spoils into a bitter, off-smelling grease).
+   - Meat and fish: cut along the grain into long strips no thicker than a finger. Cut away all fat you can see — fat does not dry, it goes rancid (spoils into a bitter, off-smelling grease). Then boil the meat strips for five minutes — longer if they are thicker than 6 mm, about a pencil — until no pink is left inside.
 4. Lay the slices out with a gap between each piece, or hang strips over a cord. Nothing should touch anything else.
 5. Keep flies off. Hang the food high in the breeze, drape loose thin cloth over it if you have any, or set a child to wave a leafy branch. Flies lay eggs on drying meat, and those eggs become maggots.
 6. Turn the pieces every few hours so every side meets the air.
@@ -35,6 +35,7 @@ Drying is the oldest way to keep food, and the simplest. You need no fire, no sa
 
 ## Watch out
 
+- **Drying does not kill the worms that live in meat and fish, or all the germs.** That is why meat strips are boiled first (step 3). It matters most for wild pig, bear, and other animals that eat meat: they can carry a worm called trichinella, and freezing does not always kill it. Fish can carry worms too, so cook dried fish right through before you eat it.
 - **Too thick is the number one failure.** A thick piece dries on the outside and rots on the inside. If in doubt, cut it thinner.
 - **Rain and dew undo your work.** One wet night can spoil two days of drying. Always bring food in before dusk and before any rain.
 - **Fat spoils even when dry.** Trim it off meat. Oily fish keeps poorly by sun-drying alone — smoke it instead once you can.
@@ -44,4 +45,4 @@ Drying is the oldest way to keep food, and the simplest. You need no fire, no sa
 
 ## How it works
 
-Every living thing needs water, including the invisible ones that rot food. Moving air carries water away from the food's surface, and thin slices mean no piece of the inside is far from the surface. Below a certain dryness, mould and rot simply cannot grow, so the food waits, unchanged, until you soak it or chew it.
+Every living thing needs water, including the invisible ones that rot food. Moving air carries water away from the food's surface, and thin slices mean no piece of the inside is far from the surface. Below a certain dryness, mould and rot simply cannot grow, so the food waits, unchanged, until you are ready for it.

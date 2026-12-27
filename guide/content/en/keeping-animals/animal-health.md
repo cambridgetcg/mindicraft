@@ -33,9 +33,10 @@ The other half is getting the next generation born alive. Most births need only 
 
 ## Watch out
 
-- **Animal sickness can pass to people.** Wash your hands after every handling and always before eating. Anyone pregnant must stay away from birthing sheep and goats — infections there can harm an unborn baby.
+- **Animal sickness can pass to people.** Wash your hands after every handling and always before eating. Boil raw milk once before anyone drinks it. Anyone pregnant must stay away from birthing sheep and goats — infections there can harm an unborn baby.
+- **An animal that suddenly acts strangely, or bites without reason, may have rabies.** Do not touch it. Keep people and other animals away, and tell a vet or the health office. If it has bitten or scratched anyone, wash the wound with soap and water for 15 minutes and get medical care at once, however small the mark. Once rabies makes a person ill, it almost always kills.
 - **Don't rush a birth** — pulling too early or too hard injures mother and young. Act on the clock, not your nerves.
-- **An animal found dead with no clear cause is not food.** Bury it deep, away from water, wash well, and watch the rest closely for days.
+- **An animal found dead with no clear cause is not food.** Do not cut it open, not even for the hide: some sudden diseases pass to people that way. Bury it deep, away from water, wash well, and watch the rest closely for days.
 - **"It's just one quiet bird" is how every outbreak starts.** Isolate first, wonder later.
 - These habits prevent trouble and buy time; they do not replace a vet. **When real care exists, use it.**
 

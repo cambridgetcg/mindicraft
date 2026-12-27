@@ -8,7 +8,7 @@ needs: [cook-on-fire]
 
 Protein — the body-building part of food — is the hardest thing to get from plants alone. But you do not need to hunt for it. Eggs, shellfish, and insects sit still, need no chase, and together fed our ancestors long before spears did. The whole skill is knowing which ones to pick up and then cooking every single one properly.
 
-One rule covers everything on this page: **cook it thoroughly, always.** These foods are safe and rich when hot all the way through, and risky raw.
+One rule covers everything on this page: **cook it thoroughly, always.** These foods are good and rich when hot all the way through, and risky raw. Shellfish need one more rule, in step 2: some carry a poison that cooking does not remove.
 
 ## You need
 
@@ -23,7 +23,7 @@ One rule covers everything on this page: **cook it thoroughly, always.** These f
    - Take at most one or two eggs from a nest with several, and only from places with many nests, so the birds recover.
    - **Float test:** put the egg in water. If it lies flat on the bottom, it is fresh. If it stands up or floats, it is old or has a chick growing — put it back.
    - Cook until the yellow yolk is firm: about 10 minutes in boiling water, or baked in the shell beside coals, turned once.
-2. **Gather shellfish at low tide.** Mussels and limpets cling to rocks; clams and cockles hide a finger-length under wet sand where you see small breathing holes.
+2. **At low tide, gather shellfish only where the health or fisheries office says it is safe.** If there is nobody to ask, leave them. Mussels and limpets cling to rocks; clams and cockles hide a finger-length under wet sand where you see small breathing holes.
    - Take only from clean water — never near towns, drains, harbors, or water that smells bad, because shellfish concentrate whatever is in the water.
    - Take only ones that are alive: a mussel or clam should be shut, or shut itself when you tap it. Throw away any that stay open, are cracked, or smell wrong.
    - Boil or steam until the shells open wide, then two minutes more. Any that refuse to open, throw away.
@@ -37,7 +37,7 @@ One rule covers everything on this page: **cook it thoroughly, always.** These f
 ## Watch out
 
 - **Raw or half-raw shellfish.** They can carry germs that cause days of violent sickness. Fully open and steaming hot, plus two minutes — every time.
-- **Algal blooms ("red tides").** Sometimes the sea or a lake turns reddish, brownish, or scummy with tiny organisms whose poison collects in shellfish. **Cooking does not destroy it.** If the water is discolored, foamy, full of dead fish, or locals warn of a bloom, eat no shellfish at all.
+- **Shellfish poison you cannot see or taste.** Tiny living things in the sea (when they swarm it is called a "red tide") make a poison that builds up in shellfish. **Cooking does not destroy it.** Poisoned shellfish look and taste normal, and the water can be clear. The office tests shellfish and closes shores that are not safe, so ask before every trip. If the water is discolored or foamy, or there are dead fish, eat none. Tingling lips or tongue after eating shellfish: get medical help at once, because the poison can stop a person breathing.
 - **Raw snails and slugs.** They can carry a brain-damaging parasite (rat lungworm). Never eat them raw, never on a dare; cook hard and long, and wash hands after touching them.
 - **Bright, hairy, or smelly insects.** Warning colors and fuzz usually mean chemical defenses. Dull, plain, and plentiful is the menu.
 - **Insect allergies.** If shrimp or other shellfish make you ill, insects may too — they are close cousins. Try one small cooked piece first and wait a few hours.
@@ -45,4 +45,4 @@ One rule covers everything on this page: **cook it thoroughly, always.** These f
 
 ## How it works
 
-Cooking heat breaks apart the germs and parasites that live in and on small animals, which is why the same mussel that could poison you raw is safe food fully steamed. Shellfish are filters — they strain the water for a living — so their flesh is a record of the water they sat in. Clean water in, clean food out; dirty water in, no cooking can fix it.
+Cooking heat breaks apart the germs and parasites that live in and on small animals, which is why you never eat them raw. Shellfish are filters — they strain the water for a living — so their flesh is a record of the water they sat in. Cooking kills the germs. It does not take out poison the shellfish drew in from the water, and clear water does not prove there is none.
