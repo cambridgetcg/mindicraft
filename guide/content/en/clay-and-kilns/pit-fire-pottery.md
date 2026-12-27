@@ -42,6 +42,7 @@ The firing takes two days: one to burn, one to cool — but the pots must be tru
 - **Cooling too fast cracks pots too.** Never pour water on the pit, never lift a warm pot into cold air, never fire when rain threatens — a shower on a hot pit can crack the whole batch. Slow start, slow finish.
 - **Burns.** Pots under the ash blanket stay scorching long after the surface looks grey and dead. Test with a hovering palm before you touch; move hot things only with green-wood sticks or tongs.
 - **Wildfire.** This is a large open fire. Clear everything burnable for 3 m around the pit, never fire in wind, keep water or loose earth ready, and stay until only coals remain under the blanket.
+- **Fire your pots only in the open air, and never sleep beside the fire.** It gives off carbon monoxide, a gas you cannot see or smell that kills. If anyone gets a headache, or turns dizzy or sleepy, move everyone into fresh air at once and get medical help.
 - **Dust, day after day.** Dry clay dust and the powder from crushing old pots is fine stone dust; breathing it habitually scars the lungs slowly (this harm is called silicosis). Work clay wet, crush and scrape outside, never sweep dry clay dust indoors.
 - **Some loss is normal.** Skilled pit-firers still lose a pot or two in ten. Fire several at once and keep every broken piece: crushed, they become temper for the next pots; whole, they blanket the next firing. In pottery, failure is a raw material.
 

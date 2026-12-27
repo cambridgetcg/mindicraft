@@ -46,6 +46,7 @@ One honest promise before you dig: this build is a gate. The same craft — thic
 - **Never breathe dry clay dust as a habit.** Fine clay dust harms lungs slowly and permanently. Work clay wet, mix outside, and wipe spills with water instead of sweeping dust into the air.
 - **Rain on unfired cob melts it.** Cover the drying kiln with bark, hides, or a lean-to until it has been fired once; after that the walls are half pottery themselves and shrug off weather.
 - **Fire spreads.** Bare ground for two big steps all around, water or loose earth standing ready, and never leave a firing kiln alone.
+- **Fire your pots only in the open air, and never sleep beside the fire.** It gives off carbon monoxide, a gas you cannot see or smell that kills. If anyone gets a headache, or turns dizzy or sleepy, move everyone into fresh air at once and get medical help.
 - **Cracks in a working kiln are not failure.** Every kiln cracks a little as it swells and shrinks; a working kiln wears scars. Smear the same cob into them between firings and fire on.
 - **Smoke backing out of the mouth means the draft has died** — the wind flipped, or the flue is choked too far. The save: open the lid-stone and shield the mouth from gusts with a slab or a bank of earth.
 

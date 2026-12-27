@@ -46,6 +46,7 @@ Una promesa honesta antes de empezar a excavar: esta construcción es una puerta
 - **Nunca respires polvo de arcilla seca por costumbre.** El polvo fino de arcilla daña los pulmones despacio y para siempre. Trabaja la arcilla húmeda, mezcla al aire libre y limpia lo derramado con agua en vez de barrer el polvo al aire.
 - **La lluvia derrite el cob sin cocer.** Cubre el horno que se está secando con corteza, pieles o un cobertizo hasta que haya pasado por su primera quema; después de eso las paredes ya son medio cerámica y aguantan el clima sin quejarse.
 - **El fuego se propaga.** Suelo pelado dos pasos grandes alrededor, agua o tierra suelta lista a la mano, y nunca dejes solo un horno encendido.
+- **Quema solo al aire libre, y nunca duermas junto al fuego.** El fuego suelta monóxido de carbono, un gas que no se ve ni se huele y que mata. Si a alguien le duele la cabeza, se marea o le da sueño, que todos salgan de inmediato al aire fresco y busquen atención médica.
 - **Las grietas en un horno que trabaja no son un fracaso.** Todo horno se agrieta un poco al hincharse y encogerse; un horno que trabaja lleva cicatrices. Úntales el mismo cob entre quema y quema, y sigue quemando.
 - **Humo que se devuelve por la boca significa que el tiro murió** — el viento cambió, o la salida de humo está demasiado ahogada. La salvación: destapa la piedra y protege la boca de las ráfagas con una losa o un montículo de tierra.
 
