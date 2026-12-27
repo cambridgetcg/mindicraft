@@ -24,14 +24,15 @@ The good news: every disease germ that lives in water dies from heat. You do not
 1. **Strain the water through cloth** into your container if it is cloudy. This removes dirt and wrigglers, not germs — it just makes the water nicer and the boiling more effective.
 2. **Put the container on the fire**, resting on stones or hung above the flames. Fill it no more than three-quarters full so it does not boil over.
 3. **Wait for a rolling boil.** That means big bubbles rising fast all across the surface, so violently that stirring does not calm them. Small bubbles on the bottom or a gentle shimmer is *not* enough — wait for the full roll.
-4. **Hold the rolling boil for one full minute.** Count it out or watch it steadily.
-   - High in the mountains — roughly above 2,000 metres (6,500 feet) — boil for three minutes instead. Water boils at a lower temperature up there, so give the heat more time.
-5. **No pot? Use hot stones.** Heat several fist-sized dry stones in the fire for about half an hour, then lift them with your green-stick tongs and lower them one at a time into the water container. Keep adding hot stones until the water reaches and holds a rolling boil for a minute. It hisses, spits, and steams — keep your face back.
+4. **Hold the rolling boil for one full minute — three minutes above 2,000 metres (6,500 feet).** Count it out or watch it steadily.
+   - High in the mountains water boils at a lower temperature, so the heat needs more time.
+5. **No pot? Use hot stones.** Heat several fist-sized dry stones in the fire for about half an hour, then lift them with your green-stick tongs and lower them one at a time into the water container. Keep adding hot stones until the water reaches a rolling boil, then hold it there for the full time in step 4. It hisses, spits, and steams — keep your face back.
 6. **Cover the water and let it cool** on its own. Do not add cold untreated water to "speed it up" — that undoes everything.
 7. **Store it covered and pour, don't dip.** Dipping a dirty cup or hand into boiled water re-poisons the whole batch.
 
 ## Watch out
 
+- **Never burn charcoal, or use a barbecue or camping stove, indoors or in a tent.** Even with no smoke, glowing coals and camping stoves give off carbon monoxide, a gas you cannot see or smell that kills. If anyone gets a headache or feels dizzy, sick, or sleepy, get everyone outside at once, then get medical help.
 - **"It looks clean" means nothing.** Germs are invisible. Boil every drop that goes in your mouth — including water for rinsing food, washing wounds, and brushing teeth.
 - **Boiling does not fix everything.** Salt water, water tasting of fuel or chemicals, and water near mines or sprayed fields stay dangerous no matter how long you boil. Find a different source. Never drink seawater — boiling it makes it saltier.
 - **Warm is not boiled.** The most common failure is impatience: water taken off at "steaming" can still carry live germs. Wait for the true rolling boil.
