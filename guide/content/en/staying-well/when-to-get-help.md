@@ -13,7 +13,7 @@ So learn this short list by heart, and teach it to everyone in your household, i
 ## You need
 
 - **This list, known by heart** — danger signs are useless written down somewhere if no one remembers them at 3 a.m.
-- **A plan made in advance** — where is the nearest real medical care? How long does it take to get there by day and by night? Who goes, who stays? Decide now, while everyone is well.
+- **A plan made in advance** — is there an emergency number, and what is it? Where is the nearest real medical care? How long does it take to get there by day and by night? Who goes, who stays? Decide now, while everyone is well.
 - **A way to carry a person** — a strong blanket, a board, or two poles and a coat can become a stretcher.
 - **The story of what happened** — when it started, what changed, what the person ate, drank, or was doing. Helpers treat faster when they know the story; send it along even if the sick person cannot speak.
 
@@ -28,12 +28,13 @@ So learn this short list by heart, and teach it to everyone in your household, i
    - **Blood** in vomit, stool, or urine, or coughing up blood.
    - **Belly pain that is severe and constant**, a belly hard as a board, or pain that settles low on the right side.
    - **Deep or gaping wounds**, a bone bent the wrong way or poking through skin, or burns bigger than the person's hand or on the face, hands, or groin.
-   - **Any bite from a snake**, or an animal bite that breaks the skin, however small — some animal bites carry sickness that is unbeatable once it starts, and only prompt medical care prevents it.
+   - **Any bite from a snake**, or an animal bite that breaks the skin, however small — some animals carry rabies, which cannot be beaten once it starts, and only prompt medical care prevents it. With an animal bite, first wash it with soap and water for 15 minutes.
    - **A head injury** followed by vomiting, worsening sleepiness, or confusion.
+   - **Poison or bad air** — anyone who has eaten a plant, mushroom or berry that is poisonous or that you cannot name, swallowed lye or another chemical, or turned dizzy, sick or sleepy near a fire indoors. Go even if they feel fine now: some poisons take hours to show. If it was the air, get everyone outside first.
    - **Trouble in pregnancy or birth** — heavy bleeding at any point; a fit, or the warning that comes before one (a bad headache that will not lift, blurred or spotty vision, swelling of face and hands, **pain high in the belly**), at any time from pregnancy until **six weeks after** the birth; long labour that is not progressing; anything but the head coming first; the afterbirth still not out after an hour, or coming away torn and incomplete; fever in the days after, foul-smelling discharge, or a belly sore to touch; a tear that keeps bleeding through firm pressure; or a newborn who is floppy, feeds poorly, feels hot or cold to hold, or whose cord stump turns red and angry. The help-a-birth guide has what to do while someone goes — including the two things there that will not wait for a journey: a baby that will not breathe, and a shoulder that will not come.
    - **Sudden crushing chest pain**, or one side of the face or body going weak or droopy.
-2. **Learn the getting-worse rule.** Most ordinary illness turns the corner within two or three days. Anything that gets worse day after day, a fever past three days, a wound growing more red, swollen, and painful instead of less, or red streaks spreading from a wound — go for help. You do not need a name for the problem; "worse each day" is reason enough.
-3. **When a sign appears, move at once.** Send the fastest person ahead to alert help or find transport, while others prepare the sick person. Do not wait for morning, for the rain to stop, or "one more hour to see."
+2. **Learn the getting-worse rule.** Most ordinary illness turns the corner within two or three days. Anything that gets worse day after day, a fever past three days (where there is malaria, any fever: a test, and treatment if it is malaria, within 24 hours), a wound growing more red, swollen, and painful instead of less, or red streaks spreading from a wound — go for help. You do not need a name for the problem; "worse each day" is reason enough.
+3. **When a sign appears, call the local emergency number at once. No number, or no phone? Start moving.** Say where you are and what is wrong, and do what they tell you. If you are taking the person yourselves, send the fastest one ahead to alert help or find transport, while others prepare the sick person. Do not wait for morning, for the rain to stop, or "one more hour to see."
 4. **Keep care going on the way.** Pressure on bleeding, sips of fluid if the person is awake and can swallow, warmth, shade, calm words. Going for help and giving care are not either-or.
 5. **Tell the story straight.** When you reach help: what happened, when it started, what changed, what you did. Short and honest, including anything you gave the person.
 

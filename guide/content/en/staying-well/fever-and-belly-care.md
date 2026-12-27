@@ -36,8 +36,8 @@ You cannot cure these sicknesses at home. The body cures them. You keep the pers
 
 ## Watch out
 
-- **Go for real medical help now if you see any of these:** no urine for eight hours or more, or very dark urine; sunken eyes, dry mouth, no tears when crying; skin on the back of the hand pinched up stays tented instead of springing back; the person is drowsy, confused, or hard to wake; blood in the stool or vomit; a stiff neck with fever; a fit or seizure; fast, hard breathing; any fever in a baby under three months. These mean home care is losing.
-- **Fever lasting more than three days, or any sickness getting worse day after day** — go for help. Most simple gut sickness improves within two or three days.
+- **Go for real medical help now if you see any of these:** no urine for eight hours or more, or very dark urine; sunken eyes, dry mouth, no tears when crying; skin on the back of the hand pinched up stays tented instead of springing back; the person is drowsy, confused, or hard to wake; blood in the stool or vomit; a stiff neck or a rash with fever; a fit or seizure; fast, hard breathing; any fever in a baby under three months. These mean home care is losing.
+- **Fever lasting more than three days, or any sickness getting worse day after day** — go for help. Most simple gut sickness improves within two or three days. **Where there is malaria, do not wait three days.** Any fever there needs a malaria test, and treatment if it is malaria, within 24 hours. The worst kind can kill that fast.
 - **Water without salt and sugar is not enough** in heavy diarrhea. Plain water passes through; the mix is what the body can hold.
 - **Do not give medicines to "stop" diarrhea** in a child or in anyone with fever or bloody stool. Trapping the sickness inside can make it far worse.
 - **The carer gets sick next** if hands are not washed every single time. This is where families lose two people instead of one.

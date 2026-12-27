@@ -14,7 +14,7 @@ La solución no cuesta casi nada: lavarte las manos, en los momentos correctos, 
 
 - **Agua limpia** — hervida y enfriada, o de una fuente segura. El agua sucia puede devolver los gérmenes a unas manos limpias.
 - **Jabón, si tienes** — el jabón despega los gérmenes de la piel mucho mejor que el agua sola. Cualquier jabón sirve: de barra, líquido, incluso pedacitos viejos.
-- **Ceniza de madera, si no tienes jabón** — ceniza blanca o gris de una fogata, ya fría, frotada sobre las manos mojadas, funciona como un jabón rústico. Es un sustituto comprobado, no un mito.
+- **Ceniza de madera, si no tienes jabón** — ceniza blanca o gris de una fogata, ya fría, frotada sobre las manos mojadas, funciona como un jabón rústico. Todavía no está claro cuánto sirve contra los gérmenes, así que vuelve al jabón en cuanto puedas.
 - **Una jarra o botella con un agujero pequeño o un pico** — para que el agua caiga sobre tus manos en vez de quedarse quieta en un recipiente. El agua que corre se lleva los gérmenes; un recipiente compartido los reparte.
 - **Un trapo limpio o el aire libre para secarte** — una toalla sucia deshace el lavado.
 

@@ -22,18 +22,18 @@ Half a day of digging protects everyone for months. Do it on the first or second
 
 ## Steps
 
-1. Confirm the site: downhill from all drinking water, 30+ steps from it, 6+ steps from shelters, and not in a dip where rain collects or floods reach.
-2. Dig the pit.
-   - For a group staying weeks or months: about 1 meter across and 1.5 to 2 meters deep. Deeper lasts longer.
+1. **Pick the spot: downhill from all drinking water, at least 30 meters from it, at least 6 meters from shelters.** Not in a dip where rain collects or floods reach.
+2. **Dig the pit, and never stand in it deeper than your chest unless boards or poles hold up its walls.** Soil walls fall without warning and can bury you. Never dig alone. While you dig, keep the loose soil a long step back from the edge.
+   - For a group staying weeks or months: about 1 meter across and 1.5 to 2 meters deep, holding up the walls as you go down. The dig-a-well guide shows how. If you cannot hold them up, dig wider and only about 1 meter deep, and move to a new pit sooner.
    - For a few nights only: a straddle trench — about 30 centimeters wide, 1 meter deep, 2 to 3 meters long. Squat over it, cover as you go along its length.
    - If water seeps into the bottom while digging, stop. You have hit groundwater — the water hiding under the soil. Fill this pit back in and dig elsewhere, higher up. The pit bottom should stay well above any water.
-3. Pile the dug-out soil in a ring around the rim, packed down. This mound keeps rainwater from running into the pit.
-4. Lay two strong logs or planks across the pit, a foot-width apart, leaving a slot in the middle to squat over. Test them with your full weight while holding something solid.
-5. Make the lid and set it over the slot. Keep it on whenever the latrine is not in use — this is what stops flies.
-6. Set the soil-or-ash pile and scoop beside the slot. The rule for everyone: use, then throw in one scoop, then put the lid back.
-7. Build the privacy screen around it, leaving an entrance facing away from camp.
-8. Put a hand-washing station within a few steps of the exit — water that pours, plus soap or ash. A latrine without hand-washing only does half the job.
-9. Watch the level over the months. When the waste rises to within half a meter of the top, close the latrine: fill it completely with soil, mound it, mark it clearly, and dig a fresh pit at a new spot. Never dig up an old one.
+3. **When the digging is done, pile the soil in a ring around the rim, packed down.** This mound keeps rainwater from running into the pit.
+4. **Lay two strong logs or planks across the pit and test them with your full weight.** Set them a foot-width apart, leaving a slot in the middle to squat over. Hold on to something solid while you test.
+5. **Make a lid, and keep it on whenever the latrine is not in use.** It sits over the slot, and it is what stops flies.
+6. **Set a pile of dry soil or ash and a scoop beside the slot.** The rule for everyone: use, then throw in one scoop, then put the lid back.
+7. **Build a privacy screen around it.** Leave an entrance facing away from camp.
+8. **Put a hand-washing station within a few steps of the exit.** Water that pours, plus soap or ash. A latrine without hand-washing only does half the job.
+9. **Close it when the waste is half a meter from the top.** Watch the level over the months. To close it, fill it completely with soil, mound it, mark it clearly, and dig a fresh pit at a new spot. Never dig up an old one.
 
 ## Watch out
 

@@ -30,7 +30,7 @@ Both jobs come down to one enemy: water. A path fails where water sits on it. A 
 7. **For the bridge, pick the spot:** the narrowest point with firm, high banks — 3–4 m across at most for a single-log bridge. Look for the debris line (twigs and grass caught in bushes) that marks the highest flood; your bridge must sit above it.
 8. **Seat the ends well.** Lay a flat stone or short beam — a sill — on each bank, half a metre back from the edge, and rest the log ends on those. Stake or pin the ends so a flood surge can't pluck the bridge sideways.
 9. **Make the walking surface flat:** hew (axe-flatten) the top of the log, or use a split log laid flat-face-up. Two logs side by side, cleated together with cross-pieces, wobble far less than one.
-10. **Add a handrail** on one side — two posts and a pole — and test the bridge by loading it gradually well past one person's weight before anyone trusts it daily.
+10. **Add a handrail, then test the bridge with weight before anyone uses it.** The rail goes on one side: two posts and a pole. Load the bridge gradually, well past one person's weight, before anyone trusts it daily.
 
 ## Watch out
 

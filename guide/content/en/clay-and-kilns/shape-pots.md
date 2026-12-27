@@ -71,5 +71,5 @@ One idea under everything: **let the water leave evenly, so every part shrinks b
 - **Prove the plate story:** weld two coils with score-and-slip, press two others together smooth. Dry two days, then flex. One breaks like clay; the other pops apart at the joint you never really made.
 - **Lids and handles:** a lid is a pinch bowl upside down, sized at leather-hard to the pot's own mouth; a handle is a fat coil mud-welded at both ends. Join at the same wetness as the pot, or shrinkage tears them off.
 - **Bigger pots, same hands:** knee-high grain jars are this method with more resting stages — build a hand-height, let it firm, build again. The lower walls scaffold the upper.
-- **What this unlocks:** a dried pot is a promise, not a tool. "Fire pottery in a pit kiln" turns these fragile shells into stone that lasts ten thousand years — fire does to the plates what water can never undo.
+- **What this unlocks:** a dried pot is a promise, not a tool. "Fire pots in an open pit" turns these fragile shells into stone that lasts ten thousand years — fire does to the plates what water can never undo.
 - **Sibling guide:** "Find and clean clay" — if coils keep cracking however gently you roll, the fault is usually the clay, not your hands.

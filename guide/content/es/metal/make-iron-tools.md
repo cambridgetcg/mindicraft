@@ -41,6 +41,7 @@ Haz los proyectos en este orden. Cada uno enseña un movimiento que el siguiente
 
 ## Cuidado
 
+- **Mantén el fuego al aire libre.** El carbón encendido suelta monóxido de carbono, un gas que no se ve ni se huele y que mata en un lugar cerrado. Para tener sombra usa un techo o una pantalla, nunca cuatro paredes y una puerta cerrada. Si a alguien le duele la cabeza, se marea o le da sueño, que todos salgan de inmediato al aire fresco y busquen atención médica.
 - **Punzonar sin agujero de respaldo** abolla tu yunque y atasca el punzón. Empuja siempre el último tramo del agujero sobre el agujero del bloque, y voltea la pieza para punzonar desde ambos lados — el agujero queda más limpio y sin grietas.
 - **Todavía no adelgaces el filo del cuchillo.** Un filo delgado como papel se agrietará o se desmoronará en el temple, que viene después. Déjalo grueso como el canto de una moneda; el afilado llega después del tratamiento con calor.
 - **Este cuchillo todavía está blando.** Recién salido del yunque cortará, pero se desafilará rápido y se doblará. Es lo esperado — la siguiente guía lo arregla.

@@ -48,7 +48,7 @@ Read the whole page before you break ground. This is not a craft to learn by fin
 11. **Slope the ground away and drain it.** A hard apron of stone or beaten clay around the mouth, sloping outward, with a channel carrying spilled water well away. Never let a puddle sit against your well.
 12. **Cover it. Always.** A lid, a slab, a board — closed whenever the well is not in use. An open well catches dust, leaves, rain-splash, frogs, and children. Wells drown children more reliably than rivers do, because a well is right there, at home, and always looks solid.
 13. **One bucket, and it lives on the hook.** A single dedicated bucket and rope for drawing, hung up between uses. A bucket set down on the ground and then lowered carries whatever the ground had on it into everyone's water. This small habit is most of what keeps a well clean.
-14. **Still boil it.** A good well is far cleaner than a stream and that is not the same as safe. It is still groundwater, and groundwater still moves. Drinking water gets boiled.
+14. **Still boil it.** A good well is far cleaner than a stream and that is not the same as safe. It is still groundwater, and groundwater still moves. Drinking water gets boiled. Boiling kills germs, but it does not take out arsenic, nitrate or other poisons that can come from the rock or the fields; as water boils away they get stronger. If any health or water office can test the water, have it tested before people drink from the well every day.
 
 ## The air
 

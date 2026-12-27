@@ -39,6 +39,7 @@ One honest warning first: only steel hardens. Steel is iron with a little carbon
 
 - **A "ping" from the quench tank means a crack.** Causes: water too cold, blade overheated, or edge forged too thin. Warm the quench, watch the magnet point, keep the edge coin-thick.
 - **Oil catches fire.** A flame on the tank surface is normal for a second; if it keeps burning, cover with the lid — never water. Quench away from dry grass.
+- **Keep the fire in the open air.** Glowing charcoal gives off carbon monoxide, a gas you cannot see or smell, and it kills in a closed space. For shade use a roof or a screen, never four walls and a shut door. If anyone gets a headache, or turns dizzy or sleepy, move everyone into fresh air at once and get medical help.
 - **Skipping tempering is dangerous.** An untempered blade can shatter in use and throw sharp shards. Always temper, always the same day.
 - **Overheating past cherry red** grows coarse grain — the blade hardens but snaps easily anyway. If you overshoot to yellow, normalize (step 2) again before hardening.
 - **Colours run fast near the thin edge.** Warm from the spine and let heat creep to the edge. If the edge flashes blue, start over: re-harden, re-temper.

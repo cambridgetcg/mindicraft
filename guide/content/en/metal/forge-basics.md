@@ -42,6 +42,7 @@ The colour of the metal is your thermometer. Learn it in dim light or shade — 
 - **Flying scale.** The grey flaky crust that pops off hot iron flies at your eyes. Wear eye protection if you have any glass or mesh; if not, keep your face out of line with the blows.
 - **Ringing ears.** Steady hammering damages hearing over months. Plug your ears with wool or wax.
 - **Fire spreads.** Charcoal sparks travel. Bare earth or stone underfoot, water bucket full, and drown the fire completely when you finish.
+- **Keep the fire in the open air.** Glowing charcoal gives off carbon monoxide, a gas you cannot see or smell, and it kills in a closed space. For shade use a roof or a screen, never four walls and a shut door. If anyone gets a headache, or turns dizzy or sleepy, move everyone into fresh air at once and get medical help.
 
 ## How it works
 

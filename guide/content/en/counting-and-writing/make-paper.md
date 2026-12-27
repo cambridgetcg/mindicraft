@@ -34,7 +34,7 @@ The work runs: cook, beat, lift, press, dry. Beating is most of the labor and ne
 
 ## Watch out
 
-- Lye burns skin and blinds eyes. Cover up, never splash, keep the pot where children and animals cannot reach. On skin, rinse at once with lots of plain water. In an eye, rinse long and gently and get real medical care when you can.
+- Lye burns skin and blinds eyes. Cover up, never splash, keep the pot where children and animals cannot reach. On skin, rinse at once with lots of plain water for about an hour, and get medical help if the skin is burned. In an eye, rinse gently with clean water for at least **thirty minutes**, keep rinsing on the way to help, and get real medical care as soon as you can.
 - Under-beaten pulp makes lumpy, weak sheets that split. There is no shortcut; beat until the jar test clouds evenly.
 - Pulp settles fast. Stir before every single dip, or early sheets come out thick and late ones ghost-thin.
 - A hesitating lift. Pausing or tilting mid-lift leaves waves and holes. One smooth motion — and a failed sheet just goes back in the vat, nothing wasted.

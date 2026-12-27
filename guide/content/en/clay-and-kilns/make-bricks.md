@@ -34,6 +34,7 @@ A brick is also an honest unit: exactly as big as one hand can lift a thousand t
 ## Watch out
 
 - **Damp bricks in the kiln explode — the big one.** Water trapped in a brick's heart turns to steam, steam wants some sixteen hundred times more room, and the brick bursts, spraying hot sharp shards. A brick can feel bone-dry outside and be wet inside. The test: sacrifice one — break it open. The middle must be the same pale color as the skin; a dark core is wet. When in doubt, the whole batch waits three more days. Sun is cheap; eyes are not.
+- **A clamp is an open fire that burns for days.** Build it on bare ground, away from roofs, branches and huts, with everything that burns cleared for 3 m around. Do not light it in wind or in dry, fire-prone weather. Keep water or loose earth ready, and someone awake to watch it until it is cold. Stay upwind and never sleep next to it: it gives off carbon monoxide, a gas you cannot see or smell that kills.
 - **Kilns and fresh-fired bricks burn you long after the fire dies.** A brick holds skin-searing heat for a day under an innocent grey surface. Touch nothing from the kiln for a full day, then test with a flick of water — if it hisses, wait.
 - **Dry clay dust harms lungs slowly.** Dust from crushing dry earth, sweeping the yard, or trimming dry bricks carries fine quartz dust — silica, the sand's own flour — your lungs never get rid of; the harm builds over years. Make it a habit: work the earth wet, work outside, wet the yard before sweeping, stand upwind. One dusty day won't hurt you; a dusty life will.
 - **Cracks while drying** mean too much clay or too-fast sun. Big center cracks: too clayey — more sand next batch. A web of fine surface cracks: dried too fast — shade the first day, add more straw. Cracked mud bricks still serve as filler; cracked bricks never go in the kiln.
@@ -59,7 +60,7 @@ Start with the deepest fact about mud: **it is strong when squeezed, weak when p
 ## Go further
 
 - **Today's practice, no kiln needed:** make one batch three ways — no straw, straw, straw plus dung — mold three bricks of each, dry side by side, watch which crack. You will never skip the straw again.
-- **Fire a clamp.** Once you trust your mud bricks, stack thirty into a knee-high clamp with two fuel tunnels and fire them without a kiln. Sort afterward by ring: soft outer bricks for inner walls, hard heart bricks for wet work.
+- **Fire a clamp.** Once you trust your mud bricks, stack thirty into a knee-high clamp with two fuel tunnels and fire them without a kiln. Sort afterward by ring: soft outer bricks for inner walls, hard heart bricks for wet work. Read the clamp warning under Watch out before you light it.
 - **Build the first thing:** a bread oven takes about fifty bricks — fired where flame touches, mud brick for the surround. It repays the batch in dinners.
 - **Make roof tiles from the same mud** — slabs curved over a log to dry, then fired hard. Tiles are the rain-hat that lets mud walls live forever.
 - **Deepen the fire side** in the kiln guide, and **the earth side** in the clay-finding guide: hotter, evener firings and a better clay pit both mean more ringing bricks per batch.

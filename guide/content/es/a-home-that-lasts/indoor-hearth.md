@@ -29,7 +29,7 @@ Un fuego dentro de la casa te mantiene vivo durante el invierno — pero solo si
 
 ## Cuidado
 
-- **El humo que se queda mata en silencio.** Un fuego apagado, con el humo flotando en el cuarto, produce monóxido de carbono — un gas venenoso que no puedes ver ni oler y que duerme a la gente antes de matarla. Si alguien tiene dolor de cabeza, mareo o un sueño raro: todos afuera ya, ventila la casa, y nada de fuego hasta que la chimenea tire bien. Nunca duermas en un cuarto cerrado con un fuego humeando.
+- **El humo mata en silencio, y las brasas sin humo también.** Cualquier fuego dentro de casa puede producir monóxido de carbono, un gas venenoso que no se ve ni se huele. Primero da dolor de cabeza, mareo, náuseas o un sueño raro; después mata. Si alguien se siente así: todos afuera ya, ventila la casa y busca atención médica, aunque afuera se sienta mejor. Nada de fuego hasta que la chimenea tire bien. Nunca quemes carbón dentro de casa, nunca tapes la chimenea mientras queden brasas encendidas, y nunca duermas en un cuarto cerrado con un fuego humeando. Si puedes conseguir una alarma de monóxido de carbono, pon una en cada cuarto que tenga fuego.
 - **Nunca hagas el conducto de zarzo, madera ni barro sobre palos.** Hubo gente que lo hizo, y sus casas se quemaron. Las partes que toca la llama son de ladrillo o piedra, y punto.
 - **Las chispas sobre la paja acaban con la casa.** Con techo de paja: chimenea extra alta y con tapa, y solo leña seca — la leña húmeda o resinosa escupe chispas.
 - **Busca el calor escondido, no solo la llama.** Una vez por estación, con un fuego fuerte encendido, toca la pared detrás de la chimenea. ¿Demasiado caliente para dejar la mano? Reconstruye esa sección más gruesa.
