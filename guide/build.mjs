@@ -24,6 +24,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { marked } from 'marked';
 import { prepareCognition } from './cognition.mjs';
+import { countItems, numberSteps, splitFieldCard } from './field-card.mjs';
 import { assertCognitionReview } from './cognition-review.mjs';
 import { buildLantern, prepareFrontiers } from './frontiers.mjs';
 import { prepareHealingArts } from './healing-arts.mjs';
@@ -31,6 +32,7 @@ import { LEARNING_SYSTEM, createLearningEngine } from './learning-system.mjs';
 import { assertMedicalReview } from './medical-review.mjs';
 import { PATTERN_CARE_GUIDES, preparePatterns } from './patterns.mjs';
 import { prepareRemedies } from './remedies.mjs';
+import { prepareSeason, seasonWords } from './season.mjs';
 import { prepareWildfireHelp } from './wildfire.mjs';
 import { assertWildfireReview } from './wildfire-review.mjs';
 import { MARGIN_TERMS } from './xenia-worker.js';
@@ -85,6 +87,7 @@ const PATTERNS = preparePatterns(tree, {
   definitionBytes: PATTERN_DEFINITION_BYTES,
 });
 const langs = JSON.parse(readFileSync(join(ROOT, 'langs.json'), 'utf8')).languages;
+const ENGLISH = langs.find((l) => l.code === 'en');
 // evidence.json: slug -> { state: 'hand-tested', evidence: [...] } — filled as
 // margin notes from real hands are verified. Absent slug = tradition-asserted.
 const evidence = JSON.parse(readFileSync(join(ROOT, 'evidence.json'), 'utf8'));
@@ -186,6 +189,13 @@ const WILDFIRE = prepareWildfireHelp(
   JSON.parse(WILDFIRE_SOURCE_BYTES.toString('utf8')),
   { sourceBytes: WILDFIRE_SOURCE_BYTES, today: BUILD_DATE }
 );
+const SEASON = prepareSeason(
+  JSON.parse(readFileSync(join(ROOT, 'season.json'), 'utf8')),
+  { slugs: new Set(bySlug.keys()), languages: langs.map((l) => l.code), today: BUILD_DATE }
+);
+if (!SEASON.current) {
+  console.log(`season: ${SEASON.id} passed its check date (${SEASON.check_by}) and is left off every page until it is checked against a newer forecast`);
+}
 
 // Shared public sources may use different kind vocabularies in the two
 // schemas, but their identity must not drift between shelves.
@@ -230,6 +240,27 @@ const langSwitch = (currentCode, pathAfterLang) =>
 
 const safeScriptJson = (value) => JSON.stringify(value).replaceAll('<', '\\u003c');
 
+// html[data-theme] is set only when a reader chose; absent, the system decides.
+const THEME_KEY = 'mindicraft-theme';
+const THEME_HEAD = `try{const t=localStorage.getItem('${THEME_KEY}');if(t==='night'||t==='day')document.documentElement.dataset.theme=t}catch{}`;
+const THEME_CLIENT = `(() => {
+  const button = document.querySelector('[data-theme-toggle]');
+  if (!button) return;
+  const root = document.documentElement;
+  const dark = matchMedia('(prefers-color-scheme: dark)');
+  const night = () => (root.dataset.theme ? root.dataset.theme === 'night' : dark.matches);
+  const show = () => button.setAttribute('aria-pressed', String(night()));
+  button.addEventListener('click', () => {
+    root.dataset.theme = night() ? 'day' : 'night';
+    try { localStorage.setItem('${THEME_KEY}', root.dataset.theme); } catch {}
+    show();
+  });
+  button.hidden = false;
+  show();
+  if (dark.addEventListener) dark.addEventListener('change', show);
+  else if (dark.addListener) dark.addListener(show);
+})();`;
+
 function page({
   lang,
   title,
@@ -264,6 +295,16 @@ function page({
       )}</script>
 <script type="module" src="/learning-ui.mjs"></script>`
     : '';
+  // Night reading by hand, on the pages that already run script. The stored
+  // choice is applied in <head> so the page never flashes the wrong colours;
+  // without script the button stays hidden and the system setting decides.
+  const themeHead = learning ? `<script>${THEME_HEAD}</script>` : '';
+  const themeToggle = learning
+    ? `<button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" title="${esc(
+        S.theme.hint
+      )}" hidden><span aria-hidden="true">☾</span> ${esc(S.theme.night)}</button>`
+    : '';
+  const themeClient = learning ? `<script>${THEME_CLIENT}</script>` : '';
   return `<!doctype html>
 <html lang="${lang.code}">
 <head>
@@ -273,18 +314,18 @@ function page({
 <meta name="description" content="${esc(description || S.tagline)}">
 <link rel="stylesheet" href="/style.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔥</text></svg>">
-${head}
+${themeHead}${head}
 </head>
 <body${bodyClass ? ` class="${esc(bodyClass)}"` : ''}${learningAttrs}>
 <header class="top">
   <a class="brand" href="/${lang.code}/">${esc(S.siteTitle)}</a>
-  <div class="top-actions">${showLanguageSwitch ? langSwitch(lang.code, path) : ''}${learningDoor}</div>
+  <div class="top-actions">${showLanguageSwitch ? langSwitch(lang.code, path) : ''}${themeToggle}${learningDoor}</div>
 </header>
 <main>
 ${body}
 </main>
 <footer class="foot">${esc(S.footer)}</footer>
-${learningClient}
+${themeClient}${learningClient}
 </body>
 </html>`;
 }
@@ -292,21 +333,295 @@ ${learningClient}
 const diffChip = (S, d) =>
   d ? `<span class="chip diff-${esc(d)}">${esc(S.difficultyWords[d] || d)}</span>` : '';
 
-const guideCard = (lang, domain, guide) => {
+// ---------- field cards ----------
+// The guide body cut (never edited) into a card to work from and its back;
+// see field-card.mjs. bodyLang is the language the body is written in, which
+// is English when English stands in for a missing translation.
+const fill = (template, values) =>
+  template.replace(/\{(\w+)\}/g, (all, key) => (Object.hasOwn(values, key) ? String(values[key]) : all));
+
+// Guides whose step headlines, read alone, are a list of what to eat from the
+// wild; only the full steps narrow it to the safe kinds. Their glance shows
+// no headlines until the headlines carry those limits themselves.
+const GLANCE_WITHOUT_LEADS = new Set(['easy-wild-foods', 'small-sure-protein']);
+
+function fieldCardHtml(lang, bodyLang, doc, path, slug) {
+  const S = lang.strings;
+  const F = S.fieldCard;
+  const card = splitFieldCard(doc.body, bodyLang.strings.fieldCard.headings);
+  if (!card) return marked.parse(doc.body);
+
+  const of = (kind) => card.front.find((s) => s.kind === kind).markdown;
+  const steps = numberSteps(marked.parse(of('steps')));
+  const section = ({ kind, markdown }) => {
+    const html = kind === 'steps' ? steps.html : marked.parse(markdown);
+    return kind
+      ? `<section class="card-section card-${kind}" id="${kind}">\n${html}</section>`
+      : `<section class="card-section">\n${html}</section>`;
+  };
+  // The edition names the reviewed words themselves, so paper and page can be
+  // compared: the same code means the same guide.
+  const edition = createHash('sha256').update(doc.body).digest('hex').slice(0, 8);
+  const evidenceWords = evidenceOf(slug) === 'hand-tested' ? S.evidenceTested : S.evidenceAsserted;
+  return `<p class="card-colophon">${esc(
+    fill(F.colophon, { url: `mindicraft.com/${lang.code}/${path}`, language: lang.name, edition, evidence: evidenceWords })
+  )}<span class="card-newer">${esc(F.checkNewer)}</span>${
+    card.back.length
+      ? `<span class="card-off">${esc(fill(F.offCard, { sections: card.back.map((s) => s.title).join(' · ') }))}</span>`
+      : ''
+  }</p>
+<div class="field-card">
+<nav class="card-glance" aria-labelledby="card-glance-title">
+<p class="card-kicker" id="card-glance-title">${esc(F.kicker)} · ${esc(F.glance)}</p>
+${
+  steps.leads && !GLANCE_WITHOUT_LEADS.has(slug)
+    ? `<ol class="card-leads">${steps.leads
+        .map(({ html, whole }, i) => `<li><a href="#step-${i + 1}"${whole ? '' : ' class="cut"'}>${html}</a></li>`)
+        .join('')}</ol>\n`
+    : ''
+}<p class="card-jumps"><a href="#need">${esc(fill(F.needCount, { n: countItems(of('need')) }))}</a> · <a href="#steps">${esc(
+    fill(F.stepsCount, { n: steps.count })
+  )}</a> · <a class="card-watch-jump" href="#watch">${esc(fill(F.watchCount, { n: countItems(of('watch')) }))}</a></p>
+<button class="card-print" type="button" hidden>${esc(F.print)}</button>
+</nav>
+${marked.parse(card.intro)}${card.front.map(section).join('\n')}
+</div>
+${
+  card.back.length
+    ? `<div class="card-back">
+<p class="card-kicker">${esc(F.back)}</p>
+${card.back.map(section).join('\n')}
+</div>\n`
+    : ''
+}<p class="card-edition">${esc(fill(F.edition, { edition }))}</p>
+<script>
+(function () {
+  var button = document.querySelector('.card-print');
+  if (!button || typeof window.print !== 'function') return;
+  var root = document.documentElement;
+  var cardOnly = false;
+  var reset = function () {
+    cardOnly = false;
+    root.classList.remove('print-card');
+  };
+  button.hidden = false;
+  button.addEventListener('click', function () {
+    cardOnly = true;
+    root.classList.add('print-card');
+    window.print();
+    // Not every browser sends afterprint; the next touch or key ends it too.
+    setTimeout(function () {
+      window.addEventListener('pointerdown', reset, { once: true });
+      window.addEventListener('keydown', reset, { once: true });
+    }, 0);
+  });
+  // Ctrl+P and the browser menu still print the whole guide.
+  window.addEventListener('beforeprint', function () { root.classList.toggle('print-card', cardOnly); });
+  window.addEventListener('afterprint', reset);
+})();
+</script>`;
+}
+
+// ---------- the hall: shelves and shelf marks, after an old library ----------
+// Each domain is a numbered shelf and each guide has a shelf mark (IV·3), so a
+// place in the book can be found again, said aloud, or written on paper. The
+// marks follow the tree's order; the slugs stay the lasting names.
+const ROMAN = [['X', 10], ['IX', 9], ['V', 5], ['IV', 4], ['I', 1]];
+const roman = (n) => {
+  let out = '';
+  for (const [mark, value] of ROMAN) {
+    while (n >= value) {
+      out += mark;
+      n -= value;
+    }
+  }
+  return out;
+};
+const shelfOf = new Map(tree.domains.map((domain, i) => [domain.key, roman(i + 1)]));
+const shelfMark = (domain, gi) => `${shelfOf.get(domain.key)}·${gi + 1}`;
+const domainTitle = (lang, domain) =>
+  (lang.code !== 'en' && domain.i18n?.[lang.code]?.title) || domain.title;
+const markHtml = (domain, gi) => `<span class="shelfmark">${shelfMark(domain, gi)}</span>`;
+// The mark as search compares it: IV·3, IV.3 and iv 3 all become iv.3.
+const markKey = (domain, gi) => `${shelfOf.get(domain.key).toLowerCase()}.${gi + 1}`;
+// Chinese takes a full-width colon after a label; the others a colon and a space.
+const labelSep = (lang) => (lang.code === 'zh' || lang.code === 'yue' ? '：' : ': ');
+
+// A small engraving of the hall: an arched bookcase under a ribbed dome.
+// Decorative only; the same drawing every build.
+const HALL_SPINES = [7, 5, 9, 6, 8, 5, 7, 10, 6, 8, 5, 9];
+const HALL_HEIGHTS = [22, 19, 24, 17, 23, 20, 25, 18, 21, 24, 19, 22];
+const hallSvg = (className) => {
+  const books = [];
+  for (const [row, base] of [[0, 128], [1, 156]]) {
+    let x = 33;
+    for (let i = 0; x < 204; i++) {
+      const w = HALL_SPINES[(i + row * 5) % HALL_SPINES.length];
+      const h = HALL_HEIGHTS[(i * 7 + row * 3) % HALL_HEIGHTS.length];
+      if (x + w > 207) break;
+      books.push(
+        `<rect class="hv-book hv-book-${(i + row) % 4}" x="${x}" y="${base - h}" width="${w - 1}" height="${h}"/>`
+      );
+      x += w + (i % 5 === 4 ? 3 : 0);
+    }
+  }
+  const ribs = [-60, -30, 0, 30, 60]
+    .map((deg) => {
+      const r = (deg * Math.PI) / 180;
+      return `<line x1="120" y1="100" x2="${(120 + 88 * Math.sin(r)).toFixed(1)}" y2="${(
+        100 -
+        88 * Math.cos(r)
+      ).toFixed(1)}"/>`;
+    })
+    .join('');
+  return `<svg class="${className}" viewBox="0 0 240 162" aria-hidden="true" focusable="false">
+  <g class="hv-ribs">${ribs}</g>
+  <path class="hv-oculus" d="M104 100a16 16 0 0 1 32 0z"/>
+  <path class="hv-arch" d="M20 160V100a100 100 0 0 1 200 0v60"/>
+  <path class="hv-arch hv-inner" d="M30 160V100a90 90 0 0 1 180 0v60"/>
+  <path class="hv-shelf" d="M30 100h180M30 128h180M30 156h180"/>
+  <g>${books.join('')}</g>
+</svg>`;
+};
+
+const guideCard = (lang, domain, guide, gi) => {
   const S = lang.strings;
   const local = content[lang.code][guide.slug]?.meta || {};
   return `<a class="card" href="/${lang.code}/${domain.key}/${guide.slug}/" data-guide-card="${esc(
     guide.slug
   )}" data-domain-id="${esc(domain.key)}" data-difficulty="${esc(
     guide.difficulty
-  )}" data-search="${esc(
+  )}" data-mark="${markKey(domain, gi)}" data-search="${esc(
     `${local.title || guide.title} ${local.summary || guide.summary}`.toLowerCase()
   )}">
+  ${markHtml(domain, gi)}
   <strong>${esc(local.title || guide.title)}</strong>
   <span class="sum">${esc(local.summary || guide.summary)}</span>
   <span class="meta">${diffChip(S, guide.difficulty)}<span class="chip">${esc(local.time || guide.time || '')}</span></span>
 </a>`;
 };
+
+// One line of the home contents: the guide's title, difficulty and time. The
+// summary stays searchable and lives on the domain page's full card.
+const tocRow = (lang, domain, guide, gi) => {
+  const S = lang.strings;
+  const local = content[lang.code][guide.slug]?.meta || {};
+  return `<li><a class="card" href="/${lang.code}/${domain.key}/${guide.slug}/" data-guide-card="${esc(
+    guide.slug
+  )}" data-domain-id="${esc(domain.key)}" data-difficulty="${esc(
+    guide.difficulty
+  )}" data-mark="${markKey(domain, gi)}" data-search="${esc(
+    `${local.title || guide.title} ${local.summary || guide.summary}`.toLowerCase()
+  )}">
+  ${markHtml(domain, gi)}
+  <strong>${esc(local.title || guide.title)}</strong>
+  <span class="toc-meta"><i class="diff-${esc(guide.difficulty)}">${esc(
+    S.difficultyWords[guide.difficulty] || guide.difficulty
+  )}</i> · ${esc(local.time || guide.time || '')}</span>
+</a></li>`;
+};
+
+// ---------- the season ahead ----------
+// Rules and dates live in season.mjs; this only lays the leaf out.
+
+const titleIn = (code, slug) =>
+  content[code][slug]?.meta?.title || content.en[slug]?.meta?.title || bySlug.get(slug)?.guide.title || slug;
+const seasonGuide = (code, slug) =>
+  `<a href="/${code}/${bySlug.get(slug).domain.key}/${slug}/">${esc(titleIn(code, slug))}</a>`;
+
+// A strip of the tropical Pacific: warm water spread east, the rain moving
+// with it, the west left drier. A sketch of the mechanism, not a map.
+const seasonSvg = (d, anomaly) => `<svg viewBox="0 0 440 212" role="img" aria-labelledby="season-svg-title season-svg-desc">
+<title id="season-svg-title">${esc(d.title)}</title>
+<desc id="season-svg-desc">${esc(d.desc)}</desc>
+<defs>
+<radialGradient id="sv-warm"><stop offset="0%" class="sv-warm-core"/><stop offset="100%" class="sv-warm-edge"/></radialGradient>
+<clipPath id="sv-ocean"><rect x="52" y="108" width="336" height="62" rx="6"/></clipPath>
+</defs>
+<rect class="sv-sea" x="52" y="108" width="336" height="62" rx="6"/>
+<g clip-path="url(#sv-ocean)"><ellipse cx="296" cy="139" rx="132" ry="40" fill="url(#sv-warm)"/></g>
+<path class="sv-land" d="M4 102C20 94 40 98 52 108V170C38 180 18 178 4 170Z"/>
+<path class="sv-land" d="M388 106C402 98 422 100 436 108V172C422 182 402 180 388 172Z"/>
+<path class="sv-drift" d="M86 139H190"/><path class="sv-drift-head" d="M204 139 190 131.5V146.5Z"/>
+<text class="sv-label" x="62" y="101">${esc(d.drift)}</text>
+<text class="sv-hot" x="300" y="145" text-anchor="middle">+${esc(anomaly)}</text>
+<g transform="translate(64 54)"><circle class="sv-sun" r="10"/><path class="sv-sun" d="M0-17v-6M0 17v6M-17 0h-6M17 0h6M-12-12-16-16M12 12 16 16M-12 12-16 16M12-12 16-16"/></g>
+<text class="sv-label sv-strong" x="64" y="20" text-anchor="middle">${esc(d.dry)}</text>
+<g transform="translate(290 52)"><g class="sv-cloud"><circle cx="-17" cy="2" r="12"/><circle cx="2" cy="-6" r="16"/><circle cx="20" cy="2" r="12"/><rect x="-29" y="0" width="61" height="14" rx="7"/></g><path class="sv-rain" d="M-18 21l-4 12M-4 21l-4 12M10 21l-4 12M24 21l-4 12"/></g>
+<text class="sv-label sv-strong" x="290" y="20" text-anchor="middle">${esc(d.rain)}</text>
+<text class="sv-label" x="4" y="202">${esc(d.west)}</text>
+<text class="sv-label" x="436" y="202" text-anchor="end">${esc(d.east)}</text>
+</svg>`;
+
+function seasonHtml(lang) {
+  if (!SEASON.current) return '';
+  const { words: W, anomaly, month, published, nextUpdate, checkBy } = seasonWords(SEASON, lang.code);
+  const code = lang.code;
+  const cite = (sources) =>
+    `<small>(${sources
+      .map((source) => `<a href="${esc(source.url)}" rel="external">${esc(source.name)}</a>`)
+      .join(' · ')})</small>`;
+  // Each reader opens their own place; the sources travel inside it.
+  const place = (p) => `<li><details><summary>${esc(p.place)}</summary><p>${esc(p.tends)} ${cite(p.sources)}</p>${
+    p.guides.length
+      ? `<span class="season-go">${esc(W.go)}${W.go.endsWith('：') ? '' : ' '}${p.guides
+          .map((slug) => seasonGuide(code, slug))
+          .join(' · ')}</span>`
+      : ''
+  }</details></li>`;
+  const outlook = `<a href="${esc(SEASON.outlook.url)}" rel="external">${esc(SEASON.outlook.publisher)}</a>`;
+  return `<section class="season" id="season" aria-labelledby="season-title" data-check-by="${esc(SEASON.check_by)}">
+<p class="season-stale" role="note" hidden>${esc(fill(W.stale, { check_by: checkBy }))}</p>
+<div class="season-body">
+<div class="season-head">
+<p class="season-kicker">${esc(W.kicker)}</p>
+<h2 id="season-title">${esc(W.title)}</h2>
+<p class="season-lede">${esc(W.lede)}</p>
+<figure class="season-figure">${seasonSvg(W.diagram, anomaly)}
+<figcaption>${esc(fill(W.diagram.caption, { anomaly, month }))}</figcaption></figure>
+</div>
+<div class="season-where">
+<h3>${esc(W.where)}</h3>
+<ul class="season-places">
+${W.places.map(place).join('\n')}
+</ul>
+</div>
+<div class="season-print">
+<h3>${esc(W.print_title)}</h3>
+<p>${esc(W.print_lede)}</p>
+<ul>${SEASON.print.map((slug) => `<li>${seasonGuide(code, slug)}</li>`).join('')}</ul>
+<p class="season-co"><strong>${esc(W.co_lead)}</strong> ${esc(W.co_text)} ${cite(SEASON.carbon_monoxide_sources)}</p>
+</div>
+</div>
+<p class="season-source">${fill(esc(W.source_line), {
+    outlook,
+    published: esc(published),
+    next_update: esc(nextUpdate),
+    check_by: esc(checkBy),
+  })}</p>
+</section>
+<script>(() => {
+  const leaf = document.getElementById('season');
+  if (!leaf || Date.now() <= Date.parse(leaf.dataset.checkBy + 'T23:59:59Z')) return;
+  leaf.classList.add('is-stale');
+  leaf.querySelector('.season-stale').hidden = false;
+  const pin = document.querySelector('.season-pin');
+  if (pin) pin.hidden = true;
+})();
+// paper cannot be tapped open: every place prints whole
+addEventListener('beforeprint', () => {
+  document.querySelectorAll('#season details').forEach((d) => { d.open = true; });
+});</script>`;
+}
+
+// The notice pinned at the door: one line that leads to the season's leaf.
+function seasonPin(lang) {
+  if (!SEASON.current) return '';
+  const W = SEASON.languages[lang.code];
+  return `<a class="season-pin" href="#season"><span>${esc(W.kicker)}</span> <strong>${esc(
+    W.title
+  )}</strong> <span aria-hidden="true">↓</span></a>`;
+}
 
 const craftLawHtml = (S) => `<aside class="craft-law" aria-labelledby="craft-law-title">
   <h2 id="craft-law-title">${esc(S.craftLaw.title)}</h2>
@@ -331,15 +646,33 @@ const craftLawHtml = (S) => `<aside class="craft-law" aria-labelledby="craft-law
 for (const lang of langs) {
   const S = lang.strings;
 
-  // home: the whole tree on one page, searchable
+  // home: the whole tree on one page, searchable. The plan of the hall shows
+  // every shelf on one screen; each shelf below lists its guides by mark.
+  const planHtml = `<nav class="hall-plan" id="plan" aria-labelledby="plan-title">
+  <h2 id="plan-title">${esc(S.hall.plan)}</h2>
+  <ol>${tree.domains
+    .map(
+      (domain) => `<li><a href="#${domain.key}"><span class="bay-mark">${shelfOf.get(
+        domain.key
+      )}</span><span class="bay-name"><span aria-hidden="true">${esc(domain.emoji)}</span> ${esc(
+        domainTitle(lang, domain)
+      )}</span></a></li>`
+    )
+    .join('\n')}</ol>
+</nav>`;
   const domainsHtml = tree.domains
     .map(
-      (domain, i) => `<section class="domain" id="${domain.key}">
-  <h2><span class="dnum">${i + 1}</span> ${esc(domain.emoji)} <a href="/${lang.code}/${domain.key}/">${esc(
-        (lang.code !== 'en' && domain.i18n?.[lang.code]?.title) || domain.title
-      )}</a> <span class="count">${domain.guides.length} ${esc(S.guides)}</span></h2>
+      (domain) => `<section class="domain" id="${domain.key}">
+  <header class="bay-head">
+    <span class="bay-mark">${shelfOf.get(domain.key)}</span>
+    <h2><span aria-hidden="true">${esc(domain.emoji)}</span> <a href="/${lang.code}/${domain.key}/">${esc(
+        domainTitle(lang, domain)
+      )}</a></h2>
+    <span class="count">${domain.guides.length} ${esc(S.guides)}</span>
+  </header>
   <p class="intro">${esc((lang.code !== 'en' && domain.i18n?.[lang.code]?.intro) || domain.intro)}</p>
-  <div class="grid">${domain.guides.map((g) => guideCard(lang, domain, g)).join('\n')}</div>
+  <ol class="toc">${domain.guides.map((g, gi) => tocRow(lang, domain, g, gi)).join('\n')}</ol>
+  <p class="bay-foot"><a href="#plan"><span aria-hidden="true">↑</span> ${esc(S.hall.toPlan)}</a></p>
 </section>`
     )
     .join('\n');
@@ -357,40 +690,57 @@ for (const lang of langs) {
   </div>
   <a href="/wildfire/">Open now <span aria-hidden="true">→</span></a>
 </aside>
-<a class="patterns-home-door" href="/patterns/">
-  <strong>How the pieces connect · English</strong>
-  <span>The real guide graph, its village reading path, and five open care questions.</span>
-</a>
-<a class="patterns-home-door cognition-home-door" href="/cognition/">
-  <strong>AI cognition map · English</strong>
-  <span>Nine separate dimensions, dated observations, human comparisons with edges, and visible gaps.</span>
-</a>
+${seasonPin(lang)}
 <section class="hero book-hero">
-  <p class="book-kicker">✦ ${esc(S.bookKicker)}</p>
+  ${hallSvg('hall-mark')}
+  <p class="book-kicker">${esc(S.bookKicker)}</p>
   <h1>${esc(S.tagline)}</h1>
   <p class="hero-intro">${esc(S.hero)}</p>
   <p class="book-truth">${esc(S.bookTruth)}</p>
   <p class="hero-actions"><a class="book-button" href="/${lang.code}/begin/">${esc(
   S.startHere
 )}</a></p>
-  ${craftLawHtml(S)}
+</section>
+<section class="catalogue" id="catalogue">
+  <p class="catalogue-kicker">${esc(S.hall.catalogue)}</p>
   <label class="search-label" for="q">${esc(S.searchLabel)}</label>
   <input id="q" type="search" placeholder="${esc(S.searchPlaceholder)}" autocomplete="off">
   <p id="noresults" role="status" aria-live="polite" hidden>${esc(S.noResults)}</p>
+  ${planHtml}
 </section>
-<div class="book-contents" id="contents">${domainsHtml}</div>
+${seasonHtml(lang)}
+${craftLawHtml(S)}
+<div class="book-contents hall" id="contents">${domainsHtml}</div>
+<nav class="home-shelves" aria-labelledby="home-shelves-title">
+  <h2 id="home-shelves-title">${esc(S.moreShelves)}</h2>
+  <div>
+    <a class="patterns-home-door" href="/patterns/">
+      <strong>How the pieces connect · English</strong>
+      <span>The real guide graph, its village reading path, and five open care questions.</span>
+    </a>
+    <a class="patterns-home-door cognition-home-door" href="/cognition/">
+      <strong>AI cognition map · English</strong>
+      <span>Nine separate dimensions, dated observations, human comparisons with edges, and visible gaps.</span>
+    </a>
+  </div>
+</nav>
 <script>
 const q = document.getElementById('q');
 q.addEventListener('input', () => {
   const t = q.value.trim().toLowerCase();
   let any = false;
+  // a shelf mark finds its one guide, so IV·3 never also finds XIV·3
+  const mark = t.match(/^([ivx]+)\\s*[·.\\-\\s]?\\s*(\\d+)$/);
   document.querySelectorAll('.card').forEach(c => {
-    const hit = !t || c.dataset.search.includes(t);
+    const hit = !t || (mark ? c.dataset.mark === mark[1] + '.' + mark[2] : c.dataset.search.includes(t));
     c.hidden = !hit; if (hit) any = true;
   });
   document.querySelectorAll('.domain').forEach(d => {
     d.hidden = !!t && ![...d.querySelectorAll('.card')].some(c => !c.hidden);
   });
+  // while searching, the finds come straight after the box: the plan, the
+  // season's pin and leaf, and the law step aside until the box is empty again
+  document.body.classList.toggle('is-searching', !!t);
   document.getElementById('noresults').hidden = any;
 });
 </script>`,
@@ -398,21 +748,36 @@ q.addEventListener('input', () => {
     })
   );
 
-  for (const domain of tree.domains) {
-    const dTitle = (lang.code !== 'en' && domain.i18n?.[lang.code]?.title) || domain.title;
+  tree.domains.forEach((domain, di) => {
+    const dTitle = domainTitle(lang, domain);
     const dIntro = (lang.code !== 'en' && domain.i18n?.[lang.code]?.intro) || domain.intro;
+    const shelf = shelfOf.get(domain.key);
+    const shelfLink = (d, cls, label) =>
+      d
+        ? `<a class="${cls}" href="/${lang.code}/${d.key}/">${esc(label)}${labelSep(lang)}${shelfOf.get(d.key)} · ${esc(
+            domainTitle(lang, d)
+          )}</a>`
+        : '<span></span>';
 
-    // domain page
+    // domain page: one shelf, its guides as catalogue cards
     write(
       join(DIST, lang.code, domain.key, 'index.html'),
       page({
         lang,
         title: dTitle,
         path: `${domain.key}/`,
-        body: `<p class="crumb"><a href="/${lang.code}/">${esc(S.home)}</a></p>
+        body: `<p class="crumb"><a href="/${lang.code}/">${esc(S.home)}</a> / <a href="/${lang.code}/#plan">${esc(
+          S.hall.plan
+        )}</a></p>
+<p class="bay-kicker">${esc(S.hall.shelf)} ${shelf}</p>
 <h1>${esc(domain.emoji)} ${esc(dTitle)}</h1>
 <p class="intro">${esc(dIntro)}</p>
-<div class="grid">${domain.guides.map((g) => guideCard(lang, domain, g)).join('\n')}</div>`,
+<div class="grid">${domain.guides.map((g, gi) => guideCard(lang, domain, g, gi)).join('\n')}</div>
+<nav class="prevnext bay-nav" aria-label="${esc(S.hall.nearby)}">${shelfLink(
+          tree.domains[di - 1],
+          'prev',
+          S.hall.prevShelf
+        )}${shelfLink(tree.domains[di + 1], 'next', S.hall.nextShelf)}</nav>`,
         learning: { kind: 'domain', domain: domain.key },
       })
     );
@@ -441,7 +806,7 @@ q.addEventListener('input', () => {
       const next = domain.guides[gi + 1];
       const pn = (g, cls, label) =>
         g
-          ? `<a class="${cls}" href="/${lang.code}/${domain.key}/${g.slug}/">${esc(label)}: ${esc(
+          ? `<a class="${cls}" href="/${lang.code}/${domain.key}/${g.slug}/">${esc(label)}${labelSep(lang)}${esc(
               localTitle(g.slug)
             )}</a>`
           : '<span></span>';
@@ -454,14 +819,15 @@ q.addEventListener('input', () => {
           path: `${domain.key}/${guide.slug}/`,
           body: `<p class="crumb"><a href="/${lang.code}/">${esc(S.home)}</a> / <a href="/${lang.code}/${
             domain.key
-          }/">${esc(domain.emoji)} ${esc(dTitle)}</a></p>
+          }/">${esc(S.hall.shelf)} ${shelf} · ${esc(domain.emoji)} ${esc(dTitle)}</a></p>
 ${own ? '' : `<p class="notice">${esc(S.notYetTranslated)}</p>`}
 <article class="guide">
+<p class="callno">${shelfMark(domain, gi)}</p>
 <h1>${esc(title)}</h1>
 <p class="lede">${esc(meta.summary || guide.summary)}</p>
 <p class="meta">${diffChip(S, guide.difficulty)}<span class="chip">⏳ ${esc(meta.time || guide.time || '')}</span><span class="chip evid-${evidenceOf(guide.slug)}">${esc(evidenceOf(guide.slug) === 'hand-tested' ? S.evidenceTested : S.evidenceAsserted)}</span></p>
 ${needs.length ? `<div class="box needs"><strong>${esc(S.youNeedFirst)}:</strong> ${needs.join(' · ')}</div>` : ''}
-${marked.parse(doc.body)}
+${fieldCardHtml(lang, own ? lang : ENGLISH, doc, `${domain.key}/${guide.slug}/`, guide.slug)}
 ${opens.length ? `<div class="box opens"><strong>${esc(S.unlocks)}:</strong> ${opens.join(' · ')}</div>` : ''}
 <details class="marginbox">
 <summary>${esc(S.marginInvite)}</summary>
@@ -536,7 +902,19 @@ ${opens.length ? `<div class="box opens"><strong>${esc(S.unlocks)}:</strong> ${o
 })();
 </script>
 </article>
-<nav class="prevnext">${pn(prev, 'prev', S.prev)}${pn(next, 'next', S.next)}</nav>`,
+<nav class="prevnext">${pn(prev, 'prev', S.prev)}${pn(next, 'next', S.next)}</nav>
+<nav class="shelf" aria-labelledby="shelf-title">
+  <h2 id="shelf-title">${esc(S.hall.onShelf)} · ${shelf} ${esc(dTitle)}</h2>
+  <ol>${domain.guides
+    .map((g, i) =>
+      i === gi
+        ? `<li><span aria-current="page">${markHtml(domain, i)} ${esc(localTitle(g.slug))}</span></li>`
+        : `<li><a href="/${lang.code}/${domain.key}/${g.slug}/">${markHtml(domain, i)} ${esc(
+            localTitle(g.slug)
+          )}</a></li>`
+    )
+    .join('')}</ol>
+</nav>`,
           learning: {
             kind: 'guide',
             guide: guide.slug,
@@ -546,7 +924,7 @@ ${opens.length ? `<div class="box opens"><strong>${esc(S.unlocks)}:</strong> ${o
         })
       );
     });
-  }
+  });
 }
 
 // ---------- the learning System ----------
@@ -601,8 +979,23 @@ write(
 <a class="wildfire-entry" href="/wildfire/">
   <span><strong>Wildfire help</strong><span>Leave safely · find official help · return and rebuild</span></span>
 </a>
-<article class="root-cover" aria-labelledby="root-title">
-  <p class="root-kicker">✦ a working book of causes and craft</p>
+${
+  SEASON.current
+    ? `<nav class="season-entry" aria-labelledby="season-entry-title">
+  <p><strong id="season-entry-title">${esc(SEASON.languages.en.kicker)}: ${esc(
+        SEASON.languages.en.title
+      )}</strong><span>${esc(SEASON.languages.en.where)}, and the cards to print first. Forecast of ${esc(
+        seasonWords(SEASON, 'en').published
+      )}; it comes down after ${esc(seasonWords(SEASON, 'en').checkBy)}.</span></p>
+  <p class="season-entry-langs">${langs
+    .map((language) => `<a href="/${language.code}/#season" hreflang="${esc(language.code)}">${esc(language.name)}</a>`)
+    .join('')}</p>
+</nav>
+`
+    : ''
+}<article class="root-cover" aria-labelledby="root-title">
+  ${hallSvg('hall-mark')}
+  <p class="root-kicker">a working book of causes and craft</p>
   <h1 id="root-title">mindicraft</h1>
   <p class="root-lede"><em>It may look like a spellbook. It works like a workshop.</em></p>
   <p>The practical chapters do not ask you to trust magic. Materials, conditions,
@@ -636,7 +1029,7 @@ write(
   </p>
 </article>
 <nav class="root-shelves" aria-labelledby="other-shelves">
-  <h2 id="other-shelves">Other shelves</h2>
+  <h2 id="other-shelves">Other rooms</h2>
   <div>
     <a href="/remedies/"><strong>Roots to remedies</strong><span>Medicines, their links to nature, evidence, exposure, and risk</span></a>
     <a href="/remedies/healing-arts/"><strong>Healing histories</strong><span>Source-bound records across cultures, kept non-operational</span></a>
