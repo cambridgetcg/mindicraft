@@ -78,7 +78,7 @@
         "search": {
           "one": "1 found",
           "many": "{n} found",
-          "close": "Nothing has all of those words. The closest: {n}"
+          "close": "Nothing has all of those words. Here is what comes closest."
         },
         "notFound": {
           "title": "That page is not in the book.",
@@ -267,7 +267,7 @@
         "search": {
           "one": "找到 1 项",
           "many": "找到 {n} 项",
-          "close": "没有哪一项全都对得上，最接近的有 {n} 项"
+          "close": "没有哪一项全都对得上，下面是最接近的。"
         },
         "notFound": {
           "title": "书里没有这一页。",
@@ -456,7 +456,7 @@
         "search": {
           "one": "搵到 1 項",
           "many": "搵到 {n} 項",
-          "close": "冇一項全部啱晒，最接近嘅有 {n} 項"
+          "close": "冇一項全部啱晒，下面係最接近嘅。"
         },
         "notFound": {
           "title": "本書冇呢一頁。",
@@ -645,7 +645,7 @@
         "search": {
           "one": "1 resultado",
           "many": "{n} resultados",
-          "close": "Nada tiene todas esas palabras. Lo más cercano: {n}"
+          "close": "Nada tiene todas esas palabras. Esto es lo más cercano."
         },
         "notFound": {
           "title": "Esa página no está en el libro.",

@@ -81,6 +81,8 @@
 }
 
 * { box-sizing: border-box; }
+/* What is hidden stays hidden, whatever display a rule further down gives it. */
+[hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; }
 .sr-only {
   position: absolute !important; width: 1px !important; height: 1px !important;
@@ -168,7 +170,6 @@ main { max-width: 46rem; margin: 0 auto; padding: 0 1.1rem 3rem; }
   color: var(--amber); border-color: color-mix(in srgb, var(--amber) 70%, transparent);
   background: color-mix(in srgb, var(--amber) 12%, transparent);
 }
-.theme-toggle[hidden] { display: none; }
 
 /* root cover — an obvious door dressed like a working book */
 .root-page,
@@ -725,7 +726,6 @@ html[lang="zh"] .hero .book-truth, html[lang="yue"] .hero .book-truth { font-sty
   margin: 0; padding: 0; list-style: none;
 }
 .room { display: block; padding: 0.6rem 0; color: var(--ink); border-top: 1px solid var(--line); }
-.room[hidden], .home-shelves[hidden] { display: none; }
 .room strong, .room span { display: block; }
 .room strong { font-family: "Iowan Old Style", Palatino, Georgia, "Songti SC", serif; }
 .room span { color: var(--muted); font-size: 0.85rem; }
@@ -756,8 +756,6 @@ html[lang="zh"] .hero .book-truth, html[lang="yue"] .hero .book-truth { font-sty
 }
 .grid .card .shelfmark { align-self: flex-start; }
 .grid .card strong { font-size: 1.05rem; line-height: 1.3; }
-/* search hides with [hidden]; the cards' own display would otherwise win */
-.card[hidden], .domain[hidden] { display: none; }
 
 /* chips */
 .chip {
@@ -827,7 +825,6 @@ html[lang="zh"] .lede, html[lang="yue"] .lede { font-style: normal; }
 }
 .card-print:hover { color: var(--ember); border-color: var(--ember); }
 .card-print:focus-visible { outline: 3px solid var(--ember); outline-offset: 2px; }
-.card-print[hidden] { display: none; }
 .field-card .card-section h2 { margin-top: 1.4rem; }
 /* steps: numbers you can find again with busy hands */
 .card-steps > ol { padding-left: 2.1rem; }

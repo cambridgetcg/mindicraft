@@ -744,7 +744,8 @@ q.addEventListener('input', show);
 q.form.addEventListener('submit', (event) => { event.preventDefault(); q.blur(); });
 // coming back from a guide, the browser puts the last search back in the box
 addEventListener('pageshow', show);
-if (location.hash === '#catalogue') q.focus({ preventScroll: true });
+// "Search the book" on another page leads here: be ready to type
+if (location.hash === '#catalogue') addEventListener('load', () => q.focus({ preventScroll: true }));
 })();`;
 
 // ---------- build every language ----------
@@ -924,11 +925,12 @@ ${own ? '' : `<p class="notice">${esc(S.notYetTranslated)}</p>`}
 ${needs.length ? `<div class="box needs"><strong>${esc(S.youNeedFirst)}:</strong> ${needs.join(' · ')}</div>` : ''}
 ${fieldCardHtml(lang, own ? lang : ENGLISH, doc, `${domain.key}/${guide.slug}/`, guide.slug)}
 ${opens.length ? `<div class="box opens"><strong>${esc(S.unlocks)}:</strong> ${opens.join(' · ')}</div>` : ''}
-<details class="marginbox">
+<details class="marginbox" hidden>
 <summary>${esc(S.marginInvite)}</summary>
 <p class="hint">${esc(S.marginHint)}</p>
+<label for="mnote">${esc(S.marginNote)}</label>
 <textarea id="mnote" maxlength="2000" rows="4"></textarea>
-<div class="mrow"><input id="mfrom" maxlength="80" placeholder="${esc(S.marginName)}"><label><input type="checkbox" id="mhands"> ${esc(S.marginHands)}</label></div>
+<div class="mrow"><input id="mfrom" maxlength="80" placeholder="${esc(S.marginName)}" aria-label="${esc(S.marginName)}"><label><input type="checkbox" id="mhands"> ${esc(S.marginHands)}</label></div>
 <p class="hint">${esc(S.marginChoices)} <a href="/margin">${esc(S.marginTerms)}</a></p>
 <div class="marginchoices">
   <label><input type="checkbox" id="mpublish"> ${esc(S.marginPublish)}</label>
@@ -946,6 +948,7 @@ ${opens.length ? `<div class="box opens"><strong>${esc(S.unlocks)}:</strong> ${o
   var MARGIN_CHOICE = ${JSON.stringify(S.marginChoiceRequired)};
   var MARGIN_SAVE = ${JSON.stringify(S.marginSaveRemoval)};
   var send = document.getElementById('msend');
+  document.querySelector('.marginbox').hidden = false; // without script it could not send
   send.addEventListener('click', function () {
     var note = document.getElementById('mnote').value.trim();
     var msg = document.getElementById('mmsg');
@@ -2910,6 +2913,11 @@ write(
   letter-spacing: .08em;
   text-transform: uppercase;
 }
+.castle-more {
+  display: block; width: 100%; min-height: 2.75rem; margin: .8rem 0 0; padding: .5rem 1rem;
+  border: 1px solid var(--castle-gold); border-radius: .55rem;
+  background: none; color: var(--ink); font: inherit; cursor: pointer;
+}
 .castle-empty { padding: 1rem; border: 1px dashed var(--line); border-radius: .65rem; color: var(--muted); }
 .castle-door :focus-visible { outline: 3px solid var(--castle-gold); outline-offset: 3px; }
 @media (prefers-color-scheme: dark) {
@@ -2941,9 +2949,9 @@ remains the authority.</p>
   <a href="${esc(CASTLE_SHELF.receipt.return.public_correction)}" rel="external">Castle Gate</a>.</p>
 </aside>
 
-<form class="castle-controls" id="castle-controls" role="search">
+<form class="castle-controls" id="castle-controls" role="search" hidden>
   <label for="castle-search">Search the map</label>
-  <input id="castle-search" type="search" autocomplete="off"
+  <input id="castle-search" type="search" enterkeyhint="search"
     placeholder="A title, a word, or a thought…" aria-controls="castle-results">
   <fieldset class="castle-filters">
     <legend>Show:</legend>
@@ -2956,23 +2964,30 @@ remains the authority.</p>
   </fieldset>
 </form>
 
-<p class="castle-status" id="castle-status" role="status" aria-live="polite">Loading the public map…</p>
+<p class="castle-status" id="castle-status" role="status" aria-live="polite"></p>
 <ul class="castle-results" id="castle-results" aria-label="Castle map entries"></ul>
-<noscript><p class="castle-empty">Search needs JavaScript. The same compact map is available as
+<button class="castle-more" id="castle-more" type="button" hidden>Show 40 more</button>
+<noscript><p class="castle-empty">The list and its search need JavaScript. The same compact map is available as
 <a href="/api/castle/index.json">plain JSON</a>.</p></noscript>
 </article>
 <script>
 (() => {
   'use strict';
+${SEARCH_SOURCE}
   const endpoint = '/api/castle/index.json';
   const controls = document.getElementById('castle-controls');
   const search = document.getElementById('castle-search');
   const results = document.getElementById('castle-results');
   const status = document.getElementById('castle-status');
+  const more = document.getElementById('castle-more');
   const kindInputs = [...document.querySelectorAll('input[name="castle-kind"]')];
+  const step = 40;
   let entries = [];
+  let find = () => null;
+  let matches = [];
+  let close = false;
+  let shown = 0;
 
-  const folded = (value) => String(value || '').normalize('NFKD').toLocaleLowerCase();
   const safeHttpUrl = (value) => {
     try {
       const url = new URL(String(value), window.location.origin);
@@ -3005,34 +3020,40 @@ remains the authority.</p>
     return item;
   };
 
-  const render = () => {
-    const query = folded(search.value.trim());
-    const selected = kindInputs.find((input) => input.checked);
-    const wantedKind = selected ? selected.value : 'all';
-    const matches = entries.filter((entry) => {
-      if (wantedKind !== 'all' && entry.kind !== wantedKind) return false;
-      if (!query) return true;
-      return folded([entry.title, entry.summary, entry.slug].join(' ')).includes(query);
-    });
-
+  // Forty at a time: the whole map is taller than anyone would scroll.
+  const showNext = () => {
     const fragment = document.createDocumentFragment();
-    for (const entry of matches) {
-      const node = entryNode(entry);
-      if (node) fragment.append(node);
-    }
-    if (!fragment.childNodes.length) {
-      const empty = document.createElement('li');
-      empty.className = 'castle-empty';
-      empty.textContent = 'No doorway matches that search.';
-      fragment.append(empty);
-    }
-    results.replaceChildren(fragment);
-    status.textContent = matches.length + (matches.length === 1 ? ' doorway shown.' : ' doorways shown.');
+    for (const entry of matches.slice(shown, shown + step)) fragment.append(entryNode(entry));
+    const first = fragment.firstChild;
+    results.append(fragment);
+    shown = Math.min(shown + step, matches.length);
+    more.hidden = shown === matches.length;
+    status.textContent =
+      (close ? 'Nothing has all of those words. Here is what comes closest: ' : '') +
+      matches.length + (matches.length === 1 ? ' doorway.' : ' doorways.') +
+      (shown < matches.length ? ' Showing the first ' + shown + '.' : '');
+    return first;
   };
 
-  controls.addEventListener('submit', (event) => event.preventDefault());
+  const render = () => {
+    if (!entries.length) return;
+    const answer = find(search.value);
+    const hits = answer && new Set(answer.hits);
+    const kind = kindInputs.find((input) => input.checked).value;
+    matches = entries.filter((entry, i) => (!hits || hits.has(i)) && (kind === 'all' || entry.kind === kind));
+    close = !!answer && answer.close && matches.length > 0;
+    shown = 0;
+    results.replaceChildren();
+    showNext();
+    if (!matches.length) status.textContent = 'No doorway matches that search. Try a simpler word.';
+  };
+
+  controls.addEventListener('submit', (event) => { event.preventDefault(); search.blur(); });
   search.addEventListener('input', render);
   for (const input of kindInputs) input.addEventListener('change', render);
+  more.addEventListener('click', () => showNext().querySelector('a').focus());
+  controls.hidden = false;
+  status.textContent = 'Loading the public map…';
 
   fetch(endpoint, { headers: { accept: 'application/json' } })
     .then((response) => {
@@ -3040,10 +3061,16 @@ remains the authority.</p>
       return response.json();
     })
     .then((map) => {
-      entries = Array.isArray(map.entries) ? map.entries : [];
+      entries = (Array.isArray(map.entries) ? map.entries : []).filter(entryNode);
+      if (!entries.length) throw new Error('an empty map');
+      find = makeSearch(
+        entries.map((entry) => ({ text: foldText([entry.title, entry.summary, entry.slug].join(' ')) })),
+        'en'
+      );
       render();
     })
     .catch(() => {
+      controls.hidden = true;
       status.textContent = 'The map could not be loaded. The original Castle Gate is still open.';
     });
 })();

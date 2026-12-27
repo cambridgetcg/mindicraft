@@ -143,6 +143,16 @@ for (const language of languages) {
   assert.doesNotMatch(page, /<script\b/u);
 }
 
+// The margin box can only send with script, so it appears with its script; and
+// its two boxes have names a screen reader can say.
+for (const { code, strings } of languages) {
+  const guide = front.get(`${code}/fire/bow-drill/index.html`);
+  assert.match(guide, /<details class="marginbox" hidden>/u, code);
+  assert.match(guide, /document\.querySelector\('\.marginbox'\)\.hidden = false;/u, code);
+  assert.ok(guide.includes(`<label for="mnote">${strings.marginNote}</label>\n<textarea id="mnote"`), code);
+  assert.ok(guide.includes(`placeholder="${strings.marginName}" aria-label="${strings.marginName}"`), code);
+}
+
 // Shared or found by a search engine, a page describes itself and not the site.
 for (const { code, strings } of languages) {
   const seen = new Map();

@@ -59,7 +59,7 @@ for (const language of languages) {
 // System can find; the full cards stay on the domain pages.
 const tree = JSON.parse(read(join(GUIDE, 'tree.json')));
 const css = read(join(DIST, 'style.css'));
-assert.match(css, /\.card\[hidden\], \.domain\[hidden\] \{ display: none; \}/u, 'search must be able to hide rows');
+assert.match(css, /^\[hidden\] \{ display: none !important; \}$/mu, 'search must be able to hide rows, whatever else styles them');
 for (const language of languages) {
   const home = read(join(DIST, language.code, 'index.html'));
   for (const domain of tree.domains) {
