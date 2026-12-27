@@ -59,7 +59,7 @@ for (const question of patterns.care_questions) {
   assert.match(question.source.path, new RegExp(`${question.guide}\\.md$`, 'u'));
 }
 
-assert.match(page, /<body class="patterns-body">/u);
+assert.match(page, /<body class="hall-room patterns-body">/u);
 assert.match(
   page,
   /<link rel="canonical" href="https:\/\/mindicraft\.com\/patterns\/">/u

@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import './verify-pages-build.mjs';
+import './verify-look-build.mjs';
 
 const REPO = dirname(dirname(fileURLToPath(import.meta.url)));
 const GUIDE = join(REPO, 'guide');
@@ -131,7 +132,7 @@ assert.match(css, /@media \(prefers-color-scheme: dark\) \{\n  :root:not\(\[data
 // Chinese on paper: Chrome on a Mac drops PingFang text from PDFs, so the
 // print faces name ones that embed, and the diagram never asks for the UI face.
 assert.match(css, /@media print \{\n  body, \.sv-label \{\n    font-family: [^;]*"Hiragino Sans GB"/u);
-assert.match(css, /html\[lang="yue"\] body, html\[lang="yue"\] \.sv-label \{\n    font-family: [^;]*"Hiragino Sans CNS"/u);
+assert.match(css, /html\[lang="yue"\] body, \[lang="yue"\], html\[lang="yue"\] \.sv-label \{\n    font-family: [^;]*"Hiragino Sans CNS"/u);
 for (const stack of css.slice(css.lastIndexOf('/* Faces for paper.')).match(/font-family:[^;]+;/gu).slice(0, 2))
   assert.doesNotMatch(stack, /PingFang/u, 'no PingFang on paper');
 assert.doesNotMatch(css.match(/\.sv-label \{[^}]+\}/u)[0], /-apple-system/u, 'diagram labels use a face that embeds');

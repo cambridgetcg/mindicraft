@@ -318,7 +318,7 @@ assert.match(css, /html\[data-learning-mode="quiet"\]/u);
 assert.match(css, /--system-control-ink: #bfe7ff/u);
 assert.match(css, /--system-accent: #72c9ff/u);
 assert.match(css, /\.top \{ align-items: flex-start; flex-wrap: wrap; \}/u);
-assert.match(css, /\.top-actions \{ width: 100%;/u);
+assert.match(css, /\.top-actions:not\(:empty\) \{ display: contents; \}/u, 'on a phone the System sits beside the name');
 assert.ok(
   contrast('#bfe7ff', mix('#72c9ff', '#211d19', 0.14)) >= 4.5,
   'dark System controls must retain text contrast'

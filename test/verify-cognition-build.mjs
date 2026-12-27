@@ -55,7 +55,7 @@ assert.equal(published.boundaries.automatic_action, 'never');
 assert.equal(published.boundaries.application_tracking_added, false);
 assert.equal(published.boundaries.update_mode, 'manual_review_only');
 
-assert.match(page, /<body class="cognition-body">/u);
+assert.match(page, /<body class="hall-room cognition-body">/u);
 assert.match(
   page,
   /<link rel="canonical" href="https:\/\/mindicraft\.com\/cognition\/">/u
@@ -70,9 +70,9 @@ assert.match(page, /The civilisation is not one being and receives no score\./u)
 assert.match(page, /Dimension × measured scope/u);
 assert.match(page, /Not checked is not false, absent, refused, or incapable\./u);
 assert.match(page, /No dimension pays for another/u);
-assert.match(page, /role="region" tabindex="0"/u);
+assert.doesNotMatch(page, /cognition-map-scroll"[^>]*tabindex/u, 'nothing to scroll sideways, so no stop for the keyboard');
 assert.equal(
-  (page.match(/<tr>\s*<th scope="row">/gu) || []).length,
+  (page.match(/<tr role="row">\s*<th scope="row" role="rowheader">/gu) || []).length,
   published.counts.dimensions
 );
 assert.equal(
@@ -133,7 +133,6 @@ assert.match(llms, /AI cognition map keeps 7 dated observations across 9 separat
 assert.match(agentsPage, /Read the AI cognition map without flattening it/u);
 assert.match(worker, /'\/cognition\/': \{ reps: \['text\/html', 'application\/json'\]/u);
 assert.match(worker, /'\/api\/cognition\/index\.json': \{ reps: \['application\/json'\]/u);
-assert.match(css, /\.cognition-map-scroll:focus-visible/u);
 assert.match(css, /\.cognition-observation:target/u);
 assert.match(css, /@media print[\s\S]*\.cognition-map table/u);
 

@@ -418,9 +418,26 @@ catalogue cards with summaries stay on each shelf's own page, and search
 still matches the summaries. Shelf pages lead to the shelves on either side,
 and each guide ends with the rest of its shelf, itself marked.
 
+The rooms beside the shelves (`englishOnly` pages) stand in the same hall: the
+body class `hall-room` gives them the paper column, one size of title and the
+gilt rule. A room sets `--room`, its one colour; a notice sets `--slip`. The
+two wide drawings, `/patterns/` and `/cognition/`, may reach past the column.
+Furniture is square (`--corner`); only arches, pills and stamps are round.
+Wildfire help stays outside all this, plain and quick.
+
 Body text is set in a book face for Latin script and the system's own face
-for Chinese. On paper, Chinese uses faces that survive being saved as PDF:
-Chrome on a Mac drops PingFang text from PDFs.
+for Chinese. Headings, names and numerals ask for `var(--book)`, which is
+Songti in Simplified Chinese and its Traditional cut in Cantonese. Chinese
+labels keep their full size, because small capitals shrink them; stress is
+weight, because a slanted Chinese letter is only a bent one; and no line ends
+with one character alone. Outside Wildfire help nothing is set under 12
+pixels. On paper, Chinese uses faces that survive being saved as PDF: Chrome
+on a Mac drops PingFang text from PDFs.
+
+A code sample wraps instead of running off a phone or a printed page. Write a
+remark where you like: the build moves one at the end of a line above it. On a
+phone the table on `/cognition/` stacks into a list, and each reading says
+which scope it belongs to.
 
 Pages that already run script carry a Night switch: a dark, warm palette for
 reading by a phone in a power cut. The reader's choice is kept on their device
