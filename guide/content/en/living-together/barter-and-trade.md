@@ -44,3 +44,5 @@ But trade only works while people trust it. One rigged scale, one broken promise
 ## How it works
 
 Every trade is really two exchanges: goods for goods, and trust for trust. The goods are spent at once; the trust compounds. Shared measures and clear spoken terms exist so that neither side has to rely on memory or hope — the deal can be checked by anyone. A village full of checkable deals trades more, specializes more, and eats better than one where every swap is a gamble.
+
+When the trader comes from far away, or the one far from home is you, read [Welcome a stranger, and be a good guest](/en/living-together/welcome-a-stranger/) as well.

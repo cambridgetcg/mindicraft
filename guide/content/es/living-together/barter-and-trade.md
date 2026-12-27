@@ -44,3 +44,5 @@ Pero el intercambio solo funciona mientras la gente confía en él. Basta una ba
 ## Cómo funciona
 
 Cada intercambio es en realidad dos: bienes por bienes, y confianza por confianza. Los bienes se gastan de una vez; la confianza se acumula. Las medidas compartidas y los términos dichos con claridad existen para que ninguna parte dependa de la memoria ni de la esperanza — cualquiera puede comprobar el trato. Una aldea llena de tratos comprobables intercambia más, se especializa más y come mejor que una donde cada cambio es una apuesta.
+
+Si quien viene a intercambiar llega de lejos, o si quien está lejos de casa eres tú, lee también [Recibe a un desconocido, y sé un buen huésped](/es/living-together/welcome-a-stranger/).

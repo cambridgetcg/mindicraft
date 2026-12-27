@@ -1694,6 +1694,17 @@
      "time": "a season of practice"
     },
     {
+     "slug": "welcome-a-stranger",
+     "title": "Welcome a stranger, and be a good guest",
+     "summary": "Help first and ask later, with an offer agreed beforehand; as a guest, be honest, take only what is given, and leave when you said.",
+     "needs": [
+      "hold-a-council",
+      "stop-sickness-spreading"
+     ],
+     "difficulty": "steady",
+     "time": "a few days"
+    },
+    {
      "slug": "gather-with-consent",
      "title": "Gather what others know, with their leave",
      "summary": "Ask before you copy what another household or village keeps, write down exactly what they agreed to, and take only that.",

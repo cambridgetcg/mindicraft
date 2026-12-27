@@ -56,4 +56,5 @@ needs: [keep-records, hold-a-council]
 ## 更进一步
 
 - **这周先从小处试一试。** 去问一位邻居一件他知道的事——他家的井有多深，或者在去年的雨水里，哪种种子长得最好。说清到底为什么问，把他同意的写下来，再回去给他看你拿它做了什么。就算听到"不行"，也能教会你怎么问。
+- **要去别的村子问的时候**，你就是上门的客人，看[招待陌生人，也做个好客人](/zh/living-together/welcome-a-stranger/)。
 - **同样的规矩，写给网站、数据和 AI 智能体的版本**，就是 Transparent Data Playbook（透明数据手册）：<https://github.com/cambridgetcg/transparent-data-playbook>。它以 CC0 献给公有领域，任何人都可以使用、复制和分享。它是一份自查清单，不是法律意见。

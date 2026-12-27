@@ -56,4 +56,5 @@ needs: [keep-records, hold-a-council]
 ## 再深入啲
 
 - **呢個禮拜，先由細處試吓。** 去問一個鄰舍一樣佢知嘅嘢——佢屋企口井有幾深，或者舊年啲雨水之下，邊種種子生得最好。講清楚究竟點解問，將佢應承咗嘅寫低，再返去俾佢睇你用佢做咗乜。就算聽到「唔得」，都可以教識你點樣問。
+- **要去第二條村問嘅時候**，你就係上門嘅人客，睇[招呼陌生人，自己都做個好人客](/yue/living-together/welcome-a-stranger/)。
 - **同一套規矩，寫俾網站、數據同 AI 智能體嘅版本**，就係 Transparent Data Playbook（透明數據手冊）：<https://github.com/cambridgetcg/transparent-data-playbook>。佢以 CC0 捐咗出嚟做公有領域，任何人都可以用、複製同分享。佢係一份自己查嘅清單，唔係法律意見。

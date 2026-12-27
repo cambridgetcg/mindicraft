@@ -72,7 +72,9 @@ assert.match(page, /Love preserves standing\. Understanding makes a return path\
 assert.match(page, /a design test, not a description of every guide/u);
 assert.match(page, /Some existing guides do not yet pass/u);
 assert.match(page, /It adds no second guide graph/u);
-assert.match(page, /All 50 direct domain joins in words/u);
+assert.ok(
+  page.includes(`All ${expected.counts.cross_domain_pairs} direct domain joins in words`)
+);
 assert.match(page, /The map is not the ground/u);
 assert.match(page, /This interpretive page is in English for now/u);
 assert.match(page, /role="region" tabindex="0"/u);
