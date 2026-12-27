@@ -28,7 +28,7 @@ And that is exactly why this craft has one step you may never skip. Food that ne
 3. Build the smoking frame. Hang the food pieces high — at least an arm's length above where the fire will be. Pieces must not touch each other.
 4. Light a small fire and let it burn down to coals. Then feed it green or wet hardwood, a little at a time.
    - You want thick white smoke and almost no flame.
-   - Test the heat where the food hangs with your hand. It should feel barely warm — like a hand held in weak sunshine, not like a hand in bathwater. If it is properly warm to your touch, the fire is too big or the food too close: food held at blood heat for two days is food kept exactly where germs like it best. If you must pull your hand away, it is far too hot — food that cooks now will rot later. Cooler and slower is always the safer mistake here.
+   - Test the heat where the food hangs with your hand. It should feel barely warm — like a hand held in weak sunshine, not like a hand in bathwater. If it is properly warm to your touch, the fire is too big or the food too close: food held at blood heat for two days is food kept exactly where germs like it best. If you must pull your hand away, it is far too hot — the outside sets hard while the inside stays wet, and it rots later. Cooler and slower is always the safer mistake here.
 5. Wrap the frame's sides to trap the smoke, leaving a gap at the top so it draws through.
 6. Keep the smoke going all day. Add a stick when smoke thins. Knock down any flames with a splash of water or by smothering with more green wood.
 7. Let the fire rest overnight if you must, and smoke again the whole second day.
