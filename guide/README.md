@@ -352,20 +352,46 @@ the process should work.
 
 Each home page pins the season ahead at its door, just after Wildfire help,
 and carries the full leaf after the catalogue. This edition covers the 2026–27
-El Niño: what it tends to bring where each language's readers live, which
-cards to print first, and one line on carbon monoxide in a power cut. Every
-place names its sources, and every claim stays inside them: an official
-outlook where one exists, the usual pattern where not, history marked as
-history. Where nothing official could be confirmed, the place points to its
-weather service instead of guessing. Each place folds, so a reader opens their
-own; on paper every place prints whole.
+El Niño near its peak, with January to March ahead: what the official outlooks
+expect where each language's readers live, what has already happened there,
+which cards to print first, and a warning on carbon monoxide in a power cut.
+Each language has its own places, written for its own readers, not translated
+from the English list.
+
+Every place names its sources, with their dates, and every claim stays inside
+them. Two lines are kept apart: `ahead` is what an outlook expects, `so_far`
+is what has already happened (or `null` when there is nothing sourced to
+report). Where official outlooks disagree, the place says so and names them.
+Where nothing official could be confirmed, it points to its weather service
+instead of guessing.
+
+`leans` says which way the outlook tips: `wet`, `dry`, `cold` or `warm`. It is
+readable while the place is folded, and it decides which card the place must
+offer: wet needs `spot-danger`, dry needs `carry-and-store-water`, cold needs
+`stay-warm-no-fire`. A place at risk of floods cannot offer only a card on
+storing water; the build refuses it.
+
+The sea has two numbers. `sea_anomaly_c` is how much warmer the central
+Pacific is than its own normal, and `sea_anomaly_url` is its source. It is the
+number on the sketch. `sea_relative_c` is NOAA's index, which measures the
+same water against the tropics as a whole and so reads lower when all the
+tropics are warm. The caption gives both and says why they differ.
+
+On a wide page the leaf is three bands on one pair of columns: the news beside
+its sketch, each place beside its lean, and the cards beside the warning. An
+open place fills both columns, with the outlook on one side and what has
+happened on the other. On a phone and on paper it is one column in the same
+order. The folds are plain `details`, so they work without script, and on
+paper every place prints whole.
 
 A forecast goes stale in weeks, so the edition carries `check_by`. Until then
 the build shows it. After that date the build leaves it out of every page and
 says so in its log. A copy saved or printed earlier marks itself out of date
 when opened with script, and the pin at the door comes down. To renew it, read the newest official outlook,
 re-check every place and source in all four languages, and then move `as_of`
-and `check_by` on. Never move only the dates.
+and `check_by` on. Never move only the dates. The tests in
+`test/season.test.mjs` check the rules, not the edition, so renewing the words
+and dates should leave them passing unchanged.
 
 ## The hall
 
