@@ -6,7 +6,7 @@ time: a week
 needs: [keep-goats, keep-clean]
 ---
 
-Milk is food that renews itself every day. A good dairy goat gives 2 to 4 litres a day at her peak — drink it fresh, or turn it into yogurt and cheese that keep longer. The hand-work is simple — a week of clumsy mornings to learn. What makes milk safe or dangerous is not the squeezing: it is cleanliness.
+Milk is food that renews itself every day. A good dairy goat gives 2 to 4 litres a day at her peak — boil it once and drink it, or turn it into yogurt and cheese that keep longer. The hand-work is simple — a week of clumsy mornings to learn. What makes milk safe is not the squeezing: it is keeping everything clean, and boiling the milk once.
 
 An animal only gives milk after giving birth, and the flow tapers off over roughly 8 to 10 months. While her baby is young, you share — the kid drinks, you take what is spare; after weaning the full yield is yours if you keep milking daily.
 
@@ -32,11 +32,11 @@ An animal only gives milk after giving birth, and the flow tapers off over rough
    - **Never pull or yank downward** — pulling hurts her and gives no milk.
 6. **Milk until the udder is soft and empty**, then massage it gently upward and strip the last squirts. An udder left half-full signals the body to make less tomorrow — and leftover milk invites infection.
 7. **Cover the pot the moment you finish** and get the milk cold fast. Warm milk spoils in hours; cold milk keeps a day or two.
-8. **If you cannot keep it cold, make it keep itself:** bring it just to a boil once (this kills germs — the home version of pasteurising), or turn it same-day into yogurt or cheese.
+8. **Bring the milk just to a boil once before anyone drinks it.** This kills the germs — the home version of pasteurising. If you cannot keep milk cold, boil it straight away, then drink it the same day or turn it into yogurt or cheese. Souring makes milk keep longer; it does not make raw milk safe.
 
 ## Watch out
 
-- **Dirty milk is the real danger.** Raw milk can carry germs that cause serious illness. Be strict: clean hands, clean udder, scalded pot, first squirts discarded, milk chilled fast. The safest habit is to bring milk briefly to a boil before drinking, especially for children, the sick, and anyone pregnant.
+- **Clean milk can still make you ill.** Raw milk — milk that has not been heated — can carry germs that cause serious illness, even from an animal that looks healthy. Be strict: clean hands, clean udder, scalded pot, first squirts discarded, milk chilled fast. Then boil it once all the same (step 8), above all for children, old people, the sick, and anyone pregnant.
 - **Mastitis** — an udder infection. Signs: a hot, hard, painful udder, or clumpy, stringy, bloody milk in your test cup. Do not drink or mix in that milk. Milk the infected side out gently and often (it helps her heal), keep her bedding clean and dry, and get experienced or veterinary help when you can.
 - **A kicked-over pot.** Tie her short, keep the pot slightly forward of her hind feet, and hold it if she is new to this.
 - **Sore, cracked teats** mean your grip is wrong or your nails too long. Go gentler, back to trap-then-squeeze, and rub a little clean fat on the teats after milking.
