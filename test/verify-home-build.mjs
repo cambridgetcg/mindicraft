@@ -7,6 +7,7 @@ const REPO = dirname(dirname(fileURLToPath(import.meta.url)));
 const GUIDE = join(REPO, 'guide');
 const DIST = join(GUIDE, 'dist');
 const read = (path) => readFileSync(path, 'utf8');
+const esc = (text) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const season = JSON.parse(read(join(GUIDE, 'season.json')));
 const languages = JSON.parse(read(join(GUIDE, 'langs.json'))).languages;
 const root = read(join(DIST, 'index.html'));
@@ -29,17 +30,41 @@ for (const language of languages) {
   assert.ok(pin < home.indexOf('class="hero book-hero"'), `${language.code}: the season is pinned at the door`);
   assert.ok(at > home.indexOf('<section class="catalogue"'), `${language.code}: the catalogue comes before the leaf`);
   assert.ok(at < home.indexOf('id="contents"'), `${language.code}: the leaf comes before the shelves`);
-  const leaf = home.slice(at, home.indexOf('</section>', at));
+  // Spaces that hold a name or a number together read as plain spaces here.
+  const leaf = home.slice(at, home.indexOf('</section>', at)).replaceAll('\u00a0', ' ');
   const words = season.languages[language.code];
+  for (const key of ['title', 'lede', 'where']) assert.ok(leaf.includes(esc(words[key])), `${language.code}: ${key}`);
   assert.match(leaf, new RegExp(`data-check-by="${season.check_by}"`, 'u'));
   assert.match(leaf, /<p class="season-stale" role="note" hidden>/u);
   assert.match(leaf, /<svg viewBox="[^"]+" role="img" aria-labelledby="season-svg-title season-svg-desc">/u);
   assert.ok(leaf.includes(`href="${season.outlook.url}"`), `${language.code}: outlook source`);
   for (const source of season.carbon_monoxide_sources)
     assert.ok(leaf.includes(`href="${source.url}"`), `${language.code}: carbon monoxide source ${source.name}`);
-  for (const place of words.places)
-    for (const source of place.sources)
-      assert.ok(leaf.includes(`href="${source.url}"`), `${language.code}: ${place.place} source`);
+  const folds = leaf.split('<li><details><summary>').slice(1).map((part) => part.slice(0, part.indexOf('</details></li>')));
+  // Each reader opens their own place, in the order the edition lists them.
+  assert.equal(folds.length, words.places.length, `${language.code}: one fold per place`);
+  words.places.forEach((place, i) => {
+    const at = `${language.code}: ${place.place}`;
+    const [summary, inside] = folds[i].split('</summary>');
+    // Closed, the fold names the place and says which way the outlook leans.
+    assert.ok(summary.includes(`<span>${esc(place.place)}</span>`), `${at} is named`);
+    for (const lean of place.leans) assert.ok(summary.includes(esc(words.leans[lean])), `${at} leans ${lean}`);
+    // Open, what is expected and what has happened stand in lines of their own.
+    const lines = inside.split('<p').slice(1);
+    const line = (label, text) => lines.filter((p) => p.includes(`<b>${esc(label)}</b>`) && p.includes(esc(text))).length;
+    assert.equal(line(words.ahead, place.ahead), 1, `${at} outlook`);
+    assert.equal(line(words.so_far, place.so_far ?? ''), place.so_far === null ? 0 : 1, `${at} so far`);
+    for (const source of place.sources) assert.ok(inside.includes(`href="${esc(source.url)}"`), `${at} source`);
+    for (const slug of place.guides) assert.ok(inside.includes(`/${slug}/"`), `${at} card ${slug}`);
+  });
+  // The number on the sketch is explained under it, with its source.
+  const caption = leaf.slice(leaf.indexOf('<figcaption>'), leaf.indexOf('</figcaption>'));
+  assert.ok(caption.includes(`href="${esc(season.sea_anomaly_url)}"`), `${language.code}: sea temperature source`);
+  for (const value of [season.sea_anomaly_c, season.sea_relative_c]) {
+    const number = new Intl.NumberFormat(words.date_locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(value);
+    assert.ok(caption.includes(`${number} °C`), `${language.code}: caption explains ${number} °C`);
+  }
+  assert.doesNotMatch(leaf, /\{\w+\}/u, `${language.code}: every slot is filled`);
   // Every guide link opens a page that exists, in this language.
   const links = [...leaf.matchAll(/href="(\/[a-z]+\/[a-z-]+\/[a-z-]+\/)"/gu)].map((m) => m[1]);
   assert.ok(links.length >= season.print.length, `${language.code}: print links`);
@@ -50,8 +75,6 @@ for (const language of languages) {
   // The stale check runs only after the leaf it reads, and takes the pin down.
   assert.match(home.slice(at), /<\/section>\n<script>\(\(\) => \{\n  const leaf = document\.getElementById\('season'\);/u);
   assert.match(home.slice(at), /const pin = document\.querySelector\('\.season-pin'\);\n  if \(pin\) pin\.hidden = true;/u);
-  // Each reader opens their own place.
-  assert.equal(leaf.split('<details><summary>').length - 1, words.places.length, `${language.code}: one fold per place`);
 }
 
 // The contents: every guide once per home, as a row the search and the

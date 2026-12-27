@@ -6,7 +6,7 @@
 // out of date. Renewing it means reading the newest official outlook and
 // moving the dates on, never only the dates.
 
-const SCHEMA_VERSION = 'mindicraft.season/1';
+const SCHEMA_VERSION = 'mindicraft.season/2';
 const DATE = /^\d{4}-\d{2}-\d{2}$/u;
 const MONTH = /^\d{4}-\d{2}$/u;
 const SAFE_ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/u;
@@ -21,7 +21,9 @@ const TOP_KEYS = [
   'check_by',
   'outlook',
   'sea_anomaly_c',
+  'sea_relative_c',
   'sea_anomaly_month',
+  'sea_anomaly_url',
   'print',
   'carbon_monoxide_sources',
   'languages',
@@ -35,6 +37,9 @@ const LANGUAGE_KEYS = [
   'lede',
   'diagram',
   'where',
+  'ahead',
+  'so_far',
+  'leans',
   'go',
   'places',
   'print_title',
@@ -44,13 +49,27 @@ const LANGUAGE_KEYS = [
   'source_line',
   'stale',
 ];
-const DIAGRAM_KEYS = ['title', 'desc', 'west', 'east', 'drift', 'rain', 'dry', 'caption'];
-const PLACE_KEYS = ['place', 'tends', 'sources', 'guides'];
+// These hold more than one line of text and are checked on their own below.
+const NESTED_KEYS = new Set(['diagram', 'leans', 'places']);
+const DIAGRAM_KEYS = ['title', 'desc', 'west', 'east', 'drift', 'rain', 'dry', 'source', 'caption'];
+// `ahead` is what an outlook expects; `so_far` is what has already happened,
+// or null. They stay apart so a forecast never reads as an event.
+const PLACE_KEYS = ['place', 'leans', 'ahead', 'so_far', 'sources', 'guides'];
+// Which way the outlook leans, and the card that place must then offer: where
+// heavy rain is the danger, a card on storing water is not enough.
+const LEAN_CARDS = {
+  wet: 'spot-danger',
+  dry: 'carry-and-store-water',
+  cold: 'stay-warm-no-fire',
+  warm: null,
+};
+const LEANS = Object.keys(LEAN_CARDS);
 const PLACEHOLDERS = {
   source_line: ['{outlook}', '{published}', '{next_update}', '{check_by}'],
   stale: ['{check_by}'],
 };
-const CAPTION_SLOTS = ['{anomaly}', '{month}'];
+const CAPTION_NEEDS = ['{anomaly}', '{relative}', '{source}'];
+const CAPTION_SLOTS = [...CAPTION_NEEDS, '{month}'];
 // A slot that is not filled would ship as raw {text}: allow only these.
 const onlySlots = (value, allowed, label) => {
   for (const slot of value.match(/\{[^}]*\}/gu) || []) {
@@ -153,6 +172,17 @@ export function prepareSeason(source, { slugs, languages, today }) {
   if (typeof source.sea_anomaly_c !== 'number' || !(source.sea_anomaly_c > 0) || source.sea_anomaly_c > 10) {
     fail('sea_anomaly_c must be a warm anomaly above 0 °C');
   }
+  // Two honest numbers for one sea: its distance from its own normal, and
+  // NOAA's index, which measures it against the tropics as a whole. The caption
+  // says the tropics are warm too, so the index must be the smaller of the two.
+  if (
+    typeof source.sea_relative_c !== 'number' ||
+    !(source.sea_relative_c > 0) ||
+    source.sea_relative_c >= source.sea_anomaly_c
+  ) {
+    fail('sea_relative_c must be above 0 °C and below sea_anomaly_c');
+  }
+  httpsUrl(source.sea_anomaly_url, 'sea_anomaly_url');
   if (typeof source.sea_anomaly_month !== 'string' || !MONTH.test(source.sea_anomaly_month)) {
     fail('sea_anomaly_month must be YYYY-MM');
   }
@@ -166,7 +196,7 @@ export function prepareSeason(source, { slugs, languages, today }) {
     const label = `languages.${code}`;
     exactKeys(words, LANGUAGE_KEYS, label);
     for (const key of LANGUAGE_KEYS) {
-      if (key === 'diagram' || key === 'places') continue;
+      if (NESTED_KEYS.has(key)) continue;
       text(words[key], `${label}.${key}`);
     }
     try {
@@ -180,27 +210,40 @@ export function prepareSeason(source, { slugs, languages, today }) {
       }
     }
     for (const key of LANGUAGE_KEYS) {
-      if (key === 'diagram' || key === 'places') continue;
+      if (NESTED_KEYS.has(key)) continue;
       onlySlots(words[key], PLACEHOLDERS[key] || [], `${label}.${key}`);
     }
     exactKeys(words.diagram, DIAGRAM_KEYS, `${label}.diagram`);
     for (const key of DIAGRAM_KEYS) text(words.diagram[key], `${label}.diagram.${key}`);
-    if (!words.diagram.caption.includes('{anomaly}')) fail(`${label}.diagram.caption must contain {anomaly}`);
+    for (const slot of CAPTION_NEEDS) {
+      if (!words.diagram.caption.includes(slot)) fail(`${label}.diagram.caption must contain ${slot}`);
+    }
     for (const key of DIAGRAM_KEYS) {
       onlySlots(words.diagram[key], key === 'caption' ? CAPTION_SLOTS : [], `${label}.diagram.${key}`);
     }
+    exactKeys(words.leans, LEANS, `${label}.leans`);
+    for (const key of LEANS) text(words.leans[key], `${label}.leans.${key}`);
     if (!Array.isArray(words.places) || words.places.length < 3 || words.places.length > 8) {
       fail(`${label}.places must hold 3–8 places`);
     }
     words.places.forEach((place, i) => {
       const where = `${label}.places[${i}]`;
       exactKeys(place, PLACE_KEYS, where);
-      for (const key of ['place', 'tends']) {
+      for (const key of ['place', 'ahead', 'so_far']) {
+        if (key === 'so_far' && place.so_far === null) continue;
         text(place[key], `${where}.${key}`);
         onlySlots(place[key], [], `${where}.${key}`);
       }
       sourceList(place.sources, `${where}.sources`);
       guideList(place.guides, slugs, `${where}.guides`, { min: 0, max: 3 });
+      if (!Array.isArray(place.leans) || new Set(place.leans).size !== place.leans.length) {
+        fail(`${where}.leans must be a list without repeats`);
+      }
+      for (const lean of place.leans) {
+        if (!LEANS.includes(lean)) fail(`${where}.leans has unknown lean ${lean}`);
+        const card = LEAN_CARDS[lean];
+        if (card && !place.guides.includes(card)) fail(`${where} leans ${lean} and must offer ${card}`);
+      }
     });
   }
 
@@ -218,16 +261,21 @@ export function seasonWords(season, code) {
       year: 'numeric',
       timeZone: 'UTC',
     }).format(new Date(`${iso}T00:00:00Z`));
-  const month = new Intl.DateTimeFormat(words.date_locale, { month: 'long', timeZone: 'UTC' }).format(
-    new Date(`${season.sea_anomaly_month}-01T00:00:00Z`)
-  );
-  const anomaly = `${new Intl.NumberFormat(words.date_locale, {
-    minimumFractionDigits: 1,
-    maximumFractionDigits: 1,
-  }).format(season.sea_anomaly_c)} °C`;
+  // Chinese and Cantonese write the month as a figure, as the dates here do.
+  const month = new Intl.DateTimeFormat(words.date_locale, {
+    month: words.date_locale.startsWith('zh') ? 'numeric' : 'long',
+    timeZone: 'UTC',
+  }).format(new Date(`${season.sea_anomaly_month}-01T00:00:00Z`));
+  // A number and its unit stay on one line.
+  const degrees = (value) =>
+    `${new Intl.NumberFormat(words.date_locale, {
+      minimumFractionDigits: 1,
+      maximumFractionDigits: 1,
+    }).format(value)}\u00a0°C`;
   return {
     words,
-    anomaly,
+    anomaly: degrees(season.sea_anomaly_c),
+    relative: degrees(season.sea_relative_c),
     month,
     published: day(season.outlook.published),
     nextUpdate: day(season.outlook.next_update),
