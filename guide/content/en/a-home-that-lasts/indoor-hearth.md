@@ -29,7 +29,7 @@ A fire inside keeps you alive through winter — but only if it stays exactly wh
 
 ## Watch out
 
-- **Smoke that lingers kills quietly.** A dull fire with smoke hanging in the room makes carbon monoxide — a poison gas you cannot see or smell that puts people to sleep before it kills. Anyone headachy, dizzy, or strangely sleepy: everyone outside now, air the house, no fires until the chimney draws well. Never sleep in a closed room with a smouldering fire.
+- **Smoke can kill quietly, and so can glowing coals with no smoke.** Any fire indoors can make carbon monoxide, a poison gas you cannot see or smell. First comes a headache, dizziness, sickness or strange sleepiness; then it kills. If anyone feels this: everyone outside now, air the house, and get medical help even if they feel better outside. Light no fire until the chimney draws well. Never burn charcoal indoors, never block the chimney while coals still glow, and never sleep in a closed room with a smouldering fire. If you can get a carbon monoxide alarm, put one in every room that has a fire.
 - **Never build the flue from wattle, wood, or daub-over-sticks.** People did, and their houses burned. Flame-touched parts are brick or stone, full stop.
 - **Sparks on thatch end the house.** With a thatch roof: extra-tall capped chimney, dry wood only — wet or resinous wood spits sparks.
 - **Check for glow, not just flame.** Once a season, during a hot fire, feel the wall behind the chimney. Too hot to keep your hand on? Rebuild that section thicker.
