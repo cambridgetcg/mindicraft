@@ -39,6 +39,8 @@ the whole thing — content, builder, and site.
 - `wildfire-review.json` + `wildfire-review.mjs` — an exact-byte emergency
   review receipt with a due date. Any wording or source change stops the public
   build until the whole affected safety context is reviewed and re-pinned.
+- `wildfire-sign.mjs` — the command a person runs after reading a changed
+  wildfire edition. It shows the changes and writes the receipt.
 - `season.json` + `season.mjs` — the season ahead: one dated, sourced outlook
   at the top of each home page, with a check date no more than 45 days after
   the official outlook it rests on. After that date the build leaves it out.
@@ -141,6 +143,12 @@ edition is deliberately re-reviewed and re-pinned.
 
 `/wildfire/` is a separate, text-first emergency shelf. The first visible action
 is to leave on an evacuation order—or sooner when danger makes staying unsafe.
+One thing comes before it: an official order to take shelter, to stay inside, or
+that it is too late to leave. The validator locks that sentence, and the steps
+for people who cannot get out or must shelter, as strictly as the leave
+instruction. The page, both texts, and the printed page open with these and with
+every emergency number.
+
 It then offers one-step paths for immediate needs, smoke, explicit return
 clearance, recovery, rebuilding, and helping another person. Official country
 and region doors are chosen manually; the site never requests or infers a
@@ -162,6 +170,26 @@ margin. Do not add XP, timers, animation, accounts, forms, location collection,
 tracking, diagnosis, aid promises, donations, contractor recommendations, or
 crowdsourced emergency status. Source edits require full human review, an
 updated due date, and a deliberate exact-byte receipt update.
+
+### Reviewing a changed edition
+
+Until a person has read a changed edition, `npm test` and the public build stop.
+Read `wildfire.json` in full, with its source pages, then run at a terminal, from
+the repository root:
+
+```sh
+npm --prefix guide run wildfire:sign
+```
+
+It shows every sentence, link, and source page that changed since the last signed
+edition, old beside new. It names each page that was last opened more than 31
+days ago and asks whether you opened it today. Then it asks for your name, as it
+should stand in the commit message, and for one typed sentence. Only then does it
+set the review dates and write `wildfire-review.json`. The next review is due 31
+days later. Any other answer stops it, and nothing is written.
+
+This is for a person. A script or an agent must not run it or answer for you, and
+it refuses to run without a terminal. Commit both files together.
 
 A fresh clone already contains the generated Castle cards. To refresh them at
 home, from the repository root, use the deliberate one-command path:

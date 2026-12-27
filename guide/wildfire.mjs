@@ -24,6 +24,8 @@ const PATH_STEP_ORDER = Object.freeze({
     'official-route',
     'take-close-items',
     'cannot-leave',
+    'take-shelter',
+    'caught-outside',
     'tell-one-person',
   ]),
   'safe-away': Object.freeze([
@@ -43,6 +45,7 @@ const PATH_STEP_ORDER = Object.freeze({
   'return-home': Object.freeze([
     'clearance-gate',
     'hidden-hazards',
+    'carbon-monoxide',
     'water-and-food',
     'document-first',
     'ash-safety',
@@ -123,26 +126,31 @@ const BOUNDARY = Object.freeze({
 const CORE_TEXT = Object.freeze({
   leave_summary: 'Leave first. Do not finish the page or try to protect property.',
   leave_step:
-    'If officials tell you to evacuate—or fire or smoke makes you feel unsafe—leave now. Do not stop to collect belongings or fight the fire.',
+    'If officials tell you to evacuate—or fire or smoke makes you feel unsafe—leave now. But if they say to take shelter, to stay inside, or that it is too late to leave, do that instead. Do not stop to collect belongings or fight the fire.',
+  cannot_leave_step:
+    'If you cannot leave by yourself, or are trapped, call your local emergency number. Give your exact location and say if you need accessible transport, medical power, communication help, or animal support. Turn on lights to help rescuers find you. Help could be delayed or unable to reach you, so take shelter now.',
+  shelter_step:
+    'Too late to leave: go into a solid building before the fire arrives. Close doors, windows, and vents, but do not lock the doors. Turn off cooling. Stay on the side away from the fire, in a room with two ways out. If the building catches fire or becomes too hot or smoky, get out to open or already burned ground.',
   smoke_step:
-    'Smoke advice is not permission to stay near a fire. If officials tell you to evacuate, leave immediately.',
+    'Smoke advice is not permission to stay near a fire. If officials tell you to evacuate, leave immediately. If they tell you to stay inside, stay in and close windows and doors.',
   respirator_step:
-    'A well-fitting particulate respirator certified by the authority in your country—for example, a NIOSH-approved N95 or P100 in the United States—can reduce particle exposure. It does not supply oxygen, protect against gases, or replace evacuation.',
+    'A well-fitting respirator, such as N95 or P100 (United States) or P2 (Australia), cuts the smoke particles you breathe. Surgical, cloth, and loose dust masks do not. It gives no oxygen, does not stop gases, and does not replace leaving. Do not put one on a child under 2, or on anyone who has trouble breathing in it or needs help to remove it.',
   away_return_step:
     'Do not return for belongings until local authorities reopen the area. Do not enter a fire-damaged building until the responsible authority or a qualified inspector says it can be entered.',
   return_summary:
     'Return only after authorities reopen the area, and enter a damaged building only after responsible clearance. Fire damage can hide heat, electricity, structural, water, and ash hazards.',
   return_step:
     'Return only after local authorities reopen the area. Enter a fire-damaged building only after the responsible authority or a qualified inspector says it is safe. A quiet street, map, or social post is not clearance.',
+  return_carbon_monoxide_step:
+    'Carbon monoxide has no smell and can kill. Never use a generator, camp stove, or barbecue in a home, garage, or other enclosed space. Keep generators outside, more than 6 metres (20 feet) from doors, windows, and vents. If you feel sick, dizzy, or weak, get everyone into fresh air at once and call your emergency number. Test your alarms.',
   return_water_step:
-    'Follow local public-health advice before using tap or private-well water, or food exposed to fire, ash, heat, damaged packaging, or lost refrigeration. Sealed, undamaged supplies from a safe source can still be used.',
+    'Do not use tap, tank, or well water for drinking, cooking, baby formula, brushing teeth, or pets until officials or a test say it is safe. Boiling does not remove fire chemicals. Throw out food that was near heat, even in cans or jars that look fine; food exposed to smoke or firefighting chemicals; and chilled food that got warm.',
   return_ash_step:
-    'Keep children, pets, older adults, and people with heart or lung conditions away from ash cleanup. Burned-structure ash may contain hazardous material; follow the local debris program before cleanup and use the protection it requires.',
+    'Ash from burned buildings can hold harmful chemicals. Keep children and pets away. Older adults, pregnant people, and people with heart or lung disease should not clean it up. Ask local authorities before you start. Wear a respirator (N95, P100, or P2), goggles, gloves, long sleeves and trousers, and sturdy shoes. Do not dry sweep. Wash ash off skin.',
 });
 
 const SOURCE_KINDS = new Set([
   'government-accessibility-guidance',
-  'government-animal-guidance',
   'government-assistance-router',
   'government-crisis-support',
   'government-emergency-guidance',
@@ -160,11 +168,11 @@ const SOURCE_KINDS = new Set([
 const SOURCE_AUTHORITIES = new Map([
   ['www.ready.gov', {
     publishers: ['Ready.gov, United States Department of Homeland Security'],
-    kinds: ['government-emergency-guidance'],
+    kinds: ['government-emergency-guidance', 'government-recovery-guidance'],
   }],
   ['www.fema.gov', {
     publishers: ['Federal Emergency Management Agency'],
-    kinds: ['government-emergency-guidance', 'government-live-router'],
+    kinds: ['government-live-router', 'government-recovery-guidance'],
   }],
   ['www.cdc.gov', {
     publishers: [
@@ -179,15 +187,23 @@ const SOURCE_AUTHORITIES = new Map([
   }],
   ['www.usfa.fema.gov', {
     publishers: ['United States Fire Administration'],
-    kinds: ['government-recovery-guidance'],
+    kinds: ['government-emergency-guidance', 'government-recovery-guidance'],
   }],
   ['content.naic.org', {
     publishers: ['National Association of Insurance Commissioners'],
     kinds: ['insurance-regulator-guidance'],
   }],
-  ['www.aphis.usda.gov', {
-    publishers: ['United States Department of Agriculture'],
-    kinds: ['government-animal-guidance'],
+  ['www.readyforwildfire.org', {
+    publishers: ['California Department of Forestry and Fire Protection'],
+    kinds: ['government-emergency-guidance'],
+  }],
+  ['www.cpsc.gov', {
+    publishers: ['United States Consumer Product Safety Commission'],
+    kinds: ['public-health-guidance'],
+  }],
+  ['www.fsis.usda.gov', {
+    publishers: ['United States Department of Agriculture, Food Safety and Inspection Service'],
+    kinds: ['public-health-guidance'],
   }],
   ['www.who.int', {
     publishers: ['World Health Organization'],
@@ -226,10 +242,16 @@ const SOURCE_AUTHORITIES = new Map([
     kinds: [
       'government-accessibility-guidance',
       'government-assistance-router',
+      'government-crisis-support',
       'government-emergency-guidance',
       'government-live-router',
+      'public-health-guidance',
       'public-health-live-router',
     ],
+  }],
+  ['www.alberta.ca', {
+    publishers: ['Government of Alberta'],
+    kinds: ['government-emergency-guidance'],
   }],
   ['www.redcross.ca', {
     publishers: ['Canadian Red Cross'],
@@ -243,15 +265,19 @@ const SOURCE_AUTHORITIES = new Map([
     publishers: ['European Commission Civil Protection and Humanitarian Aid Operations'],
     kinds: ['government-live-router'],
   }],
-  ['airindex.eea.europa.eu', {
-    publishers: ['European Environment Agency'],
+  ['www.masecurite.interieur.gouv.fr', {
+    publishers: ['French Ministry of the Interior'],
+    kinds: ['government-emergency-guidance'],
+  }],
+  ['atmosphere.copernicus.eu', {
+    publishers: ['Copernicus Atmosphere Monitoring Service'],
     kinds: ['government-live-router'],
   }],
   ['www.gov.uk', {
     publishers: ['Government of the United Kingdom'],
     kinds: ['government-live-router'],
   }],
-  ['prepare.campaign.gov.uk', {
+  ['beready.campaign.gov.uk', {
     publishers: ['Government of the United Kingdom'],
     kinds: ['government-emergency-guidance'],
   }],
@@ -267,8 +293,16 @@ const SOURCE_AUTHORITIES = new Map([
     publishers: ['Australian Government Disaster Assist'],
     kinds: ['government-assistance-router'],
   }],
-  ['www.health.gov.au', {
-    publishers: ['Australian Government Department of Health, Disability and Ageing'],
+  ['www.cfs.sa.gov.au', {
+    publishers: ['South Australian Country Fire Service'],
+    kinds: ['government-emergency-guidance'],
+  }],
+  ['www.healthdirect.gov.au', {
+    publishers: ['Healthdirect Australia'],
+    kinds: ['public-health-guidance'],
+  }],
+  ['www.betterhealth.vic.gov.au', {
+    publishers: ['Victorian Government Department of Health, Better Health Channel'],
     kinds: ['public-health-guidance'],
   }],
   ['getready.govt.nz', {
@@ -279,6 +313,7 @@ const SOURCE_AUTHORITIES = new Map([
     publishers: ['New Zealand National Emergency Management Agency'],
     kinds: [
       'government-assistance-router',
+      'government-emergency-guidance',
       'government-live-router',
       'government-recovery-guidance',
     ],
@@ -511,10 +546,7 @@ function cleanHttpsUrl(value, label) {
   ) {
     fail(`${label} must be a clean HTTPS source URL`);
   }
-  if (
-    url.search &&
-    !(url.hostname === 'www.health.gov.au' && url.search === '?language=en')
-  ) {
+  if (url.search) {
     fail(`${label} must not contain unreviewed query parameters`);
   }
   return url;
@@ -535,7 +567,9 @@ function validateSource(source, index, reviewedAt, regionSet) {
   const age = daysBetween(source.observed_at, reviewedAt);
   if (age < 0) fail(`${label} was observed after the guide review`);
   if (age > MAX_SOURCE_AGE_DAYS) {
-    fail(`${label} was not observed within ${MAX_SOURCE_AGE_DAYS} days of review`);
+    fail(
+      `${label} (${source.id}) was not observed within ${MAX_SOURCE_AGE_DAYS} days of review`
+    );
   }
   if (!SOURCE_KINDS.has(source.kind)) fail(`${label}.kind is not recognised`);
   id(source.region, `${label}.region`);
@@ -682,36 +716,49 @@ function validateBoundary(boundary) {
 
 function validateCoreSafety(source) {
   const byId = new Map(source.paths.map((path) => [path.id, path]));
-  const leave = byId.get('leave-now');
-  const smoke = byId.get('smoke-health');
-  const away = byId.get('safe-away');
-  const returning = byId.get('return-home');
+  // The step order is already locked, so every named step is present here.
+  const stepText = (pathId, stepId) =>
+    byId.get(pathId).steps.find((step) => step.id === stepId).text;
 
-  if (leave.summary !== CORE_TEXT.leave_summary) {
+  if (byId.get('leave-now').summary !== CORE_TEXT.leave_summary) {
     fail('leave-now must preserve the leave-first boundary');
   }
-  if (leave.steps[0].text !== CORE_TEXT.leave_step) {
-    fail('leave-now must preserve immediate evacuation over property');
+  if (stepText('leave-now', 'obey-or-go') !== CORE_TEXT.leave_step) {
+    fail(
+      'leave-now must preserve immediate evacuation over property, and an official order to shelter over leaving'
+    );
   }
-  if (smoke.steps[0].text !== CORE_TEXT.smoke_step) {
+  if (stepText('leave-now', 'cannot-leave') !== CORE_TEXT.cannot_leave_step) {
+    fail('leave-now must preserve the call for help when someone cannot leave');
+  }
+  if (stepText('leave-now', 'take-shelter') !== CORE_TEXT.shelter_step) {
+    fail('leave-now must preserve the shelter step for when it is too late to leave');
+  }
+  if (stepText('smoke-health', 'orders-first') !== CORE_TEXT.smoke_step) {
     fail('smoke-health must preserve evacuation orders first');
   }
-  if (smoke.steps[2].text !== CORE_TEXT.respirator_step) {
-    fail('smoke-health must preserve the country-certified respirator limit');
+  if (stepText('smoke-health', 'respirator-limit') !== CORE_TEXT.respirator_step) {
+    fail('smoke-health must preserve the respirator limit');
   }
-  if (away.steps[2].text !== CORE_TEXT.away_return_step) {
+  if (stepText('safe-away', 'do-not-return') !== CORE_TEXT.away_return_step) {
     fail('safe-away must preserve the no-return boundary');
   }
-  if (returning.summary !== CORE_TEXT.return_summary) {
+  if (byId.get('return-home').summary !== CORE_TEXT.return_summary) {
     fail('return-home must preserve explicit clearance');
   }
-  if (returning.steps[0].text !== CORE_TEXT.return_step) {
+  if (stepText('return-home', 'clearance-gate') !== CORE_TEXT.return_step) {
     fail('return-home must preserve the official-clearance gate');
   }
-  if (returning.steps[2].text !== CORE_TEXT.return_water_step) {
+  if (
+    stepText('return-home', 'carbon-monoxide') !==
+    CORE_TEXT.return_carbon_monoxide_step
+  ) {
+    fail('return-home must preserve the carbon monoxide warning');
+  }
+  if (stepText('return-home', 'water-and-food') !== CORE_TEXT.return_water_step) {
     fail('return-home must preserve the local water and food boundary');
   }
-  if (returning.steps[4].text !== CORE_TEXT.return_ash_step) {
+  if (stepText('return-home', 'ash-safety') !== CORE_TEXT.return_ash_step) {
     fail('return-home must preserve the hazardous-ash boundary');
   }
 }
@@ -845,6 +892,8 @@ function validateSourceRoot(source, today) {
     fail('source.correction must point to the Mindicraft issue tracker');
   }
 }
+
+export const WILDFIRE_SOURCE_AGE_DAYS = MAX_SOURCE_AGE_DAYS;
 
 export function prepareWildfireHelp(source, options) {
   exactKeys(options, ['sourceBytes', 'today'], [], 'options');

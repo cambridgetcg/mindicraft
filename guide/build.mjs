@@ -1312,11 +1312,55 @@ const wildfireSourceRefs = (sourceIds) =>
     })
     .join(' ')}</span>`;
 
-const wildfirePathHtml = (path) => `<section class="wildfire-path${
-  path.urgent ? ' wildfire-path-urgent' : ''
-}" id="${esc(path.id)}">
+// What someone in danger looks for first. The numbers and the step numbers are
+// read from the reviewed edition, so the page and the texts cannot drift from it.
+const WILDFIRE_LEAVE_NOW = WILDFIRE.source.paths[0];
+const WILDFIRE_CALLS = WILDFIRE.source.regions.filter((region) => region.emergency);
+const wildfireLeaveStepNumber = (stepId) => {
+  const index = WILDFIRE_LEAVE_NOW.steps.findIndex((step) => step.id === stepId);
+  if (index < 0) throw new Error(`wildfire: leave-now has no ${stepId} step`);
+  return index + 1;
+};
+// The steps for someone who cannot follow "leave now" stand out in the list.
+const WILDFIRE_STEP_SIGNS = Object.freeze({
+  'cannot-leave': 'Cannot get out.',
+  'take-shelter': 'Take shelter.',
+  'caught-outside': 'In a car or on foot.',
+});
+
+const wildfireUrgentPathHtml = (
+  path
+) => `<section class="wildfire-path wildfire-path-urgent" id="${esc(path.id)}">
   <div class="wildfire-path-heading">
-    <p>${path.urgent ? 'Leave first' : 'One next step'}</p>
+    <p>Leave first</p>
+    <h2>${esc(path.title)}</h2>
+    <span>${esc(path.summary)}</span>
+  </div>
+  <ol>${path.steps
+    .map((step) => {
+      const sign = WILDFIRE_STEP_SIGNS[step.id];
+      return `<li id="${esc(path.id)}-${esc(step.id)}"${
+        sign ? ' class="wildfire-step-instead"' : ''
+      }>
+    <span>${sign ? `<strong>${esc(sign)}</strong> ` : ''}${esc(step.text)}</span>
+  </li>`;
+    })
+    .join('')}</ol>
+  <div class="wildfire-say">
+    <strong>Words you can use</strong>
+    <p>${esc(path.say)}</p>
+  </div>
+  <div class="wildfire-path-sources">${path.steps
+    .map(
+      (step, index) =>
+        `<div><span>Step ${index + 1}</span> ${wildfireSourceRefs(step.source_ids)}</div>`
+    )
+    .join('')}</div>
+</section>`;
+
+const wildfirePathHtml = (path) => `<section class="wildfire-path" id="${esc(path.id)}">
+  <div class="wildfire-path-heading">
+    <p>One next step</p>
     <h2>${esc(path.title)}</h2>
     <span>${esc(path.summary)}</span>
   </div>
@@ -1342,9 +1386,7 @@ const wildfireRegionHtml = (region) => `<details class="wildfire-region" id="reg
     <p>${esc(region.scope)}</p>
     ${
       region.emergency
-        ? `<p class="wildfire-call"><strong>Immediate danger in ${esc(
-            region.title
-          )}:</strong> <a href="${esc(region.emergency.call)}">Call ${esc(
+        ? `<p class="wildfire-call"><strong>Immediate danger:</strong> <a href="${esc(region.emergency.call)}">Call ${esc(
             region.emergency.display
           )}</a> ${wildfireSourceRefs([region.emergency.source_id])}</p>`
         : ''
@@ -1370,6 +1412,10 @@ const WILDFIRE_PAYLOAD = Object.freeze({
     human: '/wildfire/',
     leave_now_text: '/wildfire/leave-now.txt',
     full_offline_text: '/wildfire/quick.txt',
+    take_shelter: '/wildfire/#leave-now-take-shelter',
+    cannot_leave: '/wildfire/#leave-now-cannot-leave',
+    caught_outside: '/wildfire/#leave-now-caught-outside',
+    official_help: '/wildfire/#official-help',
     correction: WILDFIRE.source.correction,
   }),
   provenance: Object.freeze({
@@ -1389,37 +1435,68 @@ rmSync(WILDFIRE_API_DIR, { recursive: true, force: true });
 rmSync(WILDFIRE_PAGE_DIR, { recursive: true, force: true });
 writeJson(join(WILDFIRE_API_DIR, 'index.json'), WILDFIRE_PAYLOAD);
 
+// Someone may have only this text and one minute. The first step comes first,
+// then where to go when it cannot be followed, then whom to call.
+const wildfireDangerText = `1. ${WILDFIRE_LEAVE_NOW.steps[0].text}
+
+Told to take shelter, or too late to leave? Go to step ${wildfireLeaveStepNumber(
+  'take-shelter'
+)}.
+Cannot get out? Call now, then go to step ${wildfireLeaveStepNumber('cannot-leave')}.
+In a car or on foot near the fire? Go to step ${wildfireLeaveStepNumber(
+  'caught-outside'
+)}.
+
+CALL FOR HELP
+${WILDFIRE_CALLS.map((region) => `${region.title}: ${region.emergency.display}`).join('\n')}
+Elsewhere: your local emergency number`;
+
+// One link per region on the card: the one that leads closest to local orders.
+// Its note is printed too where it holds a number or address someone may need
+// when the link itself does not open.
+const WILDFIRE_CARD_LINKS = Object.freeze({
+  'united-states': 'us-fema-app',
+  canada: 'canada-provinces',
+  'european-union': 'france-wildfire',
+  'united-kingdom': 'uk-alerts',
+  australia: 'australia-state-links',
+  'new-zealand': 'nz-civil-defence',
+});
+const WILDFIRE_CARD_NOTES = new Set(['united-states', 'european-union', 'australia']);
+
 const wildfireLeaveNowText = `WILDFIRE — LEAVE NOW
 
-${WILDFIRE.source.boundary.authority}
-${WILDFIRE.source.boundary.live_status}
+${wildfireDangerText}
 
-${WILDFIRE.source.paths[0].steps
-  .map((step, index) => `${index + 1}. ${step.text}`)
-  .join('\n')}
+${WILDFIRE_LEAVE_NOW.steps
+  .slice(1)
+  .map((step, index) => `${index + 2}. ${step.text}`)
+  .join('\n\n')}
 
 Words you can use:
-${WILDFIRE.source.paths[0].say}
+${WILDFIRE_LEAVE_NOW.say}
 
 OFFICIAL CURRENT INFORMATION
-Choose the country or region yourself. Open the relevant official site for
-current orders and routes. Mindicraft does not know live conditions.
+${WILDFIRE.source.boundary.authority}
+Mindicraft does not know live conditions: not where the fire is, which roads
+are open, or whether a shelter has space. Follow local alerts and radio first.
+Choose the country or region yourself. These pages lead to official services
+and may not show live orders.
 
 ${WILDFIRE.source.regions
   .filter((region) => region.id !== 'global')
   .map((region) => {
-    const firstLink =
-      region.id === 'canada'
-        ? region.links.find((link) => link.source_id === 'canada-provinces')
-        : region.links[0];
-    const source = WILDFIRE_SOURCE_BY_ID.get(firstLink.source_id);
-    return `${region.title}${
-      region.emergency ? ` — emergency: ${region.emergency.display}` : ''
-    }\n${firstLink.label}: ${source.url}`;
+    const link = region.links.find(
+      ({ source_id: sourceId }) => sourceId === WILDFIRE_CARD_LINKS[region.id]
+    );
+    if (!link) throw new Error(`wildfire: the card has no link for ${region.id}`);
+    return `${region.title}\n${region.scope}\n${link.label}: ${
+      WILDFIRE_CARD_NOTES.has(region.id) ? `${link.purpose}\n` : ''
+    }${WILDFIRE_SOURCE_BY_ID.get(link.source_id).url}`;
   })
   .join('\n\n')}
 
-Elsewhere or not sure:
+Elsewhere or not sure
 Find your recognized Red Cross or Red Crescent society:
 ${WILDFIRE_SOURCE_BY_ID.get('ifrc-directory').url}
 
@@ -1431,6 +1508,11 @@ Full guide: https://mindicraft.com/wildfire/
 write(join(WILDFIRE_PAGE_DIR, 'leave-now.txt'), wildfireLeaveNowText);
 
 const wildfireQuickText = `${WILDFIRE.source.title.toUpperCase()}
+
+IN DANGER NOW
+${wildfireDangerText}
+
+The steps are under "${WILDFIRE_LEAVE_NOW.title.toUpperCase()}" below.
 
 Reviewed: ${WILDFIRE.source.reviewed_at}
 Review again by: ${WILDFIRE.source.next_review_due}
@@ -1520,11 +1602,24 @@ write(
   <p>Immediate danger or evacuation order</p>
   <h1 id="wildfire-now-title">Leave now. Do not finish this page.</h1>
   <p>${esc(WILDFIRE.source.paths[0].steps[0].text)}</p>
+  <p class="wildfire-now-shelter"><a href="#leave-now-take-shelter">Told to take shelter, or that it is too late to leave? <strong>Take shelter now.</strong></a></p>
+  <div class="wildfire-now-call">
+    <p><strong>Cannot get out? Call now:</strong></p>
+    <ul>${WILDFIRE_CALLS.map(
+      (region) => `<li><a href="${esc(region.emergency.call)}">${esc(
+        region.title
+      )} <strong>${esc(region.emergency.display)}</strong></a></li>`
+    ).join('')}<li>Elsewhere: your local emergency number</li></ul>
+  </div>
   <div class="wildfire-now-actions">
-    <a class="wildfire-primary-action" href="#leave-now">Open the leave-now steps</a>
-    <a href="#official-help">Find official local help</a>
+    <a class="wildfire-primary-action" href="#leave-now">Leave-now steps</a>
+    <a href="#leave-now-cannot-leave">I cannot get out</a>
+    <a href="#leave-now-caught-outside">I am in a car or on foot</a>
+    <a href="#official-help">Official local help</a>
   </div>
 </section>
+
+${wildfireUrgentPathHtml(WILDFIRE_LEAVE_NOW)}
 
 <header class="wildfire-hero">
   <p class="wildfire-kicker">Reviewed emergency guide · English</p>
@@ -1556,7 +1651,7 @@ write(
     .join('')}</div>
 </nav>
 
-${WILDFIRE.source.paths.map(wildfirePathHtml).join('\n')}
+${WILDFIRE.source.paths.slice(1).map(wildfirePathHtml).join('\n')}
 
 <section class="wildfire-needs" id="practical-help">
   <h2>Ask for one practical need</h2>

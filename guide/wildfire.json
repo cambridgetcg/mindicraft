@@ -2,8 +2,8 @@
   "schema_version": "mindicraft.wildfire-help/1",
   "title": "Wildfire help — leave safely, find support, rebuild",
   "description": "A calm, source-bound path for evacuation, smoke, safe return, immediate help, and rebuilding after wildfire.",
-  "reviewed_at": "2026-08-03",
-  "next_review_due": "2026-09-03",
+  "reviewed_at": "2026-12-27",
+  "next_review_due": "2027-01-27",
   "care": {
     "title": "You are seen. Your life matters more than belongings.",
     "message": "People beyond the fire line see what is happening and care. This page turns that care into a few practical steps and verified official doors. It is not monitored and cannot send help.",
@@ -30,31 +30,41 @@
       "steps": [
         {
           "id": "obey-or-go",
-          "text": "If officials tell you to evacuate—or fire or smoke makes you feel unsafe—leave now. Do not stop to collect belongings or fight the fire.",
-          "source_ids": ["ready-wildfires", "cdc-during-wildfire", "nz-wildfire"]
+          "text": "If officials tell you to evacuate—or fire or smoke makes you feel unsafe—leave now. But if they say to take shelter, to stay inside, or that it is too late to leave, do that instead. Do not stop to collect belongings or fight the fire.",
+          "source_ids": ["ready-wildfires", "usfa-evacuation", "cdc-during-wildfire", "uk-wildfires", "nz-wildfire", "australia-shelter"]
         },
         {
           "id": "official-route",
-          "text": "Use the route officials name. Do not take shortcuts, cross a roadblock, or drive toward fire or downed power lines.",
-          "source_ids": ["ready-wildfires", "canada-wildfires", "nz-wildfire"]
+          "text": "Use the route officials name. Do not take shortcuts, cross a roadblock, or drive toward fire. Stay at least 10 metres (about 35 feet) from downed power lines, and do not drive through areas that have them.",
+          "source_ids": ["ready-evacuation", "canada-wildfires", "nz-wildfire-response"]
         },
         {
           "id": "take-close-items",
-          "text": "Only if they are close at hand, take people, medicines, medical or mobility equipment, phone and charger, identification, keys, and pets or service animals. Do not delay leaving.",
-          "source_ids": ["fema-go-bag", "canada-disability-plan", "nz-wildfire"]
+          "text": "Get everyone out with you. Take pets or service animals, medicines, medical or mobility equipment, phone and charger, identification, and keys only if they are close at hand. Do not spend time looking for things.",
+          "source_ids": ["usfa-evacuation", "ready-kit", "canada-disability-plan", "nz-wildfire-response"]
         },
         {
           "id": "cannot-leave",
-          "text": "If you cannot leave, call your local emergency number. Give your exact location and say if you need accessible transport, medical power, communication help, or animal support.",
-          "source_ids": ["ready-wildfires", "canada-disability-plan", "nz-wildfire"]
+          "text": "If you cannot leave by yourself, or are trapped, call your local emergency number. Give your exact location and say if you need accessible transport, medical power, communication help, or animal support. Turn on lights to help rescuers find you. Help could be delayed or unable to reach you, so take shelter now.",
+          "source_ids": ["ready-wildfires", "canada-disability-plan", "alberta-wildfire", "nz-wildfire"]
+        },
+        {
+          "id": "take-shelter",
+          "text": "Too late to leave: go into a solid building before the fire arrives. Close doors, windows, and vents, but do not lock the doors. Turn off cooling. Stay on the side away from the fire, in a room with two ways out. If the building catches fire or becomes too hot or smoky, get out to open or already burned ground.",
+          "source_ids": ["australia-shelter", "nz-wildfire-response", "alberta-wildfire", "calfire-evacuation"]
+        },
+        {
+          "id": "caught-outside",
+          "text": "Driving toward fire or smoke: turn around. Caught by fire in a car: stay in it. Stop off the road in a cleared area, away from trees. Turn on headlights and hazard lights. Close windows and vents. Get down below the windows and cover yourself with wool. On foot: go to a large cleared area, lie face down, and cover your body. Call your emergency number.",
+          "source_ids": ["australia-shelter", "calfire-evacuation", "alberta-wildfire", "nz-wildfire-response"]
         },
         {
           "id": "tell-one-person",
-          "text": "If it is safe and does not slow you down, tell one trusted person where you are going and who is with you.",
-          "source_ids": ["ready-wildfires", "nz-wildfire"]
+          "text": "If it is safe and does not slow you down, text one trusted person where you are going and who is with you. Phone lines are often busy in a disaster; keep calls for emergencies.",
+          "source_ids": ["ready-wildfires", "nz-wildfire-response"]
         }
       ],
-      "say": "I am evacuating because of wildfire. I am at [location]. I need [transport, medical power, accessibility, language, or animal help]. Where should I go now?"
+      "say": "There is a wildfire near me and I cannot get out by myself. I am at [exact location]. There are [number] of us. I need [transport, medical power, accessibility, language, or animal help]."
     },
     {
       "id": "safe-away",
@@ -75,12 +85,12 @@
         {
           "id": "do-not-return",
           "text": "Do not return for belongings until local authorities reopen the area. Do not enter a fire-damaged building until the responsible authority or a qualified inspector says it can be entered.",
-          "source_ids": ["ready-wildfires", "cdc-after-wildfire", "nz-recovery"]
+          "source_ids": ["ready-wildfires", "cdc-after-wildfire", "nz-recovery", "canada-wildfires", "ready-recovering"]
         },
         {
           "id": "start-one-folder",
           "text": "When you have breathing room, keep identification, policy details, claim or aid numbers, receipts, photos, deadlines, and dated contact notes together in one recovery folder.",
-          "source_ids": ["usfa-after-fire", "naic-after-wildfire"]
+          "source_ids": ["ready-recovering", "usfa-after-fire", "naic-after-wildfire"]
         },
         {
           "id": "official-aid-only",
@@ -98,28 +108,28 @@
       "steps": [
         {
           "id": "orders-first",
-          "text": "Smoke advice is not permission to stay near a fire. If officials tell you to evacuate, leave immediately.",
-          "source_ids": ["cdc-during-wildfire", "epa-smoke", "ready-wildfires"]
+          "text": "Smoke advice is not permission to stay near a fire. If officials tell you to evacuate, leave immediately. If they tell you to stay inside, stay in and close windows and doors.",
+          "source_ids": ["cdc-during-wildfire", "epa-smoke", "ready-wildfires", "uk-wildfires"]
         },
         {
           "id": "cleaner-air",
-          "text": "If there is no evacuation order and it is safe to remain indoors, move to cleaner, cooler indoor air; close windows and doors when safe, use recirculation and suitable filtration, and avoid making more indoor smoke or particles.",
-          "source_ids": ["epa-smoke", "niosh-smoke"]
+          "text": "If there is no evacuation order and it is safe to stay, move to cleaner, cooler indoor air. Close windows and doors. Set air conditioning to recirculate; if it can only pull in outside air, turn it off. Use a suitable filter and avoid making smoke indoors. If you cannot stay cool, go somewhere cooler. When outdoor air improves, air out your home.",
+          "source_ids": ["epa-smoke", "cdc-during-wildfire", "canada-smoke-protect"]
         },
         {
           "id": "respirator-limit",
-          "text": "A well-fitting particulate respirator certified by the authority in your country—for example, a NIOSH-approved N95 or P100 in the United States—can reduce particle exposure. It does not supply oxygen, protect against gases, or replace evacuation.",
-          "source_ids": ["niosh-smoke"]
+          "text": "A well-fitting respirator, such as N95 or P100 (United States) or P2 (Australia), cuts the smoke particles you breathe. Surgical, cloth, and loose dust masks do not. It gives no oxygen, does not stop gases, and does not replace leaving. Do not put one on a child under 2, or on anyone who has trouble breathing in it or needs help to remove it.",
+          "source_ids": ["niosh-smoke", "epa-ash", "australia-smoke-health", "canada-smoke-protect"]
         },
         {
           "id": "urgent-health",
-          "text": "Severe breathing difficulty, chest pain, a serious asthma attack, marked dizziness, or a rapidly worsening condition needs urgent medical help through your local health or emergency system.",
-          "source_ids": ["canada-smoke-health", "cdc-during-wildfire"]
+          "text": "Call your emergency number now for chest pain, or if trouble breathing, an asthma attack, or any other symptom is severe or getting worse. Get medical advice for wheezing, shortness of breath, a severe cough, dizziness, or an irregular heartbeat. If you are pregnant or have lung or heart disease or diabetes, get help for any new or worsening symptom.",
+          "source_ids": ["canada-smoke-effects", "cdc-during-wildfire", "australia-smoke-health"]
         },
         {
           "id": "higher-risk",
-          "text": "Children, older adults, pregnant people, and people with heart or lung conditions can face greater smoke risk. Use current local public-health advice for the person in front of you.",
-          "source_ids": ["niosh-smoke", "canada-smoke-health"]
+          "text": "Children, people 65 and older, pregnant people, and people with lung, heart, or kidney disease or diabetes face greater risk from smoke. If you have a heart or lung problem, ask a doctor about wearing a respirator, but do not delay leaving to ask. Follow current local public-health advice.",
+          "source_ids": ["canada-smoke-effects", "cdc-during-wildfire", "niosh-smoke"]
         }
       ],
       "say": "Wildfire smoke is affecting my breathing or health. My symptoms are [plain description]. Where can I get urgent advice or cleaner air now?"
@@ -133,27 +143,32 @@
         {
           "id": "clearance-gate",
           "text": "Return only after local authorities reopen the area. Enter a fire-damaged building only after the responsible authority or a qualified inspector says it is safe. A quiet street, map, or social post is not clearance.",
-          "source_ids": ["ready-wildfires", "cdc-after-wildfire", "nz-recovery"]
+          "source_ids": ["ready-wildfires", "cdc-after-wildfire", "nz-recovery", "canada-wildfires", "ready-recovering"]
         },
         {
           "id": "hidden-hazards",
-          "text": "Avoid hot ash, embers, unstable trees or buildings, downed lines, damaged tanks, batteries, and chemical containers. Do not restore utilities yourself.",
-          "source_ids": ["cdc-after-wildfire", "epa-debris", "canada-wildfires"]
+          "text": "Go in daylight. Avoid hot ash, embers, unstable trees or buildings, damaged tanks, batteries, and chemical containers. Watch for holes where tree stumps and fence posts burned. Treat every power line as live. Do not restore utilities yourself.",
+          "source_ids": ["cdc-after-wildfire", "ready-wildfires", "epa-debris", "canada-wildfires", "nz-recovery"]
+        },
+        {
+          "id": "carbon-monoxide",
+          "text": "Carbon monoxide has no smell and can kill. Never use a generator, camp stove, or barbecue in a home, garage, or other enclosed space. Keep generators outside, more than 6 metres (20 feet) from doors, windows, and vents. If you feel sick, dizzy, or weak, get everyone into fresh air at once and call your emergency number. Test your alarms.",
+          "source_ids": ["cdc-carbon-monoxide", "epa-debris", "cpsc-carbon-monoxide", "canada-wildfires"]
         },
         {
           "id": "water-and-food",
-          "text": "Follow local public-health advice before using tap or private-well water, or food exposed to fire, ash, heat, damaged packaging, or lost refrigeration. Sealed, undamaged supplies from a safe source can still be used.",
-          "source_ids": ["ready-wildfires", "canada-wildfires", "nz-recovery"]
+          "text": "Do not use tap, tank, or well water for drinking, cooking, baby formula, brushing teeth, or pets until officials or a test say it is safe. Boiling does not remove fire chemicals. Throw out food that was near heat, even in cans or jars that look fine; food exposed to smoke or firefighting chemicals; and chilled food that got warm.",
+          "source_ids": ["canada-water-after", "cdc-private-wells", "nz-recovery", "australia-after-fire", "usda-fire-food", "canada-wildfires"]
         },
         {
           "id": "document-first",
-          "text": "When it is safe, photograph or video damage before moving or discarding items. Contact the insurer or landlord and ask what urgent work or disposal they authorize.",
-          "source_ids": ["usfa-after-fire", "naic-after-wildfire"]
+          "text": "When it is safe, and before you clean up, photograph or video damage and make a list. Do not throw damaged items away until they are on the list. Contact the insurer or landlord and ask what urgent work or disposal they authorize.",
+          "source_ids": ["ready-recovering", "ready-home-fires", "usfa-after-fire", "naic-after-wildfire"]
         },
         {
           "id": "ash-safety",
-          "text": "Keep children, pets, older adults, and people with heart or lung conditions away from ash cleanup. Burned-structure ash may contain hazardous material; follow the local debris program before cleanup and use the protection it requires.",
-          "source_ids": ["epa-ash", "cdc-after-wildfire", "epa-debris"]
+          "text": "Ash from burned buildings can hold harmful chemicals. Keep children and pets away. Older adults, pregnant people, and people with heart or lung disease should not clean it up. Ask local authorities before you start. Wear a respirator (N95, P100, or P2), goggles, gloves, long sleeves and trousers, and sturdy shoes. Do not dry sweep. Wash ash off skin.",
+          "source_ids": ["epa-protect-ash", "cdc-after-wildfire", "australia-after-fire"]
         }
       ],
       "say": "Have local authorities reopened my area? Has the responsible authority or a qualified inspector cleared this damaged building for entry? What water, utility, ash, and structural restrictions still apply?"
@@ -172,7 +187,7 @@
         {
           "id": "one-record",
           "text": "Keep copies of forms, photos, receipts, claim and application numbers, names, dates, promises, deadlines, and decisions outside the damaged home or device.",
-          "source_ids": ["naic-after-wildfire", "usfa-after-fire"]
+          "source_ids": ["ready-recovering", "naic-after-wildfire", "usfa-after-fire"]
         },
         {
           "id": "verify-contractors",
@@ -182,7 +197,7 @@
         {
           "id": "permits-and-codes",
           "text": "Ask the local building authority which permits, debris rules, and current fire-resilient building requirements apply before reconstruction.",
-          "source_ids": ["naic-contractor-scams", "epa-debris"]
+          "source_ids": ["fema-permits", "ready-wildfires", "epa-debris"]
         },
         {
           "id": "human-support",
@@ -200,8 +215,8 @@
       "steps": [
         {
           "id": "safety-first",
-          "text": "Check immediate safety first. If the person is in danger, help them contact local emergency services or follow an evacuation order; do not send them back for belongings.",
-          "source_ids": ["ready-wildfires", "who-pfa"]
+          "text": "Check immediate safety first. If the person is in danger, help them contact local emergency services or follow an official order to evacuate or take shelter; do not send them back for belongings.",
+          "source_ids": ["ready-wildfires", "cdc-during-wildfire", "who-pfa"]
         },
         {
           "id": "ask-one-thing",
@@ -232,7 +247,7 @@
       "id": "accessible-transport",
       "title": "Accessible transport",
       "ask": "I am evacuating because of wildfire. I need accessible transport and have [mobility, communication, medical, or service-animal need]. Where should I go now?",
-      "source_ids": ["canada-disability-plan", "ready-wildfires"]
+      "source_ids": ["canada-disability-plan", "ready-disabilities"]
     },
     {
       "id": "shelter",
@@ -250,7 +265,7 @@
       "id": "animals",
       "title": "Pets, service animals, or livestock",
       "ask": "I am evacuating with [pet, service animal, or livestock]. Which official animal-safe shelter or local animal authority should I contact?",
-      "source_ids": ["us-redcross-shelter", "usda-animals", "ready-wildfires"]
+      "source_ids": ["us-redcross-shelter", "ready-pets"]
     },
     {
       "id": "aid",
@@ -262,7 +277,7 @@
       "id": "emotional-support",
       "title": "Emotional support",
       "ask": "I have been affected by wildfire and need confidential emotional support. Which local disaster or crisis service can I contact now?",
-      "source_ids": ["who-emergency-mental-health", "us-samhsa"]
+      "source_ids": ["who-emergency-mental-health", "us-samhsa", "canada-mental-health"]
     }
   ],
   "regions": [
@@ -283,7 +298,7 @@
     {
       "id": "united-states",
       "title": "United States",
-      "scope": "Local and tribal emergency authorities issue evacuation orders. Federal and Red Cross doors below route alerts, shelters, air quality, and declared-disaster help.",
+      "scope": "Local and tribal emergency authorities issue evacuation orders. Federal and Red Cross services help with alerts, shelters, air quality, and declared-disaster aid.",
       "emergency": {
         "display": "911",
         "call": "tel:911",
@@ -292,13 +307,13 @@
       "links": [
         {
           "label": "FEMA app and alerts",
-          "purpose": "Official alerts, safety information, shelter and recovery tools",
+          "purpose": "Official alerts, shelter and recovery tools. Without the app, text SHELTER and your ZIP code to 43362 (continental US; common carriers in Puerto Rico and Guam)",
           "source_id": "us-fema-app",
           "live": true
         },
         {
           "label": "InciWeb incidents",
-          "purpose": "Official incident information; not an evacuation order",
+          "purpose": "Incident information for the public; not an evacuation order. InciWeb itself says to contact the wildfire agency in the local area for official information",
           "source_id": "us-inciweb",
           "live": true
         },
@@ -310,7 +325,7 @@
         },
         {
           "label": "American Red Cross open shelters",
-          "purpose": "Current recognized shelter listings and local Red Cross help",
+          "purpose": "Open-shelter map and local Red Cross help. Red Cross shelters are free and do not require identification",
           "source_id": "us-redcross-shelter",
           "live": true
         },
@@ -322,13 +337,13 @@
         },
         {
           "label": "DisasterAssistance.gov",
-          "purpose": "Check and apply for federal assistance for a declared disaster",
+          "purpose": "Check and apply for federal assistance for a declared disaster. If the site is down, call the FEMA Helpline: 1-800-621-3362",
           "source_id": "us-disaster-assistance",
           "live": true
         },
         {
           "label": "SAMHSA Disaster Distress Helpline",
-          "purpose": "United States and territories: multilingual disaster crisis support",
+          "purpose": "United States and territories: call or text 1-800-985-5990 for 24/7 multilingual disaster crisis support",
           "source_id": "us-samhsa",
           "live": true
         }
@@ -337,7 +352,7 @@
     {
       "id": "canada",
       "title": "Canada",
-      "scope": "Local, First Nations, provincial, and territorial authorities lead evacuation and recovery. Use the province or territory page for current orders.",
+      "scope": "Local, First Nations, provincial, and territorial authorities lead evacuation and recovery. Follow local radio, television, or social media for evacuation orders from authorities. The province and territory page links to wildfire information; it does not itself show orders.",
       "emergency": {
         "display": "911 or your local emergency number",
         "call": "tel:911",
@@ -352,7 +367,7 @@
         },
         {
           "label": "Province and territory wildfire information",
-          "purpose": "Official provincial and territorial information; open the relevant authority for local alerts and status",
+          "purpose": "Links to each province and territory’s wildfire information; open yours for local alerts and status",
           "source_id": "canada-provinces",
           "live": true
         },
@@ -364,8 +379,14 @@
         },
         {
           "label": "Canadian Red Cross disaster help",
-          "purpose": "Current evacuation and recovery support",
+          "purpose": "Regional phone numbers for help after a personal disaster; for a large disaster, its link to current responses and registration",
           "source_id": "canada-redcross-help",
+          "live": true
+        },
+        {
+          "label": "Mental health support: get help",
+          "purpose": "Crisis and counselling lines. If you or someone you know is thinking about suicide, call or text 9-8-8, 24 hours a day, 7 days a week",
+          "source_id": "canada-mental-health",
           "live": true
         }
       ]
@@ -373,7 +394,7 @@
     {
       "id": "european-union",
       "title": "European Union",
-      "scope": "National and local civil-protection authorities issue warnings and evacuation orders. European maps and air indexes add context but do not grant clearance or replace local orders.",
+      "scope": "National and local authorities issue warnings and orders, and advice differs by country. In France, officials say to shelter in a solid building, not take your car, and evacuate only when ordered. European maps and air indexes add context but do not replace local orders.",
       "emergency": {
         "display": "112",
         "call": "tel:112",
@@ -381,14 +402,20 @@
       },
       "links": [
         {
-          "label": "National disaster-management systems",
-          "purpose": "Official national civil-protection authority directory",
+          "label": "National civil-protection background",
+          "purpose": "Background on each country’s civil-protection system; many entries are years old, some countries are missing, and it is not a warning service",
           "source_id": "eu-national-systems",
           "live": true
         },
         {
-          "label": "European Air Quality Index",
-          "purpose": "Current regional air-quality information; not an evacuation order",
+          "label": "France: what to do in a forest fire (in French)",
+          "purpose": "French Ministry of the Interior: shelter, evacuation, FR-Alert, and 114, the emergency number by text message for people who are deaf or hard of hearing",
+          "source_id": "france-wildfire",
+          "live": true
+        },
+        {
+          "label": "Copernicus European air-quality forecast",
+          "purpose": "Four-day European forecast maps of fine particles and other pollutants, including PM10 from wildfires; not an evacuation order",
           "source_id": "eu-air-quality",
           "live": true
         },
@@ -417,8 +444,8 @@
           "live": true
         },
         {
-          "label": "Prepare for wildfires",
-          "purpose": "Official UK wildfire safety and evacuation guidance",
+          "label": "UK wildfire guidance",
+          "purpose": "Official UK guidance: move away, call 999, and follow any instruction to evacuate or stay indoors",
           "source_id": "uk-wildfires",
           "live": true
         }
@@ -427,7 +454,7 @@
     {
       "id": "australia",
       "title": "Australia",
-      "scope": "State and territory fire and emergency services issue bushfire warnings. Use their current warning service before any national recovery page.",
+      "scope": "State and territory services issue bushfire warnings; AusAlert may send one to compatible phones. Do not wait for an alert to act. If a warning says Take Shelter Now or it is too late to leave, do not drive. You cannot text 000. If you are deaf or have a speech difficulty, 106 works from a TTY.",
       "emergency": {
         "display": "Triple Zero (000)",
         "call": "tel:000",
@@ -436,7 +463,7 @@
       "links": [
         {
           "label": "State and territory warning services",
-          "purpose": "Directory to official state and territory warning and emergency services",
+          "purpose": "Directory to official state and territory fire and emergency services. In Victoria, look for VicEmergency warnings: www.emergency.vic.gov.au",
           "source_id": "australia-state-links",
           "live": true
         },
@@ -448,7 +475,7 @@
         },
         {
           "label": "Bushfire smoke and health",
-          "purpose": "Australian Government health information and state guidance links",
+          "purpose": "Advice on bushfire smoke, health conditions, P2 masks, medicines and when to call 000",
           "source_id": "australia-smoke-health",
           "live": true
         }
@@ -457,7 +484,7 @@
     {
       "id": "new-zealand",
       "title": "New Zealand",
-      "scope": "Fire and Emergency New Zealand and local Civil Defence groups provide current warnings, orders, evacuation-centre and recovery information.",
+      "scope": "Fire and Emergency New Zealand and local Emergency Management Committees (some still called Civil Defence groups) provide current warnings, orders, evacuation-centre and recovery information. If you have difficulty hearing or talking on the phone, you can register for 111 TXT.",
       "emergency": {
         "display": "111",
         "call": "tel:111",
@@ -471,8 +498,8 @@
           "live": true
         },
         {
-          "label": "Civil Defence contacts",
-          "purpose": "National and local Civil Defence contact route",
+          "label": "Find your local emergency management contact",
+          "purpose": "Regional contacts and websites for local Civil Defence and emergency management",
           "source_id": "nz-civil-defence",
           "live": true
         },
@@ -491,16 +518,43 @@
       "title": "Wildfires",
       "publisher": "Ready.gov, United States Department of Homeland Security",
       "url": "https://www.ready.gov/wildfires",
-      "observed_at": "2026-08-03",
+      "observed_at": "2026-12-27",
       "kind": "government-emergency-guidance",
       "region": "united-states"
     },
     {
-      "id": "fema-go-bag",
-      "title": "Emergency Supply Kit Checklist",
-      "publisher": "Federal Emergency Management Agency",
-      "url": "https://www.fema.gov/sites/default/files/documents/fema_hm-emergency-supply-kit-checklist_english.pdf",
-      "observed_at": "2026-08-03",
+      "id": "usfa-evacuation",
+      "title": "Wildfire Evacuation",
+      "publisher": "United States Fire Administration",
+      "url": "https://www.usfa.fema.gov/wui/outreach/wildfire-evacuation.html",
+      "observed_at": "2026-12-27",
+      "kind": "government-emergency-guidance",
+      "region": "united-states"
+    },
+    {
+      "id": "ready-evacuation",
+      "title": "Evacuation",
+      "publisher": "Ready.gov, United States Department of Homeland Security",
+      "url": "https://www.ready.gov/evacuation",
+      "observed_at": "2026-12-27",
+      "kind": "government-emergency-guidance",
+      "region": "united-states"
+    },
+    {
+      "id": "ready-kit",
+      "title": "Build A Kit",
+      "publisher": "Ready.gov, United States Department of Homeland Security",
+      "url": "https://www.ready.gov/kit",
+      "observed_at": "2026-12-27",
+      "kind": "government-emergency-guidance",
+      "region": "united-states"
+    },
+    {
+      "id": "calfire-evacuation",
+      "title": "Go Evacuation Guide",
+      "publisher": "California Department of Forestry and Fire Protection",
+      "url": "https://www.readyforwildfire.org/prepare-for-wildfire/go-evacuation-guide/",
+      "observed_at": "2026-12-22",
       "kind": "government-emergency-guidance",
       "region": "united-states"
     },
@@ -509,7 +563,7 @@
       "title": "Safety Guidelines: Wildfires and Wildfire Smoke",
       "publisher": "United States Centers for Disease Control and Prevention",
       "url": "https://www.cdc.gov/wildfires/safety/how-to-safely-stay-safe-during-a-wildfire.html",
-      "observed_at": "2026-08-03",
+      "observed_at": "2026-12-27",
       "kind": "public-health-guidance",
       "region": "united-states"
     },
@@ -518,7 +572,7 @@
       "title": "Safety Guidelines: After a Wildfire",
       "publisher": "United States Centers for Disease Control and Prevention",
       "url": "https://www.cdc.gov/wildfires/safety/how-to-safely-stay-safe-after-a-wildfire.html",
-      "observed_at": "2026-08-03",
+      "observed_at": "2026-12-27",
       "kind": "public-health-guidance",
       "region": "united-states"
     },
@@ -527,7 +581,7 @@
       "title": "Wildfires and Indoor Air Quality",
       "publisher": "United States Environmental Protection Agency",
       "url": "https://www.epa.gov/emergencies-iaq/wildfires-and-indoor-air-quality-iaq",
-      "observed_at": "2026-08-03",
+      "observed_at": "2026-12-27",
       "kind": "public-health-guidance",
       "region": "united-states"
     },
@@ -536,7 +590,16 @@
       "title": "Frequent Questions About Wildland Fire Smoke for Individuals",
       "publisher": "United States Environmental Protection Agency",
       "url": "https://www.epa.gov/wildfires/frequent-questions-about-wildland-fire-smoke-individuals",
-      "observed_at": "2026-08-03",
+      "observed_at": "2026-12-27",
+      "kind": "public-health-guidance",
+      "region": "united-states"
+    },
+    {
+      "id": "epa-protect-ash",
+      "title": "Protect Yourself from Ash",
+      "publisher": "United States Environmental Protection Agency",
+      "url": "https://www.epa.gov/wildfires/protect-yourself-ash",
+      "observed_at": "2026-12-27",
       "kind": "public-health-guidance",
       "region": "united-states"
     },
@@ -545,7 +608,7 @@
       "title": "Dealing with Debris and Damaged Buildings",
       "publisher": "United States Environmental Protection Agency",
       "url": "https://www.epa.gov/natural-disasters/dealing-debris-and-damaged-buildings",
-      "observed_at": "2026-08-03",
+      "observed_at": "2026-12-27",
       "kind": "government-recovery-guidance",
       "region": "united-states"
     },
@@ -554,16 +617,70 @@
       "title": "How to Protect Workers and the Public from Wildfire Smoke",
       "publisher": "United States National Institute for Occupational Safety and Health",
       "url": "https://www.cdc.gov/niosh/bulletin/2025/wildfire-smoke.html",
-      "observed_at": "2026-08-03",
+      "observed_at": "2026-12-27",
       "kind": "public-health-guidance",
       "region": "united-states"
     },
     {
+      "id": "cdc-carbon-monoxide",
+      "title": "Carbon Monoxide (CO) Poisoning Basics",
+      "publisher": "United States Centers for Disease Control and Prevention",
+      "url": "https://www.cdc.gov/carbon-monoxide/about/index.html",
+      "observed_at": "2026-12-27",
+      "kind": "public-health-guidance",
+      "region": "united-states"
+    },
+    {
+      "id": "cpsc-carbon-monoxide",
+      "title": "Carbon Monoxide Fact Sheet",
+      "publisher": "United States Consumer Product Safety Commission",
+      "url": "https://www.cpsc.gov/safety-education/safety-guides/carbon-monoxide/carbon-monoxide-fact-sheet",
+      "observed_at": "2026-12-27",
+      "kind": "public-health-guidance",
+      "region": "united-states"
+    },
+    {
+      "id": "cdc-private-wells",
+      "title": "Private Wells after a Wildfire",
+      "publisher": "United States Centers for Disease Control and Prevention",
+      "url": "https://www.cdc.gov/environmental-health-services/php/water/private-wells-after-a-wildfire.html",
+      "observed_at": "2026-12-27",
+      "kind": "public-health-guidance",
+      "region": "united-states"
+    },
+    {
+      "id": "usda-fire-food",
+      "title": "Fires and Food Safety",
+      "publisher": "United States Department of Agriculture, Food Safety and Inspection Service",
+      "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/emergencies/fires-and-food-safety",
+      "observed_at": "2026-12-22",
+      "kind": "public-health-guidance",
+      "region": "united-states"
+    },
+    {
+      "id": "ready-recovering",
+      "title": "Recovering from Disaster",
+      "publisher": "Ready.gov, United States Department of Homeland Security",
+      "url": "https://www.ready.gov/recovering-disaster",
+      "observed_at": "2026-12-27",
+      "kind": "government-recovery-guidance",
+      "region": "united-states"
+    },
+    {
+      "id": "ready-home-fires",
+      "title": "Home Fires",
+      "publisher": "Ready.gov, United States Department of Homeland Security",
+      "url": "https://www.ready.gov/home-fires",
+      "observed_at": "2026-12-27",
+      "kind": "government-recovery-guidance",
+      "region": "united-states"
+    },
+    {
       "id": "usfa-after-fire",
-      "title": "After a Wildland Fire",
+      "title": "After the Fire",
       "publisher": "United States Fire Administration",
-      "url": "https://www.usfa.fema.gov/wui/outreach/after-wui-fire.html",
-      "observed_at": "2026-08-03",
+      "url": "https://www.usfa.fema.gov/downloads/pdf/publications/fa_46.pdf",
+      "observed_at": "2026-12-27",
       "kind": "government-recovery-guidance",
       "region": "united-states"
     },
@@ -572,7 +689,7 @@
       "title": "What should I do after a wildfire?",
       "publisher": "National Association of Insurance Commissioners",
       "url": "https://content.naic.org/article/what-should-i-do-after-wildfire",
-      "observed_at": "2026-08-03",
+      "observed_at": "2026-12-27",
       "kind": "insurance-regulator-guidance",
       "region": "united-states"
     },
@@ -581,17 +698,35 @@
       "title": "How can I avoid getting scammed by a contractor?",
       "publisher": "National Association of Insurance Commissioners",
       "url": "https://content.naic.org/article/how-can-i-avoid-getting-scammed-contractor",
-      "observed_at": "2026-08-03",
+      "observed_at": "2026-12-27",
       "kind": "insurance-regulator-guidance",
       "region": "united-states"
     },
     {
-      "id": "usda-animals",
-      "title": "Protecting Livestock During a Disaster",
-      "publisher": "United States Department of Agriculture",
-      "url": "https://www.aphis.usda.gov/animal-emergencies/protecting-livestock-during-disaster",
-      "observed_at": "2026-08-03",
-      "kind": "government-animal-guidance",
+      "id": "fema-permits",
+      "title": "Check for Local Permits Before Rebuilding",
+      "publisher": "Federal Emergency Management Agency",
+      "url": "https://www.fema.gov/disaster-federal-register-notice/check-local-permits-rebuilding",
+      "observed_at": "2026-12-27",
+      "kind": "government-recovery-guidance",
+      "region": "united-states"
+    },
+    {
+      "id": "ready-pets",
+      "title": "Prepare Your Pets for Disasters",
+      "publisher": "Ready.gov, United States Department of Homeland Security",
+      "url": "https://www.ready.gov/pets",
+      "observed_at": "2026-12-27",
+      "kind": "government-emergency-guidance",
+      "region": "united-states"
+    },
+    {
+      "id": "ready-disabilities",
+      "title": "People with Disabilities",
+      "publisher": "Ready.gov, United States Department of Homeland Security",
+      "url": "https://www.ready.gov/people-disabilities",
+      "observed_at": "2026-12-27",
+      "kind": "government-emergency-guidance",
       "region": "united-states"
     },
     {
@@ -599,7 +734,7 @@
       "title": "Psychological first aid: Guide for field workers",
       "publisher": "World Health Organization",
       "url": "https://www.who.int/publications-detail-redirect/9789241548205",
-      "observed_at": "2026-08-03",
+      "observed_at": "2026-12-27",
       "kind": "international-public-health-guidance",
       "region": "global"
     },
@@ -608,7 +743,7 @@
       "title": "Mental health in emergencies",
       "publisher": "World Health Organization",
       "url": "https://www.who.int/news-room/fact-sheets/detail/mental-health-in-emergencies",
-      "observed_at": "2026-08-03",
+      "observed_at": "2026-12-27",
       "kind": "international-public-health-guidance",
       "region": "global"
     },
@@ -623,10 +758,10 @@
     },
     {
       "id": "us-fema-app",
-      "title": "FEMA App and Mobile Products",
+      "title": "FEMA Mobile Products",
       "publisher": "Federal Emergency Management Agency",
       "url": "https://www.fema.gov/about/news-multimedia/mobile-products",
-      "observed_at": "2026-08-03",
+      "observed_at": "2026-12-27",
       "kind": "government-live-router",
       "region": "united-states"
     },
@@ -644,16 +779,16 @@
       "title": "Fire and Smoke Map",
       "publisher": "AirNow, United States Environmental Protection Agency partners",
       "url": "https://fire.airnow.gov/",
-      "observed_at": "2026-08-03",
+      "observed_at": "2026-12-27",
       "kind": "government-live-router",
       "region": "united-states"
     },
     {
       "id": "us-redcross-shelter",
-      "title": "Find an Open Shelter",
+      "title": "Find An Open Shelter and Other Services",
       "publisher": "American Red Cross",
       "url": "https://www.redcross.org/get-help/disaster-relief-and-recovery-services/find-an-open-shelter.html",
-      "observed_at": "2026-08-03",
+      "observed_at": "2026-12-27",
       "kind": "recognized-humanitarian-router",
       "region": "united-states"
     },
@@ -662,7 +797,7 @@
       "title": "Recovering from a disaster",
       "publisher": "USAGov",
       "url": "https://www.usa.gov/disaster",
-      "observed_at": "2026-08-03",
+      "observed_at": "2026-12-27",
       "kind": "government-assistance-router",
       "region": "united-states"
     },
@@ -689,17 +824,26 @@
       "title": "Wildfires — Get prepared",
       "publisher": "Government of Canada",
       "url": "https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/hazards-emergencies/wildfires/how-prepare.html",
-      "observed_at": "2026-08-03",
+      "observed_at": "2026-12-27",
       "kind": "government-emergency-guidance",
       "region": "canada"
     },
     {
       "id": "canada-disability-plan",
-      "title": "Emergency planning resources for persons with disabilities",
+      "title": "Emergency preparedness for persons with disabilities",
       "publisher": "Government of Canada",
       "url": "https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/emergency-planning-resources/persons-disabilities.html",
-      "observed_at": "2026-08-03",
+      "observed_at": "2026-12-27",
       "kind": "government-accessibility-guidance",
+      "region": "canada"
+    },
+    {
+      "id": "alberta-wildfire",
+      "title": "Wildfire preparedness",
+      "publisher": "Government of Alberta",
+      "url": "https://www.alberta.ca/wildfire-preparedness",
+      "observed_at": "2026-12-27",
+      "kind": "government-emergency-guidance",
       "region": "canada"
     },
     {
@@ -707,7 +851,7 @@
       "title": "Wildfires: Federal Response",
       "publisher": "Government of Canada",
       "url": "https://www.canada.ca/en/public-safety-canada/campaigns/wildfires.html",
-      "observed_at": "2026-08-03",
+      "observed_at": "2026-12-27",
       "kind": "government-assistance-router",
       "region": "canada"
     },
@@ -716,22 +860,58 @@
       "title": "Provincial and territorial wildfire information",
       "publisher": "Government of Canada",
       "url": "https://www.canada.ca/en/public-safety-canada/campaigns/wildfires/prov.html",
-      "observed_at": "2026-08-03",
+      "observed_at": "2026-12-27",
       "kind": "government-live-router",
       "region": "canada"
     },
     {
       "id": "canada-smoke-health",
-      "title": "Wildfire smoke, air quality and your health",
+      "title": "Wildfire smoke, air quality and your health: Overview",
       "publisher": "Government of Canada",
       "url": "https://www.canada.ca/en/services/health/healthy-living/environment/air-quality/wildfire-smoke.html",
-      "observed_at": "2026-08-03",
+      "observed_at": "2026-12-27",
       "kind": "public-health-live-router",
       "region": "canada"
     },
     {
+      "id": "canada-smoke-effects",
+      "title": "Health effects of wildfire smoke exposure",
+      "publisher": "Government of Canada",
+      "url": "https://www.canada.ca/en/services/health/healthy-living/environment/air-quality/wildfire-smoke/health-effects-exposure.html",
+      "observed_at": "2026-12-27",
+      "kind": "public-health-guidance",
+      "region": "canada"
+    },
+    {
+      "id": "canada-smoke-protect",
+      "title": "Protecting your physical and mental health",
+      "publisher": "Government of Canada",
+      "url": "https://www.canada.ca/en/services/health/healthy-living/environment/air-quality/wildfire-smoke/protecting-your-physical-mental-health.html",
+      "observed_at": "2026-12-27",
+      "kind": "public-health-guidance",
+      "region": "canada"
+    },
+    {
+      "id": "canada-water-after",
+      "title": "Residential water use after a wildfire event",
+      "publisher": "Government of Canada",
+      "url": "https://www.canada.ca/en/health-canada/services/publications/healthy-living/residential-water-use-after-wildfire-event.html",
+      "observed_at": "2026-12-27",
+      "kind": "public-health-guidance",
+      "region": "canada"
+    },
+    {
+      "id": "canada-mental-health",
+      "title": "Mental health support: Get help",
+      "publisher": "Government of Canada",
+      "url": "https://www.canada.ca/en/public-health/services/mental-health-services/mental-health-get-help.html",
+      "observed_at": "2026-12-27",
+      "kind": "government-crisis-support",
+      "region": "canada"
+    },
+    {
       "id": "canada-redcross-help",
-      "title": "Get help: disaster relief and recovery",
+      "title": "Get Help: Disaster Relief",
       "publisher": "Canadian Red Cross",
       "url": "https://www.redcross.ca/how-we-help/emergencies-and-disasters-in-canada/get-help-disaster-relief-and-recovery",
       "observed_at": "2026-08-03",
@@ -743,7 +923,7 @@
       "title": "112 — the EU emergency phone number",
       "publisher": "European Commission",
       "url": "https://digital-strategy.ec.europa.eu/en/policies/112",
-      "observed_at": "2026-08-03",
+      "observed_at": "2026-12-27",
       "kind": "government-emergency-number",
       "region": "european-union"
     },
@@ -752,16 +932,25 @@
       "title": "National disaster management systems",
       "publisher": "European Commission Civil Protection and Humanitarian Aid Operations",
       "url": "https://civil-protection-humanitarian-aid.ec.europa.eu/what/civil-protection/national-disaster-management-system_en",
-      "observed_at": "2026-08-03",
+      "observed_at": "2026-12-27",
       "kind": "government-live-router",
       "region": "european-union"
     },
     {
+      "id": "france-wildfire",
+      "title": "Feu de forêt en France : comment s’informer, se protéger et agir ?",
+      "publisher": "French Ministry of the Interior",
+      "url": "https://www.masecurite.interieur.gouv.fr/fr/fiches-pratiques/famille-et-aides-aux-victimes/feu-foret-france-comment-s-informer-se-proteger-et-agir",
+      "observed_at": "2026-12-27",
+      "kind": "government-emergency-guidance",
+      "region": "european-union"
+    },
+    {
       "id": "eu-air-quality",
-      "title": "European Air Quality Index",
-      "publisher": "European Environment Agency",
-      "url": "https://airindex.eea.europa.eu/AQI/index.html",
-      "observed_at": "2026-08-03",
+      "title": "European air quality forecast plots",
+      "publisher": "Copernicus Atmosphere Monitoring Service",
+      "url": "https://atmosphere.copernicus.eu/european-air-quality-forecast-plots",
+      "observed_at": "2026-12-27",
       "kind": "government-live-router",
       "region": "european-union"
     },
@@ -770,7 +959,7 @@
       "title": "Wildfires",
       "publisher": "European Commission Civil Protection and Humanitarian Aid Operations",
       "url": "https://civil-protection-humanitarian-aid.ec.europa.eu/what/civil-protection/wildfires_en",
-      "observed_at": "2026-08-03",
+      "observed_at": "2026-12-27",
       "kind": "government-live-router",
       "region": "european-union"
     },
@@ -779,16 +968,16 @@
       "title": "Emergency Alerts",
       "publisher": "Government of the United Kingdom",
       "url": "https://www.gov.uk/alerts",
-      "observed_at": "2026-08-03",
+      "observed_at": "2026-12-27",
       "kind": "government-live-router",
       "region": "united-kingdom"
     },
     {
       "id": "uk-wildfires",
-      "title": "Be informed about wildfires",
+      "title": "Wildfires",
       "publisher": "Government of the United Kingdom",
-      "url": "https://prepare.campaign.gov.uk/be-informed-about-hazards/wildfires/",
-      "observed_at": "2026-08-03",
+      "url": "https://beready.campaign.gov.uk/be-informed-about-hazards/wildfires/",
+      "observed_at": "2026-12-27",
       "kind": "government-emergency-guidance",
       "region": "united-kingdom"
     },
@@ -802,11 +991,20 @@
       "region": "australia"
     },
     {
+      "id": "australia-shelter",
+      "title": "During a bushfire checklist",
+      "publisher": "South Australian Country Fire Service",
+      "url": "https://www.cfs.sa.gov.au/plan-prepare/during-a-fire-what-to-do/during-a-bushfire-checklist/",
+      "observed_at": "2026-12-27",
+      "kind": "government-emergency-guidance",
+      "region": "australia"
+    },
+    {
       "id": "australia-state-links",
       "title": "Being prepared for a natural disaster",
       "publisher": "Australian Government myGov",
       "url": "https://my.gov.au/en/services/living-arrangements/experiencing-a-natural-disaster/being-prepared-for-a-natural-disaster",
-      "observed_at": "2026-08-03",
+      "observed_at": "2026-12-27",
       "kind": "government-live-router",
       "region": "australia"
     },
@@ -815,16 +1013,25 @@
       "title": "Getting help",
       "publisher": "Australian Government Disaster Assist",
       "url": "https://www.disasterassist.gov.au/getting-help",
-      "observed_at": "2026-08-03",
+      "observed_at": "2026-12-27",
       "kind": "government-assistance-router",
       "region": "australia"
     },
     {
       "id": "australia-smoke-health",
-      "title": "Bushfire smoke fact sheets",
-      "publisher": "Australian Government Department of Health, Disability and Ageing",
-      "url": "https://www.health.gov.au/news/bushfire-smoke-fact-sheets-are-now-available?language=en",
-      "observed_at": "2026-08-03",
+      "title": "Bushfires and your health",
+      "publisher": "Healthdirect Australia",
+      "url": "https://www.healthdirect.gov.au/healthy-living/weather-and-environment/bushfires-and-your-health",
+      "observed_at": "2026-12-27",
+      "kind": "public-health-guidance",
+      "region": "australia"
+    },
+    {
+      "id": "australia-after-fire",
+      "title": "Bushfire aftermath - safety tips",
+      "publisher": "Victorian Government Department of Health, Better Health Channel",
+      "url": "https://www.betterhealth.vic.gov.au/health/healthyliving/bushfire-aftermath-safety-tips",
+      "observed_at": "2026-12-27",
       "kind": "public-health-guidance",
       "region": "australia"
     },
@@ -834,6 +1041,15 @@
       "publisher": "New Zealand Civil Defence",
       "url": "https://getready.govt.nz/emergency/wildfires/",
       "observed_at": "2026-08-03",
+      "kind": "government-emergency-guidance",
+      "region": "new-zealand"
+    },
+    {
+      "id": "nz-wildfire-response",
+      "title": "Response: What to do during a wildfire",
+      "publisher": "New Zealand National Emergency Management Agency",
+      "url": "https://www.civildefence.govt.nz/guidance-training/consistent-messages/wildfire/response-what-to-do-during-a-wildfire",
+      "observed_at": "2026-02-21",
       "kind": "government-emergency-guidance",
       "region": "new-zealand"
     },
@@ -848,16 +1064,16 @@
     },
     {
       "id": "nz-civil-defence",
-      "title": "Contact Civil Defence",
+      "title": "Local Emergency Management Committees",
       "publisher": "New Zealand National Emergency Management Agency",
-      "url": "https://www.civildefence.govt.nz/about/contact-us",
-      "observed_at": "2026-08-03",
+      "url": "https://www.civildefence.govt.nz/about/contact-us/find-your-emergency-management-committee",
+      "observed_at": "2026-11-13",
       "kind": "government-live-router",
       "region": "new-zealand"
     },
     {
       "id": "nz-support",
-      "title": "Where you can get support",
+      "title": "Where you can get support in an emergency",
       "publisher": "New Zealand National Emergency Management Agency",
       "url": "https://www.civildefence.govt.nz/emergency-events/advice-and-support/where-you-can-get-support",
       "observed_at": "2026-08-03",
