@@ -23,6 +23,7 @@ Mantén la calma y habla con calma. Una persona herida imita la voz más tranqui
 
 1. **Quemaduras: enfría primero, y sigue enfriando.**
    - Vierte o deja correr agua limpia y fresca sobre la quemadura durante 20 minutos completos. Es mucho más de lo que parece natural — tómale el tiempo. El enfriamiento sigue actuando mucho después de que el fuego se fue, porque el calor dentro de la piel sigue quemando.
+   - ¿Te quemó lejía, cal u otro químico? Primero sacude el polvo seco, luego enjuaga con mucha agua más o menos una hora, y busca atención médica.
    - Usa agua fresca, no hielo ni agua helada — el frío extremo daña aún más la piel quemada.
    - Quita ya los anillos, pulseras y ropa apretada cerca de la quemadura, antes de que empiece la hinchazón.
    - No revientes las ampollas. La piel de la ampolla es la cubierta limpia del propio cuerpo.

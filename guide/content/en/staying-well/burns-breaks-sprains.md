@@ -23,6 +23,7 @@ Stay calm and speak calmly. A hurt person copies the calmest voice near them.
 
 1. **Burns: cool first, and keep cooling.**
    - Pour or run cool clean water over the burn for a full 20 minutes. That is far longer than feels natural — time it. Cooling keeps working long after the fire is gone, because the heat inside the skin keeps burning.
+   - Burned by lye, lime or another chemical? Brush off dry powder first, then rinse with plenty of water for about an hour, and get medical help.
    - Use cool water, not ice or icy water — extreme cold damages burned skin further.
    - Slide off rings, bracelets, and tight clothing near the burn now, before swelling starts.
    - Do not burst blisters. The blister skin is the body's own clean cover.
