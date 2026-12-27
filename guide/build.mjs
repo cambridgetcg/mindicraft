@@ -559,6 +559,9 @@ function seasonHtml(lang) {
   const code = lang.code;
   // The dot stays with the words before it, so no line starts with one.
   const DOT = '\u00a0· ';
+  // Neither does a name break in two, nor a number from its thousands or its %.
+  const keep = (words) =>
+    esc(words).replace(/El Niño/gu, 'El\u00a0Niño').replace(/(\d) (?=%|\d{3}\b)/gu, '$1\u00a0');
   const link = (source) => `<a href="${esc(source.url)}" rel="external">${esc(source.name)}</a>`;
   // A Chinese colon carries its own space.
   const label = (words) => `<b>${esc(words)}</b>${words.endsWith('：') ? '' : ' '}`;
@@ -569,9 +572,9 @@ function seasonHtml(lang) {
     p.leans.length ? ` <span class="season-lean">${p.leans.map(lean).join(DOT)}</span>` : ''
   }</summary>
 <div class="season-place">
-<p>${label(W.ahead)}${esc(p.ahead)}</p>
+<p>${label(W.ahead)}${keep(p.ahead)}</p>
 <div>
-${p.so_far === null ? '' : `<p>${label(W.so_far)}${esc(p.so_far)}</p>\n`}<p class="season-cite">${p.sources
+${p.so_far === null ? '' : `<p>${label(W.so_far)}${keep(p.so_far)}</p>\n`}<p class="season-cite">${p.sources
     .map(link)
     .join(DOT)}</p>${
     p.guides.length
@@ -586,8 +589,8 @@ ${p.so_far === null ? '' : `<p>${label(W.so_far)}${esc(p.so_far)}</p>\n`}<p clas
 <div class="season-body">
 <div class="season-head">
 <p class="season-kicker">${esc(W.kicker.replace(' · ', DOT))}</p>
-<h2 id="season-title">${esc(W.title)}</h2>
-<p class="season-lede">${esc(W.lede)}</p>
+<h2 id="season-title">${keep(W.title)}</h2>
+<p class="season-lede">${keep(W.lede)}</p>
 </div>
 <figure class="season-figure">${seasonSvg(W.diagram, anomaly)}
 <figcaption>${fill(esc(W.diagram.caption), {

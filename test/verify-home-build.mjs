@@ -30,8 +30,10 @@ for (const language of languages) {
   assert.ok(pin < home.indexOf('class="hero book-hero"'), `${language.code}: the season is pinned at the door`);
   assert.ok(at > home.indexOf('<section class="catalogue"'), `${language.code}: the catalogue comes before the leaf`);
   assert.ok(at < home.indexOf('id="contents"'), `${language.code}: the leaf comes before the shelves`);
-  const leaf = home.slice(at, home.indexOf('</section>', at));
+  // Spaces that hold a name or a number together read as plain spaces here.
+  const leaf = home.slice(at, home.indexOf('</section>', at)).replaceAll('\u00a0', ' ');
   const words = season.languages[language.code];
+  for (const key of ['title', 'lede', 'where']) assert.ok(leaf.includes(esc(words[key])), `${language.code}: ${key}`);
   assert.match(leaf, new RegExp(`data-check-by="${season.check_by}"`, 'u'));
   assert.match(leaf, /<p class="season-stale" role="note" hidden>/u);
   assert.match(leaf, /<svg viewBox="[^"]+" role="img" aria-labelledby="season-svg-title season-svg-desc">/u);
@@ -60,7 +62,7 @@ for (const language of languages) {
   assert.ok(caption.includes(`href="${esc(season.sea_anomaly_url)}"`), `${language.code}: sea temperature source`);
   for (const value of [season.sea_anomaly_c, season.sea_relative_c]) {
     const number = new Intl.NumberFormat(words.date_locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(value);
-    assert.ok(caption.includes(`${number}\u00a0°C`), `${language.code}: caption explains ${number} °C`);
+    assert.ok(caption.includes(`${number} °C`), `${language.code}: caption explains ${number} °C`);
   }
   assert.doesNotMatch(leaf, /\{\w+\}/u, `${language.code}: every slot is filled`);
   // Every guide link opens a page that exists, in this language.
