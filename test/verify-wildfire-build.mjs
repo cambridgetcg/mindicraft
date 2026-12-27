@@ -38,14 +38,19 @@ assert.deepEqual(api.counts, {
   paths: 6,
   support_needs: 6,
   regions: 7,
-  sources: 42,
+  sources: source.sources.length,
 });
+assert.equal(api.counts.sources, 63);
 assert.deepEqual(api.edition.paths.map(({ id }) => id), source.paths.map(({ id }) => id));
 assert.deepEqual(api.edition.regions.map(({ id }) => id), source.regions.map(({ id }) => id));
 assert.deepEqual(api.links, {
   human: '/wildfire/',
   leave_now_text: '/wildfire/leave-now.txt',
   full_offline_text: '/wildfire/quick.txt',
+  take_shelter: '/wildfire/#leave-now-take-shelter',
+  cannot_leave: '/wildfire/#leave-now-cannot-leave',
+  caught_outside: '/wildfire/#leave-now-caught-outside',
+  official_help: '/wildfire/#official-help',
   correction: source.correction,
 });
 
@@ -57,6 +62,48 @@ assert.ok(
   'the urgent action must precede title and care copy on small screens'
 );
 assert.match(html, /<h1 id="wildfire-now-title">Leave now/u);
+
+// The box at the top: leave, unless told to shelter; then whom to call.
+const escapeHtml = (value) =>
+  value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;');
+const leave = source.paths[0];
+const calls = source.regions.filter(({ emergency }) => emergency);
+const nowBox = html.slice(
+  html.indexOf('class="wildfire-now"'),
+  html.indexOf('id="leave-now"')
+);
+const nowOrder = [
+  'Leave now. Do not finish this page.',
+  escapeHtml(leave.steps[0].text),
+  'href="#leave-now-take-shelter"',
+  'Cannot get out? Call now:',
+  'href="#leave-now-cannot-leave"',
+  'href="#leave-now-caught-outside"',
+].map((needle) => nowBox.indexOf(needle));
+assert.ok(nowOrder.every((at) => at >= 0), 'the top box is missing a line');
+assert.deepEqual(nowOrder, nowOrder.toSorted((a, b) => a - b), 'the top box changed order');
+assert.equal(calls.length, 6);
+for (const { title, emergency } of calls) {
+  assert.ok(
+    nowBox.includes(
+      `<a href="${emergency.call}">${title} <strong>${escapeHtml(emergency.display)}</strong></a>`
+    ),
+    `${title} number at the top`
+  );
+}
+assert.ok(
+  html.indexOf('id="leave-now"') < html.indexOf('class="wildfire-hero"'),
+  'the leave-now steps must follow the top box directly'
+);
+for (const id of ['take-shelter', 'cannot-leave', 'caught-outside', 'official-help']) {
+  const target = id === 'official-help' ? id : `leave-now-${id}`;
+  assert.equal(html.split(` id="${target}"`).length, 2, `one place for ${target}`);
+}
+for (const step of leave.steps) {
+  assert.ok(html.includes(`id="leave-now-${step.id}"`), step.id);
+  assert.ok(html.includes(escapeHtml(step.text)), `${step.id} on the page`);
+}
 assert.match(html, /this page replaces the general lost-person stay-put and signal-fire advice/u);
 assert.match(html, /Current instructions from local fire, police, emergency management/u);
 assert.match(html, /does not request a precise location, infer or transmit your location/u);
@@ -95,6 +142,10 @@ for (const forbidden of [
 
 assert.match(quick, /IMPORTANT BOUNDARY/u);
 assert.match(quick, /This is a static guide/u);
+assert.ok(
+  quick.indexOf(leave.steps[0].text) < quick.indexOf('Reviewed:'),
+  'the full text must open with the first step'
+);
 assert.match(quick, /local fire, police, emergency management/u);
 assert.match(quick, /replaces the\ngeneral lost-person stay-put and signal-fire advice/u);
 assert.match(quick, /https:\/\/mindicraft\.com\/wildfire\//u);
@@ -103,6 +154,26 @@ assert.ok(Buffer.byteLength(leaveNow) < 6000, 'leave-now card must remain small'
 assert.match(leaveNow, /^WILDFIRE — LEAVE NOW/u);
 assert.match(leaveNow, /Do not stop to collect belongings or fight the fire/u);
 assert.match(leaveNow, /Mindicraft does not know live conditions/u);
+for (const [index, step] of leave.steps.entries()) {
+  assert.ok(leaveNow.includes(`\n${index + 1}. ${step.text}\n`), `${step.id} on the card`);
+}
+const stepNumber = (id) => leave.steps.findIndex((step) => step.id === id) + 1;
+for (const [name, text] of [['leave-now.txt', leaveNow], ['quick.txt', quick]]) {
+  const second = text.indexOf(leave.steps[1].text);
+  for (const line of [
+    `\n1. ${leave.steps[0].text}\n`,
+    `Told to take shelter, or too late to leave? Go to step ${stepNumber('take-shelter')}.\n`,
+    `Cannot get out? Call now, then go to step ${stepNumber('cannot-leave')}.\n`,
+    `Go to step ${stepNumber('caught-outside')}.\n`,
+    ...calls.map(({ title, emergency }) => `\n${title}: ${emergency.display}\n`),
+  ]) {
+    const at = text.indexOf(line);
+    assert.ok(at >= 0 && at < second, `${name} must open with: ${line.trim()}`);
+  }
+}
+for (const { scope } of source.regions.filter(({ id }) => id !== 'global')) {
+  assert.ok(leaveNow.includes(scope), `the card keeps: ${scope}`);
+}
 for (const region of source.regions.filter(({ id }) => id !== 'global')) {
   assert.match(leaveNow, new RegExp(region.title, 'u'), region.id);
 }
@@ -134,7 +205,7 @@ for (const lang of langs) {
 
 assert.equal(apiIndex.counts.wildfire_paths, 6);
 assert.equal(apiIndex.counts.wildfire_regions, 7);
-assert.equal(apiIndex.counts.wildfire_sources, 42);
+assert.equal(apiIndex.counts.wildfire_sources, source.sources.length);
 assert.match(apiIndex.endpoints.wildfire, /\/api\/wildfire\/index\.json/u);
 assert.match(apiIndex.rules, /current local authorities override it/u);
 assert.match(client, /export const wildfire = \(\) => get\('\/api\/wildfire\/index\.json'\)/u);
@@ -146,6 +217,15 @@ for (const discovery of [llms, agents, agentTxt]) {
 assert.match(style, /\/\* Wildfire help/u);
 assert.match(style, /@media print/u);
 assert.match(style, /wildfire-region:not\(\[open\]\)/u);
+// Closed country sections must open on paper, in older and newer browsers.
+const printRules = style.slice(style.indexOf('.wildfire-choices, .wildfire-now-actions'));
+assert.match(
+  printRules,
+  /^[^@]*\.wildfire-region::details-content \{ content-visibility: visible; display: block; \}/u
+);
+const hiddenInPrint = style.match(/^.*\.wildfire-now-actions \{ display: none !important; \}$/mu)?.[0];
+assert.ok(hiddenInPrint, 'the print rule that hides buttons');
+assert.doesNotMatch(hiddenInPrint, /wildfire-now-call|wildfire-now-shelter/u);
 assert.match(style, /min-height: 3\.1rem/u);
 
 console.log(
