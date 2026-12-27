@@ -260,6 +260,29 @@ const langSwitch = (currentCode, pathAfterLang) =>
     )
     .join('')}</nav>`;
 
+const safeScriptJson = (value) => JSON.stringify(value).replaceAll('<', '\\u003c');
+
+// html[data-theme] is set only when a reader chose; absent, the system decides.
+const THEME_KEY = 'mindicraft-theme';
+const THEME_HEAD = `try{const t=localStorage.getItem('${THEME_KEY}');if(t==='night'||t==='day')document.documentElement.dataset.theme=t}catch{}`;
+const THEME_CLIENT = `(() => {
+  const button = document.querySelector('[data-theme-toggle]');
+  if (!button) return;
+  const root = document.documentElement;
+  const dark = matchMedia('(prefers-color-scheme: dark)');
+  const night = () => (root.dataset.theme ? root.dataset.theme === 'night' : dark.matches);
+  const show = () => button.setAttribute('aria-pressed', String(night()));
+  button.addEventListener('click', () => {
+    root.dataset.theme = night() ? 'day' : 'night';
+    try { localStorage.setItem('${THEME_KEY}', root.dataset.theme); } catch {}
+    show();
+  });
+  button.hidden = false;
+  show();
+  if (dark.addEventListener) dark.addEventListener('change', show);
+  else if (dark.addListener) dark.addListener(show);
+})();`;
+
 // The rooms outside the tree are in English for now. Each says so and leads to
 // the book in all four languages. Someone who came from another language's home
 // page (/remedies/#from-zh) is met in that language, with the way back; no
@@ -283,29 +306,6 @@ const greetings = () =>
         )}</a></p>`
     )
     .join('\n');
-
-const safeScriptJson = (value) => JSON.stringify(value).replaceAll('<', '\\u003c');
-
-// html[data-theme] is set only when a reader chose; absent, the system decides.
-const THEME_KEY = 'mindicraft-theme';
-const THEME_HEAD = `try{const t=localStorage.getItem('${THEME_KEY}');if(t==='night'||t==='day')document.documentElement.dataset.theme=t}catch{}`;
-const THEME_CLIENT = `(() => {
-  const button = document.querySelector('[data-theme-toggle]');
-  if (!button) return;
-  const root = document.documentElement;
-  const dark = matchMedia('(prefers-color-scheme: dark)');
-  const night = () => (root.dataset.theme ? root.dataset.theme === 'night' : dark.matches);
-  const show = () => button.setAttribute('aria-pressed', String(night()));
-  button.addEventListener('click', () => {
-    root.dataset.theme = night() ? 'day' : 'night';
-    try { localStorage.setItem('${THEME_KEY}', root.dataset.theme); } catch {}
-    show();
-  });
-  button.hidden = false;
-  show();
-  if (dark.addEventListener) dark.addEventListener('change', show);
-  else if (dark.addListener) dark.addListener(show);
-})();`;
 
 const learningWordsFor = ({ strings }) => ({
   ...strings.learningSystem,

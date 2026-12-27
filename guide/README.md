@@ -45,14 +45,14 @@ the whole thing — content, builder, and site.
 - `learning-system.mjs` — the pure, deterministic learning rules: local state,
   E–S craft ranks, levels, XP receipts, chosen quests, ready guides, and strict
   import validation. It performs no browser, file, clock, or network work.
-- `learning-ui.mjs` — the optional browser layer for book pages: three-part
-  study reflection, local binder, quiet mode, export/import, erase, and undo.
-  It sends no learner state anywhere.
 - `learning-door.mjs` — all a page carries of the System while it is quiet: one
-  look at the reader's own switch. The layer above loads only when it is on.
+  look at the reader's own switch. The layer below loads only when it is on.
 - `search.mjs` + `search-words.json` — the search on the home pages and the
   Castle map, and the everyday words that lead to a guide (toilet for the
   latrine). The build writes the tested functions into the pages.
+- `learning-ui.mjs` — the optional browser layer for book pages: three-part
+  study reflection, local binder, quiet mode, export/import, erase, and undo.
+  It sends no learner state anywhere.
 - `build.mjs` — turns all of the above into a static site in `dist/`.
 - `style.css` — the one stylesheet.
 - `../index/castle-*.json` — generated map cards for the Castle shelf. They
