@@ -1610,123 +1610,105 @@ html[data-learning-mode="quiet"] .learning-card-mark { display: none !important;
 }
 
 /* AI cognition — many local rulers, never one intelligence score. */
-.cognition-body main, .cognition-body .top { max-width: 76rem; }
-.cognition-body {
-  background:
-    radial-gradient(circle at 72% 8%, color-mix(in srgb, var(--plum) 10%, transparent), transparent 32rem),
-    repeating-linear-gradient(0deg, transparent 0 6rem, color-mix(in srgb, var(--line) 24%, transparent) 6rem calc(6rem + 1px)),
-    var(--bg);
-}
-.cognition-page { padding-top: 1rem; }
-.cognition-hero { max-width: 58rem; }
-.cognition-hero h1 {
-  max-width: 54rem; margin: 0.15rem 0 0.5rem;
-  font-size: clamp(2.45rem, 7vw, 5.25rem); line-height: 1.02;
-}
-.cognition-hero .lede { max-width: 50rem; font-size: clamp(1.08rem, 2vw, 1.28rem); }
+.cognition-body { --room: var(--plum); }
+.cognition-hero h1 { margin-top: 0.1rem; }
 .cognition-language { color: var(--muted); font-size: 0.88rem; }
-.cognition-kicker {
-  margin: 0; color: var(--plum); font: 780 0.74rem/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
-  letter-spacing: 0.12em; text-transform: uppercase;
-}
-.cognition-truth {
-  position: relative; overflow: hidden; max-width: 62rem; margin: 2rem 0;
-  padding: clamp(1.1rem, 4vw, 2rem); border: 1px solid var(--line);
-  border-left: 5px solid var(--plum); border-radius: 1rem;
-  background: color-mix(in srgb, var(--plum) 7%, var(--panel)); box-shadow: var(--shadow);
-}
-.cognition-truth::after {
-  content: "≠"; position: absolute; right: 0.05em; bottom: -0.38em; pointer-events: none;
-  color: color-mix(in srgb, var(--plum) 10%, transparent); font: 12rem/1 Georgia, serif;
-}
-.cognition-truth > * { position: relative; z-index: 1; max-width: 50rem; }
-.cognition-truth h2 { margin: 0.15rem 0 0.55rem; font-size: clamp(1.4rem, 3vw, 2.15rem); }
+.cognition-kicker { margin: 0; color: var(--plum); }
+.cognition-truth { --slip: var(--plum); }
 .cognition-counts {
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.65rem;
-  max-width: 62rem; margin: 1.5rem 0 3rem;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.65rem; margin: 1.5rem 0 2.6rem;
 }
-.cognition-counts div {
-  padding: 0.8rem; border: 1px solid var(--line); border-radius: 0.7rem;
-  background: var(--panel); text-align: center;
-}
-.cognition-counts dt { color: var(--plum); font: 750 clamp(1.5rem, 4vw, 2.2rem)/1 Georgia, serif; }
-.cognition-counts dd { margin: 0.25rem 0 0; color: var(--muted); font-size: 0.78rem; }
-.cognition-page > section { margin-top: 3.5rem; }
-.cognition-page section > h2 { margin: 0.15rem 0 0.55rem; font-size: clamp(1.6rem, 3vw, 2.5rem); }
-.cognition-page section > p { max-width: 57rem; }
-.cognition-map-scroll {
-  overflow-x: auto; margin: 1.2rem 0; padding: 0.25rem;
-  border-radius: 0.85rem; scrollbar-color: var(--plum) var(--line);
-}
-.cognition-map-scroll:focus-visible { outline: 3px solid var(--plum); outline-offset: 3px; }
+.cognition-counts div { padding: 0.7rem 0.4rem; text-align: center; }
+.cognition-counts dt { color: var(--plum); font: 700 1.6rem/1.1 var(--book); font-variant-numeric: lining-nums; }
+.cognition-counts dd { margin: 0.2rem 0 0; color: var(--muted); font-size: 0.8rem; line-height: 1.35; }
+.cognition-page > section { margin-top: 2.6rem; }
+.cognition-page section > h2 { margin: 0.1rem 0 0.55rem; font-size: clamp(1.4rem, 3vw, 1.8rem); }
+.cognition-map-scroll { margin-block: 1.2rem; padding: 0.25rem; scrollbar-color: var(--plum) var(--line); }
 .cognition-map table {
-  width: 100%; min-width: 70rem; border-collapse: separate; border-spacing: 0;
-  border: 1px solid var(--line); border-radius: 0.75rem; background: var(--panel);
-  box-shadow: var(--shadow);
+  width: 100%; border-collapse: separate; border-spacing: 0;
+  border: 1px solid var(--line); border-top: 6px solid var(--wood); border-radius: var(--corner);
+  background: var(--panel); box-shadow: inset 0 1px 0 var(--gilt), var(--shadow);
 }
 .cognition-map caption { padding: 0.7rem; color: var(--muted); font-size: 0.8rem; caption-side: bottom; }
 .cognition-map th, .cognition-map td {
-  width: 24%; min-width: 15rem; padding: 0.8rem; vertical-align: top;
+  width: 24%; padding: 0.8rem; text-align: left; vertical-align: top;
   border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
 }
 .cognition-map th:first-child { width: 28%; }
 .cognition-map tr > :last-child { border-right: 0; }
 .cognition-map tbody tr:last-child > * { border-bottom: 0; }
-.cognition-map thead th {
-  color: var(--ink); background: color-mix(in srgb, var(--plum) 7%, var(--panel)); text-align: left;
-}
+.cognition-map thead th { background: color-mix(in srgb, var(--plum) 7%, var(--panel)); }
 .cognition-map th strong, .cognition-map th span { display: block; }
-.cognition-map th span { margin-top: 0.2rem; color: var(--muted); font-size: 0.76rem; font-weight: 400; line-height: 1.45; }
+.cognition-map th strong { font-weight: 700; font-family: var(--book); }
+.cognition-map th span { margin-top: 0.2rem; color: var(--muted); font-size: 0.8rem; font-weight: 400; line-height: 1.45; }
 .cognition-cell-readings { margin: 0; padding: 0; list-style: none; }
 .cognition-cell-readings li + li { margin-top: 0.7rem; padding-top: 0.7rem; border-top: 1px solid var(--line); }
-.cognition-cell-readings a { display: block; font-weight: 750; }
-.cognition-cell-readings span { display: block; margin-top: 0.15rem; color: var(--muted); font-size: 0.72rem; line-height: 1.45; }
-.cognition-empty { color: var(--muted); font-size: 0.78rem; font-style: italic; }
-.cognition-observations {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 0.9rem;
+.cognition-cell-readings a { display: block; font-weight: 700; }
+.cognition-cell-readings span { display: block; margin-top: 0.15rem; color: var(--muted); font-size: 0.8rem; line-height: 1.45; }
+.cognition-empty { color: var(--muted); font-size: 0.8rem; font-style: italic; }
+/* On a phone the columns stand under each other: every dimension in turn, with
+   its three readings named, and nothing to scroll sideways. */
+@media screen and (max-width: 720px) {
+  .cognition-map-scroll { position: static; width: auto; padding: 0; transform: none; }
+  .cognition-map :is(table, thead, tbody, tr, th, td, caption), .cognition-map th:first-child { display: block; width: auto; }
+  .cognition-map table { display: flex; flex-direction: column; }
+  .cognition-map caption { order: 1; }
+  .cognition-map :is(th, td) { padding: 0; border: 0; background: none; }
+  .cognition-map tr { padding: 0.8rem 0.9rem; border-bottom: 1px solid var(--line); }
+  .cognition-map tbody tr:last-child { border-bottom: 0; }
+  .cognition-map thead tr { background: color-mix(in srgb, var(--plum) 7%, var(--panel)); }
+  .cognition-map thead th:first-child { display: none; }
+  .cognition-map thead th + th + th { margin-top: 0.5rem; }
+  .cognition-map td { display: grid; grid-template-columns: 6.9rem minmax(0, 1fr); align-items: baseline; margin-top: 0.45rem; }
+  .cognition-map td::before {
+    content: attr(data-scope); content: attr(data-scope) / "";
+    color: var(--muted); font-size: 0.88rem; font-weight: 700; font-variant-caps: all-small-caps; letter-spacing: 0.08em;
+  }
 }
-.cognition-observation {
-  scroll-margin-top: 1rem; overflow: hidden; border: 1px solid var(--line);
-  border-top: 4px solid var(--plum); border-radius: 0.85rem; background: var(--panel); box-shadow: var(--shadow);
-}
+.cognition-observations { display: grid; gap: 0.9rem; }
+.cognition-observation { scroll-margin-top: 1rem; }
 .cognition-observation:target { border-color: var(--plum); }
-.cognition-observation header { padding: 0.85rem 1rem 0.7rem; background: color-mix(in srgb, var(--plum) 7%, var(--panel)); }
-.cognition-observation header p { margin: 0; color: var(--plum); font-size: 0.7rem; font-weight: 780; letter-spacing: 0.06em; text-transform: uppercase; }
-.cognition-observation h3 { margin: 0.15rem 0 0; font-size: 1.35rem; }
-.cognition-result { margin: 0; padding: 0.9rem 1rem; font-size: 1.02rem; font-weight: 650; }
+.cognition-observation header { padding: 0.75rem 1rem 0.6rem; border-bottom: 1px solid var(--line); }
+.cognition-observation header p { margin: 0; color: var(--plum); }
+.cognition-observation h3 { margin: 0.1rem 0 0; font-size: 1.25rem; }
+.cognition-result { margin: 0; padding: 0.8rem 1rem; font-weight: 650; }
 .cognition-observation dl { margin: 0; }
 .cognition-observation dl > div {
-  display: grid; grid-template-columns: 7.2rem 1fr; gap: 0.65rem;
-  padding: 0.75rem 1rem; border-top: 1px solid var(--line);
+  display: grid; grid-template-columns: 8.2rem 1fr; gap: 0.65rem;
+  padding: 0.7rem 1rem; border-top: 1px solid var(--line);
 }
-.cognition-observation dt { color: var(--muted); font-size: 0.72rem; font-weight: 780; letter-spacing: 0.05em; text-transform: uppercase; }
-.cognition-observation dd { margin: 0; font-size: 0.86rem; overflow-wrap: anywhere; }
-.cognition-observation dd small { display: block; margin-top: 0.28rem; color: var(--muted); line-height: 1.45; }
-.cognition-observation dd span { color: var(--muted); font-size: 0.72rem; }
-.cognition-lineage { margin: 0; padding: 0.75rem 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.78rem; }
+.cognition-observation dt { color: var(--muted); }
+.cognition-observation dd { margin: 0; font-size: 0.9rem; overflow-wrap: anywhere; }
+.cognition-observation dd small { display: block; margin-top: 0.28rem; color: var(--muted); font-size: 0.82rem; line-height: 1.45; }
+.cognition-observation dd span { color: var(--muted); font-size: 0.8rem; }
+.cognition-lineage { margin: 0; padding: 0.7rem 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.82rem; }
 .cognition-gaps ol {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 0.7rem;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 0.7rem;
   margin: 1rem 0 0; padding: 0; list-style: none;
 }
-.cognition-gaps li { padding: 0.85rem 0.95rem; border: 1px dashed var(--line); border-radius: 0.75rem; background: var(--panel); }
+/* a blank card, kept for the answer: that is why its edge is dashed */
+.cognition-gaps li { padding: 0.8rem 0.95rem; border: 1px dashed color-mix(in srgb, var(--muted) 55%, var(--line)); border-radius: 0.18rem; }
 .cognition-gaps li > strong, .cognition-gaps li > span { display: block; }
-.cognition-gaps li > span { color: var(--plum); font-size: 0.7rem; font-weight: 750; text-transform: uppercase; }
-.cognition-gaps li p { margin: 0.4rem 0 0; font-size: 0.82rem; }
+.cognition-gaps li > strong { font-family: var(--book); }
+.cognition-gaps li > span { color: var(--plum); }
+.cognition-gaps li p { margin: 0.35rem 0 0; font-size: 0.86rem; }
 .cognition-gaps li p:last-child { color: var(--muted); }
-.cognition-contract { max-width: 62rem; padding: clamp(1rem, 3vw, 1.6rem); border: 1px solid var(--line); border-radius: 0.9rem; background: var(--panel); }
-.cognition-contract code { font-size: 0.68rem; overflow-wrap: anywhere; }
+.cognition-contract { padding-top: 1.1rem; border-top: 3px double color-mix(in srgb, var(--gilt) 55%, transparent); }
+.cognition-contract ul { padding-left: 1.4rem; }
+.cognition-contract li { margin: 0.35rem 0; }
+.cognition-contract code { font-size: 0.75rem; overflow-wrap: anywhere; }
 .cognition-page a:focus-visible { outline-color: var(--plum); }
-@media (max-width: 650px) {
+@media (max-width: 480px) {
   .cognition-counts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cognition-observation dl > div { display: block; }
-  .cognition-observation dt { margin-bottom: 0.25rem; }
+  .cognition-observation dt { margin-bottom: 0.15rem; }
 }
 @media print {
-  .cognition-body { background: #fff; }
-  .cognition-map-scroll { overflow: visible; }
-  .cognition-map table { min-width: 0; font-size: 7.5pt; box-shadow: none; }
-  .cognition-map th, .cognition-map td { min-width: 0; padding: 0.35rem; }
-  .cognition-observation, .cognition-truth, .cognition-counts div { box-shadow: none; break-inside: avoid; }
+  .cognition-map-scroll { position: static; width: auto; overflow: visible; transform: none; }
+  .cognition-map table { font-size: 7.5pt; box-shadow: none; }
+  .cognition-map th, .cognition-map td { padding: 0.35rem; }
+  .cognition-map tr, .cognition-gaps li { break-inside: avoid; }
+  .cognition-observation, .cognition-counts div { box-shadow: none; break-inside: avoid; }
   .cognition-observations { display: block; }
   .cognition-observation { margin: 0 0 0.7rem; }
 }

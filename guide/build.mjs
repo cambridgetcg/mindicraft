@@ -2412,15 +2412,17 @@ const cognitionCellHtml = (dimensionId, scopeId) => {
     .join('')}</ol>`;
 };
 
+// The roles repeat what the elements say: on a phone the stylesheet stacks the
+// columns, and some browsers would then stop calling this a table.
 const cognitionMapRowsHtml = COGNITION_MAP.dimensions
   .map(
-    (dimension) => `<tr>
-  <th scope="row"><strong>${esc(dimension.label)}</strong><span>${esc(
+    (dimension) => `<tr role="row">
+  <th scope="row" role="rowheader"><strong>${esc(dimension.label)}</strong><span>${esc(
       dimension.meaning
     )}</span></th>
   ${COGNITION_MAP.scopes
     .map(
-      (scope) => `<td>${cognitionCellHtml(dimension.id, scope.id)}</td>`
+      (scope) => `<td role="cell" data-scope="${esc(scope.label)}">${cognitionCellHtml(dimension.id, scope.id)}</td>`
     )
     .join('')}
 </tr>`
@@ -2532,17 +2534,17 @@ write(
   <p>A system is one named model or specialised solver under its stated setup. An agent adds a
   tool-using action loop. A collective has multiple cooperating AI participants. An empty cell
   means this edition has no reviewed observation there—not zero capability.</p>
-  <div class="cognition-map-scroll" role="region" tabindex="0" aria-label="AI cognition dimension and scope map. Scroll horizontally on a narrow screen.">
-    <table>
+  <div class="cognition-map-scroll">
+    <table role="table">
       <caption>All nine dimensions and all three scopes in this reviewed edition</caption>
-      <thead><tr><th scope="col">Dimension</th>${COGNITION_MAP.scopes
+      <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Dimension</th>${COGNITION_MAP.scopes
         .map(
-          (scope) => `<th scope="col"><strong>${esc(scope.label)}</strong><span>${esc(
+          (scope) => `<th scope="col" role="columnheader"><strong>${esc(scope.label)}</strong><span>${esc(
             scope.meaning
           )}</span></th>`
         )
         .join('')}</tr></thead>
-      <tbody>${cognitionMapRowsHtml}</tbody>
+      <tbody role="rowgroup">${cognitionMapRowsHtml}</tbody>
     </table>
   </div>
 </section>
