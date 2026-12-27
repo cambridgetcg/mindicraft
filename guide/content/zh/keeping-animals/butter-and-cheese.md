@@ -1,6 +1,6 @@
 ---
 title: 做黄油和简易奶酪
-summary: 把奶油摇成黄油，再让牛奶自然变酸、沥干做成软奶酪——两样都比鲜奶放得久。
+summary: 把奶油摇成黄油；再把奶煮开，让它变酸、沥干，做成软奶酪——两样都比鲜奶放得久。
 difficulty: steady
 time: 两天
 needs: [milk-an-animal, make-salt]

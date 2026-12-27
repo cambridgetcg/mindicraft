@@ -1,6 +1,6 @@
 ---
 title: Haz mantequilla y queso sencillo
-summary: Agita crema hasta que se vuelva mantequilla, y deja que la leche se agrie y escurra hasta convertirse en un queso suave que dura más que la leche.
+summary: Agita crema hasta que se vuelva mantequilla; luego hierve la leche, agríala y escúrrela para hacer un queso suave que dura más que la leche.
 difficulty: steady
 time: dos días
 needs: [milk-an-animal, make-salt]

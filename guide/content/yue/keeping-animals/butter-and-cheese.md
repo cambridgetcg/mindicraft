@@ -1,6 +1,6 @@
 ---
 title: 整牛油同簡單芝士
-summary: 搖忌廉搖到佢變牛油，再等啲奶自然變酸、瀝走啲水，就整到放得耐過鮮奶嘅軟芝士。
+summary: 搖忌廉搖到佢變牛油；再將啲奶煲滾、整酸、瀝走啲水，就整到放得耐過鮮奶嘅軟芝士。
 difficulty: steady
 time: 兩日
 needs: [milk-an-animal, make-salt]

@@ -1,6 +1,6 @@
 ---
 title: Make butter and simple cheese
-summary: Shake cream until it turns to butter, and let milk sour and drain into soft cheese that keeps longer than milk.
+summary: Shake cream until it turns to butter, then boil milk, sour it, and drain it into soft cheese that keeps longer than milk.
 difficulty: steady
 time: two days
 needs: [milk-an-animal, make-salt]
