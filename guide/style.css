@@ -1734,6 +1734,25 @@ html[data-learning-mode="quiet"] .learning-card-mark { display: none !important;
   .cognition-observation { margin: 0 0 0.7rem; }
 }
 
+/* The rooms on paper: a white page, no walnut and no shadow. Paper cannot be
+   tapped open, so everything folded prints unfolded. */
+@media print {
+  .hall-room, body[data-learning-page="system"] { background: #fff; }
+  .hall-room main, body[data-learning-page="system"] main { padding: 0; background: none; border: 0; }
+  .hall-room :is(section, article, li, div, table) { box-shadow: none; }
+  .hall-room details::details-content { content-visibility: visible; display: block; }
+  .hall-room .frontier-card summary, .castle-door :is(.castle-controls, .castle-more) { display: none; }
+  .hall-room .frontier-card details { padding: 0; border: 0; }
+  .hall-room :is(h2, h3, h4, summary) { break-after: avoid; }
+  .frontier-trails li, .remedy-index li, .castle-card, .castle-truth, .patterns-field, div.frontier-links { break-inside: avoid; }
+  .guide pre { border: 1px solid #999; }
+  .not-found { margin: 0; }
+  .root-page { min-height: 0; }
+  /* nothing to search or press on paper, and a shelf's name stays with its guides */
+  .catalogue, .system-actions, .system-button { display: none; }
+  .bay-head, .domain .intro { break-after: avoid; }
+}
+
 /* Faces for paper. Chrome on a Mac drops PingFang text when it writes a PDF
    (the Chinese simply vanishes), so on paper Chinese uses faces that survive:
    Hiragino or Songti on a Mac, YaHei or JhengHei on Windows, Noto elsewhere.
