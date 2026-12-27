@@ -65,4 +65,4 @@ Visto así — batería, manta, vapor — las cuentas del oficio aparecen solas:
 - **Adapta el hoyo a la comida.** Un hoyo chico y diez piedras hornean unos pescados en dos horas; un hoyo grande, con piedras en las paredes además del piso, hace un banquete. La batería crece; las reglas no cambian.
 - **Prueba la versión de playa.** En la costa, el clambake cambia los verdes por algas mojadas — la mejor fábrica de vapor. Junta las piedras en las dunas secas, nunca en la línea húmeda de la marea.
 - **Lo que esto desbloquea:** la primera comida que puedes empezar y dejar sola — horas para construir, recolectar y viajar mientras la cena se cuida a sí misma. También ablanda los cortes duros y las raíces tiesas, duplicando lo que cuenta como comida.
-- **Guías hermanas:** *cook-on-fire* es la habilidad madre y cubre el manejo del fuego en que se apoya esta guía; las guías sobre plantas silvestres seguras agrandan tu lista de hojas para envolver.
+- **Guías hermanas:** «Cocina sobre el fuego» es la habilidad madre y cubre el manejo del fuego en que se apoya esta guía; las guías sobre plantas silvestres seguras agrandan tu lista de hojas para envolver.

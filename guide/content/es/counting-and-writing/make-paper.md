@@ -12,7 +12,7 @@ El trabajo va así: cocer, machacar, sacar, prensar, secar. Machacar es casi tod
 
 ## Necesitas
 
-- Fibra vegetal limpia. Los trapos viejos de lino o algodón son el comienzo más fácil. Si no, corteza interior blanda (la morera es la clásica) o fibra de tallo bien enriada — el enriado es el remojo que pudre el pegamento de la planta, y se explica en «Libera fibras de las plantas».
+- Fibra vegetal limpia. Los trapos viejos de lino o algodón son el comienzo más fácil. Si no, corteza interior blanda (la morera es la clásica) o fibra de tallo bien enriada — el enriado es el remojo que pudre el pegamento de la planta, y se explica en «Libera las fibras de las plantas».
 - Agua de lejía para la cocción. Remoja cenizas blancas de madera dura en agua toda la noche; vierte aparte el líquido claro. Es cáustica — quema la piel. Trátala como tratarías algo caliente.
 - Una olla y un fuego, para hervir la fibra a fuego lento.
 - Un mazo de madera o un palo liso, y una superficie dura y plana — o un mortero grande — para machacar.
