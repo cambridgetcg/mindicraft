@@ -30,7 +30,7 @@ Los dos trabajos se reducen a un solo enemigo: el agua. Un camino falla donde el
 7. **Para el puente, elige el punto:** el paso más angosto con orillas firmes y altas — de 3–4 m de ancho como máximo para un puente de un solo tronco. Busca la línea de arrastre (ramitas y pasto atorados en los arbustos) que marca la crecida más alta; tu puente debe quedar por encima de ella.
 8. **Asienta bien los extremos.** Coloca una piedra plana o una viga corta — un durmiente — en cada orilla, medio metro atrás del borde, y apoya ahí los extremos del tronco. Estaca o fija los extremos para que un golpe de crecida no pueda arrancar el puente de lado.
 9. **Haz plana la superficie para caminar:** labra (aplana con el hacha) la parte de arriba del tronco, o usa un tronco partido con la cara plana hacia arriba. Dos troncos lado a lado, unidos entre sí con piezas cruzadas, se bambolean mucho menos que uno.
-10. **Agrega un pasamanos** de un lado — dos postes y un palo — y prueba el puente cargándolo poco a poco hasta bastante más que el peso de una persona, antes de que alguien lo use a diario con confianza.
+10. **Agrega un pasamanos y luego prueba el puente con peso antes de que alguien lo use.** El pasamanos va de un lado: dos postes y un palo. Carga el puente poco a poco hasta bastante más que el peso de una persona, antes de que alguien lo use a diario con confianza.
 
 ## Cuidado
 
