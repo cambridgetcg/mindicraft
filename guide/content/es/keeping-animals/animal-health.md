@@ -33,9 +33,10 @@ La otra mitad es lograr que la siguiente generación nazca viva. La mayoría de 
 
 ## Cuidado
 
-- **Las enfermedades de los animales pueden pasar a las personas.** Lávate las manos después de tocar a cualquier animal y siempre antes de comer. Cualquier persona embarazada debe mantenerse lejos de ovejas y cabras de parto: las infecciones de ahí pueden dañar a un bebé en gestación.
+- **Las enfermedades de los animales pueden pasar a las personas.** Lávate las manos después de tocar a cualquier animal y siempre antes de comer. Dale un hervor a la leche cruda antes de que alguien la beba. Cualquier persona embarazada debe mantenerse lejos de ovejas y cabras de parto: las infecciones de ahí pueden dañar a un bebé en gestación.
+- **Un animal que de pronto se porta raro, o muerde sin motivo, puede tener rabia.** No lo toques. Aleja a la gente y a los demás animales, y avisa a un veterinario o a la oficina de salud. Si mordió o arañó a alguien, lava la herida con agua y jabón durante 15 minutos y busca atención médica de inmediato, por pequeña que sea la marca. Cuando la rabia ya enfermó a una persona, casi siempre la mata.
 - **No apures un parto** — jalar demasiado pronto o demasiado fuerte lastima a la madre y a la cría. Actúa según el reloj, no según tus nervios.
-- **Un animal que aparece muerto sin causa clara no es comida.** Entiérralo hondo, lejos del agua, lávate bien y vigila de cerca al resto durante varios días.
+- **Un animal que aparece muerto sin causa clara no es comida.** No lo abras, ni siquiera por la piel: algunas enfermedades repentinas pasan así a las personas. Entiérralo hondo, lejos del agua, lávate bien y vigila de cerca al resto durante varios días.
 - **"Es solo un ave calladita" — así empieza cada brote.** Aísla primero, hazte preguntas después.
 - Estos hábitos previenen problemas y compran tiempo; no reemplazan al veterinario. **Cuando exista atención de verdad, úsala.**
 
