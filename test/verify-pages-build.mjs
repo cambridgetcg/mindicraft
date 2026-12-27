@@ -28,6 +28,17 @@ for (const [path, html] of pages) {
   }
 }
 
+// On the cover, choosing a language comes right after the wildfire door, before
+// anything else to read. Each choice is marked with the language it opens.
+const cover = read('index.html');
+const order = ['class="wildfire-entry"', '<h1 id="root-title">', 'class="root-languages"', 'class="root-how"', 'class="root-shelves"'].map(
+  (part) => cover.indexOf(part)
+);
+assert.ok(order.every((at, i) => at > (order[i - 1] ?? 0)), `the cover's order: ${order}`);
+assert.ok(!cover.slice(order[1], order[2]).includes('href='), 'the first links after the title are the languages');
+for (const { code, name } of languages)
+  assert.ok(cover.includes(`<a lang="${code}" hreflang="${code}" href="/${code}/"><strong>${name}</strong>`), `cover: ${code}`);
+
 // Every home page leads to every room outside the tree, in its own language,
 // and says once that the rooms are in English.
 const ROOMS = {

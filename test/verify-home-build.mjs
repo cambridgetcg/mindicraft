@@ -140,7 +140,7 @@ assert.ok(css.lastIndexOf('@media print {\n  :root:not([data-theme="print"]), :r
 
 const entry = root.indexOf('class="season-entry"');
 if (current) {
-  assert.ok(entry > root.indexOf('class="wildfire-entry"') && entry < root.indexOf('class="root-cover"'));
+  assert.ok(entry > root.indexOf('class="wildfire-entry"') && root.indexOf('class="root-languages"') < entry, 'the season waits until a language can be chosen');
   for (const language of languages) assert.ok(root.includes(`href="/${language.code}/#season"`), language.code);
 } else {
   assert.equal(entry, -1, 'the cover must not point at a season that came down');

@@ -706,6 +706,7 @@ const ROOMS = [
   ['castle', '/castle/'],
   ['agents', '/agents/'],
 ];
+const roomText = (lang, key) => fill(lang.strings.rooms[key].text, { n: REMEDIES.cards.length });
 // Says which book a reader came from, so an English page can greet them in
 // their own language and show the way back. See englishNote.
 const fromHere = (lang) => (lang.code === 'en' ? '' : `#from-${lang.code}`);
@@ -819,7 +820,7 @@ ${craftLawHtml(S)}
   <h2 id="home-shelves-title">${esc(S.moreShelves)}</h2>
   <ul>${ROOMS.map(([key, path]) => {
     const room = S.rooms[key];
-    const text = fill(room.text, { n: REMEDIES.cards.length });
+    const text = roomText(lang, key);
     return `<li><a class="room" href="${path}${fromHere(lang)}" hreflang="en" data-search="${searchText(
       room.name,
       text,
@@ -1044,6 +1045,8 @@ for (const lang of langs) {
 
 // ---------- the front door ----------
 // A visible book cover. Wonder belongs in the craft; entry needs no riddle.
+// After the wildfire door, choosing a language comes first: the season's notice
+// has four languages of its own, and met first it looked like that choice.
 write(
   join(DIST, 'index.html'),
   `<!doctype html>
@@ -1066,6 +1069,28 @@ write(
 <a class="wildfire-entry" href="/wildfire/">
   <span><strong>Wildfire help</strong><span>Leave safely · find official help · return and rebuild</span></span>
 </a>
+<article class="root-cover" aria-labelledby="root-title">
+  ${hallSvg('hall-mark')}
+  <p class="root-kicker">a working book of causes and craft</p>
+  <h1 id="root-title">mindicraft</h1>
+  <p class="root-lede"><em>It may look like a spellbook. It works like a workshop.</em></p>
+  <section class="root-open" aria-labelledby="open-book">
+    <h2 id="open-book">Open the book</h2>
+    <nav class="root-languages" aria-label="Choose a language">
+      ${langs
+        .map(
+          (language) => `<a ${speaks(language)} href="/${language.code}/"><strong>${esc(
+            language.name
+          )}</strong><span>${esc(language.strings.tagline)}</span></a>`
+        )
+        .join('\n      ')}
+    </nav>
+    <p class="root-actions">
+      <a class="book-button" href="/en/begin/">Start with the basics</a>
+      <a href="/en/#catalogue">Find a craft</a>
+    </p>
+  </section>
+</article>
 ${
   SEASON.current
     ? `<nav class="season-entry" aria-labelledby="season-entry-title">
@@ -1075,35 +1100,16 @@ ${
         seasonWords(SEASON, 'en').published
       )}; it comes down after ${esc(seasonWords(SEASON, 'en').checkBy)}.</span></p>
   <p class="season-entry-langs">${langs
-    .map((language) => `<a href="/${language.code}/#season" hreflang="${esc(language.code)}">${esc(language.name)}</a>`)
+    .map((language) => `<a ${speaks(language)} href="/${language.code}/#season">${esc(language.name)}</a>`)
     .join('')}</p>
 </nav>
 `
     : ''
-}<article class="root-cover" aria-labelledby="root-title">
-  ${hallSvg('hall-mark')}
-  <p class="root-kicker">a working book of causes and craft</p>
-  <h1 id="root-title">mindicraft</h1>
-  <p class="root-lede"><em>It may look like a spellbook. It works like a workshop.</em></p>
+}<section class="root-how" aria-labelledby="how-it-works">
+  <h2 id="how-it-works">How the book works</h2>
   <p>The practical chapters do not ask you to trust magic. Materials, conditions,
   and process lead to an expected result. Each chapter shows what you need, what
   to do, what can fail, and why the process should work.</p>
-  <section class="root-open" aria-labelledby="open-book">
-    <h2 id="open-book">Open the book</h2>
-    <nav class="root-languages" aria-label="Choose a language">
-      ${langs
-        .map(
-          (language) => `<a href="/${language.code}/"><strong>${esc(
-            language.name
-          )}</strong><span>${esc(language.strings.tagline)}</span></a>`
-        )
-        .join('\n      ')}
-    </nav>
-    <p class="root-actions">
-      <a class="book-button" href="/en/begin/">Start with the basics</a>
-      <a href="/en/#q">Find a craft</a>
-    </p>
-  </section>
   <p class="root-equation" aria-label="Materials plus conditions plus process lead to an expected result">
     <span>materials</span><b aria-hidden="true">+</b><span>conditions</span><b aria-hidden="true">+</b>
     <span>process</span><b aria-hidden="true">→</b><span>expected result</span>
@@ -1114,16 +1120,18 @@ ${
     <span>try</span><b aria-hidden="true">→</b><span>observe</span><b aria-hidden="true">→</b>
     <span>compare</span><b aria-hidden="true">→</b><span>learn · repair · rest</span>
   </p>
-</article>
+</section>
 <nav class="root-shelves" aria-labelledby="other-shelves">
   <h2 id="other-shelves">Other rooms</h2>
   <div>
-    <a href="/remedies/"><strong>Roots to remedies</strong><span>Medicines, their links to nature, evidence, exposure, and risk</span></a>
-    <a href="/remedies/healing-arts/"><strong>Healing histories</strong><span>Source-bound records across cultures, kept non-operational</span></a>
-    <a href="/frontier/"><strong>Open questions</strong><span>Three-card walks at the honest edge of the map</span></a>
-    <a href="/cognition/"><strong>AI cognition map</strong><span>Dated capability evidence across nine separate dimensions, never one intelligence score</span></a>
-    <a href="/castle/"><strong>Castle map</strong><span>A provenance-pinned map of rooms and words</span></a>
-    <a href="/patterns/"><strong>How the pieces connect</strong><span>The real guide graph, a reading path to its village chapter, and five open care questions</span></a>
+    ${ROOMS.filter(([key]) => !['wildfire', 'agents'].includes(key)) // these two have doors above
+      .map(
+        ([key, path]) =>
+          `<a href="${path}"><strong>${esc(ENGLISH.strings.rooms[key].name)}</strong><span>${esc(
+            roomText(ENGLISH, key)
+          )}</span></a>`
+      )
+      .join('\n    ')}
   </div>
 </nav>
 </main>
