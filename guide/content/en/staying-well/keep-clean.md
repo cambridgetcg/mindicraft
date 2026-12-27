@@ -14,7 +14,7 @@ The fix costs almost nothing: wash your hands, at the right times, every time. O
 
 - **Clean water** — boiled and cooled, or from a safe source. Dirty water can put germs back on clean hands.
 - **Soap, if you have any** — soap pulls germs off skin far better than water alone. Any soap works: bar, liquid, even old slivers.
-- **Wood ash, if you have no soap** — cooled white or grey ash from a fire, rubbed on wet hands, works as a rough soap. It is a proven stand-in, not a myth.
+- **Wood ash, if you have no soap** — cooled white or grey ash from a fire, rubbed on wet hands, works as a rough soap. How well it works against germs is not settled, so go back to soap when you can.
 - **A jug or bottle with a small hole or spout** — so water can pour over your hands instead of sitting still in a bowl. Pouring water carries germs away; a shared bowl passes them around.
 - **A clean cloth or open air for drying** — a dirty towel undoes the wash.
 
