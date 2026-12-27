@@ -5,11 +5,26 @@ import test from 'node:test';
 
 import { prepareWildfireHelp } from '../guide/wildfire.mjs';
 
-const sourceBytes = readFileSync(new URL('../guide/wildfire.json', import.meta.url));
-const source = JSON.parse(sourceBytes);
-const TODAY = source.reviewed_at;
-const copy = () => structuredClone(source);
+const committed = JSON.parse(
+  readFileSync(new URL('../guide/wildfire.json', import.meta.url))
+);
+// Between two reviews some pages may still wait for a person to open them. The
+// rules below are tested on a copy where every page counts as opened, so that a
+// waiting page shows up as one failing test and not as thirteen.
+const source = structuredClone(committed);
+for (const entry of source.sources) entry.observed_at = source.reviewed_at;
 const bytesFor = (value) => Buffer.from(JSON.stringify(value));
+const sourceBytes = bytesFor(source);
+const TODAY = source.reviewed_at;
+const dayFrom = (date, days) =>
+  new Date(Date.parse(`${date}T00:00:00.000Z`) + days * 86_400_000)
+    .toISOString()
+    .slice(0, 10);
+const copy = () => structuredClone(source);
+const stepOf = (value, pathId, stepId) =>
+  value.paths
+    .find((path) => path.id === pathId)
+    .steps.find((step) => step.id === stepId);
 const prepare = (value = copy(), bytes = bytesFor(value)) =>
   prepareWildfireHelp(value, { sourceBytes: bytes, today: TODAY });
 
@@ -20,7 +35,18 @@ function assertFrozenTree(value, seen = new Set()) {
   for (const child of Object.values(value)) assertFrozenTree(child, seen);
 }
 
-test('the committed wildfire source produces the small frozen build contract', () => {
+test('every source page was opened close enough to the review date', () => {
+  const waiting = committed.sources
+    .filter(({ observed_at: seen }) => dayFrom(seen, 31) < committed.reviewed_at)
+    .map(({ id, url, observed_at: seen }) => `${id}, last seen ${seen}: ${url}`);
+  assert.deepEqual(
+    waiting,
+    [],
+    'a person must open these pages in a browser before the edition can be signed'
+  );
+});
+
+test('the wildfire source produces the small frozen build contract', () => {
   const prepared = prepareWildfireHelp(source, { sourceBytes, today: TODAY });
 
   assert.notEqual(prepared.source, source);
@@ -29,7 +55,7 @@ test('the committed wildfire source produces the small frozen build contract', (
     paths: 6,
     support_needs: 6,
     regions: 7,
-    sources: 42,
+    sources: 63,
   });
   assert.deepEqual(prepared.freshness, {
     today: TODAY,
@@ -147,14 +173,14 @@ test('review, next-review, and source-observation dates are explicit and bounded
   assert.throws(
     () => prepareWildfireHelp(copy(), {
       sourceBytes,
-      today: '2026-08-02',
+      today: dayFrom(source.reviewed_at, -1),
     }),
     /must not be before source\.reviewed_at/u
   );
   assert.throws(
     () => prepareWildfireHelp(copy(), {
       sourceBytes,
-      today: '2026-09-04',
+      today: dayFrom(source.next_review_due, 1),
     }),
     /review is overdue/u
   );
@@ -176,15 +202,15 @@ test('review, next-review, and source-observation dates are explicit and bounded
   assert.throws(() => prepare(noWindow), /must follow review within 62 days/u);
 
   const longWindow = copy();
-  longWindow.next_review_due = '2026-12-31';
+  longWindow.next_review_due = dayFrom(longWindow.reviewed_at, 63);
   assert.throws(() => prepare(longWindow), /must follow review within 62 days/u);
 
   const futureObservation = copy();
-  futureObservation.sources[0].observed_at = '2026-08-04';
+  futureObservation.sources[0].observed_at = dayFrom(source.reviewed_at, 1);
   assert.throws(() => prepare(futureObservation), /observed after the guide review/u);
 
   const staleObservation = copy();
-  staleObservation.sources[0].observed_at = '2026-07-02';
+  staleObservation.sources[0].observed_at = dayFrom(source.reviewed_at, -32);
   assert.throws(() => prepare(staleObservation), /within 31 days of review/u);
 });
 
@@ -296,6 +322,22 @@ test('source URLs use reviewed HTTPS authorities with matching publishers and ki
   unreviewedQuery.sources[0].url = 'https://www.ready.gov/wildfires?live=true';
   assert.throws(() => prepare(unreviewedQuery), /unreviewed query parameters/u);
 
+  // Hosts and kinds that no source uses any more are closed again.
+  for (const [id, url] of [
+    ['australia-smoke-health', 'https://www.health.gov.au/news/bushfire-smoke-fact-sheets-are-now-available?language=en'],
+    ['eu-air-quality', 'https://airindex.eea.europa.eu/AQI/index.html'],
+    ['uk-wildfires', 'https://prepare.campaign.gov.uk/be-informed-about-hazards/wildfires/'],
+    ['ready-pets', 'https://www.aphis.usda.gov/animal-emergencies/protecting-livestock-during-disaster'],
+  ]) {
+    const retired = copy();
+    retired.sources.find((entry) => entry.id === id).url = url;
+    assert.throws(
+      () => prepare(retired),
+      /not a reviewed source authority|unreviewed query parameters/u,
+      url
+    );
+  }
+
   const paddedUrl = copy();
   paddedUrl.sources[0].url = ' https://www.ready.gov/wildfires';
   assert.throws(() => prepare(paddedUrl), /bounded URL/u);
@@ -363,25 +405,47 @@ test('evacuation, return-clearance, static-authority, and no-location boundaries
     ],
     [
       (value) => {
-        value.paths[0].steps[0].text = 'Stay and protect property.';
+        stepOf(value, 'leave-now', 'obey-or-go').text = 'Stay and protect property.';
       },
       /immediate evacuation over property/u,
     ],
     [
       (value) => {
-        value.paths[2].steps[0].text = 'Smoke advice permits staying after an order.';
+        const step = stepOf(value, 'leave-now', 'obey-or-go');
+        step.text = step.text.replace(
+          ' But if they say to take shelter, to stay inside, or that it is too late to leave, do that instead.',
+          ''
+        );
+      },
+      /official order to shelter over leaving/u,
+    ],
+    [
+      (value) => {
+        stepOf(value, 'leave-now', 'cannot-leave').text = 'Wait for someone to come.';
+      },
+      /call for help when someone cannot leave/u,
+    ],
+    [
+      (value) => {
+        stepOf(value, 'leave-now', 'take-shelter').text = 'Too late to leave: drive faster.';
+      },
+      /shelter step for when it is too late to leave/u,
+    ],
+    [
+      (value) => {
+        stepOf(value, 'smoke-health', 'orders-first').text = 'Smoke advice permits staying after an order.';
       },
       /evacuation orders first/u,
     ],
     [
       (value) => {
-        value.paths[2].steps[2].text = 'Any mask makes smoke harmless.';
+        stepOf(value, 'smoke-health', 'respirator-limit').text = 'Any mask makes smoke harmless.';
       },
-      /country-certified respirator limit/u,
+      /respirator limit/u,
     ],
     [
       (value) => {
-        value.paths[1].steps[2].text = 'Return when the street looks quiet.';
+        stepOf(value, 'safe-away', 'do-not-return').text = 'Return when the street looks quiet.';
       },
       /no-return boundary/u,
     ],
@@ -393,19 +457,26 @@ test('evacuation, return-clearance, static-authority, and no-location boundaries
     ],
     [
       (value) => {
-        value.paths[3].steps[0].text = 'Use a social post as clearance.';
+        stepOf(value, 'return-home', 'clearance-gate').text = 'Use a social post as clearance.';
       },
       /official-clearance gate/u,
     ],
     [
       (value) => {
-        value.paths[3].steps[2].text = 'All sealed food and water is safe.';
+        stepOf(value, 'return-home', 'carbon-monoxide').text =
+          'A generator is fine in an open garage.';
+      },
+      /carbon monoxide warning/u,
+    ],
+    [
+      (value) => {
+        stepOf(value, 'return-home', 'water-and-food').text = 'All sealed food and water is safe.';
       },
       /local water and food boundary/u,
     ],
     [
       (value) => {
-        value.paths[3].steps[4].text = 'Ash cleanup is safe for everyone.';
+        stepOf(value, 'return-home', 'ash-safety').text = 'Ash cleanup is safe for everyone.';
       },
       /hazardous-ash boundary/u,
     ],
@@ -422,6 +493,34 @@ test('evacuation, return-clearance, static-authority, and no-location boundaries
   const profileField = copy();
   profileField.care.profile = { name: 'survivor' };
   assert.throws(() => prepare(profileField), /unsafe field profile/u);
+});
+
+test('an order to take shelter is followed instead of leaving, and leaving still comes first', () => {
+  const [first] = source.paths[0].steps;
+  assert.equal(first.id, 'obey-or-go');
+  assert.ok(first.text.indexOf('leave now.') > 0);
+  assert.ok(
+    first.text.indexOf('leave now.') < first.text.indexOf('But if they say to take shelter'),
+    'the leave instruction stays ahead of its one exception'
+  );
+  assert.match(first.text, /to take shelter, to stay inside, or that it is too late to leave, do that instead\./u);
+  assert.match(stepOf(source, 'smoke-health', 'orders-first').text, /If they tell you to stay inside, stay in/u);
+  assert.match(stepOf(source, 'help-someone', 'safety-first').text, /evacuate or take shelter/u);
+
+  const outOfOrder = copy();
+  outOfOrder.paths[0].steps = outOfOrder.paths[0].steps.filter(
+    ({ id }) => id !== 'take-shelter'
+  );
+  assert.throws(() => prepare(outOfOrder), /source\.paths\[0\]\.steps must remain/u);
+});
+
+test('nothing in the edition says to leave people behind or that sealed food is safe', () => {
+  const close = stepOf(source, 'leave-now', 'take-close-items').text;
+  assert.match(close, /^Get everyone out with you\./u);
+  assert.doesNotMatch(close, /only if they are close at hand, take people/iu);
+  const food = stepOf(source, 'return-home', 'water-and-food').text;
+  assert.match(food, /near heat, even in cans or jars that look fine/u);
+  assert.match(food, /Boiling does not remove fire chemicals/u);
 });
 
 test('the pure validator imports no I/O, clock, timer, environment, or network capability', () => {
