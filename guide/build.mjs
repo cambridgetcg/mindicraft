@@ -922,9 +922,9 @@ ${own ? '' : `<p class="notice">${esc(S.notYetTranslated)}</p>`}
 <h1>${esc(title)}</h1>
 <p class="lede">${esc(meta.summary || guide.summary)}</p>
 <p class="meta">${diffChip(S, guide.difficulty)}<span class="chip">⏳ ${esc(meta.time || guide.time || '')}</span><span class="chip evid-${evidenceOf(guide.slug)}">${esc(evidenceOf(guide.slug) === 'hand-tested' ? S.evidenceTested : S.evidenceAsserted)}</span></p>
-${needs.length ? `<div class="box needs"><strong>${esc(S.youNeedFirst)}:</strong> ${needs.join(' · ')}</div>` : ''}
+${needs.length ? `<div class="box needs"><strong>${esc(S.youNeedFirst)}${labelSep(lang)}</strong>${needs.join(' · ')}</div>` : ''}
 ${fieldCardHtml(lang, own ? lang : ENGLISH, doc, `${domain.key}/${guide.slug}/`, guide.slug)}
-${opens.length ? `<div class="box opens"><strong>${esc(S.unlocks)}:</strong> ${opens.join(' · ')}</div>` : ''}
+${opens.length ? `<div class="box opens"><strong>${esc(S.unlocks)}${labelSep(lang)}</strong>${opens.join(' · ')}</div>` : ''}
 <details class="marginbox" hidden>
 <summary>${esc(S.marginInvite)}</summary>
 <p class="hint">${esc(S.marginHint)}</p>
@@ -1044,7 +1044,7 @@ for (const lang of langs) {
 <h1>${esc(W.pageTitle)}</h1>
 <p class="lede">${esc(W.intro)}</p>
 <aside class="system-boundary">
-  <strong>${esc(W.localOnly)}.</strong> ${esc(W.selfAttested)} ${esc(W.quietHelp)}
+  <strong>${esc(W.localOnly)}${lang.code === 'zh' || lang.code === 'yue' ? '。' : '.'}</strong> ${esc(W.selfAttested)} ${esc(W.quietHelp)}
 </aside>
 <noscript><p class="notice">${esc(W.noScript)}</p></noscript>
 <div id="learning-system-dashboard"><p class="system-boundary">${esc(W.paused)}</p></div>

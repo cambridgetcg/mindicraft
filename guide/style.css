@@ -30,6 +30,14 @@
   --gilt-ink: #e8cb85;
   --board-ink: #f5e9d0;
   --label: #fffaf0;
+  /* furniture is square: only the arch, the pills and the stamps are round */
+  --corner: 0.3rem;
+  /* the book face for headings, names and numerals */
+  --book: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Songti SC", "Noto Serif CJK SC", "Noto Serif SC", serif;
+}
+/* Cantonese is written in Traditional characters: a Traditional book face. */
+:lang(yue) {
+  --book: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Songti TC", "Noto Serif CJK TC", "Noto Serif TC", serif;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="day"]) {
@@ -96,7 +104,7 @@ body {
   font: 17px/1.65 "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia,
     "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", serif;
 }
-html[lang="yue"] body {
+html[lang="yue"] body, [lang="yue"] {
   font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia,
     "PingFang HK", "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", serif;
 }
@@ -106,10 +114,29 @@ html[lang="yue"] body {
     "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
 }
 h1, h2, h3 {
-  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Songti SC", serif;
+  font-family: var(--book);
   line-height: 1.25;
   letter-spacing: -0.01em;
+  text-wrap: balance;
 }
+.wildfire-page :is(h1, h2, h3) { text-wrap: wrap; }
+/* short lines under a name: no word left alone on the last line */
+:is(.hero-intro, .book-truth, .intro, .lede, .toc .card strong, .room span,
+  .craft-law span, .wildfire-home-door div > span, .root-languages span, .search-label,
+  .root-lede, .root-kicker, .book-kicker, .root-page .foot) { text-wrap: balance; }
+.card .sum, .root-shelves span { text-wrap: pretty; }
+/* Chinese has no slanted letters: a browser only shears the upright ones, and
+   they blur. Stress is weight instead. */
+:lang(zh), :lang(yue) { font-synthesis-style: none; }
+:is(em, i, cite):is(:lang(zh), :lang(yue)) { font-style: normal; }
+em:is(:lang(zh), :lang(yue)) { font-weight: 600; }
+/* a title in two halves breaks at its colon, never inside a word */
+.root-languages span:is(:lang(zh), :lang(yue)), .hero h1:is(:lang(zh), :lang(yue)) { word-break: keep-all; overflow-wrap: anywhere; }
+/* Chinese can break after any character, so a line could end with one alone.
+   Even lines would cut words in half; a longer last line seldom does. */
+:is(h1, h2, h3, p, li, dd, summary, figcaption, .card strong, .card .sum, .bay-name, .room span, .search-label,
+  .prevnext a, .craft-law span, .wildfire-home-door div > span):is(:lang(zh), :lang(yue)) { text-wrap: pretty; }
+:lang(yue) .season-places summary { font-family: var(--book); }
 a { color: var(--ember); text-decoration: none; }
 a:hover { text-decoration: underline; }
 a:focus-visible, button:focus-visible, input:focus-visible,
@@ -127,7 +154,7 @@ main { max-width: 46rem; margin: 0 auto; padding: 0 1.1rem 3rem; }
 }
 .top-actions { display: flex; align-items: center; justify-content: flex-end; gap: 0.55rem; }
 .brand {
-  font-family: "Iowan Old Style", Palatino, Georgia, serif;
+  font-family: var(--book);
   font-weight: 700; font-size: 1.2rem; color: var(--ink);
   font-variant-caps: small-caps; letter-spacing: 0.06em;
 }
@@ -215,10 +242,18 @@ body[data-learning-page="guide"] main {
   color: var(--ember); font-weight: 700; font-size: 0.95rem; line-height: 1.5;
   font-variant-caps: all-small-caps; letter-spacing: 0.16em;
 }
-/* small capitals are a Latin idea: Chinese labels keep their own spacing */
-html[lang="zh"] :is(.book-kicker, .catalogue-kicker, .bay-kicker, .season-kicker, .season-pin > span:first-child, .hall-plan h2),
-html[lang="yue"] :is(.book-kicker, .catalogue-kicker, .bay-kicker, .season-kicker, .season-pin > span:first-child, .hall-plan h2) {
-  font-size: 0.85rem; letter-spacing: 0.06em;
+/* the smaller label on a card, in the same small capitals */
+.frontier-position, .frontier-kind, .frontier-edition, .relational-readings p,
+.remedy-medicine h3, .remedy-natural h4, .healing-claims li small, .healing-boundary > small,
+.cognition-observation header p, .cognition-observation dt, .cognition-gaps li > span {
+  font-family: inherit; font-size: 0.88rem; font-weight: 700; line-height: 1.45;
+  font-variant-caps: all-small-caps; letter-spacing: 0.08em;
+}
+/* small capitals are a Latin idea, and a browser draws Chinese at the same
+   seven tenths: Chinese labels keep their full size and their own spacing */
+html[lang="zh"] :is(.book-kicker, .card-kicker, .system-kicker, .catalogue-kicker, .bay-kicker, .season-kicker, .season-pin > span:first-child, .hall-plan h2),
+html[lang="yue"] :is(.book-kicker, .card-kicker, .system-kicker, .catalogue-kicker, .bay-kicker, .season-kicker, .season-pin > span:first-child, .hall-plan h2) {
+  font-size: 0.85rem; font-variant-caps: normal; letter-spacing: 0.06em;
 }
 .root-cover h1 {
   margin: 0.15rem 0 0.25rem; font-size: clamp(2.9rem, 9vw, 5.8rem);
@@ -234,7 +269,7 @@ html[lang="yue"] :is(.book-kicker, .catalogue-kicker, .bay-kicker, .season-kicke
 .root-equation span {
   display: grid; place-items: center; min-height: 4rem; padding: 0.55rem;
   border: 1px solid var(--line); background: color-mix(in srgb, var(--amber) 5%, var(--panel));
-  font-family: "Iowan Old Style", Palatino, Georgia, serif; font-weight: 700; text-align: center;
+  font-family: var(--book); font-weight: 700; text-align: center;
 }
 .root-equation b { align-self: center; color: var(--ember); }
 .root-reality {
@@ -255,7 +290,7 @@ html[lang="yue"] :is(.book-kicker, .catalogue-kicker, .bay-kicker, .season-kicke
 .root-languages a:hover, .root-shelves a:hover {
   border-color: var(--ember); text-decoration: none; background: var(--panel);
 }
-.root-languages strong, .root-shelves strong { display: block; font-family: "Iowan Old Style", Palatino, Georgia, serif; }
+.root-languages strong, .root-shelves strong { display: block; font-family: var(--book); }
 .root-languages span, .root-shelves span { display: block; margin-top: 0.15rem; color: var(--muted); font-size: 0.8rem; }
 .root-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin: 1rem 0 0; }
 .book-button {
@@ -432,7 +467,7 @@ html[lang="yue"] :is(.book-kicker, .catalogue-kicker, .bay-kicker, .season-kicke
   border-radius: 0.2rem;
 }
 .wildfire-home-door div { display: grid; gap: 0.02rem; }
-.wildfire-home-door strong { font-family: "Iowan Old Style", Palatino, Georgia, serif; }
+.wildfire-home-door strong { font-family: var(--book); }
 .wildfire-home-door span { color: var(--muted); font-size: 0.82rem; }
 .page-lang { margin-left: 0.35rem; color: var(--muted); font-size: 0.8rem; font-weight: 400; white-space: nowrap; }
 .wildfire-home-door > a {
@@ -453,7 +488,7 @@ html[lang="yue"] :is(.book-kicker, .catalogue-kicker, .bay-kicker, .season-kicke
   color: var(--sea); font-size: 0.9rem; font-weight: 700;
   font-variant-caps: all-small-caps; letter-spacing: 0.1em;
 }
-.season-pin strong { font-family: "Iowan Old Style", Palatino, Georgia, "Songti SC", serif; }
+.season-pin strong { font-family: var(--book); }
 .season-pin > span:last-child { color: var(--sea); }
 .season-pin:hover { border-color: var(--sea); text-decoration: none; }
 .season-pin[hidden] { display: none; }
@@ -600,10 +635,10 @@ html[lang="zh"] .hero .book-truth, html[lang="yue"] .hero .book-truth { font-sty
 .craft-law li:first-child { border-left: 0; }
 .craft-law li::before {
   content: counter(craft-step, upper-roman); position: absolute; left: 0.5rem; top: 0.42rem;
-  color: var(--amber); font: 700 0.78rem/1 "Iowan Old Style", Palatino, Georgia, serif;
+  color: var(--amber); font: 700 0.78rem/1 var(--book);
 }
 .craft-law strong, .craft-law span { display: block; }
-.craft-law strong { font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size: 0.93rem; }
+.craft-law strong { font-family: var(--book); font-size: 0.93rem; }
 .craft-law span { margin-top: 0.12rem; color: var(--muted); font-size: 0.76rem; line-height: 1.4; }
 
 /* the catalogue: one box to search every guide, then the plan of the hall */
@@ -612,7 +647,7 @@ html[lang="zh"] .hero .book-truth, html[lang="yue"] .hero .book-truth { font-sty
   margin: 0; color: var(--amber); font-weight: 700;
   font-variant-caps: all-small-caps; letter-spacing: 0.14em;
 }
-.search-label { display: block; margin: 0 0 0.45rem; font-family: "Iowan Old Style", Palatino, Georgia, "Songti SC", serif; font-size: 1.2rem; font-weight: 700; }
+.search-label { display: block; margin: 0 0 0.45rem; font-family: var(--book); font-size: 1.2rem; font-weight: 700; }
 #q {
   width: 100%; padding: 0.8rem 0.9rem 0.8rem 2.6rem; font: inherit; font-size: 1.05rem;
   border: 1px solid var(--line); border-bottom: 3px double var(--gilt); border-radius: 0.2rem;
@@ -662,9 +697,9 @@ html[lang="zh"] .hero .book-truth, html[lang="yue"] .hero .book-truth { font-sty
 .hall-plan a:focus-visible { outline-color: var(--gilt-ink); }
 .hall-plan .bay-mark {
   color: var(--gilt-ink); text-align: right;
-  font: 700 0.86rem/1.3 "Iowan Old Style", Palatino, Georgia, serif; letter-spacing: 0.03em;
+  font: 700 0.86rem/1.3 var(--book); letter-spacing: 0.03em;
 }
-.hall-plan .bay-name { font-family: "Iowan Old Style", Palatino, Georgia, "Songti SC", serif; font-size: 0.96rem; }
+.hall-plan .bay-name { font-family: var(--book); font-size: 0.96rem; }
 
 /* the shelves: each domain a bookcase, a walnut cornice with a gilt line,
    its guides in order by shelf mark */
@@ -684,7 +719,7 @@ html[lang="zh"] .hero .book-truth, html[lang="yue"] .hero .book-truth { font-sty
   grid-row: 1 / span 2; display: grid; place-items: center;
   min-width: 3.1rem; height: 2.5rem; padding: 0 0.45rem;
   color: var(--amber); border: 3px double var(--gilt); border-radius: 50%;
-  font: 700 0.9rem/1 "Iowan Old Style", Palatino, Georgia, serif; letter-spacing: 0.02em;
+  font: 700 0.9rem/1 var(--book); letter-spacing: 0.02em;
 }
 .bay-head h2 { margin: 0; font-size: 1.42rem; }
 .domain h2 a { color: var(--ink); }
@@ -727,7 +762,7 @@ html[lang="zh"] .hero .book-truth, html[lang="yue"] .hero .book-truth { font-sty
 }
 .room { display: block; padding: 0.6rem 0; color: var(--ink); border-top: 1px solid var(--line); }
 .room strong, .room span { display: block; }
-.room strong { font-family: "Iowan Old Style", Palatino, Georgia, "Songti SC", serif; }
+.room strong { font-family: var(--book); }
 .room span { color: var(--muted); font-size: 0.85rem; }
 .room:hover { text-decoration: none; }
 .room:hover strong { color: var(--ember); }
@@ -845,7 +880,6 @@ html[lang="zh"] .lede, html[lang="yue"] .lede { font-style: normal; }
 .card-back { margin: 1.8rem 0 0; }
 .card-back > .card-kicker { color: var(--muted); }
 .card-back h2:first-of-type { margin-top: 0.3rem; }
-html[lang="zh"] .card-kicker, html[lang="yue"] .card-kicker { letter-spacing: 0.04em; }
 .card-colophon { display: none; }
 .card-edition { margin: 0.8rem 0 0; color: var(--muted); font: 0.78rem/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; }
 .field-card [id], .card-back [id] { scroll-margin-top: 1rem; }
@@ -1759,15 +1793,16 @@ html[data-learning-mode="quiet"] .learning-card-mark { display: none !important;
 
 /* Faces for paper. Chrome on a Mac drops PingFang text when it writes a PDF
    (the Chinese simply vanishes), so on paper Chinese uses faces that survive:
-   Hiragino on a Mac, YaHei or JhengHei on Windows, Noto elsewhere. */
+   Hiragino or Songti on a Mac, YaHei or JhengHei on Windows, Noto elsewhere.
+   Heiti TC comes last on a Mac: it prints plain words as heavy as bold ones. */
 @media print {
   body, .sv-label {
     font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia,
       "Hiragino Sans GB", "Heiti SC", "Microsoft YaHei", "Noto Sans CJK SC", serif;
   }
-  html[lang="yue"] body, html[lang="yue"] .sv-label {
+  html[lang="yue"] body, [lang="yue"], html[lang="yue"] .sv-label {
     font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia,
-      "Hiragino Sans CNS", "Heiti TC", "Microsoft JhengHei", "Noto Sans CJK TC", serif;
+      "Hiragino Sans CNS", "Songti TC", "Heiti TC", "Microsoft JhengHei", "Noto Sans CJK TC", serif;
   }
 }
 
