@@ -22,18 +22,18 @@ Medio día de cavar protege a todos durante meses. Hazlo el primer o segundo dí
 
 ## Pasos
 
-1. Confirma el sitio: cuesta abajo de toda el agua de beber, a 30+ pasos de ella, a 6+ pasos de los refugios, y no en una hondonada donde se junte la lluvia o lleguen las crecidas.
-2. Cava el pozo.
-   - Para un grupo que se queda semanas o meses: alrededor de 1 metro de ancho y de 1.5 a 2 metros de profundidad. Más hondo dura más.
+1. **Elige el sitio: cuesta abajo de toda el agua de beber, a 30 metros o más de ella, y a 6 metros o más de los refugios.** Que no sea una hondonada donde se junte la lluvia o lleguen las crecidas.
+2. **Cava el pozo, y nunca te metas en él más hondo que tu pecho si no hay tablas o palos que sostengan las paredes.** Las paredes de tierra se caen sin avisar y pueden enterrarte. Nunca caves a solas. Mientras cavas, deja la tierra suelta a un paso largo del borde.
+   - Para un grupo que se queda semanas o meses: alrededor de 1 metro de ancho y de 1.5 a 2 metros de profundidad, sosteniendo las paredes a medida que bajas. La guía de cavar un pozo de agua enseña cómo. Si no puedes sostenerlas, cava más ancho y solo alrededor de 1 metro de hondo, y cámbiate antes a un pozo nuevo.
    - Para unas pocas noches nada más: una zanja para cuclillas — de unos 30 centímetros de ancho, 1 metro de hondo y 2 a 3 metros de largo. Ponte en cuclillas sobre ella y ve tapando a medida que avanzas a lo largo.
    - Si mientras cavas se filtra agua en el fondo, detente. Llegaste al agua subterránea — el agua escondida bajo el suelo. Rellena este pozo y cava en otro lugar, más arriba. El fondo del pozo debe quedar bien por encima de cualquier agua.
-3. Amontona la tierra que sacaste en un anillo alrededor del borde, bien apisonada. Ese montículo impide que el agua de lluvia corra hacia adentro del pozo.
-4. Tiende dos troncos o tablones fuertes sobre el pozo, separados el ancho de un pie, dejando una ranura en el medio para ponerse en cuclillas. Pruébalos con todo tu peso mientras te sostienes de algo firme.
-5. Haz la tapa y colócala sobre la ranura. Mantenla puesta siempre que la letrina no esté en uso — eso es lo que detiene a las moscas.
-6. Pon el montón de tierra o ceniza y el cucharón junto a la ranura. La regla para todos: usar, echar un cucharón, y volver a poner la tapa.
-7. Construye la pantalla de privacidad alrededor, dejando la entrada mirando en dirección contraria al campamento.
-8. Coloca una estación para lavarse las manos a unos pocos pasos de la salida — agua que caiga, más jabón o ceniza. Una letrina sin lavado de manos solo hace la mitad del trabajo.
-9. Vigila el nivel con el paso de los meses. Cuando los desechos suban hasta medio metro del borde, cierra la letrina: rellénala por completo con tierra, haz un montículo encima, márcala con claridad y cava un pozo nuevo en otro lugar. Nunca desentierres uno viejo.
+3. **Cuando termines de cavar, amontona la tierra en un anillo alrededor del borde, bien apisonada.** Ese montículo impide que el agua de lluvia corra hacia adentro del pozo.
+4. **Tiende dos troncos o tablones fuertes sobre el pozo y pruébalos con todo tu peso.** Sepáralos el ancho de un pie, dejando una ranura en el medio para ponerse en cuclillas. Sostente de algo firme mientras los pruebas.
+5. **Haz una tapa y mantenla puesta siempre que la letrina no esté en uso.** Va sobre la ranura, y es lo que detiene a las moscas.
+6. **Pon un montón de tierra seca o ceniza y un cucharón junto a la ranura.** La regla para todos: usar, echar un cucharón, y volver a poner la tapa.
+7. **Construye una pantalla de privacidad alrededor.** Deja la entrada mirando en dirección contraria al campamento.
+8. **Coloca una estación para lavarse las manos a unos pocos pasos de la salida.** Agua que caiga, más jabón o ceniza. Una letrina sin lavado de manos solo hace la mitad del trabajo.
+9. **Ciérrala cuando los desechos lleguen a medio metro del borde.** Vigila el nivel con el paso de los meses. Para cerrarla, rellénala por completo con tierra, haz un montículo encima, márcala con claridad y cava un pozo nuevo en otro lugar. Nunca desentierres uno viejo.
 
 ## Cuidado
 
