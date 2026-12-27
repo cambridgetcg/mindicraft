@@ -412,6 +412,7 @@ html[lang="yue"] :is(.book-kicker, .catalogue-kicker, .bay-kicker, .season-kicke
 .wildfire-home-door div { display: grid; gap: 0.02rem; }
 .wildfire-home-door strong { font-family: "Iowan Old Style", Palatino, Georgia, serif; }
 .wildfire-home-door span { color: var(--muted); font-size: 0.82rem; }
+.page-lang { margin-left: 0.35rem; color: var(--muted); font-size: 0.8rem; font-weight: 400; white-space: nowrap; }
 .wildfire-home-door > a {
   flex: none; min-height: 2.5rem; display: inline-flex; align-items: center; gap: 0.3rem;
   padding: 0.4rem 0.75rem; border: 1px solid var(--amber); border-radius: 0.2rem;
@@ -593,13 +594,17 @@ html[lang="zh"] .hero .book-truth, html[lang="yue"] .hero .book-truth { font-sty
 #q {
   width: 100%; padding: 0.8rem 0.9rem 0.8rem 2.6rem; font: inherit; font-size: 1.05rem;
   border: 1px solid var(--line); border-bottom: 3px double var(--gilt); border-radius: 0.2rem;
-  color: var(--ink); outline: none;
+  color: var(--ink);
   background:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23998c7a' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5 21 21'/%3E%3C/svg%3E") no-repeat 0.85rem 50% / 1.1rem,
     var(--panel);
 }
+#q::placeholder { color: var(--muted); opacity: 1; }
 #q:focus { border-color: var(--ember); }
-#noresults { margin: 0.8rem 0 0; color: var(--muted); }
+#q:focus-visible { outline: 3px solid var(--ember); outline-offset: 2px; }
+#found { min-height: 1.7em; margin: 0.6rem 0 0; color: var(--muted); }
+/* results only: no way back to a plan that is folded away, no shelf totals */
+.is-searching :is(.bay-foot, .domain .count, .domain .intro) { display: none; }
 
 /* The plan of the hall: a walnut board with gilt letters, every shelf on one
    screen. It folds away while a search is showing its finds. */
@@ -694,17 +699,17 @@ html[lang="zh"] .hero .book-truth, html[lang="yue"] .hero .book-truth { font-sty
 
 .home-shelves { margin: 2.6rem 0 0; padding-top: 1.1rem; border-top: 3px double color-mix(in srgb, var(--gilt) 55%, transparent); }
 .home-shelves h2 { margin: 0 0 0.7rem; font-size: 1.1rem; }
-.home-shelves > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 0.6rem; }
-.patterns-home-door {
-  display: block; margin: 0; padding: 0.75rem 0.9rem;
-  color: var(--ink); background: color-mix(in srgb, var(--leaf) 6%, var(--panel));
-  border: 1px solid var(--line); border-left: 4px solid var(--leaf); border-radius: 0.2rem;
+.home-shelves ul {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); column-gap: 1.6rem;
+  margin: 0; padding: 0; list-style: none;
 }
-.patterns-home-door strong, .patterns-home-door span { display: block; }
-.patterns-home-door span { margin-top: 0.08rem; color: var(--muted); font-size: 0.82rem; }
-.patterns-home-door:hover { border-color: var(--leaf); text-decoration: none; }
-.cognition-home-door { border-left-color: var(--plum); }
-.cognition-home-door:hover { border-color: var(--plum); }
+.room { display: block; padding: 0.6rem 0; color: var(--ink); border-top: 1px solid var(--line); }
+.room[hidden], .home-shelves[hidden] { display: none; }
+.room strong, .room span { display: block; }
+.room strong { font-family: "Iowan Old Style", Palatino, Georgia, "Songti SC", serif; }
+.room span { color: var(--muted); font-size: 0.85rem; }
+.room:hover { text-decoration: none; }
+.room:hover strong { color: var(--ember); }
 
 /* guide cards */
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0.7rem; }

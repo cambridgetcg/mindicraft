@@ -71,7 +71,7 @@ for (const language of languages) {
     assert.match(page, /<div class="grid"><a class="card"/u, `${language.code}/${domain.key} keeps full cards`);
   }
   assert.match(home, /<ol class="toc"><li><a class="card" href=/u);
-  assert.match(home, /c\.dataset\.search\.includes\(t\)/u);
+  assert.match(home, /const find = makeSearch\(/u, `${language.code}: the search that forgives`);
 }
 
 // The hall: a plan with every shelf, shelf marks in tree order, and the way
@@ -82,9 +82,7 @@ for (const language of languages) {
   const home = read(join(DIST, language.code, 'index.html'));
   const plan = home.slice(home.indexOf('<nav class="hall-plan" id="plan"'), home.indexOf('</nav>', home.indexOf('class="hall-plan"')));
   assert.ok(plan.length > 0, `${language.code}: plan of the hall`);
-  assert.match(home, /document\.body\.classList\.toggle\('is-searching', !!t\);/u);
-  // a mark finds exactly its guide: IV·3 never also finds XIV·3
-  assert.match(home, /c\.dataset\.mark === mark\[1\] \+ '\.' \+ mark\[2\]/u);
+  assert.match(home, /document\.body\.classList\.toggle\('is-searching', !!hits\);/u);
   tree.domains.forEach((domain, di) => {
     const shelf = ROMAN[di];
     assert.ok(plan.includes(`<a href="#${domain.key}"><span class="bay-mark">${shelf}</span>`), `${language.code}: plan → ${domain.key}`);

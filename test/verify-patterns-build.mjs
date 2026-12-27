@@ -154,8 +154,7 @@ assert.match(rootPage, /href="\/patterns\/"/u);
 assert.match(rootPage, /The page holds an expectation\. Reality returns the result\./u);
 for (const language of ['en', 'zh', 'yue', 'es']) {
   const home = read(join(DIST, language, 'index.html'));
-  assert.match(home, /class="patterns-home-door" href="\/patterns\/"/u);
-  assert.match(home, /How the pieces connect · English/u);
+  assert.match(home, /class="room" href="\/patterns\/[^"]*" hreflang="en"/u);
 }
 assert.match(apiIndex.endpoints.patterns, /derived 17-domain view/u);
 assert.match(apiIndex.endpoints.patterns, /never a score of a person/u);

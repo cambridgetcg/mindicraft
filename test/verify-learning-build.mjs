@@ -199,7 +199,7 @@ for (const language of languages) {
   assert.match(home, /<aside class="craft-law" aria-labelledby="craft-law-title">/u);
   assert.ok(home.includes(`<label class="search-label" for="q">${language.strings.searchLabel}</label>`));
   assert.match(home, new RegExp(`href="/${language.code}/begin/"`, 'u'));
-  assert.match(home, /id="noresults" role="status" aria-live="polite"/u);
+  assert.match(home, /<p id="found" role="status" aria-live="polite"><\/p>/u);
   assert.match(home, /<script type="module" src="\/learning-ui\.mjs"><\/script>/u);
   assert.match(system, /data-learning-page="system"/u);
   assert.match(system, /id="learning-system-dashboard"><\/div>/u);

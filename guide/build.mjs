@@ -32,6 +32,7 @@ import { LEARNING_SYSTEM, createLearningEngine } from './learning-system.mjs';
 import { assertMedicalReview } from './medical-review.mjs';
 import { PATTERN_CARE_GUIDES, preparePatterns } from './patterns.mjs';
 import { prepareRemedies } from './remedies.mjs';
+import { SEARCH_SOURCE, foldText } from './search.mjs';
 import { prepareSeason, seasonWords } from './season.mjs';
 import { prepareWildfireHelp } from './wildfire.mjs';
 import { assertWildfireReview } from './wildfire-review.mjs';
@@ -142,6 +143,14 @@ const bySlug = new Map();
 for (const domain of tree.domains)
   for (const guide of domain.guides) bySlug.set(guide.slug, { domain, guide });
 const TOTAL = bySlug.size;
+
+// Everyday words people type for a guide that its title and summary do not
+// use: toilet for the latrine, blackout for the candles.
+const SEARCH_WORDS = JSON.parse(readFileSync(join(ROOT, 'search-words.json'), 'utf8')).guides;
+for (const slug of Object.keys(SEARCH_WORDS))
+  if (!bySlug.has(slug)) throw new Error(`search-words.json names no guide: ${slug}`);
+for (const slug of bySlug.keys())
+  if (!SEARCH_WORDS[slug]) console.log(`search: ${slug} has no everyday words in search-words.json yet`);
 
 // slug -> [slugs it unlocks] (the reverse of `needs`)
 const unlocks = new Map();
@@ -500,8 +509,6 @@ const guideCard = (lang, domain, guide, gi) => {
     guide.slug
   )}" data-domain-id="${esc(domain.key)}" data-difficulty="${esc(
     guide.difficulty
-  )}" data-mark="${markKey(domain, gi)}" data-search="${esc(
-    `${local.title || guide.title} ${local.summary || guide.summary}`.toLowerCase()
   )}">
   ${markHtml(domain, gi)}
   <strong>${esc(local.title || guide.title)}</strong>
@@ -509,6 +516,9 @@ const guideCard = (lang, domain, guide, gi) => {
   <span class="meta">${diffChip(S, guide.difficulty)}<span class="chip">${esc(local.time || guide.time || '')}</span></span>
 </a>`;
 };
+
+// What the home search reads: the title, the summary and the everyday words.
+const searchText = (title, summary, words = '') => esc(foldText(`${title} ${summary} ${words}`));
 
 // One line of the home contents: the guide's title, difficulty and time. The
 // summary stays searchable and lives on the domain page's full card.
@@ -519,8 +529,10 @@ const tocRow = (lang, domain, guide, gi) => {
     guide.slug
   )}" data-domain-id="${esc(domain.key)}" data-difficulty="${esc(
     guide.difficulty
-  )}" data-mark="${markKey(domain, gi)}" data-search="${esc(
-    `${local.title || guide.title} ${local.summary || guide.summary}`.toLowerCase()
+  )}" data-mark="${markKey(domain, gi)}" data-search="${searchText(
+    local.title || guide.title,
+    local.summary || guide.summary,
+    SEARCH_WORDS[guide.slug]?.[lang.code]
   )}">
   ${markHtml(domain, gi)}
   <strong>${esc(local.title || guide.title)}</strong>
@@ -650,6 +662,51 @@ const craftLawHtml = (S) => `<aside class="craft-law" aria-labelledby="craft-law
   </ol>
 </aside>`;
 
+// ---------- the rooms beside the shelves ----------
+// Whole collections that are not guides in the tree. Every home page lists all
+// of them, in its own language. The rooms themselves are in English for now.
+const ROOMS = [
+  ['wildfire', '/wildfire/'],
+  ['remedies', '/remedies/'],
+  ['healing', '/remedies/healing-arts/'],
+  ['patterns', '/patterns/'],
+  ['frontier', '/frontier/'],
+  ['cognition', '/cognition/'],
+  ['castle', '/castle/'],
+  ['agents', '/agents/'],
+];
+// Says which book a reader came from, so an English page can greet them in
+// their own language and show the way back. See englishNote.
+const fromHere = (lang) => (lang.code === 'en' ? '' : `#from-${lang.code}`);
+
+// ---------- the search on the home pages ----------
+// The box stays hidden without script, when it could not answer. While someone
+// searches, only what was found stays: the plan, the season's pin and leaf, and
+// the law step aside until the box is empty again.
+const searchClient = (lang) => `(() => {
+${SEARCH_SOURCE}
+const say = ${safeScriptJson({ ...lang.strings.search, none: lang.strings.noResults })};
+const q = document.getElementById('q');
+const found = document.getElementById('found');
+const cards = [...document.querySelectorAll('[data-search]')];
+const groups = [...document.querySelectorAll('.domain, .home-shelves')];
+const find = makeSearch(cards.map((card) => ({ text: card.dataset.search, mark: card.dataset.mark })), '${lang.code}');
+const show = () => {
+  const answer = find(q.value);
+  const hits = answer && new Set(answer.hits);
+  cards.forEach((card, i) => { card.hidden = !!hits && !hits.has(i); });
+  groups.forEach((group) => { group.hidden = !!hits && !group.querySelector('[data-search]:not([hidden])'); });
+  document.body.classList.toggle('is-searching', !!hits);
+  found.textContent = !hits ? '' : !hits.size ? say.none
+    : (answer.close ? say.close : hits.size === 1 ? say.one : say.many).replace('{n}', hits.size);
+};
+q.addEventListener('input', show);
+q.form.addEventListener('submit', (event) => { event.preventDefault(); q.blur(); });
+// coming back from a guide, the browser puts the last search back in the box
+addEventListener('pageshow', show);
+if (location.hash === '#catalogue') q.focus({ preventScroll: true });
+})();`;
+
 // ---------- build every language ----------
 
 for (const lang of langs) {
@@ -694,10 +751,14 @@ for (const lang of langs) {
       path: '',
       body: `<aside class="wildfire-home-door" aria-labelledby="wildfire-home-title">
   <div>
-    <strong id="wildfire-home-title">Wildfire help · English</strong>
-    <span>Leave safely, find official help, return and rebuild.</span>
+    <strong id="wildfire-home-title">${esc(S.rooms.wildfire.name)}${
+        S.english.note ? ` <small class="page-lang">${esc(S.english.note)}</small>` : ''
+      }</strong>
+    <span>${esc(S.rooms.wildfire.text)}</span>
   </div>
-  <a href="/wildfire/">Open now <span aria-hidden="true">→</span></a>
+  <a href="/wildfire/${fromHere(lang)}" hreflang="en">${esc(
+        S.rooms.wildfire.open
+      )} <span aria-hidden="true">→</span></a>
 </aside>
 ${seasonPin(lang)}
 <section class="hero book-hero">
@@ -712,9 +773,12 @@ ${seasonPin(lang)}
 </section>
 <section class="catalogue" id="catalogue">
   <p class="catalogue-kicker">${esc(S.hall.catalogue)}</p>
-  <label class="search-label" for="q">${esc(S.searchLabel)}</label>
-  <input id="q" type="search" placeholder="${esc(S.searchPlaceholder)}" autocomplete="off">
-  <p id="noresults" role="status" aria-live="polite" hidden>${esc(S.noResults)}</p>
+  <form class="search" role="search" hidden>
+    <label class="search-label" for="q">${esc(S.searchLabel)}</label>
+    <input id="q" type="search" enterkeyhint="search" placeholder="${esc(S.searchPlaceholder)}">
+    <p id="found" role="status" aria-live="polite"></p>
+  </form>
+  <script>document.querySelector('.search').hidden = false;</script>
   ${planHtml}
 </section>
 ${seasonHtml(lang)}
@@ -722,37 +786,17 @@ ${craftLawHtml(S)}
 <div class="book-contents hall" id="contents">${domainsHtml}</div>
 <nav class="home-shelves" aria-labelledby="home-shelves-title">
   <h2 id="home-shelves-title">${esc(S.moreShelves)}</h2>
-  <div>
-    <a class="patterns-home-door" href="/patterns/">
-      <strong>How the pieces connect · English</strong>
-      <span>The real guide graph, its village reading path, and five open care questions.</span>
-    </a>
-    <a class="patterns-home-door cognition-home-door" href="/cognition/">
-      <strong>AI cognition map · English</strong>
-      <span>Nine separate dimensions, dated observations, human comparisons with edges, and visible gaps.</span>
-    </a>
-  </div>
+  <ul>${ROOMS.map(([key, path]) => {
+    const room = S.rooms[key];
+    const text = fill(room.text, { n: REMEDIES.cards.length });
+    return `<li><a class="room" href="${path}${fromHere(lang)}" hreflang="en" data-search="${searchText(
+      room.name,
+      text,
+      room.words
+    )}"><strong>${esc(room.name)}</strong> <span>${esc(text)}</span></a></li>`;
+  }).join('\n')}</ul>
 </nav>
-<script>
-const q = document.getElementById('q');
-q.addEventListener('input', () => {
-  const t = q.value.trim().toLowerCase();
-  let any = false;
-  // a shelf mark finds its one guide, so IV·3 never also finds XIV·3
-  const mark = t.match(/^([ivx]+)\\s*[·.\\-\\s]?\\s*(\\d+)$/);
-  document.querySelectorAll('.card').forEach(c => {
-    const hit = !t || (mark ? c.dataset.mark === mark[1] + '.' + mark[2] : c.dataset.search.includes(t));
-    c.hidden = !hit; if (hit) any = true;
-  });
-  document.querySelectorAll('.domain').forEach(d => {
-    d.hidden = !!t && ![...d.querySelectorAll('.card')].some(c => !c.hidden);
-  });
-  // while searching, the finds come straight after the box: the plan, the
-  // season's pin and leaf, and the law step aside until the box is empty again
-  document.body.classList.toggle('is-searching', !!t);
-  document.getElementById('noresults').hidden = any;
-});
-</script>`,
+<script>${searchClient(lang)}</script>`,
       learning: { kind: 'home' },
     })
   );

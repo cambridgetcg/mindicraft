@@ -119,8 +119,11 @@ assert.doesNotMatch(root, /<script\b|localStorage|setTimeout|class="spark"|class
 for (const lang of langs) {
   const home = readFileSync(join(DIST, lang.code, 'index.html'), 'utf8');
   assert.match(home, /class="wildfire-home-door"/u, lang.code);
-  assert.match(home, /href="\/wildfire\/"/u, lang.code);
-  assert.match(home, /Wildfire help · English/u, lang.code);
+  // the door speaks the reader's language and says the page behind it is English
+  const { rooms, english } = lang.strings;
+  const door = home.slice(home.indexOf('class="wildfire-home-door"'), home.indexOf('</aside>'));
+  assert.ok(door.includes(`>${rooms.wildfire.name}${english.note ? ` <small class="page-lang">${english.note}</small>` : ''}</strong>`), lang.code);
+  assert.ok(door.includes(`<a href="/wildfire/${lang.code === 'en' ? '' : `#from-${lang.code}`}" hreflang="en">`), lang.code);
   const lostGuide = readFileSync(
     join(DIST, lang.code, 'begin', 'get-found', 'index.html'),
     'utf8'

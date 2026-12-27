@@ -109,11 +109,7 @@ assert.match(rootPage, /href="\/cognition\/"/u);
 assert.match(notFound, /href="\/cognition\/"/u);
 for (const language of ['en', 'zh', 'yue', 'es']) {
   const home = read(join(DIST, language, 'index.html'));
-  assert.match(
-    home,
-    /class="patterns-home-door cognition-home-door" href="\/cognition\/"/u
-  );
-  assert.match(home, /AI cognition map · English/u);
+  assert.match(home, /class="room" href="\/cognition\/[^"]*" hreflang="en"/u);
 }
 assert.equal(apiIndex.counts.cognition_dimensions, 9);
 assert.equal(apiIndex.counts.cognition_observations, 7);
