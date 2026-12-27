@@ -48,7 +48,7 @@ Lee la página entera antes de romper el suelo. Este no es un oficio que se apre
 11. **Inclina el terreno hacia afuera y drénalo.** Un delantal duro de piedra o de barro apisonado alrededor de la boca, con caída hacia afuera, y un canal que se lleve el agua derramada bien lejos. Nunca dejes que se empoce un charco contra tu pozo.
 12. **Tápalo. Siempre.** Una tapa, una losa, una tabla — cerrado siempre que el pozo no esté en uso. Un pozo abierto junta polvo, hojas, salpicadura de lluvia, ranas y niños. Los pozos ahogan niños con más seguridad que los ríos, porque un pozo está ahí mismo, en la casa, y siempre se ve sólido.
 13. **Un solo balde, y vive en su gancho.** Un balde y una cuerda dedicados a sacar agua, colgados entre un uso y otro. Un balde que se pone en el suelo y después se baja lleva al agua de todos lo que hubiera en el suelo. Esta costumbre pequeña es casi todo lo que mantiene limpio un pozo.
-14. **Aun así, hiérvela.** Un buen pozo es mucho más limpio que un arroyo, y eso no quiere decir que sea seguro. Sigue siendo agua subterránea, y el agua subterránea se mueve. El agua de beber se hierve.
+14. **Aun así, hiérvela.** Un buen pozo es mucho más limpio que un arroyo, y eso no quiere decir que sea seguro. Sigue siendo agua subterránea, y el agua subterránea se mueve. El agua de beber se hierve. Hervir mata los gérmenes, pero no quita el arsénico, el nitrato ni otros venenos que pueden venir de la roca o de los campos; al evaporarse el agua, se concentran más. Si alguna oficina de salud o de agua puede analizarla, haz que la analicen antes de que la gente beba del pozo a diario.
 
 ## El aire
 
