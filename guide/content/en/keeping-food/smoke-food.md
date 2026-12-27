@@ -8,7 +8,7 @@ needs: [dry-food, keep-fire-alive, make-salt]
 
 Sun-drying works, but it needs sun, and flies love it, and fatty fish spoil anyway. Smoke fixes all three. Smoke is dry warm air full of substances that rot-creatures hate, so smoked food dries faster, keeps longer — weeks instead of days — and picks up a deep, wonderful taste as a free gift.
 
-The trick to understand from the start: you are not cooking the food. You are drying it slowly in a cloud of cool smoke. Hot flame under the food makes dinner; cool smoke around the food makes stores.
+The trick to understand from the start: the smoke is not cooking the food. It is drying it slowly, in a cool cloud. Hot flame under the food makes dinner; cool smoke around the food makes stores.
 
 And that is exactly why this craft has one step you may never skip. Food that never gets hot never has its germs killed by heat — so something else has to hold them back through the long slow days of drying, and that something is salt. Smoke flavours, and helps. Salt and dryness are what actually keep you safe. **No salt, no cold smoking.** If you have no salt yet, smoke it hot instead — there is a short section for that below — and eat it within a few days.
 
@@ -23,7 +23,7 @@ And that is exactly why this craft has one step you may never skip. Food that ne
 
 ## Steps
 
-1. Clean the food completely. Gut fish, take off heads and gills, split them open flat like a book. Cut meat into strips or flat slabs no thicker than two fingers. Thin pieces dry all the way through; thick ones stay wet in the middle, and the middle is where the danger lives.
+1. Clean the food completely. Gut fish, take off heads and gills, split them open flat like a book. Cut meat into strips or flat slabs no thicker than two fingers. Thin pieces dry all the way through; thick ones stay wet in the middle, and the middle is where the danger lives. Boil the meat for five minutes — longer if it is thicker than 6 mm, about a pencil — until no pink is left inside, because salt and smoke do not kill worms.
 2. **Salt it, and mean it.** Rub salt hard into every surface — into every crevice, both sides of a split fish, the whole face of every strip. Lay the pieces in a pot or on a board, cover them, and leave them a few hours; overnight is better. Water will pull out and pool underneath: that is the salt doing its work. Wipe the pieces dry before they go on the frame. Skimping this step is what turns smoked fish from a store into a danger.
 3. Build the smoking frame. Hang the food pieces high — at least an arm's length above where the fire will be. Pieces must not touch each other.
 4. Light a small fire and let it burn down to coals. Then feed it green or wet hardwood, a little at a time.
@@ -40,7 +40,7 @@ And that is exactly why this craft has one step you may never skip. Food that ne
 Cold smoke without salt is not a store — it is a gamble with your life. But fire and smoke can still give you a fine meal that keeps a few days.
 
 1. Build the same frame, but hang the food closer to a livelier fire. This time you want the food properly hot, not merely smoky.
-2. **Cook it through.** Fish flakes apart and is opaque white right to the bone; meat is firm and no longer red at the centre. This is real cooking, and cooking is the thing that kills germs outright.
+2. **Cook it through.** Fish flakes apart and is opaque white right to the bone; meat is firm, with no pink left at the centre. This is real cooking, and cooking is the thing that kills germs outright.
 3. Keep green hardwood on the coals while it cooks, for the taste and a drier surface.
 4. Eat it within two or three days, kept cool and covered. Hot-smoked food is a good dinner and a short store — never a winter.
 
@@ -48,7 +48,8 @@ When you have salt, come back and do it cold and properly.
 
 ## Watch out
 
-- **Unsalted cold-smoked fish can kill you.** This is the one warning here that is not about ruining food. Cool smoke never gets hot enough to kill anything, so unsalted fish held warm for two days can grow a germ that makes one of the deadliest poisons known — the sickness is called botulism. It gives no smell, no taste, no slime, no colour, no warning of any kind — it does not announce itself the way honest rot does, and smoked food is eaten as it is, cold, so nothing stands between the poison and you. Nothing in your senses can catch this one. Only the salt and the hard dry finish stand between you and it. Salt every piece, every time — or smoke it hot and eat it fresh.
+- **Unsalted cold-smoked fish can kill you.** This is the one warning here that is not about ruining food. Cool smoke never gets hot enough to kill anything, so unsalted fish held warm for two days can grow a germ that makes one of the deadliest poisons known — the sickness is called botulism. It gives no smell, no taste, no slime, no colour, no warning of any kind — it does not announce itself the way honest rot does, and smoked food is often eaten as it is, cold, so nothing stands between the poison and you. Nothing in your senses can catch this one. Only the salt and the hard dry finish stand between you and it. Salt every piece, every time — or smoke it hot and eat it fresh.
+- **Salt and smoke do not kill the worms that live in meat and fish.** That is why meat is boiled first (step 1). It matters most for wild pig, bear, and other animals that eat meat: they can carry a worm called trichinella, and freezing does not always kill it. Fish can carry worms too, so cook cold-smoked fish right through before you eat it.
 - **Too hot is the classic failure.** Flames or strong heat cook the outside into a crust while the inside stays wet — it looks done and rots from within. Keep the fire tiny and the food high.
 - **Needle-tree wood makes food bitter and sooty.** So do painted wood, driftwood crusted with unknown things, and anything mouldy. Clean hardwood only.
 - **Smoking is not full protection.** Smoked food keeps for weeks in cool dry air, not forever. Fat still goes rancid in warmth. Eat the fattiest pieces first.
