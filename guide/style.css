@@ -137,6 +137,20 @@ main { max-width: 46rem; margin: 0 auto; padding: 0 1.1rem 3rem; }
 }
 .lang.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .lang:hover { text-decoration: none; border-color: var(--ember); color: var(--ember); }
+/* the first stop of the Tab key: straight past the header */
+.skip {
+  position: absolute; left: 0.6rem; top: -4rem; z-index: 2; padding: 0.6rem 1rem;
+  color: var(--panel); background: var(--ink); border-radius: 0 0 0.3rem 0.3rem;
+}
+.skip:focus { top: 0; }
+/* rooms that are in English for now: how to get back to the book, and one line
+   in the reader's own language when they came from its home page */
+.english-note {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.7rem;
+  margin: 0 0 1rem; color: var(--muted); font-size: 0.88rem;
+}
+.greeting { display: none; margin: 0 0 1rem; padding: 0.7rem 0.9rem; border: 1px solid var(--line); border-radius: 0.2rem; background: var(--panel); }
+.greeting:target { display: block; }
 .system-door {
   flex: none; padding: 0.2rem 0.7rem; border: 1px solid #2c75ad;
   border-radius: 999px; color: #e9f7ff; background: #102238;
@@ -276,7 +290,14 @@ html[lang="yue"] :is(.book-kicker, .catalogue-kicker, .bay-kicker, .season-kicke
 }
 .season-entry-langs a:hover { border-color: var(--sea); text-decoration: none; }
 .not-found { max-width: 42rem; margin-top: 12vh; padding: 2rem; border: 3px double var(--line); background: var(--panel); }
-.not-found nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem; margin-top: 1.3rem; }
+.not-found h1 { font-size: 1.7rem; }
+.not-found h2 { margin: 0 0 0.5rem; font-size: 1.05rem; }
+.not-found section, .not-found nav { margin-top: 1.3rem; padding-top: 1.1rem; border-top: 1px solid var(--line); }
+.not-found-doors { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; margin: 0; }
+.not-found section .book-button { color: var(--ink); background: none; border-color: var(--line); }
+.not-found section .book-button:hover { border-color: var(--ember); color: var(--ember); }
+.not-found ul { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; margin: 0; padding: 0; list-style: none; }
+.not-found li a { display: inline-block; padding: 0.25rem 0; }
 
 /* How the pieces connect — a derived view over the real tree. */
 .patterns-body main, .patterns-body .top { max-width: 76rem; }
@@ -289,7 +310,6 @@ html[lang="yue"] :is(.book-kicker, .catalogue-kicker, .bay-kicker, .season-kicke
 .patterns-page > h1 { margin: 0.15rem 0 0.4rem; font-size: clamp(2.25rem, 6vw, 4.5rem); }
 .patterns-page > .lede { max-width: 52rem; font-size: 1.25rem; }
 .patterns-page > p { max-width: 56rem; }
-.patterns-page > .patterns-language { color: var(--muted); font-size: 0.88rem; }
 .patterns-page > section { margin-top: 3rem; }
 .patterns-page h2 { margin: 0.15rem 0 0.55rem; font-size: clamp(1.55rem, 3vw, 2.35rem); }
 .patterns-kicker {
@@ -958,7 +978,7 @@ html[lang="zh"] .card-kicker, html[lang="yue"] .card-kicker { letter-spacing: 0.
   body[data-learning-page="domain"],
   body[data-learning-page="guide"] { background: #fff; }
   .root-cover, .hero { box-shadow: none; }
-  .root-agent-door, .system-door, .langs, .theme-toggle { display: none; }
+  .root-agent-door, .system-door, .langs, .theme-toggle, .skip, .english-note, .greeting:target { display: none; }
   .hall-plan, .bay-foot, .bay-nav, .shelf, .hall-mark { display: none; }
   /* paper cannot be tapped open: every place prints whole */
   .season-places details::details-content { content-visibility: visible; display: block; }

@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';
-import { dirname, join, relative } from 'node:path';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const GUIDE = join(dirname(dirname(fileURLToPath(import.meta.url))), 'guide');
@@ -13,7 +13,7 @@ const read = (...parts) => readFileSync(join(DIST, ...parts), 'utf8');
 const languages = JSON.parse(readFileSync(join(GUIDE, 'langs.json'), 'utf8')).languages;
 const pages = readdirSync(DIST, { recursive: true })
   .filter((path) => path.endsWith('.html'))
-  .map((path) => [relative('.', path), read(path)]);
+  .map((path) => [path, read(path)]);
 
 // Caches keep /style.css for hours and pages for none. The address names the
 // bytes, so a new page can never be drawn with an old stylesheet.
@@ -61,3 +61,89 @@ for (const { code, strings } of languages) {
   assert.match(home, /<\/form>\s*<script>document\.querySelector\('\.search'\)\.hidden = false;<\/script>/u);
   assert.match(home, /<nav class="hall-plan" id="plan"/u, `${code}: the plan needs no script`);
 }
+
+// Every page but the cover and the 404s starts with a way past its header.
+const front = new Map(pages);
+const own = (path) => path === 'index.html' || path.endsWith('404.html');
+const english = languages.find(({ code }) => code === 'en').strings;
+const speaks = (code) => `lang="${code}" hreflang="${code}" href="`;
+for (const [path, html] of pages) {
+  assert.match(html, /<html lang="(?:en|zh|yue|es)">/u, `${path}: says its language`);
+  assert.equal(html.split(' id="main"').length - 1, own(path) ? 0 : 1, `${path}: one main`);
+  if (own(path)) continue;
+  assert.match(html, /<body[^>]*>\n<a class="skip" href="#main">[^<]+<\/a>\n<header/u, `${path}: skip link first`);
+  // Two lists of links on one page need two names.
+  for (const [nav] of html.matchAll(/<nav\b[^>]*>/gu)) assert.match(nav, /aria-label(?:ledby)?="[^"]+"/u, `${path}: ${nav}`);
+}
+
+// A page in the book switches language in place. A room that is only in English
+// says so, leads to the book in all four, and greets whoever came from another
+// language's home page in that language. Wildfire help keeps its header bare.
+const header = (html) => html.slice(html.indexOf('<header'), html.indexOf('</header>'));
+const greeted = languages.filter(({ code }) => code !== 'en');
+let rooms = 0;
+for (const [path, html] of pages) {
+  if (own(path)) continue;
+  const [code] = path.split('/');
+  const inBook = languages.some((language) => language.code === code);
+  const greetings = [...html.matchAll(/<p class="greeting" id="from-(\w+)" lang="(\w+)">([^<]+) <a href="([^"]+)">/gu)];
+  if (inBook) {
+    const rest = path.slice(code.length + 1).replace(/index\.html$/u, '');
+    assert.equal(greetings.length, 0, `${path}: already in the reader's language`);
+    for (const other of languages.filter((language) => language.code !== code))
+      assert.ok(header(html).includes(`${speaks(other.code)}/${other.code}/${rest}"`), `${path}: opens in ${other.code}`);
+    continue;
+  }
+  rooms += 1;
+  assert.deepEqual(
+    greetings.map(([, from, lang, text, back]) => [from, lang, text, back]),
+    greeted.map(({ code: from, strings }) => [from, from, strings.english.page, `/${from}/`]),
+    `${path}: greets each language`
+  );
+  assert.ok(!header(html).includes('class="langs"'), `${path}: no switch to pages that do not exist`);
+  assert.equal(html.includes('<div class="english-note">'), path !== 'wildfire/index.html', `${path}: says it is in English`);
+  if (path === 'wildfire/index.html') continue;
+  assert.ok(header(html).includes('<a class="brand" href="/">'), `${path}: back to the cover`);
+  assert.ok(html.includes(`<span>${english.english.page}</span>`), path);
+  for (const { code: to } of languages) assert.ok(html.includes(`${speaks(to)}/${to}/"`), `${path}: the book in ${to}`);
+}
+assert.ok(rooms > 8, 'every room was looked at');
+const css = read('style.css');
+assert.match(css, /\.greeting \{ display: none;/u);
+assert.match(css, /\.greeting:target \{ display: block; \}/u);
+
+// A page that is not there: the host serves the nearest 404.html above the
+// address. Each book has its own; the one at the top speaks all four languages.
+const doors = ({ code, strings }) => [
+  strings.notFound.title,
+  `<a class="book-button" href="/${code}/">${strings.notFound.home}</a>`,
+  `<a href="/${code}/#catalogue">${strings.notFound.search}</a>`,
+];
+const lost = front.get('404.html');
+for (const language of languages) {
+  const page = front.get(`${language.code}/404.html`);
+  assert.match(page, new RegExp(`<html lang="${language.code}">`, 'u'));
+  for (const words of doors(language)) {
+    assert.ok(page.includes(words), `${language.code}/404.html: ${words}`);
+    assert.ok(lost.includes(words), `404.html, ${language.code}: ${words}`);
+  }
+  if (language.code !== 'en') assert.ok(lost.includes(`<section lang="${language.code}">`), `404.html marks its ${language.code}`);
+  for (const href of Object.values(ROOMS)) assert.ok(page.includes(`<a href="${href}`), `${language.code}/404.html: ${href}`);
+  assert.doesNotMatch(page, /<script\b/u);
+}
+
+// Shared or found by a search engine, a page describes itself and not the site.
+for (const { code, strings } of languages) {
+  const seen = new Map();
+  for (const [path, html] of pages) {
+    if (!path.startsWith(`${code}/`) || path.endsWith('404.html')) continue;
+    const about = html.match(/<meta name="description" content="([^"]+)">/u)?.[1];
+    assert.ok(about, `${path}: a description`);
+    assert.ok(!seen.has(about), `${path}: the same description as ${seen.get(about)}`);
+    if (path !== `${code}/index.html`) assert.notEqual(about, strings.tagline, path);
+    seen.set(about, path);
+  }
+}
+for (const [path, html] of pages)
+  if (!own(path) && !languages.some(({ code }) => path.startsWith(`${code}/`)))
+    assert.ok(!html.includes(`content="${english.tagline}"`), `${path}: a description of its own`);

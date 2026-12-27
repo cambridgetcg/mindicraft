@@ -246,14 +246,42 @@ for (const remedySource of REMEDIES.sources) {
 
 // ---------- page pieces ----------
 
+// A link to another language says so: what its words are in, and what opens.
+const speaks = (lang) => `lang="${lang.code}" hreflang="${lang.code}"`;
 const langSwitch = (currentCode, pathAfterLang) =>
-  `<nav class="langs">${langs
+  `<nav class="langs" aria-label="${esc(
+    langs.find((l) => l.code === currentCode).strings.nav.languages
+  )}">${langs
     .map((l) =>
       l.code === currentCode
-        ? `<span class="lang on" aria-current="page">${esc(l.name)}</span>`
-        : `<a class="lang" href="/${l.code}/${pathAfterLang}">${esc(l.name)}</a>`
+        ? `<span class="lang on" lang="${l.code}" aria-current="page">${esc(l.name)}</span>`
+        : `<a class="lang" ${speaks(l)} href="/${l.code}/${pathAfterLang}">${esc(l.name)}</a>`
     )
     .join('')}</nav>`;
+
+// The rooms outside the tree are in English for now. Each says so and leads to
+// the book in all four languages. Someone who came from another language's home
+// page (/remedies/#from-zh) is met in that language, with the way back; no
+// script does this, only :target in the stylesheet.
+const englishNote = () => {
+  const { english, nav } = ENGLISH.strings;
+  return `<div class="english-note">
+  <span>${esc(english.page)}</span>
+  <nav class="langs" aria-label="${esc(nav.book)}">${langs
+    .map((l) => `<a class="lang" ${speaks(l)} href="/${l.code}/">${esc(l.name)}</a>`)
+    .join('')}</nav>
+</div>`;
+};
+const greetings = () =>
+  langs
+    .filter((l) => l.code !== 'en')
+    .map(
+      ({ code, strings: { english } }) =>
+        `<p class="greeting" id="from-${code}" lang="${code}">${esc(english.page)} <a href="/${code}/">${esc(
+          english.back
+        )}</a></p>`
+    )
+    .join('\n');
 
 const safeScriptJson = (value) => JSON.stringify(value).replaceAll('<', '\\u003c');
 
@@ -287,6 +315,7 @@ function page({
   learning = null,
   description = null,
   showLanguageSwitch = true,
+  englishOnly = false,
   bodyClass = '',
 }) {
   const S = lang.strings;
@@ -322,6 +351,7 @@ function page({
       )}" hidden><span aria-hidden="true">☾</span> ${esc(S.theme.night)}</button>`
     : '';
   const themeClient = learning ? `<script>${THEME_CLIENT}</script>` : '';
+  const hasLanguages = showLanguageSwitch && !englishOnly;
   return `<!doctype html>
 <html lang="${lang.code}">
 <head>
@@ -334,12 +364,13 @@ function page({
 ${themeHead}${head}
 </head>
 <body${bodyClass ? ` class="${esc(bodyClass)}"` : ''}${learningAttrs}>
+<a class="skip" href="#main">${esc(S.nav.skip)}</a>
 <header class="top">
-  <a class="brand" href="/${lang.code}/">${esc(S.siteTitle)}</a>
-  <div class="top-actions">${showLanguageSwitch ? langSwitch(lang.code, path) : ''}${themeToggle}${learningDoor}</div>
+  <a class="brand" href="${englishOnly ? '/' : `/${lang.code}/`}">${esc(S.siteTitle)}</a>
+  <div class="top-actions">${hasLanguages ? langSwitch(lang.code, path) : ''}${themeToggle}${learningDoor}</div>
 </header>
-<main>
-${body}
+<main id="main">
+${hasLanguages ? '' : `${greetings()}\n`}${englishOnly ? `${englishNote()}\n` : ''}${body}
 </main>
 <footer class="foot">${esc(S.footer)}</footer>
 ${themeClient}${learningClient}
@@ -817,6 +848,7 @@ ${craftLawHtml(S)}
       join(DIST, lang.code, domain.key, 'index.html'),
       page({
         lang,
+        description: dIntro,
         title: dTitle,
         path: `${domain.key}/`,
         body: `<p class="crumb"><a href="/${lang.code}/">${esc(S.home)}</a> / <a href="/${lang.code}/#plan">${esc(
@@ -868,6 +900,7 @@ ${craftLawHtml(S)}
         join(DIST, lang.code, domain.key, guide.slug, 'index.html'),
         page({
           lang,
+          description: meta.summary || guide.summary,
           title,
           path: `${domain.key}/${guide.slug}/`,
           body: `<p class="crumb"><a href="/${lang.code}/">${esc(S.home)}</a> / <a href="/${lang.code}/${
@@ -955,7 +988,7 @@ ${opens.length ? `<div class="box opens"><strong>${esc(S.unlocks)}:</strong> ${o
 })();
 </script>
 </article>
-<nav class="prevnext">${pn(prev, 'prev', S.prev)}${pn(next, 'next', S.next)}</nav>
+<nav class="prevnext" aria-label="${esc(S.nav.guides)}">${pn(prev, 'prev', S.prev)}${pn(next, 'next', S.next)}</nav>
 <nav class="shelf" aria-labelledby="shelf-title">
   <h2 id="shelf-title">${esc(S.hall.onShelf)} · ${shelf} ${esc(dTitle)}</h2>
   <ol>${domain.guides
@@ -990,6 +1023,7 @@ for (const lang of langs) {
     join(DIST, lang.code, 'system', 'index.html'),
     page({
       lang,
+      description: W.intro,
       title: W.pageTitle,
       path: 'system/',
       learning: { kind: 'system' },
@@ -1098,21 +1132,50 @@ ${
 </html>`
 );
 
-write(
-  join(DIST, '404.html'),
-  `<!doctype html><html lang="en"><head><meta charset="utf-8">
+// ---------- a page that is not there ----------
+// The host answers an unknown address with the nearest 404.html above it, so
+// /zh/anything meets /zh/404.html. The one at the top speaks all four
+// languages, because an address outside them does not say which one to use.
+const notFoundDoors = (l) =>
+  `<a class="book-button" href="/${l.code}/">${esc(l.strings.notFound.home)}</a>
+<a href="/${l.code}/#catalogue">${esc(l.strings.notFound.search)}</a>`;
+const notFoundPage = (lang, others) => {
+  const S = lang.strings;
+  return `<!doctype html>
+<html lang="${lang.code}">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Page not found · mindicraft</title><link rel="stylesheet" href="/style.css"></head>
-<body class="root-page"><header class="top root-top"><a class="brand" href="/">mindicraft</a></header>
-<main class="root-main not-found"><p class="root-kicker">page not found</p>
-<h1>That page is not in the book.</h1>
-<p>The address may have changed, or this chapter may not exist yet.</p>
-<nav aria-label="Useful doors"><a class="book-button" href="/">Return to the cover</a>
-<a href="/wildfire/">Wildfire help</a><a href="/en/">The book</a>
-<a href="/patterns/">How the pieces connect</a><a href="/remedies/">Remedies</a>
-<a href="/frontier/">Open questions</a><a href="/cognition/">AI cognition map</a>
-<a href="/agent.txt">Agent text</a></nav></main></body></html>`
-);
+<title>${esc(S.notFound.title)} · ${esc(S.siteTitle)}</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body class="root-page">
+<header class="top root-top"><a class="brand" href="/">mindicraft</a></header>
+<main class="root-main not-found">
+<h1>${esc(S.notFound.title)}</h1>
+<p>${esc(S.notFound.text)}</p>
+<p class="not-found-doors">${notFoundDoors(lang)}</p>
+${others
+  .map(
+    (l) => `<section lang="${l.code}">
+<h2>${esc(l.strings.notFound.title)}</h2>
+<p class="not-found-doors">${notFoundDoors(l)}</p>
+</section>
+`
+  )
+  .join('')}<nav aria-labelledby="other-rooms">
+<h2 id="other-rooms">${esc(S.moreShelves)}</h2>
+<ul>${ROOMS.map(
+    ([key, path]) =>
+      `<li><a href="${path}${fromHere(lang)}" hreflang="en">${esc(S.rooms[key].name)}</a></li>`
+  ).join('')}</ul>
+</nav>
+</main>
+</body>
+</html>`;
+};
+write(join(DIST, '404.html'), notFoundPage(ENGLISH, langs.filter((l) => l !== ENGLISH)));
+for (const lang of langs) write(join(DIST, lang.code, '404.html'), notFoundPage(lang, []));
 
 write(join(DIST, 'style.css'), STYLE_BYTES);
 cpSync(join(ROOT, 'learning-system.mjs'), join(DIST, 'learning-system.mjs'));
@@ -2405,9 +2468,9 @@ write(
   join(DIST, 'cognition', 'index.html'),
   page({
     lang: en,
+    englishOnly: true,
     title: 'AI cognition map',
     path: '',
-    showLanguageSwitch: false,
     bodyClass: 'cognition-body',
     description:
       'A reviewed, multidimensional map of dated AI capability observations and exact-task human comparisons, with no overall intelligence score.',
@@ -2421,7 +2484,7 @@ write(
   <h1>Many abilities. No single intelligence level.</h1>
   <p class="lede">This map follows public evidence of what named AI systems and agents did
   on named tasks. It keeps nine dimensions apart and gives every human comparison its edges.</p>
-  <p class="cognition-language">This interpretive page is in English for now. The complete reviewed edition is also <a href="/api/cognition/index.json">plain JSON</a>.</p>
+  <p class="cognition-language">The complete reviewed edition is also <a href="/api/cognition/index.json">plain JSON</a>.</p>
 </header>
 
 <aside class="cognition-truth" aria-labelledby="cognition-truth-title">
@@ -2657,9 +2720,9 @@ write(
   join(DIST, 'patterns', 'index.html'),
   page({
     lang: en,
+    englishOnly: true,
     title: 'How the pieces connect',
     path: '',
-    showLanguageSwitch: false,
     bodyClass: 'patterns-body',
     description:
       'The real Mindicraft prerequisite graph, the reading path ending at its village chapter, and five open questions for care.',
@@ -2674,8 +2737,6 @@ another is returning to reality and to other minds for comparison and correction
 ${PATTERNS.counts.prerequisite_edges} declared reading prerequisites. This page draws those same
 committed links at domain scale. It adds no second guide graph and does not turn a reading path
 into proof that the work will succeed.</p>
-<p class="patterns-language">This interpretive page is in English for now. The book remains open in
-<a href="/en/">English</a>, <a href="/zh/">中文</a>, <a href="/yue/">廣東話</a>, and <a href="/es/">Español</a>.</p>
 
 <aside class="patterns-field" aria-labelledby="patterns-field-title">
   <p class="patterns-kicker">a test around every link</p>
@@ -2754,6 +2815,9 @@ write(
   join(DIST, 'castle', 'index.html'),
   page({
     lang: en,
+    englishOnly: true,
+    description:
+      'Titles and links for the rooms and words of the Castle of Understanding, a separate collection of ideas.',
     title: 'A thread to the Castle of Understanding',
     path: '',
     head: `<style>
@@ -3134,6 +3198,8 @@ write(
   join(DIST, 'remedies', 'index.html'),
   page({
     lang: en,
+    englishOnly: true,
+    description: `Where ${REMEDIES.cards.length} medicines came from, what the evidence shows, and their risks. History and evidence, not medical advice.`,
     title: 'Roots to remedies',
     path: '',
     head: '<link rel="canonical" href="https://mindicraft.com/remedies/">',
@@ -3182,6 +3248,8 @@ for (const card of REMEDIES.cards) {
     join(DIST, 'remedies', card.id, 'index.html'),
     page({
       lang: en,
+      englishOnly: true,
+      description: `${card.title}: where it came from, what the evidence shows, and its risks. Not medical advice.`,
       title: card.title,
       path: '',
       head: `<link rel="canonical" href="https://mindicraft.com/remedies/${esc(card.id)}/">`,
@@ -3255,6 +3323,8 @@ write(
   join(DIST, 'remedies', 'healing-arts', 'index.html'),
   page({
     lang: en,
+    englishOnly: true,
+    description: `How different cultures cared for the sick: ${HEALING_ARTS.counts.traditions} records with their sources. History, not treatment.`,
     title: HEALING_ARTS.source.title,
     path: '',
     head: '<link rel="canonical" href="https://mindicraft.com/remedies/healing-arts/">',
@@ -3296,6 +3366,9 @@ const defaultFrontierTrail = FRONTIER_TRAILS.find(
 );
 const frontierList = (items) =>
   `<ul>${items.map((item) => `<li>${esc(item)}</li>`).join('')}</ul>`;
+// The data keeps the licence word programs know; the page says it in English.
+const castleRights = (rights) =>
+  rights.replace('NOASSERTION; no licence grant', 'no licence is stated (NOASSERTION) and none is granted');
 const frontierCardHtml = (
   card,
   { idPrefix = 'shelf', position = 0, open = false } = {}
@@ -3306,7 +3379,7 @@ const frontierCardHtml = (
         .map(
           (shelf) =>
             `<li><a href="${esc(shelf.href)}">${esc(shelf.label)}</a>
-            <span>Link only — ${esc(shelf.rights)}</span></li>`
+            <span>Link only — ${esc(castleRights(shelf.rights))}</span></li>`
         )
         .join('')}</ul></div>`
     : '';
@@ -3357,13 +3430,12 @@ const frontierSequenceHtml = (trail, { open = false } = {}) =>
 const frontierBoundaryHtml = `<aside class="frontier-boundary">
   <strong>Question boundary.</strong> These cards are unresolved questions, not instructions or
   settled knowledge. Science cards carry dated official sources. Mindicraft cards describe gaps in
-  this build. Castle references are visibly link-only and keep <code>NOASSERTION</code> with no
-  licence grant. Nothing here writes, tracks, scores, identifies a visitor, or grants authority.
+  this book. Links to the Castle map are only links: no licence is stated for it
+  (<code>NOASSERTION</code>) and none is granted here. Nothing here writes, tracks, scores, identifies a visitor, or grants authority.
 </aside>`;
 const frontierTrailChoicesHtml = () => `<section aria-labelledby="choose-trail">
   <h2 id="choose-trail">Choose a trail to carry</h2>
-  <p>Each permanent address holds one complete walk: three cards, at most fifteen minutes,
-  no writes.</p>
+  <p>Each permanent address holds one complete walk: three cards, at most fifteen minutes.</p>
   <nav aria-label="Named Frontier trails">
     <ul class="frontier-trails">${FRONTIER_TRAILS.map((trail) => {
       const cardTitles = trail.card_ids
@@ -3375,14 +3447,14 @@ const frontierTrailChoicesHtml = () => `<section aria-labelledby="choose-trail">
         </a>
         ${trail.id === FRONTIERS.defaultTrailId ? '<span class="frontier-edition">this edition</span>' : ''}
         <p>${esc(trail.bridge_question)}</p>
-        <small>${esc(cardTitles)} · 3 cards · no writes</small>
+        <small>${esc(cardTitles)} · 3 cards</small>
       </li>`;
     }).join('')}</ul>
   </nav>
 </section>`;
 const frontierWalkHtml = (trail, { named = false } = {}) =>
   `<section class="frontier-walk" aria-labelledby="chosen-walk">
-  <p class="frontier-kicker">${named ? 'chosen trail' : "this edition's deterministic walk"}</p>
+  <p class="frontier-kicker">${named ? 'chosen trail' : "this edition's walk"}</p>
   <h2 id="chosen-walk">${esc(trail.title)}</h2>
   <p class="frontier-bridge"><strong>Question joining the three:</strong>
   ${esc(trail.bridge_question)}</p>
@@ -3402,6 +3474,10 @@ const frontierReflectionHtml = `<section aria-labelledby="three-questions">
 const frontierPage = (trail, { named = false } = {}) =>
   page({
     lang: en,
+    englishOnly: true,
+    description: named
+      ? trail.bridge_question
+      : 'Questions nobody has settled yet, three cards at a time, with their sources.',
     title: named ? trail.title : 'Frontier Walk',
     path: '',
     head: `<link rel="canonical" href="https://mindicraft.com${
@@ -3455,8 +3531,11 @@ write(
   join(DIST, 'agents', 'index.html'),
   page({
     lang: en,
+    englishOnly: true,
+    description:
+      'The whole book as plain data for AI agents and programs: the tree, every guide in four languages, and search. No account, no key.',
     title: 'mindicraft for agents',
-    path: '', // language switcher just goes home from here
+    path: '',
     body: `<article class="guide">
 <h1>🤖 mindicraft for agents</h1>
 <p class="lede">The whole guide of human civilisation is also data: ${TOTAL} guides, ${tree.domains.length} domains,

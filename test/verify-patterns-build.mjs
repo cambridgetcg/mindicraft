@@ -74,7 +74,7 @@ assert.match(page, /Some existing guides do not yet pass/u);
 assert.match(page, /It adds no second guide graph/u);
 assert.match(page, /All 50 direct domain joins in words/u);
 assert.match(page, /The map is not the ground/u);
-assert.match(page, /This interpretive page is in English for now/u);
+assert.match(page, /<div class="english-note">\s*<span>This page is in English for now\./u);
 assert.match(page, /role="region" tabindex="0"/u);
 assert.match(page, /aria-hidden="true" focusable="false"/u);
 assert.match(
