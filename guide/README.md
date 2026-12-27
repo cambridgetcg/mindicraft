@@ -48,6 +48,11 @@ the whole thing — content, builder, and site.
 - `learning-ui.mjs` — the optional browser layer for book pages: three-part
   study reflection, local binder, quiet mode, export/import, erase, and undo.
   It sends no learner state anywhere.
+- `learning-door.mjs` — all a page carries of the System while it is quiet: one
+  look at the reader's own switch. The layer above loads only when it is on.
+- `search.mjs` + `search-words.json` — the search on the home pages and the
+  Castle map, and the everyday words that lead to a guide (toilet for the
+  latrine). The build writes the tested functions into the pages.
 - `build.mjs` — turns all of the above into a static site in `dist/`.
 - `style.css` — the one stylesheet.
 - `../index/castle-*.json` — generated map cards for the Castle shelf. They
@@ -264,7 +269,8 @@ are intentionally narrow:
 - **sigil** — a private milestone in breadth or dependency-chain study, not an
   award over another person.
 
-The first arrival is quiet and carries no rank. Waking the System is an explicit
+The first arrival is quiet and carries no rank. While it is quiet, home, shelf
+and guide pages fetch nothing for it. Waking the System is an explicit
 opt-in. XENIA shapes the hospitable wire surface, local ownership, legible
 receipts, and costless exit. The private E–S and XP display is a separate
 Solo-inspired adaptation and does **not** satisfy XENIA No-Scoreboard.
@@ -338,10 +344,11 @@ npx wrangler pages secret put MARGIN_RATE_KEY --project-name=mindicraft
 
 ## The front door is the book cover
 
-The root page (`/`) immediately names what Mindicraft is, explains its causal
-method, offers all four language doors, and links the other reviewed shelves.
-Wildfire help remains the first separate door. Entry needs no click pattern,
-typed code, waiting period, stored state, or JavaScript.
+The root page (`/`) immediately names what Mindicraft is, offers all four
+language doors, explains its causal method, and links the other reviewed
+shelves. Wildfire help remains the first separate door; choosing a language
+comes straight after it and fits the first screen of a phone. Entry needs no
+click pattern, typed code, waiting period, stored state, or JavaScript.
 
 The spellbook appearance is visual language only. The cover says the working
 rule plainly: materials, conditions, and process lead to an expected result.
@@ -366,6 +373,30 @@ says so in its log. A copy saved or printed earlier marks itself out of date
 when opened with script, and the pin at the door comes down. To renew it, read the newest official outlook,
 re-check every place and source in all four languages, and then move `as_of`
 and `check_by` on. Never move only the dates.
+
+## Doors in the reader's language
+
+Every home page ends with one list of the rooms outside the tree, from
+Wildfire help to the pages for agents, named in the reader's language. The
+rooms themselves are in English for now. A page made with `englishOnly: true`
+says so and leads to the book in all four languages. The homes link to rooms
+as `/remedies/#from-zh`, and the stylesheet then shows one line in that
+language with the way back; no script is involved.
+
+An unknown address is answered by the nearest `404.html` above it, which is how
+Cloudflare Pages works: `/zh/404.html` speaks Chinese, and the one at the top
+speaks all four languages.
+
+The stylesheet's address carries a mark of its contents (`/style.css?v=…`),
+because caches keep it for hours and the pages for none.
+
+Search forgives word order, small words, endings, accents, and Chinese typed
+without spaces. When nothing has every word it shows the closest and says so.
+When you add a guide, add its line to `search-words.json`: words people type
+that its title and summary do not use. The build names any guide without one.
+
+Controls that need script (search, the margin box, the Castle filters, print
+and night) ship hidden and are shown by the script that answers them.
 
 ## The hall
 
