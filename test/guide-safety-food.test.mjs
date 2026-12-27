@@ -125,8 +125,11 @@ test('raw milk: the three guides agree that boiling once, and not souring, makes
   }
 });
 
-test('make-vinegar: the English summary and tree.json say the same, and neither offers to keep food', () => {
-  const { summary } = tree.domains.flatMap((domain) => domain.guides).find(({ slug }) => slug === 'make-vinegar');
-  assert.equal(read('content/en/keeping-food/make-vinegar.md').match(/^summary: (.*)$/m)[1], summary);
-  assert.doesNotMatch(summary, /keeping food|preserv/);
+test('the vinegar and cheese summaries match tree.json, and promise nothing the guides take back', () => {
+  const takenBack = { 'make-vinegar': /keeping food|preserv/, 'butter-and-cheese': /let milk sour/ };
+  for (const domain of tree.domains)
+    for (const { slug, summary } of domain.guides.filter((guide) => takenBack[guide.slug])) {
+      assert.equal(read(`content/en/${domain.key}/${slug}.md`).match(/^summary: (.*)$/m)[1], summary, slug);
+      assert.doesNotMatch(summary, takenBack[slug], slug);
+    }
 });
