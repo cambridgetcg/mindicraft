@@ -29,10 +29,11 @@ Es simple, pero devora tiempo y material. La mayor parte de las tres horas se va
 6. **Amontona la hojarasca.** Apila hojas de abajo hacia arriba, como tejas de un techo, hasta que el abrigo tenga por lo menos un brazo de grosor — unos 60 cm — por todos lados. Pruébalo metiendo el brazo: si tus dedos alcanzan los palos, agrega más. Para una noche de helada, acércalo a la altura de la cintura, más cerca de 1 m.
 7. **Enjaula el abrigo.** Tiende unas cuantas ramas ligeras sobre el montón de hojas terminado, para que el viento no lo arranque durante la noche.
 8. **Rellena el interior.** Llena toda la choza con hojas secas — completamente llena. Al entrar a gatas irás aplastando tu propia madriguera. Apunta a por lo menos 30 cm de hojas debajo de ti ya comprimidas.
-9. **Entra con los pies por delante y tapa la puerta.** Métete de espaldas culebreando, y luego jala el tapón hacia la entrada. Deja una pequeña abertura cerca de tu cara para que entre aire fresco.
+9. **Entra con los pies por delante y tapa la puerta, dejando una pequeña abertura para el aire.** Métete de espaldas culebreando, y luego jala el tapón hacia la entrada. Deja la abertura cerca de tu cara.
 
 ## Cuidado
 
+- **Nada de fuego, estufa ni vela adentro.** La choza está hecha de hojas secas y ardería contigo dentro. Las brasas también sueltan monóxido de carbono, un gas que no se ve ni se huele y que mata a la gente dormida.
 - **Demasiado grande.** El fallo más común. Si puedes sentarte adentro, es demasiado grande para calentarla. Achícala o rellena el espacio sobrante con hojas.
 - **Demasiado delgada.** Un abrigo de hojas que se ve a través deja pasar la lluvia y el frío directo. Haz siempre la prueba del brazo en cada lado, incluido el extremo lejano, el de tus pies.
 - **Piso desnudo.** Se te drena más calor hacia el suelo que hacia el aire. Nunca te saltes la cama gruesa de hojas del interior.

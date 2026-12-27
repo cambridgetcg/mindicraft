@@ -29,10 +29,11 @@ It is simple, but it eats time and material. Most of the three hours goes into g
 6. **Pile the debris.** Heap leaves on from the bottom up, like roof shingles, until the coat is at least an arm's length thick — about 60 cm — everywhere. Test by pushing your arm in: if your fingers reach sticks, add more. For a frosty night, build toward waist-deep, closer to 1 m.
 7. **Cage the coat.** Lay a few light branches over the finished leaf pile so wind cannot peel it away in the night.
 8. **Stuff the inside.** Fill the whole hut with dry leaves — completely full. You will crawl in and squash yourself a burrow. Aim for at least 30 cm of leaves under you when compressed.
-9. **Go in feet first and plug the door.** Wiggle in backwards, then pull your door plug into the entrance. Leave a small gap for fresh air near your face.
+9. **Go in feet first and plug the door, leaving a small gap for air.** Wiggle in backwards, then pull your door plug into the entrance. Keep the gap near your face.
 
 ## Watch out
 
+- **No fire, stove, or candle inside.** The hut is made of dry leaves and would burn with you in it. Glowing coals also give off carbon monoxide, a gas you cannot see or smell that kills sleeping people.
 - **Too big.** The most common failure. If you can sit up inside, it is too large to warm. Shrink it or stuff the spare space with leaves.
 - **Too thin.** A see-through leaf coat lets rain and cold straight in. Always do the arm test on every side, including the far end at your feet.
 - **Bare floor.** More heat drains into the ground than into the air. Never skip the thick leaf bed inside.
