@@ -1036,6 +1036,11 @@ html[lang="zh"] .card-kicker, html[lang="yue"] .card-kicker { letter-spacing: 0.
 .learning-strip small { color: var(--system-muted); }
 .learning-strip a { color: var(--system-blue); font-size: 0.78rem; }
 .system-page { max-width: 46rem; }
+/* room for the controls the script brings, so nothing below them jumps */
+@media (scripting: enabled) {
+  #learning-system-dashboard { min-height: 22rem; }
+  @media (max-width: 480px) { #learning-system-dashboard { min-height: 28rem; } }
+}
 .system-kicker {
   margin: 1rem 0 0.3rem; color: var(--system-accent); font: 750 0.76rem/1.5 ui-monospace, monospace;
   letter-spacing: 0.12em; text-transform: uppercase;

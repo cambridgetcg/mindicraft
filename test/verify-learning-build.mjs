@@ -15,6 +15,7 @@ const apiIndex = json(join(DIST, 'api', 'index.json'));
 const manifest = json(join(DIST, '.well-known', 'agent.json'));
 const uiSource = read(join(GUIDE, 'learning-ui.mjs'));
 const engineSource = read(join(GUIDE, 'learning-system.mjs'));
+const door = String((await import('../guide/learning-door.mjs')).systemDoor);
 const css = read(join(DIST, 'style.css'));
 const robots = read(join(DIST, 'robots.txt'));
 const sitemap = read(join(DIST, 'sitemap.xml'));
@@ -176,6 +177,20 @@ for (const required of [
 }
 assert.doesNotMatch(sitemap, /\/api\/|404\.html|\/margin/u);
 
+// A quiet page carries the door and nothing behind it: no client, no words, no
+// tree. It shows no rank, and its link is read out as it is written.
+function quietDoor(html, language) {
+  assert.ok(html.includes(`<script>(${door})(window, () => import('/learning-ui.mjs'));</script>`), 'the tested door');
+  assert.equal(html.split('learning-ui.mjs').length - 1, 1, 'the client is only behind the door');
+  assert.doesNotMatch(html, /src="\/learning|id="learning-words"|fetch\([^)]*\/api\//u);
+  const link = html.match(/<a class="system-door"[^>]*>.*?<\/a>/u)[0];
+  assert.doesNotMatch(link, /aria-label|title=/u);
+  assert.equal(
+    link.replace(/<span aria-hidden="true">.*?<\/span>/u, '').replace(/<[^>]+>/gu, '').trim(),
+    language.strings.learningSystem.quietNav
+  );
+}
+
 const expectedWordKeys = Object.keys(languages[0].strings.learningSystem).sort();
 const expectedCraftLawKeys = Object.keys(languages[0].strings.craftLaw).sort();
 assert.ok(expectedWordKeys.length >= 45);
@@ -200,9 +215,19 @@ for (const language of languages) {
   assert.ok(home.includes(`<label class="search-label" for="q">${language.strings.searchLabel}</label>`));
   assert.match(home, new RegExp(`href="/${language.code}/begin/"`, 'u'));
   assert.match(home, /<p id="found" role="status" aria-live="polite"><\/p>/u);
-  assert.match(home, /<script type="module" src="\/learning-ui\.mjs"><\/script>/u);
+  quietDoor(home, language);
   assert.match(system, /data-learning-page="system"/u);
-  assert.match(system, /id="learning-system-dashboard"><\/div>/u);
+  assert.match(system, /<script type="module" src="\/learning-ui\.mjs"><\/script>/u);
+  // The System page says it is quiet before any script has run, and the way to
+  // wake it stands above the note on what it is and is not.
+  const words = language.strings.learningSystem;
+  assert.ok(system.includes(`<div id="learning-system-dashboard"><p class="system-boundary">${words.paused}</p></div>`));
+  assert.ok(system.indexOf('id="learning-system-dashboard"') < system.indexOf('class="system-xenia-boundary"'));
+  assert.deepEqual(
+    json(join(DIST, 'learning-words', `${language.code}.json`)),
+    { ...words, difficultyWords: language.strings.difficultyWords },
+    `${language.code}: the words an awake page asks for`
+  );
   assert.doesNotMatch(system, /id="learning-system-dashboard" aria-live/u);
   assert.match(system, /aria-current="page"/u);
   assert.match(system, new RegExp(language.strings.learningSystem.pageTitle, 'u'));
@@ -212,7 +237,7 @@ for (const language of languages) {
   for (const domain of tree.domains) {
     const domainHtml = read(join(DIST, language.code, domain.key, 'index.html'));
     assert.match(domainHtml, /data-learning-page="domain"/u);
-    assert.match(domainHtml, /src="\/learning-ui\.mjs"/u);
+    quietDoor(domainHtml, language);
   }
   for (const guide of guides) {
     const guideHtml = read(
@@ -220,7 +245,7 @@ for (const language of languages) {
     );
     assert.match(guideHtml, /data-learning-page="guide"/u);
     assert.match(guideHtml, new RegExp(`data-guide-id="${guide.slug}"`, 'u'));
-    assert.match(guideHtml, /src="\/learning-ui\.mjs"/u);
+    quietDoor(guideHtml, language);
   }
 }
 
@@ -267,6 +292,8 @@ assert.match(uiSource, /announcedRevision !== messageRevision/u);
 assert.match(uiSource, /erasedFromStorage \? words\.erased : words\.eraseFailed/u);
 assert.match(uiSource, /localStorage\.getItem\(MODE_KEY\) === 'play' \? 'play' : 'quiet'/u);
 assert.match(uiSource, /event\.key === null/u);
+assert.match(uiSource, /if \(!event\.persisted \|\| volatileState\) return;/u, 'a page the back button returns catches up');
+assert.match(uiSource, /if \(PAGE === 'system' && justWoken\)/u, 'waking leads to the window that opened');
 assert.match(
   uiSource,
   /if \(stateChanged\) \{\s+undoState = null;\s+lastReceipt = null;\s+if \(volatileState\)/u

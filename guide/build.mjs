@@ -28,6 +28,7 @@ import { countItems, numberSteps, splitFieldCard } from './field-card.mjs';
 import { assertCognitionReview } from './cognition-review.mjs';
 import { buildLantern, prepareFrontiers } from './frontiers.mjs';
 import { prepareHealingArts } from './healing-arts.mjs';
+import { systemDoor } from './learning-door.mjs';
 import { LEARNING_SYSTEM, createLearningEngine } from './learning-system.mjs';
 import { assertMedicalReview } from './medical-review.mjs';
 import { PATTERN_CARE_GUIDES, preparePatterns } from './patterns.mjs';
@@ -306,6 +307,11 @@ const THEME_CLIENT = `(() => {
   else if (dark.addListener) dark.addListener(show);
 })();`;
 
+const learningWordsFor = ({ strings }) => ({
+  ...strings.learningSystem,
+  difficultyWords: strings.difficultyWords,
+});
+
 function page({
   lang,
   title,
@@ -331,16 +337,18 @@ function page({
       ].join('')
     : '';
   const learningDoor = learning
-    ? `<a class="system-door" data-system-door href="/${lang.code}/system/">⚔ ${esc(
-        learningWords.nav
-      )}</a>`
+    ? `<a class="system-door" data-system-door href="/${lang.code}/system/"><span aria-hidden="true">⚔</span> <span data-system-door-words>${esc(
+        learningWords.quietNav
+      )}</span></a>`
     : '';
-  const learningClient = learning
-    ? `<script id="learning-words" type="application/json">${safeScriptJson(
-        { ...learningWords, difficultyWords: S.difficultyWords }
-      )}</script>
+  // Only the System page loads the learning client straight away. Everywhere
+  // else the door looks at the reader's own switch first; see learning-door.mjs.
+  const learningClient = !learning
+    ? ''
+    : learning.kind === 'system'
+      ? `<script id="learning-words" type="application/json">${safeScriptJson(learningWordsFor(lang))}</script>
 <script type="module" src="/learning-ui.mjs"></script>`
-    : '';
+      : `<script>(${systemDoor})(window, () => import('/learning-ui.mjs'));</script>`;
   // Night reading by hand, on the pages that already run script. The stored
   // choice is applied in <head> so the page never flashes the wrong colours;
   // without script the button stays hidden and the system setting decides.
@@ -1035,12 +1043,13 @@ for (const lang of langs) {
 <aside class="system-boundary">
   <strong>${esc(W.localOnly)}.</strong> ${esc(W.selfAttested)} ${esc(W.quietHelp)}
 </aside>
-<p class="system-xenia-boundary">${esc(W.xeniaBoundary)}</p>
-<div id="learning-system-dashboard"></div>
 <noscript><p class="notice">${esc(W.noScript)}</p></noscript>
+<div id="learning-system-dashboard"><p class="system-boundary">${esc(W.paused)}</p></div>
+<p class="system-xenia-boundary">${esc(W.xeniaBoundary)}</p>
 </article>`,
     })
   );
+  write(join(DIST, 'learning-words', `${lang.code}.json`), JSON.stringify(learningWordsFor(lang)));
 }
 
 // ---------- the front door ----------
