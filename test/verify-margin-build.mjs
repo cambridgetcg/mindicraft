@@ -18,9 +18,12 @@ assert.equal(
 );
 
 const index = json(join(DIST, 'api', 'index.json'));
-assert.deepEqual(index.margin_terms, MARGIN_TERMS);
-assert.match(index.endpoints.margin, /choices:\{publish:true, retain:true/);
-assert.match(index.endpoints.margin, /DELETE/);
+// The index names the version and says where the whole terms are; /margin holds them.
+assert.equal(index.margin_terms.schema_version, MARGIN_TERMS.schema_version);
+assert.equal(index.margin_terms.href, '/margin');
+assert.match(index.endpoints.margin_note, /choices:\{publish:true, retain:true/);
+assert.match(index.endpoints.margin_note, /read \/margin first/);
+assert.match(index.endpoints.margin_note, /DELETE/);
 
 const manifest = json(join(DIST, '.well-known', 'agent.json'));
 const marginResource = manifest.resources.find(

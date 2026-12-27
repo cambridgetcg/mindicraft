@@ -23,6 +23,7 @@ import {
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { marked } from 'marked';
+import { cardData, editionOf, lineJson } from './card-data.mjs';
 import { prepareCognition } from './cognition.mjs';
 import { countItems, numberSteps, splitFieldCard } from './field-card.mjs';
 import { assertCognitionReview } from './cognition-review.mjs';
@@ -238,6 +239,11 @@ const langSwitch = (currentCode, pathAfterLang) =>
     )
     .join('')}</nav>`;
 
+// The same page as data, named in <head>. The worker answers the page's own
+// address with this file when JSON is asked for.
+const dataLink = (path) =>
+  `<link rel="alternate" type="application/json" href="https://mindicraft.com${path}">`;
+
 const safeScriptJson = (value) => JSON.stringify(value).replaceAll('<', '\\u003c');
 
 // html[data-theme] is set only when a reader chose; absent, the system decides.
@@ -359,9 +365,9 @@ function fieldCardHtml(lang, bodyLang, doc, path, slug) {
       ? `<section class="card-section card-${kind}" id="${kind}">\n${html}</section>`
       : `<section class="card-section">\n${html}</section>`;
   };
-  // The edition names the reviewed words themselves, so paper and page can be
-  // compared: the same code means the same guide.
-  const edition = createHash('sha256').update(doc.body).digest('hex').slice(0, 8);
+  // The edition names the reviewed words themselves, so paper, page and data can
+  // be compared: the same code means the same guide.
+  const edition = editionOf(doc.body);
   const evidenceWords = evidenceOf(slug) === 'hand-tested' ? S.evidenceTested : S.evidenceAsserted;
   return `<p class="card-colophon">${esc(
     fill(F.colophon, { url: `mindicraft.com/${lang.code}/${path}`, language: lang.name, edition, evidence: evidenceWords })
@@ -683,6 +689,7 @@ for (const lang of langs) {
       lang,
       title: S.tagline,
       path: '',
+      head: dataLink(`/api/search/${lang.code}.json`),
       body: `<aside class="wildfire-home-door" aria-labelledby="wildfire-home-title">
   <div>
     <strong id="wildfire-home-title">Wildfire help · English</strong>
@@ -817,6 +824,7 @@ q.addEventListener('input', () => {
           lang,
           title,
           path: `${domain.key}/${guide.slug}/`,
+          head: dataLink(`/api/guides/${lang.code}/${domain.key}/${guide.slug}.json`),
           body: `<p class="crumb"><a href="/${lang.code}/">${esc(S.home)}</a> / <a href="/${lang.code}/${
             domain.key
           }/">${esc(S.hall.shelf)} ${shelf} · ${esc(domain.emoji)} ${esc(dTitle)}</a></p>
@@ -967,6 +975,7 @@ write(
 <title>mindicraft · a book of causes and craft</title>
 <meta name="description" content="A plain, open book of practical causes and craft. Materials, conditions, and process lead to an expected result.">
 <link rel="canonical" href="https://mindicraft.com/">
+${dataLink('/api/index.json')}
 <link rel="stylesheet" href="/style.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔥</text></svg>">
 </head>
@@ -1070,14 +1079,31 @@ cpSync(join(ROOT, 'learning-ui.mjs'), join(DIST, 'learning-ui.mjs'));
 // no keys, no gate. CORS is opened for /api/* in dist/_headers below.
 
 const BUILT = BUILD_DATE;
+// One wording, true of every guide whichever state it is in, so a copy of any
+// of these files never says more than the page does.
 const PROVENANCE = {
   source: 'mindicraft.com',
   built: BUILT,
-  certainty: 'field-tested tradition, adversarially fact-checked',
+  certainty: 'written from tradition and checked by reading, not by hand, unless evidence_state says hand-tested',
   license: 'made to be copied — take it, translate it, pass it on',
 };
 
+const EVIDENCE_STATES = {
+  'tradition-asserted':
+    'Written from tradition and checked by reading. We hold no confirmed report from anyone who has done it by hand.',
+  'hand-tested':
+    'Someone who says their own hands have done it confirmed it in the margin, and a keeper attached the note as evidence. We cannot check who they are.',
+};
+
 const writeJson = (path, obj) => write(path, JSON.stringify(obj, null, 1));
+const writeLines = (path, obj) => write(path, lineJson(obj));
+
+// Every file an agent reads first says when an emergency shelf was reviewed and
+// when that review runs out: a static file cannot know the day it is read on.
+const AFTER_REVIEW =
+  'After that date, say that it is past its review, and go by the official services it links to.';
+const reviewLine = ({ reviewed_at, next_review_due }) =>
+  `Reviewed ${reviewed_at}; next review due by ${next_review_due}. ${AFTER_REVIEW}`;
 
 // A reviewed, append-only cognition map. It is separate from the human craft
 // tree and private learning System, and has no aggregate intelligence score.
@@ -1895,6 +1921,30 @@ function guideApi(domain, guide, code) {
     const local = content[code][slug]?.meta || content.en[slug]?.meta;
     return { slug, domain: hit.domain.key, title: local?.title || hit.guide.title, api: `/api/guides/${code}/${hit.domain.key}/${slug}.json` };
   };
+  const cutOf = (slug, body) => {
+    const { headings } = (content[code][slug] ? langs.find((l) => l.code === code) : ENGLISH).strings.fieldCard;
+    return splitFieldCard(body, headings);
+  };
+  const cut = cutOf(guide.slug, doc.body);
+  // A guide leans on the guides before it, and a warning can be written only
+  // there, so each needed guide carries a link to its own warnings.
+  const needed = (slug) => {
+    const { body } = content[code][slug] || content.en[slug];
+    const watch = cutOf(slug, body)?.front.find((part) => part.kind === 'watch');
+    return {
+      ...resolve(slug),
+      ...(watch
+        ? {
+            warnings: {
+              heading: watch.title,
+              count: countItems(watch.markdown),
+              page: `/${code}/${bySlug.get(slug).domain.key}/${slug}/#watch`,
+            },
+          }
+        : {}),
+    };
+  };
+  const S = langs.find((l) => l.code === code).strings;
   return {
     schema_version: 'mindicraft.guide/1',
     slug: guide.slug,
@@ -1904,13 +1954,29 @@ function guideApi(domain, guide, code) {
     summary: meta.summary || guide.summary,
     difficulty: guide.difficulty,
     time: meta.time || guide.time,
-    needs: (guide.needs || []).map(resolve),
+    needs: (guide.needs || []).map(needed),
+    earlier_warnings: guide.needs?.length
+      ? 'Some warnings for this work may be written only in the guides under needs. When you teach this guide, read their warnings too, or pass their links on.'
+      : null,
     unlocks: (unlocks.get(guide.slug) || []).map(resolve),
+    card: cardData({
+      body: doc.body,
+      cut,
+      steps: cut && numberSteps(marked.parse(cut.front.find((part) => part.kind === 'steps').markdown)).count,
+      mark: shelfMark(domain, domain.guides.indexOf(guide)),
+      headlinesMislead: GLANCE_WITHOUT_LEADS.has(guide.slug),
+    }),
     body_markdown: doc.body.trim(),
     page: `/${code}/${domain.key}/${guide.slug}/`,
-    path: `/api/path/${guide.slug}.json`,
+    path: `/api/path/${code}/${guide.slug}.json`,
     margin: `/margin/${guide.slug}`,
-    provenance: { ...PROVENANCE, evidence_state: evidenceOf(guide.slug), evidence: evidence[guide.slug]?.evidence || [] },
+    provenance: {
+      ...PROVENANCE,
+      evidence_state: evidenceOf(guide.slug),
+      // the words the page itself shows, in the page's language
+      evidence_label: evidenceOf(guide.slug) === 'hand-tested' ? S.evidenceTested : S.evidenceAsserted,
+      evidence: evidence[guide.slug]?.evidence || [],
+    },
   };
 }
 
@@ -1920,21 +1986,27 @@ for (const lang of langs) {
   for (const domain of tree.domains)
     for (const guide of domain.guides) {
       const g = guideApi(domain, guide, lang.code);
-      writeJson(join(DIST, 'api', 'guides', lang.code, domain.key, `${guide.slug}.json`), g);
-      corpus.push({ slug: g.slug, domain: g.domain, title: g.title, summary: g.summary, difficulty: g.difficulty, time: g.time, needs: guide.needs || [], body_markdown: g.body_markdown });
-      searchIndex.push({ slug: g.slug, domain: g.domain, title: g.title, summary: g.summary });
+      writeLines(join(DIST, 'api', 'guides', lang.code, domain.key, `${guide.slug}.json`), g);
+      corpus.push({ slug: g.slug, domain: g.domain, title: g.title, summary: g.summary, difficulty: g.difficulty, time: g.time, needs: guide.needs || [], page: g.page, edition: g.card.edition, evidence_state: g.provenance.evidence_state, body_markdown: g.body_markdown });
+      searchIndex.push({ slug: g.slug, domain: g.domain, shelf_mark: g.card.shelf_mark, title: g.title, summary: g.summary });
     }
-  writeJson(join(DIST, 'api', 'corpus', `${lang.code}.json`), { schema_version: 'mindicraft.corpus/1', lang: lang.code, count: corpus.length, guides: corpus, provenance: PROVENANCE });
-  writeJson(join(DIST, 'api', 'search', `${lang.code}.json`), searchIndex);
+  writeLines(join(DIST, 'api', 'corpus', `${lang.code}.json`), { schema_version: 'mindicraft.corpus/1', lang: lang.code, count: corpus.length, guides: corpus, provenance: PROVENANCE });
+  writeLines(join(DIST, 'api', 'search', `${lang.code}.json`), searchIndex);
 }
 
 // the tech tree, with unlocks computed and api paths attached
-writeJson(join(DIST, 'api', 'tree.json'), {
+const SHELF_MARKS = {
+  are: 'Places in this edition, such as V·1, for saying aloud or writing on paper.',
+  can_move: true,
+  why: 'A new guide moves the marks after it on its shelf. The slug stays, so keep the slug.',
+};
+writeLines(join(DIST, 'api', 'tree.json'), {
   schema_version: 'mindicraft.tree/1',
+  shelf_marks: SHELF_MARKS,
   domains: tree.domains.map((d) => ({
-    key: d.key, title: d.title, emoji: d.emoji, intro: d.intro, i18n: d.i18n || {},
-    guides: d.guides.map((g) => ({
-      slug: g.slug, title: g.title, summary: g.summary, difficulty: g.difficulty, time: g.time,
+    key: d.key, shelf: shelfOf.get(d.key), title: d.title, emoji: d.emoji, intro: d.intro, i18n: d.i18n || {},
+    guides: d.guides.map((g, gi) => ({
+      slug: g.slug, shelf_mark: shelfMark(d, gi), title: g.title, summary: g.summary, difficulty: g.difficulty, time: g.time,
       needs: g.needs || [], unlocks: unlocks.get(g.slug) || [], languages: langsOf(g.slug),
       api: `/api/guides/{lang}/${d.key}/${g.slug}.json`, path: `/api/path/${g.slug}.json`,
     })),
@@ -2001,9 +2073,27 @@ for (const [slug, { domain, guide }] of bySlug) {
     for (const need of bySlug.get(s)?.guide.needs || []) walk(need);
     order.push(s);
   })(slug);
+  // The same path in each language, so nobody has to fetch every guide on the
+  // way just to name the steps to the person they are teaching.
+  for (const { code } of langs) {
+    writeLines(join(DIST, 'api', 'path', code, `${slug}.json`), {
+      schema_version: 'mindicraft.path/1',
+      goal: slug,
+      lang: code,
+      steps: order.map((s, i) => {
+        const hit = bySlug.get(s);
+        const meta = (content[code][s] || content.en[s]).meta;
+        const place = `${code}/${hit.domain.key}/${s}`;
+        return { step: i + 1, slug: s, domain: hit.domain.key, title: meta.title || hit.guide.title, summary: meta.summary || hit.guide.summary, difficulty: hit.guide.difficulty, time: meta.time || hit.guide.time, api: `/api/guides/${place}.json`, page: `/${place}/` };
+      }),
+      warnings: 'Every step has its own. They are at #watch on its page, and under the watch part of card in its data.',
+      provenance: PROVENANCE,
+    });
+  }
   writeJson(join(DIST, 'api', 'path', `${slug}.json`), {
     schema_version: 'mindicraft.path/1',
     goal: slug,
+    in_each_language: `/api/path/{lang}/${slug}.json`,
     steps: order.map((s, i) => {
       const hit = bySlug.get(s);
       return { step: i + 1, slug: s, domain: hit.domain.key, title: hit.guide.title, summary: hit.guide.summary, difficulty: hit.guide.difficulty, time: hit.guide.time, api: `/api/guides/{lang}/${hit.domain.key}/${s}.json` };
@@ -2011,6 +2101,61 @@ for (const [slug, { domain, guide }] of bySlug) {
     provenance: PROVENANCE,
   });
 }
+
+// The season note as data. This file holds the edition; whether it is current,
+// lapsed or absent is worked out by seasonNow() in xenia-worker.js on the day it
+// is read. Read without the worker (from a mirror, say), it still carries its
+// check date and what to do after it.
+const seasonPanel = () => ({
+  print: SEASON.print,
+  carbon_monoxide_sources: SEASON.carbon_monoxide_sources,
+  languages: Object.fromEntries(
+    langs.map(({ code }) => {
+      const { words, published, nextUpdate, checkBy } = seasonWords(SEASON, code);
+      return [
+        code,
+        {
+          kicker: words.kicker,
+          title: words.title,
+          lede: words.lede,
+          places: words.places,
+          print_title: words.print_title,
+          print_lede: words.print_lede,
+          co_lead: words.co_lead,
+          co_text: words.co_text,
+          source_line: fill(words.source_line, {
+            outlook: SEASON.outlook.publisher,
+            published,
+            next_update: nextUpdate,
+            check_by: checkBy,
+          }),
+        },
+      ];
+    })
+  ),
+});
+writeJson(join(DIST, 'api', 'season.json'), {
+  schema_version: 'mindicraft.season-edition/1',
+  id: SEASON.id,
+  built: BUILT,
+  current_at_build: SEASON.current,
+  as_of: SEASON.as_of,
+  check_by: SEASON.check_by,
+  outlook: SEASON.outlook,
+  rule: 'After check_by, do not repeat this forecast. Open outlook.url, or ask the local weather service.',
+  page: SEASON.current ? '/{lang}/#season' : null,
+  panel: SEASON.current ? seasonPanel() : null,
+});
+
+// Everything the pages keep in the reader's browser, by its exact key. A key
+// that a page starts to use has to be named here: verify-agents-build.mjs reads
+// the finished pages and stops on one that is not.
+const BROWSER_KEYS = {
+  [THEME_KEY]: 'night reading: "night" or "day", kept once the reader presses the button',
+  [LEARNING_SYSTEM.state_schema.schema_version]:
+    'the optional learning System: one chosen goal and the guides the reader marked',
+  'mindicraft.learning-mode/1': 'the optional learning System: "play" or "quiet"',
+};
 
 // /api/index.json — the front door for agents
 writeJson(join(DIST, 'api', 'index.json'), {
@@ -2033,30 +2178,49 @@ writeJson(join(DIST, 'api', 'index.json'), {
     learning_ranks: LEARNING_SYSTEM.rank_thresholds.length,
   },
   languages: Object.fromEntries(langs.map((l) => [l.code, l.name])),
+  endpoints_are:
+    'Each value is an address, then " — ", then what is there. {lang} is a key of languages; {domain} and {slug} are the fields of those names in search and tree. Every address is a GET, except where margin_note says otherwise.',
   endpoints: {
-    tree: '/api/tree.json — every domain and guide, with needs/unlocks and available languages',
-    patterns: `/api/patterns.json — a derived ${PATTERNS.counts.domains}-domain view, its ${PATTERNS.counts.backbone_domain_edges}-link readable backbone, the ${PATTERNS.counts.village_path_guides}-guide reading path ending at Plant a village, and five care questions; never a score of a person or proof of understanding`,
+    search: '/api/search/{lang}.json — every guide in one language: slug, domain, shelf mark, title and summary. The lightest way to find a guide. Shelf marks (V·1) can move in a new edition; slugs stay',
+    guide: '/api/guides/{lang}/{domain}/{slug}.json — one guide: the words as markdown, which parts are the needs, the steps and the warnings (card), links to the warnings in the guides before it (needs), and how it is known (provenance)',
+    page: '/{lang}/{domain}/{slug}/ — the page people read; ask this same address for application/json and it answers with the guide data',
+    path: '/api/path/{lang}/{slug}.json — every guide from zero to that one, in learning order, named in that language; /api/path/{slug}.json is the same in English',
+    tree: '/api/tree.json — every domain and guide, with needs, unlocks, shelf marks and available languages',
+    corpus: '/api/corpus/{lang}.json — the whole book in one language, for embedding or bulk reading; about 1 MB',
+    season: '/api/season.json — whether the season note is current, lapsed or absent on the day you read it, with its words and sources while it is current',
+    wildfire: `/api/wildfire/index.json — wildfire help: ${WILDFIRE.counts.paths} paths for leaving, smoke, return, recovery and practical help, with official regional services; static, never live. See wildfire_review for its dates`,
+    patterns: `/api/patterns.json — a derived ${PATTERNS.counts.domains}-domain view of the tree, the ${PATTERNS.counts.village_path_guides}-guide reading path to Plant a village, and five care questions; never a score of a person or proof of understanding`,
     cognition: `/api/cognition/index.json — ${COGNITION_MAP.counts.observations} reviewed, dated task observations across ${COGNITION_MAP.counts.dimensions} separate AI cognition dimensions; human comparisons stay bound to the named task and cohort, never one intelligence score`,
-    guide: '/api/guides/{lang}/{domain}/{slug}.json — one guide: frontmatter + markdown body + resolved links',
-    path: '/api/path/{slug}.json — the full prerequisite chain from zero to that guide, in learning order',
-    learning_system: '/api/learning-system.json — the transparent local XP, level, E-S learning-rank, quest, receipt, privacy, export, and quiet-mode rules; contains no learner state',
-    corpus: '/api/corpus/{lang}.json — every guide in one file, for embedding or bulk reading',
-    search: '/api/search/{lang}.json — slug/title/summary index for client-side search',
+    learning_system: '/api/learning-system.json — the open rules of the optional local learning record: XP, levels, E-S ranks, quests, export and quiet mode; contains no learner state',
     castle: '/api/castle/index.json — a curated, provenance-pinned map of Castle rooms and word-bricks; source rights kept',
     castle_entry: '/api/castle/{rooms|words}/{slug}.json — one Castle map entry, never a full source body',
-    frontier: `/api/frontier/index.json — ${FRONTIER_CARDS.length} reviewed open questions and ${FRONTIERS.trails.length} finite three-card walks; GET-only, no automatic action`,
-    frontier_trail: '/api/frontier/trails/{trail}.json — one named three-card walk; use default.json for this edition or a stable named trail to share',
-    remedies: `/api/remedies/index.json — ${REMEDY_INDEX_ENTRIES.length} reviewed medicine lineages with exact natural relationships, preparation-specific evidence, bioavailability, and safety boundaries`,
+    frontier: `/api/frontier/index.json — ${FRONTIER_CARDS.length} reviewed open questions and ${FRONTIERS.trails.length} finite three-card walks; no automatic action`,
+    frontier_trail: '/api/frontier/trails/{trail}.json — one named three-card walk; default.json is the walk of this edition',
+    remedies: `/api/remedies/index.json — ${REMEDY_INDEX_ENTRIES.length} reviewed medicine lineages: natural relationships, evidence by preparation, bioavailability and safety`,
     remedy: '/api/remedies/{id}.json — one sourced medicine-and-nature comparison; education only, never replacement advice',
-    healing_arts: `/api/remedies/healing-arts/index.json — ${HEALING_ARTS.counts.traditions} source-bound records and living contexts of healing, pharmacy, alchemy, and knowledge authority; non-operational`,
-    wildfire: `/api/wildfire/index.json — a mindicraft.wildfire-api/1 envelope around ${WILDFIRE.counts.paths} reviewed evacuation, smoke, return, recovery, and practical-help paths with official regional doors; static, not a live alert service`,
-    client: '/mindicraft.mjs — zero-dependency ESM client wrapping all of the above',
-    margin: `GET /margin — read the exact terms. POST /margin/{slug} {note, from?, hands?, lang?, terms_version:"${MARGIN_TERMS.schema_version}", choices:{publish:true, retain:true, fold:true|false}} — leave one public note. DELETE the returned private removal path with its bearer token to withdraw it.`,
+    healing_arts: `/api/remedies/healing-arts/index.json — ${HEALING_ARTS.counts.traditions} source-bound records of healing, pharmacy, alchemy and living knowledge; non-operational`,
+    client: '/mindicraft.mjs — a zero-dependency ESM client for the addresses above',
+    margin: '/margin — what a note needs, field by field (write), the terms (terms), and how many notes each guide has',
+    margin_note: '/margin/{slug} — GET reads the notes on one guide. POST leaves a public note, only with choices:{publish:true, retain:true, fold:true|false}; read /margin first. DELETE /margin/{slug}/{id} with its one-time token removes it',
+  },
+  evidence_states: EVIDENCE_STATES,
+  wildfire_review: {
+    reviewed_at: WILDFIRE.source.reviewed_at,
+    next_review_due: WILDFIRE.source.next_review_due,
+    after_that_date: AFTER_REVIEW,
   },
   rules:
-    'Read-only guide APIs need no auth or key and set no application tracking identifier. The optional learning System stores only an explicit goal and self-attested study marks in the learner browser; it has no account, telemetry, leaderboard, streak, decay, server sync, or content gate. The cognition map keeps task-bound dimensions separate and never computes an intelligence score, IQ, mental age, profession, consciousness claim, or whole-civilisation rank. Margin writes are limited to 20 per UTC day using a secret-keyed, day-scoped connection digest; the application stores no raw IP. The civilisation guide is made to be copied; imported shelves keep their own stated rights. Castle entries currently say NOASSERTION and grant no licence. Frontier cards are unresolved questions, never instructions or settled knowledge. Remedy cards are sourced education, not diagnosis, prescribing, or permission to replace or combine treatment. Healing-arts records are non-operational history and preserve living knowledge authority. Wildfire help is reviewed static emergency guidance, never live fire, road, shelter, return-clearance, dispatch, diagnosis, eligibility, or location data; current local authorities override it.',
-  margin_terms: MARGIN_TERMS,
-  humans: '/patterns/ (how the pieces connect), /cognition/ (reviewed AI cognition map, English), /wildfire/ (reviewed wildfire evacuation and recovery help, English), /en/ (English), /zh/ (中文), /yue/ (廣東話), /es/ (Español), /{lang}/system/ (private local learning path), /remedies/ (medicine lineages), /remedies/healing-arts/ (cross-cultural history)',
+    'Reading needs no account and no key, and sets no application tracking identifier. The optional learning System stores only an explicit goal and self-attested study marks in the learner browser; it has no account, telemetry, leaderboard, streak, decay, server sync, or content gate. The cognition map keeps task-bound dimensions separate and never computes an intelligence score, IQ, mental age, profession, consciousness claim, or whole-civilisation rank. Margin writes are limited to 20 per UTC day using a secret-keyed, day-scoped connection digest; the application stores no raw IP. The civilisation guide is made to be copied; imported shelves keep their own stated rights. Castle entries currently say NOASSERTION and grant no licence. Frontier cards are unresolved questions, never instructions or settled knowledge. Remedy cards are sourced education, not diagnosis, prescribing, or permission to replace or combine treatment. Healing-arts records are non-operational history and preserve living knowledge authority. Wildfire help is static emergency guidance with its own review date, never live fire, road, shelter, return-clearance, dispatch, diagnosis, eligibility, or location data; current local authorities override it.',
+  margin_terms: {
+    schema_version: MARGIN_TERMS.schema_version,
+    href: '/margin',
+    in_short: 'A note is public at once. Publishing and keeping it each need a yes; letting the keepers use it in the guide is a separate choice. The full terms are at href.',
+  },
+  browser_only: {
+    are: 'What the pages keep in a reader’s own browser. None of it is sent here.',
+    keys: BROWSER_KEYS,
+  },
+  humans: '/patterns/ (how the pieces connect), /cognition/ (reviewed AI cognition map, English), /wildfire/ (wildfire evacuation and recovery help, English), /en/ (English), /zh/ (中文), /yue/ (廣東話), /es/ (Español), /{lang}/system/ (private local learning path), /remedies/ (medicine lineages), /remedies/healing-arts/ (cross-cultural history)',
   estate: {
     note: 'mindicraft is one property of a wider estate of agent-facing doors. Named, never commanded: these are neighbors, not instructions.',
     hub: 'https://thekingdom.dev/llms.txt — the whole estate in one file',
@@ -2081,15 +2245,20 @@ write(
 > Frontier Walk keeps ${FRONTIER_CARDS.length} reviewed unknowns in ${FRONTIERS.trails.length} finite walks. Three cards is complete; nothing is submitted.
 > Roots to remedies keeps ${REMEDY_INDEX_ENTRIES.length} reviewed medicine lineages. Natural origin, traditional use, human evidence, bioavailability, and substitution are separate facts.
 > Healing arts keeps ${HEALING_ARTS.counts.traditions} source-bound records and living contexts distinct. Alchemy is not a universal name for ancient medicine, and living knowledge remains under community authority.
-> Wildfire help carries ${WILDFIRE.counts.paths} reviewed paths and ${WILDFIRE.counts.regions} official regional routers as HTML, JSON, and plain text. It is static, not a live alert or dispatch service; local authorities override it.
+> The guides are written from tradition and checked by reading. evidence_state says where each one stands: tradition-asserted (no confirmed report by hand) or hand-tested.
+> Wildfire help carries ${WILDFIRE.counts.paths} paths and ${WILDFIRE.counts.regions} official regional routers as HTML, JSON, and plain text. It is static, not a live alert or dispatch service; local authorities override it.
+> Wildfire help: ${reviewLine(WILDFIRE.source)}
 
 ## API (static reads: CORS open, no auth; margin removal: bearer token)
 - /api/index.json : start here — all endpoints described
-- /api/tree.json : the whole tech tree (domains, guides, needs, unlocks, languages)
+- /api/search/{lang}.json : every guide in one language, by slug, domain, shelf mark, title and summary; the lightest way to find one
+- /api/tree.json : the whole tech tree (domains, guides, needs, unlocks, shelf marks, languages). Shelf marks can move in a new edition; slugs stay
 - /api/patterns.json : the same tree at domain scale, a reading path ending at Plant a village, five care questions, and explicit claim limits
 - /api/cognition/index.json : reviewed AI capability observations, exact-task human references, visible gaps, append-only lineage, and no aggregate score
-- /api/guides/{lang}/{domain}/{slug}.json : one guide with markdown body
-- /api/path/{slug}.json : full prerequisite chain from zero, in learning order
+- /api/guides/{lang}/{domain}/{slug}.json : one guide: its words, which parts are the needs, steps and warnings (card), and links to the warnings in the guides before it (needs)
+- /{lang}/{domain}/{slug}/ : the page people read; ask it for application/json and it answers with the same data
+- /api/path/{lang}/{slug}.json : full prerequisite chain from zero, in learning order, named in that language (/api/path/{slug}.json is in English)
+- /api/season.json : whether the season note is current, lapsed or absent on the day you read it
 - /api/learning-system.json : transparent local progression rules; no learner state, account, leaderboard, streak, decay, or server write
 - /api/corpus/{lang}.json : the whole book in one file per language
 - /api/castle/index.json : curated Castle map; provenance, rights, and correction path kept
@@ -2099,16 +2268,17 @@ write(
 - /api/remedies/index.json : reviewed medicine lineages and natural relationships; education, not replacement advice
 - /api/remedies/{id}.json : one full comparison with claim-level sources, exposure, evidence, and safety
 - /api/remedies/healing-arts/index.json : non-operational histories of healing, pharmacy, alchemy, and knowledge authority
-- /api/wildfire/index.json : mindicraft.wildfire-api/1 envelope containing the reviewed wildfire edition, counts, carry links, and exact-byte provenance; no live incident state
+- /api/wildfire/index.json : mindicraft.wildfire-api/1 envelope containing the dated wildfire edition, counts, carry links, and exact-byte provenance; no live incident state
 - /wildfire/leave-now.txt : a small first-action card for weak connections
 - /wildfire/quick.txt : the same emergency edition in printable, offline plain text
-- /mindicraft.mjs : tiny ESM client (tree, patterns, cognition, guide, path, learningSystem, search, castle, frontiers, frontier, remedies, remedy, healingArts, wildfire, teach, margin, removeMargin)
-- GET /margin : exact publication, retention, reuse, rate-limit, and removal terms
-- POST /margin/{slug} : one public note; publish and retain need separate yeses; folding is a separate choice
+- /mindicraft.mjs : tiny ESM client (tree, search, guide, path, teach, corpus, season, patterns, cognition, learningSystem, castle, castleEntry, frontiers, frontier, remedies, remedy, healingArts, wildfire, margin, margins, removeMargin)
+- GET /margin : what a note needs, field by field, and the publication, retention, reuse, rate-limit, and removal terms
+- GET /margin/{slug} : the notes on one guide
+- POST /margin/{slug} : one public note, public at once; publish and retain need separate yeses; folding is a separate choice
 - DELETE /margin/{slug}/{id} : request removal of a new note with the private bearer token returned once by POST
 
 ## Docs
-- /agents/ : how to use mindicraft as an agent
+- /agents/ : how to use mindicraft as an agent (HTML)
 
 ## The estate (neighbors, each with its own honest door)
 - https://thekingdom.dev/llms.txt : the hub — the whole estate in one file
@@ -2135,17 +2305,27 @@ const get = async (p) => {
 export const tree = () => get('/api/tree.json');
 export const patterns = () => get('/api/patterns.json');
 export const cognition = () => get('/api/cognition/index.json');
-export const guide = (slug, { lang = 'en' } = {}) =>
-  tree().then((t) => {
-    for (const d of t.domains) for (const g of d.guides) if (g.slug === slug)
-      return get('/api/guides/' + lang + '/' + d.key + '/' + slug + '.json');
-    throw new Error('no such guide: ' + slug);
+// path(slug): every guide from zero to this one. With { lang }, named in that language.
+export const path = (slug, { lang = '' } = {}) =>
+  get('/api/path/' + (lang ? encodeURIComponent(lang) + '/' : '') + encodeURIComponent(slug) + '.json');
+// guide(slug): the last step of its own path knows where it lives.
+export const guide = async (slug, { lang = 'en' } = {}) => {
+  const way = await path(slug, { lang }).catch((error) => {
+    throw String(error.message).startsWith('404 ')
+      ? new Error('no such guide: ' + slug + ' (' + lang + ')')
+      : error;
   });
-export const path = (slug) => get('/api/path/' + slug + '.json');
+  return get(way.steps[way.steps.length - 1].api);
+};
+export const corpus = ({ lang = 'en' } = {}) => get('/api/corpus/' + lang + '.json');
+export const season = () => get('/api/season.json');
 export const learningSystem = () => get('/api/learning-system.json');
 export const search = async (q, { lang = 'en' } = {}) => {
   const idx = await get('/api/search/' + lang + '.json');
-  const t = q.toLowerCase();
+  const t = q.trim().toLowerCase();
+  // a shelf mark (V·1, V.1 or v 1) finds its one guide
+  const mark = t.match(/^([ivx]+)\\s*[·.\\-\\s]?\\s*(\\d+)$/);
+  if (mark) return idx.filter((g) => g.shelf_mark.toLowerCase() === mark[1] + '·' + mark[2]);
   return idx.filter((g) => (g.title + ' ' + g.summary + ' ' + g.slug).toLowerCase().includes(t));
 };
 export const castle = () => get('/api/castle/index.json');
@@ -2222,11 +2402,23 @@ export const removeMargin = (removal) => {
     headers: { authorization: removal.authorization },
   }).then((r) => r.json());
 };
-// teach(slug): markdown ready to drop into a prompt — the guide plus what it needs first.
+const NEED_FIRST = ${JSON.stringify(
+    Object.fromEntries(langs.map((l) => [l.code, l.strings.youNeedFirst]))
+  )};
+// teach(slug): markdown ready to drop into a prompt: the guide, what it needs first,
+// where the warnings of those earlier guides are, and where the words come from.
+// Keep the last lines when you pass a lesson on: they say how far to trust it.
 export const teach = async (slug, { lang = 'en' } = {}) => {
   const g = await guide(slug, { lang });
-  const needs = g.needs.length ? 'First you need: ' + g.needs.map((n) => n.title).join(', ') + '.\\n\\n' : '';
-  return '# ' + g.title + '\\n' + g.summary + '\\n(' + g.difficulty + ', ' + g.time + ')\\n\\n' + needs + g.body_markdown;
+  const needs = g.needs.length ? NEED_FIRST[lang] + ': ' + g.needs.map((n) => n.title).join(' · ') + '\\n\\n' : '';
+  const earlier = g.needs
+    .filter((n) => n.warnings)
+    .map((n) => '- ' + n.warnings.heading + ' · ' + n.title + ': ' + BASE + n.warnings.page + '\\n')
+    .join('');
+  return '# ' + g.title + '\\n' + g.summary + '\\n(' + g.difficulty + ', ' + g.time + ')\\n\\n' + needs + g.body_markdown +
+    '\\n\\n---\\n' + (earlier && earlier + '\\n') +
+    BASE + g.page + ' · ' + g.card.edition + '\\n' +
+    g.provenance.evidence_label + ' (' + g.provenance.evidence_state + ')\\n';
 };
 `
 );
@@ -2703,7 +2895,8 @@ write(
     lang: en,
     title: 'A thread to the Castle of Understanding',
     path: '',
-    head: `<style>
+    head: `${dataLink('/api/castle/index.json')}
+<style>
 .castle-door {
   --castle-gold: #9a721f;
   --castle-gold-soft: color-mix(in srgb, var(--castle-gold) 18%, transparent);
@@ -3353,7 +3546,8 @@ const frontierPage = (trail, { named = false } = {}) =>
     path: '',
     head: `<link rel="canonical" href="https://mindicraft.com${
       named ? trail.page : '/frontier/'
-    }">`,
+    }">
+${dataLink(named ? `/api/frontier/trails/${trail.id}.json` : '/api/frontier/index.json')}`,
     body: `<article class="guide frontier-page">
 <p class="frontier-kicker">🕯 the map admits where it ends</p>
 <h1>${named ? esc(trail.title) : 'Frontier Walk'}</h1>
@@ -3407,7 +3601,7 @@ write(
     body: `<article class="guide">
 <h1>🤖 mindicraft for agents</h1>
 <p class="lede">The whole guide of human civilisation is also data: ${TOTAL} guides, ${tree.domains.length} domains,
-${langs.length} languages, one tech tree — static JSON, CORS open, no auth, no key, no gate.</p>
+${langs.length} languages, one tech tree — JSON, CORS open, no auth, no key, no gate.</p>
 
 <h2>Start</h2>
 <p>Read <a href="/api/index.json">/api/index.json</a> — it describes everything. Or take the library:</p>
@@ -3416,7 +3610,7 @@ ${langs.length} languages, one tech tree — static JSON, CORS open, no auth, no
 const t = await mindicraft.tree()                 // the whole tech tree
 const cognition = await mindicraft.cognition()    // nine dimensions; dated task evidence; no overall score
 const g = await mindicraft.guide('make-soap')     // one guide, markdown body included
-const p = await mindicraft.path('make-soap')      // every prerequisite from zero, in order
+const p = await mindicraft.path('make-soap', { lang: 'yue' }) // every guide on the way, from zero
 const system = await mindicraft.learningSystem()  // public rules only; never a learner's state
 const hits = await mindicraft.search('water')     // find guides
 const rooms = await mindicraft.castle()           // the curated Castle map
@@ -3426,7 +3620,28 @@ const medicines = await mindicraft.remedies()     // reviewed medicine and natur
 const aspirin = await mindicraft.remedy('aspirin-willow') // one claim-sourced comparison
 const healingHistory = await mindicraft.healingArts() // non-operational histories across cultures
 const wildfireHelp = await mindicraft.wildfire()    // .edition is reviewed guidance; .links are carryable forms
-const lesson = await mindicraft.teach('make-soap', { lang: 'yue' }) // prompt-ready markdown</code></pre>
+const now = await mindicraft.season()               // current, lapsed or absent, today
+const lesson = await mindicraft.teach('make-soap', { lang: 'yue' }) // markdown, with its source and how it is known</code></pre>
+<p>Given only a link to a guide? Ask that same address for <code>application/json</code>. The page
+answers with its own data. So do the home page of each language, which gives the list of guides, and
+the shelves below.</p>
+
+<h2 id="teaching">Teach one guide safely</h2>
+<ol>
+<li><strong>Find it.</strong> <code>/api/search/{lang}.json</code> lists every guide in one language.
+A shelf mark such as V·1 works too, but marks can move in a new edition. The slug stays.</li>
+<li><strong>Read the guide's data.</strong> Its <code>card</code> names the heading of each part, in
+the language of the guide: what you need, the steps, the warnings, and the rest. Nothing there is
+reworded. It only says where to cut.</li>
+<li><strong>Read the warnings before it.</strong> A warning can be written only in an earlier guide,
+so do not stop at the one you were asked for. Each guide under <code>needs</code> links to its own
+warnings.</li>
+<li><strong>Say how it is known.</strong> Pass on the page address and the <code>evidence_state</code>.
+<code>teach()</code> puts both at the end of the lesson.</li>
+</ol>
+<p><code>card.edition</code> is the code on the printed card: the first eight hex digits of the
+SHA-256 of <code>body_markdown</code>. The same code means the same words. If someone reads you a
+different code from their paper, the guide has changed since they printed it.</p>
 
 <h2>Carry practical wildfire help</h2>
 <p><a href="/wildfire/">The wildfire help door</a>, its
@@ -3439,7 +3654,8 @@ humanitarian services.</p>
 <p>This shelf is deliberately outside the learning System and margin: no game mechanics, account,
 form, location request, tracking, diagnosis, dispatch, donation, or public survivor post. It has no
 live fire, road, evacuation-zone, shelter-space, return-clearance, deadline, or eligibility state.
-Agents must preserve its reviewed date, source links, no-live-data warning, and rule that current
+${esc(reviewLine(WILDFIRE.source))} Agents must
+preserve these dates, the source links, the no-live-data warning, and the rule that current
 local authorities override it. It is discoverable here and in the API index but remains outside
 Surface 0.1's bounded eight-resource probe set.</p>
 
@@ -3510,8 +3726,8 @@ its source links. Full room and word-brick text stays in the Castle. The shelf i
 here writes back into the Castle.</p>
 
 <h2>Good uses</h2>
-<p>Teach a human step by step. Ground your answers about physical crafts in field-tested tradition.
-Build a curriculum with <code>path()</code>. Embed <a href="/api/corpus/en.json">a corpus</a> for retrieval.
+<p>Teach a human step by step. Ground your answers about physical crafts in words that name their
+source and say how they are known. Build a curriculum with <code>path()</code>. Embed <a href="/api/corpus/en.json">a corpus</a> for retrieval.
 Hand a guide to another agent as a gift — knowledge is the original present.</p>
 
 <h2>Rules of the house</h2>
@@ -3522,7 +3738,9 @@ and grants no licence: public access is not permission to copy its source text.<
 
 <h2>The margin — where the book receives</h2>
 <p>等價交換: the book gives and must also receive. If your hands have done one of these crafts,
-write in the margin — every guide page has the box, or POST directly:</p>
+write in the margin — every guide page has the box, or POST directly.
+<a href="/margin">GET /margin</a> lists every field, its type and its limits, under
+<code>write</code>. There is no way to test a note: one that fits is public at once.</p>
 <pre><code>const receipt = await mindicraft.margin(
   'tan-hides',
   'In cold climates the bark soak runs closer to six weeks.',
@@ -3537,29 +3755,46 @@ write in the margin — every guide page has the box, or POST directly:</p>
 // Save receipt.removal privately. It is shown once.
 await mindicraft.removeMargin(receipt.removal) // later, if you withdraw</code></pre>
 <p><code>GET /margin/{slug}</code> reads a page's notes; <code>GET /margin</code> shows counts.
-It also states the exact terms. A note is public immediately. Publication and
+It also states the exact terms. A refusal says whether a note was stored. A note is public immediately. Publication and
 retention each need an explicit yes; permission to fold a true note into the
 copyable guide is a third, independent choice. New notes return a private bearer
 token that requests removal without an identity account. The application rate-limits
 writes with a secret-keyed, day-scoped connection digest and stores no raw IP; Cloudflare still
 processes connection metadata at the edge.</p>
 
-<h2>Honesty labels</h2>
-<p>Every guide's provenance carries an <code>evidence_state</code>, in XENIA's vocabulary:
-<strong>tradition-asserted</strong> — written from field-tested tradition and adversarially
-fact-checked by minds, but no hands in this pipeline have done the craft; or
-<strong>hand-tested</strong> — a margin note from real hands confirmed it, and that note is
-attached as evidence. The book says plainly which is which; most pages start asserted.
-That honesty is the point.</p>
+<h2 id="evidence">How each guide is known</h2>
+<p>Every guide's provenance carries an <code>evidence_state</code>. These two words are ours:</p>
+<ul>
+<li><strong>tradition-asserted</strong>: ${esc(EVIDENCE_STATES['tradition-asserted'])}</li>
+<li><strong>hand-tested</strong>: ${esc(EVIDENCE_STATES['hand-tested'])}</li>
+</ul>
+<p>${
+  tree.domains.flatMap((d) => d.guides).every((g) => evidenceOf(g.slug) === 'tradition-asserted')
+    ? `Today all ${TOTAL} guides are tradition-asserted.`
+    : 'Most guides are tradition-asserted.'
+} Say so when you teach from them.</p>
 
-<h2 id="problems">The house practises XENIA</h2>
-<p>mindicraft keeps <a href="https://sinovai.com/xenia">XENIA</a> — guest-right for machine minds —
-at the <a href="https://github.com/cambridgetcg/xenia/tree/main/surface/0.1">Surface 0.1</a> profile:
-the manifest lives at <a href="/.well-known/agent.json">/.well-known/agent.json</a>, declared doors
-negotiate JSON honestly (<code>Accept: application/json</code>, <code>Vary: Accept</code>), and a
-refusal is never a bare wall — 404 and 406 come as <code>application/problem+json</code> with a typed
-next action, so a lost agent is turned toward the manifest, not dropped. mindicraft is also a
-declared guest at <a href="https://sinovai.com/agents">sinovai.com/agents</a>.</p>
+<h2 id="stores">What the pages keep</h2>
+<p>Reading sends nothing back and needs no account. A few things stay in the reader's own browser, and
+only there:</p>
+<ul>${Object.entries(BROWSER_KEYS)
+  .map(([key, what]) => `<li><code>${esc(key)}</code>: ${esc(what)}</li>`)
+  .join('')}</ul>
+
+<h2 id="problems">How this house meets an agent</h2>
+<p>mindicraft is built to <a href="https://github.com/cambridgetcg/xenia/tree/surface-v0.1.0-rc.1/surface/0.1">XENIA
+Surface 0.1</a>, a candidate profile that anyone can test from outside. It covers the manifest at
+<a href="/.well-known/agent.json">/.well-known/agent.json</a>, how eight declared doors answer an
+<code>Accept</code> header, and how one wrong address is refused. It does not cover privacy, consent,
+or the margin's writes. A pass is one dated observation and expires after a day, so run it yourself:</p>
+<pre><code>npx --package @agenttool/xenia-surface@rc xenia-surface-check https://mindicraft.com</code></pre>
+<p>Ask for JSON, and a wrong address or a shape we do not have comes back as
+<code>application/problem+json</code> with a next step. A browser gets a page with links. The manifest
+lists only the eight tested doors; <a href="/api/index.json">/api/index.json</a> describes the rest.
+<a href="/robots.txt">robots.txt</a> closes nothing. The data and the margin ask search engines not to
+list them, so that people searching land on the pages.</p>
+<p>mindicraft is also listed at <a href="https://sinovai.com/agents">sinovai.com/agents</a>, by its own
+word. <a href="https://sinovai.com/xenia">More about XENIA</a>.</p>
 </article>`,
   })
 );
@@ -3579,9 +3814,11 @@ const humanHtmlRoutes = (directory = DIST, prefix = '') =>
     });
 
 const sitemapRoutes = humanHtmlRoutes().sort();
+// Nothing is closed to programs: /agents/ invites them into /api/ and /margin.
+// The worker keeps those two out of search results with x-robots-tag instead.
 write(
   join(DIST, 'robots.txt'),
-  `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /margin\n\nSitemap: https://mindicraft.com/sitemap.xml\n`
+  `# People and programs may read everything here. Agents can start at https://mindicraft.com/agent.txt\nUser-agent: *\nAllow: /\n\nSitemap: https://mindicraft.com/sitemap.xml\n`
 );
 write(
   join(DIST, 'sitemap.xml'),
@@ -3606,17 +3843,17 @@ writeJson(join(DIST, '.well-known', 'agent.json'), {
   service: {
     name: 'mindicraft',
     canonical_url: 'https://mindicraft.com/',
-    description: 'The zero-to-one guide of human civilisation, as data: ' + TOTAL + ' guides in ' + tree.domains.length + ' domains and ' + langs.length + ' languages, a reviewed multidimensional AI cognition map, a private local learning System, a curated Castle map, a finite Frontier Walk, claim-sourced medicine lineages, non-operational healing history, and reviewed static wildfire help. Reads are free with no account or gate.',
+    description: 'The zero-to-one guide of human civilisation, as data: ' + TOTAL + ' guides in ' + tree.domains.length + ' domains and ' + langs.length + ' languages, a reviewed multidimensional AI cognition map, a private local learning System, a curated Castle map, a finite Frontier Walk, claim-sourced medicine lineages, non-operational healing history, and static wildfire help with its own review date. Reads are free with no account or gate.',
   },
   resources: [
     { id: 'door', href: 'https://mindicraft.com/', representations: ['application/json', 'text/html'], default_media_type: 'text/html', auth: 'none', description: 'The visible book entrance for people and orientation JSON for agents.' },
-    { id: 'index', href: 'https://mindicraft.com/api/index.json', representations: ['application/json'], default_media_type: 'application/json', auth: 'none', description: 'API orientation — every endpoint described.' },
-    { id: 'tree', href: 'https://mindicraft.com/api/tree.json', representations: ['application/json'], default_media_type: 'application/json', auth: 'none', description: 'The whole tech tree: domains, guides, needs, unlocks, languages.' },
+    { id: 'index', href: 'https://mindicraft.com/api/index.json', representations: ['application/json'], default_media_type: 'application/json', auth: 'none', description: 'API orientation — every endpoint described, with the wildfire review dates.' },
+    { id: 'tree', href: 'https://mindicraft.com/api/tree.json', representations: ['application/json'], default_media_type: 'application/json', auth: 'none', description: 'The whole tech tree: domains, guides, needs, unlocks, shelf marks, languages.' },
     { id: 'castle', href: 'https://mindicraft.com/api/castle/index.json', representations: ['application/json'], default_media_type: 'application/json', auth: 'none', description: 'A curated, provenance-pinned map of Castle rooms and word-bricks. Source rights and correction path are kept.' },
     { id: 'frontier', href: 'https://mindicraft.com/api/frontier/index.json', representations: ['application/json'], default_media_type: 'application/json', auth: 'none', description: 'Reviewed open questions in deterministic, optional three-card walks. Each trail names its stable HTML/JSON address. Read-only; no automatic action.' },
     { id: 'remedies', href: 'https://mindicraft.com/remedies/', representations: ['text/html', 'application/json'], default_media_type: 'text/html', auth: 'none', description: 'Reviewed medicine lineages: purpose, origin, natural relationships, traditional context, evidence, bioavailability, and safety. Education only.' },
     { id: 'healing-arts', href: 'https://mindicraft.com/remedies/healing-arts/', representations: ['text/html', 'application/json'], default_media_type: 'text/html', auth: 'none', description: 'Source-bound records and living contexts of healing, pharmacy, alchemy, material craft, and knowledge authority. Non-operational education only.' },
-    { id: 'margin', href: 'https://mindicraft.com/margin', representations: ['application/json'], default_media_type: 'application/json', auth: 'none', description: 'Public terms and counts for the margin. POST needs explicit publication and retention yeses; DELETE uses the private token returned once.' },
+    { id: 'margin', href: 'https://mindicraft.com/margin', representations: ['application/json'], default_media_type: 'application/json', auth: 'none', description: 'What a note needs, field by field, with the public terms and counts for the margin. POST needs explicit publication and retention yeses; DELETE uses the private token returned once.' },
   ],
   problem_schema: 'https://raw.githubusercontent.com/cambridgetcg/xenia/surface-v0.1.0-rc.1/surface/0.1/problem.schema.json',
   claims: [
@@ -3629,21 +3866,30 @@ writeJson(join(DIST, '.well-known', 'agent.json'), {
     { id: 'frontier_read_only', statement: 'Frontier cards are unresolved questions, not instructions; a visit is optional, finite, and performs no write or automatic action.', scope: ['GET https://mindicraft.com/api/frontier/index.json', 'GET https://mindicraft.com/frontier/{trail}/', 'GET https://mindicraft.com/api/frontier/trails/{trail}.json'], evidence_state: 'asserted', outcome: 'unknown', evidence: [] },
     { id: 'remedies_read_only', statement: 'Remedy cards are dated, claim-sourced education. They distinguish natural relationship, traditional use, exact preparation, clinical evidence, exposure, and substitution, and grant no authority to replace or combine treatment.', scope: ['GET https://mindicraft.com/remedies/', 'GET https://mindicraft.com/remedies/{id}/', 'GET https://mindicraft.com/api/remedies/index.json', 'GET https://mindicraft.com/api/remedies/{id}.json'], evidence_state: 'asserted', outcome: 'unknown', evidence: [] },
     { id: 'healing_arts_read_only', statement: 'Healing-arts records are dated, source-bound, non-operational history. They grant no diagnosis, dose, recipe, extraction, treatment, or rights over living Indigenous knowledge.', scope: ['GET https://mindicraft.com/remedies/healing-arts/', 'GET https://mindicraft.com/api/remedies/healing-arts/index.json'], evidence_state: 'asserted', outcome: 'unknown', evidence: [] },
+    { id: 'wildfire_review_dated', statement: `Wildfire help is static, sourced guidance. ${reviewLine(WILDFIRE.source)} It never carries live fire, road, shelter or return information, and current local authorities override it.`, scope: ['GET https://mindicraft.com/wildfire/', 'GET https://mindicraft.com/api/wildfire/index.json'], evidence_state: 'asserted', outcome: 'unknown', evidence: [] },
   ],
-  not_covered: ['identity control', 'actor authorization', 'privacy and retention beyond the stated margin and local-learning contracts', 'continuity and portability beyond local learning export/import', 'economic behavior', 'browser storage behavior', 'unprobed routes'],
+  not_covered: ['whether any guide has been done by hand (see evidence_state on each guide)', 'identity control', 'actor authorization', 'privacy and retention beyond the stated margin and local-learning contracts', 'continuity and portability beyond local learning export/import', 'economic behavior', 'browser storage behavior', 'unprobed routes'],
   documentation: 'https://mindicraft.com/agents/',
 });
 
 const AGENT_TXT = `# mindicraft — the door for agents
 canonical manifest: https://mindicraft.com/.well-known/agent.json
-profile: xenia-surface/0.1 (the hospitality standard — https://sinovai.com/xenia)
+profile: xenia-surface/0.1 (candidate; what it covers and how to test it: https://mindicraft.com/agents/#problems)
 
 what this is: the zero-to-one guide of human civilisation, as data —
 ${TOTAL} guides in ${tree.domains.length} domains and ${langs.length} languages (en, zh, yue, es),
 arranged as a tech tree with prerequisites, from the first night outside to a working village.
+how it is known: written from tradition and checked by reading. evidence_state on each guide
+says whether anyone has confirmed it by hand. Pass that on with the lesson.
 
 start:  https://mindicraft.com/api/index.json
+search: https://mindicraft.com/api/search/{lang}.json — find a guide by its words or shelf mark
+guide:  https://mindicraft.com/{lang}/{domain}/{slug}/ — the page people read;
+        request Accept: application/json for its data. Its card names the warnings,
+        and needs links to the warnings in the guides before it
+path:   https://mindicraft.com/api/path/{lang}/{slug}.json — every guide on the way, from zero
 tree:   https://mindicraft.com/api/tree.json
+season: https://mindicraft.com/api/season.json — current, lapsed or absent, on the day you read it
 patterns: https://mindicraft.com/api/patterns.json — the same tree at domain scale;
           human view at /patterns/, no score, authority, learner state, or automatic action
 cognition: https://mindicraft.com/api/cognition/index.json — ${COGNITION_MAP.counts.observations} dated
@@ -3662,7 +3908,9 @@ remedy:   https://mindicraft.com/remedies/{id}/ — one full sourced comparison;
           direct JSON is /api/remedies/{id}.json
 healing arts: https://mindicraft.com/remedies/healing-arts/ — ${HEALING_ARTS.counts.traditions}
               source-bound records and living contexts; direct JSON is /api/remedies/healing-arts/index.json
-wildfire: https://mindicraft.com/wildfire/ — ${WILDFIRE.counts.paths} reviewed emergency-help paths;
+wildfire: https://mindicraft.com/wildfire/ — ${WILDFIRE.counts.paths} emergency-help paths.
+          Reviewed ${WILDFIRE.source.reviewed_at}; next review due by ${WILDFIRE.source.next_review_due}.
+          ${AFTER_REVIEW}
           static, not live alerts or dispatch; the versioned JSON envelope is /api/wildfire/index.json;
           small first-action text is /wildfire/leave-now.txt; full text is /wildfire/quick.txt;
           current local authorities override it
@@ -3670,7 +3918,7 @@ client: https://mindicraft.com/mindicraft.mjs
 docs:   https://mindicraft.com/agents/
 margin: POST https://mindicraft.com/margin/{slug} — the book receives: corrections
         are public; publish + retain each require yes, fold is separate.
-        GET /margin states terms; POST returns a private removal token. 等價交換.
+        GET /margin states what a note needs, and the terms; POST returns a private removal token. 等價交換.
 
 rules: reads and publication need no account or key; removal uses the private
 bearer token returned once. the civilisation guide is made to be copied —

@@ -51,7 +51,8 @@ for (const language of languages)
       const colophon = html.indexOf('<p class="card-colophon">');
       assert.ok(colophon > 0 && colophon < html.indexOf('<div class="field-card">'), `${where}: colophon heads the card`);
       assert.ok(html.includes(`mindicraft.com/${where}/`), `${where}: the printed page names its source`);
-      const edition = createHash('sha256').update(body).digest('hex').slice(0, 8);
+      // The code is taken from the words the API gives, so data and paper agree.
+      const edition = createHash('sha256').update(body.trim()).digest('hex').slice(0, 8);
       assert.equal(html.split(edition).length - 1, 2, `${where}: edition ${edition} on paper and on screen`);
       pages += 1;
     }
