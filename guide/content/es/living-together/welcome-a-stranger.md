@@ -22,12 +22,12 @@ Pero un desconocido también puede traer enfermedad o problemas, y quien recibe 
 
 ## Pasos
 
-1. **Si recibes: acuerden en consejo qué se le da a todo viajero.** Háganlo antes de que llegue nadie, cuando nadie está cansado ni asustado. Acuerden la comida, la cama, cuántas noches y qué es lo que no ofrecen. Tres días es una medida antigua en más de una parte del mundo. Escríbanlo, para que la bienvenida no dependa de quién abre el portón ni del aspecto de quien llega.
+1. **Si recibes: acuerda antes, en consejo, qué se le da a todo viajero.** Háganlo antes de que llegue nadie, cuando nadie está cansado ni asustado. Acuerden la comida, la cama, cuántas noches y qué es lo que no ofrecen. Tres días es una medida antigua en más de una parte del mundo. Escríbanlo, para que la bienvenida no dependa de quién abre el portón ni del aspecto de quien llega.
 2. **Si llegas: avisa desde lejos, y de día si puedes.** Detente bastante antes de la puerta, deja las manos a la vista y espera a que te contesten. No abras tú el portón ni rodees la casa por detrás. Si no te queda más remedio que llegar de noche, haz ruido al acercarte y párate donde haya luz. Si nadie contesta, prueba en la casa siguiente.
 3. **Si recibes: da agua, calor y comida antes de hacer preguntas.** Pregunta primero una sola cosa: ¿hay alguien enfermo o herido? Lo demás puede esperar a que hayan bebido, se hayan sentado junto al fuego y hayan comido algo.
-4. **Si llegas: di quién eres, qué necesitas y si hay alguien enfermo.** Di tu nombre, de dónde vienes, cuántos son y cuánto esperas quedarte. Antes de entrar o de compartir una taza, di la verdad sobre cualquier fiebre, tos, vómito o diarrea, tuya o de alguien con quien hayas estado. Quien lo sabe todavía puede ayudarte.
+4. **Si llegas: di quién eres, qué necesitas y si hay alguien enfermo.** Di tu nombre, de dónde vienes, cuántos son y cuánto esperas quedarte. Antes de entrar o de compartir una taza, di la verdad sobre cualquier fiebre, tos, vómito o diarrea, tuya o de alguien con quien hayas estado. Si lo saben, todavía pueden ayudarte.
 5. **Si recibes: pregunta qué necesitan y di con claridad qué ofreces.** Puede ser una venda, una barca o solo una hora junto al fuego. Diles qué puedes dar, por cuánto tiempo y qué no: "Dos noches en el granero, y la cena con nosotros. Barca no tenemos." Una oferta pequeña y clara es más amable que una grande y vaga.
-6. **Si recibes: aunque no los dejes entrar, ayuda desde el portón.** Puedes decir que no a que entren en tu casa, y no tienes que dar explicaciones. Aun así puedes darles agua, fuego, comida e indicaciones, y mandar a llamar a la casa a la que le toca recibir. Si hace un frío peligroso, o están demasiado enfermos para seguir, búscales un refugio cerca.
+6. **Si recibes: aunque no los dejes entrar, ayuda desde el portón.** Puedes decir que no a que entren en tu casa, y no tienes que dar explicaciones. Aun así puedes darles agua, comida, indicaciones y un fuego donde calentarse, y mandar a llamar a la casa a la que le toca recibir. Si hace un frío peligroso, o están demasiado enfermos para seguir, búscales un refugio cerca.
 7. **Si recibes: dales dónde dormir, y que puedan irse cuando quieran.** Muéstrales la cama, el agua, la letrina y cómo se abre la puerta desde adentro. Su bolsa, sus papeles, su dinero, sus zapatos y sus animales se quedan con ellos. Pueden irse a cualquier hora, sin pedir permiso.
 8. **Si llegas: deja las armas donde te digan, y respeta las costumbres de la casa.** Te las devuelven cuando te vas. Pregunta cuáles son las costumbres: los zapatos, los rezos, los cuartos donde no se entra. Come lo que te den, o di sin rodeos por qué no puedes.
 9. **Si llegas: ayuda sin que te lo pidan dos veces, y toma solo lo que te ofrezcan.** Acarrea agua, corta leña, lava los platos. No tomes nada que no te hayan dado, por pequeño que sea. Eso vale también para lo que la gente sabe: cuánto hay en el granero, cómo tiñen la lana. Para eso, mira [Reúne lo que otros saben, con su permiso](/es/living-together/gather-with-consent/).
@@ -45,7 +45,7 @@ Pero un desconocido también puede traer enfermedad o problemas, y quien recibe 
 
 ## Cuánto tiempo
 
-Muchos pueblos han respondido a eso. Aquí van cinco respuestas. No coinciden en todo, y cada una es de su propia gente.
+Muchos pueblos han respondido a eso. Aquí van cinco respuestas. No coinciden en todo, y cada una pertenece a su gente.
 
 - **La *xenia* griega.** En la *Odisea* de Homero, un poema griego muy antiguo, el rey Menelao les da de comer a dos viajeros antes de preguntarles quiénes son. Más adelante dice que está igual de mal retener al huésped que quiere irse que apurar al que quiere quedarse.
 - **La *diyafa* islámica.** En un dicho del profeta Mahoma, el huésped recibe atenciones especiales durante un día y una noche, y hospitalidad durante tres días. Lo que se da después es caridad, y el huésped no debe quedarse hasta volverse una carga.
@@ -57,7 +57,7 @@ Cuando el huésped seas tú, pregunta cómo se hace donde estás.
 
 ## Cómo funciona
 
-Ninguna de las dos partes conoce a la otra, así que las dos tienen algo de miedo, y cada regla de esta guía les quita un poco. Avisar desde lejos muestra que no te escondes. La comida antes de las preguntas muestra que la cena no hay que ganársela. Un último día permite ser generoso, porque se sabe hasta cuándo se da. Y lo que más importa es la puerta que se abre desde adentro: quien puede irse a cualquier hora es un huésped, y quien no puede es un prisionero.
+Ninguna de las dos partes conoce a la otra, así que las dos tienen algo de miedo, y cada regla de esta guía les quita un poco. Avisar desde lejos muestra que no te escondes. La comida antes de las preguntas muestra que no hay que ganarse la cena. Un último día permite ser generoso, porque se sabe hasta cuándo se da. Y lo que más importa es la puerta que se abre desde adentro: quien puede irse a cualquier hora es un huésped, y quien no puede es un prisionero.
 
 Lo que traen los desconocidos puede cambiar una aldea. En la década de 1860, un pequeño grupo de inuit de la isla de Baffin se fue a vivir entre los inughuit del noroeste de Groenlandia, que en ese tiempo no tenían kayaks. Los recién llegados les enseñaron a construirlos y a cazar desde ellos, y quedarse sin comida se volvió un peligro menor.
 
