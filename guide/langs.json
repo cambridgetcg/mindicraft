@@ -53,7 +53,40 @@
           }
         },
         "footer": "Made to be copied. Take it, print it, translate it, pass it on.",
-        "moreShelves": "More from the book (English)",
+        "moreShelves": "Other rooms",
+        "rooms": {
+          "wildfire": {"name": "Wildfire help", "text": "Leave safely, find official help, return and rebuild.", "open": "Open now", "words": "bushfire forest fire evacuation evacuate smoke emergency"},
+          "remedies": {"name": "Roots to remedies", "text": "Where {n} medicines came from, what the evidence shows, and their risks.", "words": "medicine medication drug aspirin painkiller penicillin antibiotic insulin herb herbal plant pharmacy"},
+          "healing": {"name": "Healing histories", "text": "How different cultures cared for the sick. History, not treatment.", "words": "medicine history herbal herbs ayurveda chinese alchemy traditional"},
+          "patterns": {"name": "How the pieces connect", "text": "One map of how the shelves lean on each other, and five questions about living together.", "words": "map tree graph overview"},
+          "frontier": {"name": "Open questions", "text": "What science and this book cannot answer yet, three cards at a time.", "words": "science space universe unknown mystery"},
+          "cognition": {"name": "AI cognition map", "text": "What named AI systems did on named tests, with dates and limits. No overall score.", "words": "artificial intelligence chatbot robot benchmark"},
+          "castle": {"name": "Castle map", "text": "Titles and links into the Castle of Understanding, a separate collection.", "words": "ideas philosophy"},
+          "agents": {"name": "For agents", "text": "The whole book as data, for AI agents and programs.", "words": "api json data developer download"}
+        },
+        "english": {
+          "note": "",
+          "page": "This page is in English for now. The book itself:",
+          "back": "Back to the book in English"
+        },
+        "nav": {
+          "skip": "Skip to the text",
+          "languages": "This page in other languages",
+          "guides": "Previous and next guide",
+          "book": "The book in four languages"
+        },
+        "search": {
+          "one": "1 found",
+          "many": "{n} found",
+          "close": "Nothing has all of those words. Here is what comes closest."
+        },
+        "notFound": {
+          "title": "That page is not in the book.",
+          "text": "The address may have changed, or the page may not be written yet.",
+          "home": "First page",
+          "search": "Search the book"
+        },
+        "marginNote": "Your note",
         "theme": {
           "night": "Night",
           "hint": "A dark, warm page for reading at night or in a power cut, remembered on this device only. On many phone screens it also saves battery. Pages without script, such as Wildfire help, follow your phone's own setting."
@@ -209,7 +242,40 @@
           }
         },
         "footer": "欢迎复制。拿去、打印、翻译、传下去。",
-        "moreShelves": "书里的其他内容（英文）",
+        "moreShelves": "其他内容（英文页面）",
+        "rooms": {
+          "wildfire": {"name": "山火帮助", "text": "安全撤离，找到官方帮助，再回家、重建。", "open": "打开", "words": "森林火灾 野火 火灾 着火 撤离 疏散 浓烟 紧急"},
+          "remedies": {"name": "药从哪里来", "text": "{n} 种药物的来历、证据和风险。", "words": "药品 吃药 中药 草药 西药 阿司匹林 青蒿素 青霉素 抗生素 胰岛素 止痛药"},
+          "healing": {"name": "各地医术的历史", "text": "不同文化怎样照顾病人。只讲历史，不教治病。", "words": "中医 本草 草药 炼丹 传统医学"},
+          "patterns": {"name": "各个书架怎样相连", "text": "一张图看清书架之间谁靠着谁，还有五个关于共同生活的问题。", "words": "地图 总览 关系图"},
+          "frontier": {"name": "还没有答案的问题", "text": "科学和这本书都还答不上来的事，一次看三张卡片。", "words": "科学 宇宙 未知"},
+          "cognition": {"name": "AI 能力地图", "text": "哪个 AI 在哪项测试里做到了什么，写明日期和局限，不打总分。", "words": "人工智能 机器人"},
+          "castle": {"name": "城堡地图", "text": "通往“理解城堡”的标题和链接，那是另一处收藏。", "words": "思想 哲学"},
+          "agents": {"name": "给 AI 和程序", "text": "整本书的数据版，供 AI 和程序读取。", "words": "接口 数据 开发 下载 API"}
+        },
+        "english": {
+          "note": "英文页面",
+          "page": "这一页目前只有英文。",
+          "back": "回到中文版"
+        },
+        "nav": {
+          "skip": "跳到正文",
+          "languages": "本页的其他语言",
+          "guides": "上一篇和下一篇",
+          "book": "这本书的四种语言"
+        },
+        "search": {
+          "one": "找到 1 项",
+          "many": "找到 {n} 项",
+          "close": "没有哪一项全都对得上，下面是最接近的。"
+        },
+        "notFound": {
+          "title": "书里没有这一页。",
+          "text": "网址可能改过，也可能这一页还没写。",
+          "home": "回首页",
+          "search": "在书里搜一搜"
+        },
+        "marginNote": "你的批注",
         "theme": {
           "night": "夜读",
           "hint": "深色暖光页面，适合夜里或停电时阅读，只记在这台设备上。在不少手机屏幕上也更省电。不运行脚本的页面（例如英文的 Wildfire help）会跟随手机自己的设置。"
@@ -365,7 +431,40 @@
           }
         },
         "footer": "整嚟俾人抄嘅。攞去、印出嚟、翻譯佢、傳落去。",
-        "moreShelves": "書入面其他內容（英文）",
+        "moreShelves": "其他內容（英文頁）",
+        "rooms": {
+          "wildfire": {"name": "山火幫助", "text": "安全撤離，搵官方幫手，之後返屋企、重建。", "open": "打開", "words": "火災 火燭 着火 疏散 濃煙 緊急"},
+          "remedies": {"name": "啲藥由邊度嚟", "text": "{n} 種藥嘅來歷、證據同風險。", "words": "藥物 食藥 中藥 草藥 西藥 阿士匹靈 青蒿素 盤尼西林 抗生素 胰島素 止痛藥"},
+          "healing": {"name": "各地醫術嘅歷史", "text": "唔同文化點樣照顧病人。淨係講歷史，唔教醫病。", "words": "中醫 本草 草藥 煉丹 傳統醫學"},
+          "patterns": {"name": "啲書架點樣相連", "text": "一張圖睇清書架之間邊個靠住邊個，仲有五條關於一齊生活嘅問題。", "words": "地圖 總覽 關係圖"},
+          "frontier": {"name": "未有答案嘅問題", "text": "科學同本書都仲答唔到嘅事，每次睇三張卡。", "words": "科學 宇宙 未知"},
+          "cognition": {"name": "AI 能力地圖", "text": "邊個 AI 喺邊個測試做到啲乜，寫明日期同限制，唔打總分。", "words": "人工智能 機械人"},
+          "castle": {"name": "城堡地圖", "text": "去「理解城堡」嘅標題同連結，嗰度係另一個收藏。", "words": "思想 哲學"},
+          "agents": {"name": "俾 AI 同程式", "text": "成本書嘅數據版，俾 AI 同程式讀。", "words": "介面 數據 開發 下載 API"}
+        },
+        "english": {
+          "note": "英文頁",
+          "page": "呢頁暫時得英文。",
+          "back": "返去廣東話版"
+        },
+        "nav": {
+          "skip": "跳去正文",
+          "languages": "呢頁嘅其他語言",
+          "guides": "上一篇同下一篇",
+          "book": "本書嘅四種語言"
+        },
+        "search": {
+          "one": "搵到 1 項",
+          "many": "搵到 {n} 項",
+          "close": "冇一項全部啱晒，下面係最接近嘅。"
+        },
+        "notFound": {
+          "title": "本書冇呢一頁。",
+          "text": "網址可能改咗，又或者呢頁仲未寫。",
+          "home": "返主頁",
+          "search": "喺本書搵嘢"
+        },
+        "marginNote": "你嘅批註",
         "theme": {
           "night": "夜讀",
           "hint": "深色暖光頁面，夜晚或者停電嗰陣睇會舒服啲，只會記喺呢部機。好多手機屏幕咁樣仲慳電。唔行腳本嘅頁面（例如英文嘅 Wildfire help）會跟手機自己嘅設定。"
@@ -521,7 +620,40 @@
           }
         },
         "footer": "Hecho para copiarse. Tómalo, imprímelo, tradúcelo, pásalo.",
-        "moreShelves": "Más del libro (en inglés)",
+        "moreShelves": "Otras salas (en inglés)",
+        "rooms": {
+          "wildfire": {"name": "Ayuda para incendios forestales", "text": "Ponte a salvo, busca ayuda oficial, vuelve y reconstruye.", "open": "Abrir", "words": "fuego incendio bosque evacuación evacuar humo emergencia"},
+          "remedies": {"name": "De las raíces a los remedios", "text": "De dónde vienen {n} medicinas, qué muestra la evidencia y qué riesgos tienen.", "words": "medicamento medicina fármaco pastilla aspirina penicilina antibiótico insulina hierbas farmacia"},
+          "healing": {"name": "Historias de la curación", "text": "Cómo distintas culturas cuidaron a los enfermos. Es historia, no tratamiento.", "words": "medicina hierbas náhuatl ayurveda alquimia tradicional"},
+          "patterns": {"name": "Cómo se conectan las piezas", "text": "Un mapa de qué estante se apoya en cuál, y cinco preguntas sobre vivir juntos.", "words": "mapa árbol esquema"},
+          "frontier": {"name": "Preguntas abiertas", "text": "Lo que ni la ciencia ni este libro saben todavía, en tandas de tres tarjetas.", "words": "ciencia espacio universo misterio"},
+          "cognition": {"name": "Mapa de capacidades de la IA", "text": "Qué hizo cada sistema de IA en cada prueba, con fechas y límites. Sin nota global.", "words": "inteligencia artificial robot"},
+          "castle": {"name": "Mapa del Castillo", "text": "Títulos y enlaces al Castillo del Entendimiento, una colección aparte.", "words": "ideas filosofía"},
+          "agents": {"name": "Para agentes", "text": "Todo el libro como datos, para agentes de IA y programas.", "words": "api json datos descargar"}
+        },
+        "english": {
+          "note": "en inglés",
+          "page": "Esta página está solo en inglés por ahora.",
+          "back": "Volver al libro en español"
+        },
+        "nav": {
+          "skip": "Saltar al texto",
+          "languages": "Esta página en otros idiomas",
+          "guides": "Guía anterior y siguiente",
+          "book": "El libro en cuatro idiomas"
+        },
+        "search": {
+          "one": "1 resultado",
+          "many": "{n} resultados",
+          "close": "Nada tiene todas esas palabras. Esto es lo más cercano."
+        },
+        "notFound": {
+          "title": "Esa página no está en el libro.",
+          "text": "Quizá cambió la dirección, o la página todavía no está escrita.",
+          "home": "Ir al inicio",
+          "search": "Buscar en el libro"
+        },
+        "marginNote": "Tu nota",
         "theme": {
           "night": "Noche",
           "hint": "Página oscura y cálida para leer de noche o durante un apagón; se recuerda solo en este dispositivo. En muchas pantallas de móvil también ahorra batería. Las páginas sin scripts, como Wildfire help (en inglés), siguen el ajuste de tu teléfono."

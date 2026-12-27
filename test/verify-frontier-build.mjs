@@ -208,7 +208,7 @@ for (const trail of frontier.trails) {
     )
   );
   if (carried.trail.cards.some((card) => card.related_shelves?.length)) {
-    assert.match(namedHuman, /Link only — NOASSERTION; no licence grant/);
+    assert.match(namedHuman, /Link only — no licence is stated \(NOASSERTION\) and none is granted/);
   }
   assert.ok(
     namedHuman.length < 32 * 1024,
@@ -291,7 +291,9 @@ assert.match(
   /Nothing here writes, tracks, scores, identifies a visitor, or grants authority/
 );
 assert.match(human, /Three cards is complete/);
-assert.match(human, /NOASSERTION/);
+assert.match(human, /no licence is stated for it\s+\(<code>NOASSERTION<\/code>\) and none is granted here/);
+assert.match(human, /this edition's walk/);
+assert.doesNotMatch(human, /deterministic|no writes/i, 'the builder\'s words stay in the data');
 assert.doesNotMatch(human, /<script\b/i);
 assert.doesNotMatch(human, /\.innerHTML\s*=/);
 for (const trail of frontier.trails) {

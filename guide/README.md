@@ -45,6 +45,11 @@ the whole thing — content, builder, and site.
 - `learning-system.mjs` — the pure, deterministic learning rules: local state,
   E–S craft ranks, levels, XP receipts, chosen quests, ready guides, and strict
   import validation. It performs no browser, file, clock, or network work.
+- `learning-door.mjs` — all a page carries of the System while it is quiet: one
+  look at the reader's own switch. The layer below loads only when it is on.
+- `search.mjs` + `search-words.json` — the search on the home pages and the
+  Castle map, and the everyday words that lead to a guide (toilet for the
+  latrine). The build writes the tested functions into the pages.
 - `learning-ui.mjs` — the optional browser layer for book pages: three-part
   study reflection, local binder, quiet mode, export/import, erase, and undo.
   It sends no learner state anywhere.
@@ -264,7 +269,8 @@ are intentionally narrow:
 - **sigil** — a private milestone in breadth or dependency-chain study, not an
   award over another person.
 
-The first arrival is quiet and carries no rank. Waking the System is an explicit
+The first arrival is quiet and carries no rank. While it is quiet, home, shelf
+and guide pages fetch nothing for it. Waking the System is an explicit
 opt-in. XENIA shapes the hospitable wire surface, local ownership, legible
 receipts, and costless exit. The private E–S and XP display is a separate
 Solo-inspired adaptation and does **not** satisfy XENIA No-Scoreboard.
@@ -338,10 +344,11 @@ npx wrangler pages secret put MARGIN_RATE_KEY --project-name=mindicraft
 
 ## The front door is the book cover
 
-The root page (`/`) immediately names what Mindicraft is, explains its causal
-method, offers all four language doors, and links the other reviewed shelves.
-Wildfire help remains the first separate door. Entry needs no click pattern,
-typed code, waiting period, stored state, or JavaScript.
+The root page (`/`) immediately names what Mindicraft is, offers all four
+language doors, explains its causal method, and links the other reviewed
+shelves. Wildfire help remains the first separate door; choosing a language
+comes straight after it and fits the first screen of a phone. Entry needs no
+click pattern, typed code, waiting period, stored state, or JavaScript.
 
 The spellbook appearance is visual language only. The cover says the working
 rule plainly: materials, conditions, and process lead to an expected result.
@@ -393,6 +400,30 @@ and `check_by` on. Never move only the dates. The tests in
 `test/season.test.mjs` check the rules, not the edition, so renewing the words
 and dates should leave them passing unchanged.
 
+## Doors in the reader's language
+
+Every home page ends with one list of the rooms outside the tree, from
+Wildfire help to the pages for agents, named in the reader's language. The
+rooms themselves are in English for now. A page made with `englishOnly: true`
+says so and leads to the book in all four languages. The homes link to rooms
+as `/remedies/#from-zh`, and the stylesheet then shows one line in that
+language with the way back; no script is involved.
+
+An unknown address is answered by the nearest `404.html` above it, which is how
+Cloudflare Pages works: `/zh/404.html` speaks Chinese, and the one at the top
+speaks all four languages.
+
+The stylesheet's address carries a mark of its contents (`/style.css?v=…`),
+because caches keep it for hours and the pages for none.
+
+Search forgives word order, small words, endings, accents, and Chinese typed
+without spaces. When nothing has every word it shows the closest and says so.
+When you add a guide, add its line to `search-words.json`: words people type
+that its title and summary do not use. The build names any guide without one.
+
+Controls that need script (search, the margin box, the Castle filters, print
+and night) ship hidden and are shown by the script that answers them.
+
 ## The hall
 
 The book is laid out like an old library, after the State Hall in Vienna.
@@ -413,9 +444,26 @@ catalogue cards with summaries stay on each shelf's own page, and search
 still matches the summaries. Shelf pages lead to the shelves on either side,
 and each guide ends with the rest of its shelf, itself marked.
 
+The rooms beside the shelves (`englishOnly` pages) stand in the same hall: the
+body class `hall-room` gives them the paper column, one size of title and the
+gilt rule. A room sets `--room`, its one colour; a notice sets `--slip`. The
+two wide drawings, `/patterns/` and `/cognition/`, may reach past the column.
+Furniture is square (`--corner`); only arches, pills and stamps are round.
+Wildfire help stays outside all this, plain and quick.
+
 Body text is set in a book face for Latin script and the system's own face
-for Chinese. On paper, Chinese uses faces that survive being saved as PDF:
-Chrome on a Mac drops PingFang text from PDFs.
+for Chinese. Headings, names and numerals ask for `var(--book)`, which is
+Songti in Simplified Chinese and its Traditional cut in Cantonese. Chinese
+labels keep their full size, because small capitals shrink them; stress is
+weight, because a slanted Chinese letter is only a bent one; and no line ends
+with one character alone. Outside Wildfire help nothing is set under 12
+pixels. On paper, Chinese uses faces that survive being saved as PDF: Chrome
+on a Mac drops PingFang text from PDFs.
+
+A code sample wraps instead of running off a phone or a printed page. Write a
+remark where you like: the build moves one at the end of a line above it. On a
+phone the table on `/cognition/` stacks into a list, and each reading says
+which scope it belongs to.
 
 Pages that already run script carry a Night switch: a dark, warm palette for
 reading by a phone in a power cut. The reader's choice is kept on their device

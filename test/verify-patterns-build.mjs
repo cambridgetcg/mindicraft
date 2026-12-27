@@ -59,7 +59,7 @@ for (const question of patterns.care_questions) {
   assert.match(question.source.path, new RegExp(`${question.guide}\\.md$`, 'u'));
 }
 
-assert.match(page, /<body class="patterns-body">/u);
+assert.match(page, /<body class="hall-room patterns-body">/u);
 assert.match(
   page,
   /<link rel="canonical" href="https:\/\/mindicraft\.com\/patterns\/">/u
@@ -76,7 +76,7 @@ assert.ok(
   page.includes(`All ${expected.counts.cross_domain_pairs} direct domain joins in words`)
 );
 assert.match(page, /The map is not the ground/u);
-assert.match(page, /This interpretive page is in English for now/u);
+assert.match(page, /<div class="english-note">\s*<span>This page is in English for now\./u);
 assert.match(page, /role="region" tabindex="0"/u);
 assert.match(page, /aria-hidden="true" focusable="false"/u);
 assert.match(
@@ -156,8 +156,7 @@ assert.match(rootPage, /href="\/patterns\/"/u);
 assert.match(rootPage, /The page holds an expectation\. Reality returns the result\./u);
 for (const language of ['en', 'zh', 'yue', 'es']) {
   const home = read(join(DIST, language, 'index.html'));
-  assert.match(home, /class="patterns-home-door" href="\/patterns\/"/u);
-  assert.match(home, /How the pieces connect · English/u);
+  assert.match(home, /class="room" href="\/patterns\/[^"]*" hreflang="en"/u);
 }
 assert.match(apiIndex.endpoints.patterns, /derived 17-domain view/u);
 assert.match(apiIndex.endpoints.patterns, /never a score of a person/u);

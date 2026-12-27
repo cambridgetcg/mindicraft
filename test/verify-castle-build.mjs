@@ -134,6 +134,14 @@ assert.match(castleDoor, /aria-live="polite"/);
 assert.match(castleDoor, /<fieldset class="castle-filters">/);
 assert.match(castleDoor, /\.textContent\s*=/);
 assert.match(castleDoor, /replaceChildren\(/);
+// Without script nothing here could answer, so nothing here asks or waits.
+assert.match(castleDoor, /<form class="castle-controls" id="castle-controls" role="search" hidden>/);
+assert.match(castleDoor, /<p class="castle-status" id="castle-status" role="status" aria-live="polite"><\/p>/);
+assert.match(castleDoor, /<noscript>.*?href="\/api\/castle\/index\.json"/s);
+// The map opens forty doorways at a time and says how many there are.
+assert.match(castleDoor, /const step = 40;/);
+assert.match(castleDoor, /<button class="castle-more" id="castle-more" type="button" hidden>Show 40 more<\/button>/);
+assert.match(castleDoor, /find = makeSearch\(/);
 assert.doesNotMatch(castleDoor, /\.innerHTML\s*=/);
 assert.doesNotMatch(castleDoor, /<script[^>]+\bsrc=/i);
 assert.ok(castleDoor.length < 30_000, 'human doorway unexpectedly embeds the Castle data');

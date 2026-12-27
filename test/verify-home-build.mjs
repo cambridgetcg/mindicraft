@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import './verify-pages-build.mjs';
+import './verify-look-build.mjs';
 
 const REPO = dirname(dirname(fileURLToPath(import.meta.url)));
 const GUIDE = join(REPO, 'guide');
@@ -81,7 +83,7 @@ for (const language of languages) {
 // System can find; the full cards stay on the domain pages.
 const tree = JSON.parse(read(join(GUIDE, 'tree.json')));
 const css = read(join(DIST, 'style.css'));
-assert.match(css, /\.card\[hidden\], \.domain\[hidden\] \{ display: none; \}/u, 'search must be able to hide rows');
+assert.match(css, /^\[hidden\] \{ display: none !important; \}$/mu, 'search must be able to hide rows, whatever else styles them');
 for (const language of languages) {
   const home = read(join(DIST, language.code, 'index.html'));
   for (const domain of tree.domains) {
@@ -93,7 +95,7 @@ for (const language of languages) {
     assert.match(page, /<div class="grid"><a class="card"/u, `${language.code}/${domain.key} keeps full cards`);
   }
   assert.match(home, /<ol class="toc"><li><a class="card" href=/u);
-  assert.match(home, /c\.dataset\.search\.includes\(t\)/u);
+  assert.match(home, /const find = makeSearch\(/u, `${language.code}: the search that forgives`);
 }
 
 // The hall: a plan with every shelf, shelf marks in tree order, and the way
@@ -104,9 +106,7 @@ for (const language of languages) {
   const home = read(join(DIST, language.code, 'index.html'));
   const plan = home.slice(home.indexOf('<nav class="hall-plan" id="plan"'), home.indexOf('</nav>', home.indexOf('class="hall-plan"')));
   assert.ok(plan.length > 0, `${language.code}: plan of the hall`);
-  assert.match(home, /document\.body\.classList\.toggle\('is-searching', !!t\);/u);
-  // a mark finds exactly its guide: IV·3 never also finds XIV·3
-  assert.match(home, /c\.dataset\.mark === mark\[1\] \+ '\.' \+ mark\[2\]/u);
+  assert.match(home, /document\.body\.classList\.toggle\('is-searching', !!hits\);/u);
   tree.domains.forEach((domain, di) => {
     const shelf = ROMAN[di];
     assert.ok(plan.includes(`<a href="#${domain.key}"><span class="bay-mark">${shelf}</span>`), `${language.code}: plan → ${domain.key}`);
@@ -155,7 +155,7 @@ assert.match(css, /@media \(prefers-color-scheme: dark\) \{\n  :root:not\(\[data
 // Chinese on paper: Chrome on a Mac drops PingFang text from PDFs, so the
 // print faces name ones that embed, and the diagram never asks for the UI face.
 assert.match(css, /@media print \{\n  body, \.sv-label \{\n    font-family: [^;]*"Hiragino Sans GB"/u);
-assert.match(css, /html\[lang="yue"\] body, html\[lang="yue"\] \.sv-label \{\n    font-family: [^;]*"Hiragino Sans CNS"/u);
+assert.match(css, /html\[lang="yue"\] body, \[lang="yue"\], html\[lang="yue"\] \.sv-label \{\n    font-family: [^;]*"Hiragino Sans CNS"/u);
 for (const stack of css.slice(css.lastIndexOf('/* Faces for paper.')).match(/font-family:[^;]+;/gu).slice(0, 2))
   assert.doesNotMatch(stack, /PingFang/u, 'no PingFang on paper');
 assert.doesNotMatch(css.match(/\.sv-label \{[^}]+\}/u)[0], /-apple-system/u, 'diagram labels use a face that embeds');
@@ -164,7 +164,7 @@ assert.ok(css.lastIndexOf('@media print {\n  :root:not([data-theme="print"]), :r
 
 const entry = root.indexOf('class="season-entry"');
 if (current) {
-  assert.ok(entry > root.indexOf('class="wildfire-entry"') && entry < root.indexOf('class="root-cover"'));
+  assert.ok(entry > root.indexOf('class="wildfire-entry"') && root.indexOf('class="root-languages"') < entry, 'the season waits until a language can be chosen');
   for (const language of languages) assert.ok(root.includes(`href="/${language.code}/#season"`), language.code);
 } else {
   assert.equal(entry, -1, 'the cover must not point at a season that came down');

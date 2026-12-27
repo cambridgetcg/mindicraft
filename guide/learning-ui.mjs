@@ -21,8 +21,8 @@ if (PAGE) {
 
 async function start() {
   const lang = document.documentElement.lang || 'en';
-  const words = readWords();
-  const [tree, translated] = await Promise.all([
+  const [words, tree, translated] = await Promise.all([
+    inlineWords() || getJson(`/learning-words/${encodeURIComponent(lang)}.json`),
     getJson('/api/tree.json'),
     getJson(`/api/search/${encodeURIComponent(lang)}.json`).catch(() => []),
   ]);
@@ -37,6 +37,7 @@ async function start() {
   let messageRevision = 0;
   let announcedRevision = -1;
   let lastReceipt = null;
+  let justWoken = false;
 
   function currentState() {
     return volatileState || state;
@@ -74,6 +75,7 @@ async function start() {
     } catch {
       // The preference still applies to this tab. No progress is inferred.
     }
+    justWoken = mode === 'play';
     render();
   }
 
@@ -237,6 +239,16 @@ async function start() {
       }
     }
 
+    // Waking puts a whole window above the button that was pressed. Take the
+    // learner to the top of it instead of leaving them under it.
+    if (PAGE === 'system' && justWoken) {
+      justWoken = false;
+      const title = document.getElementById('system-window-title');
+      title?.focus({ preventScroll: true });
+      title?.closest('.system-window').scrollIntoView({ block: 'start' });
+      return;
+    }
+
     if (focusKey) {
       queueMicrotask(() => {
         const nextControl = document.querySelector(
@@ -256,9 +268,7 @@ async function start() {
     }
   }
 
-  addEventListener('storage', (event) => {
-    const stateChanged = event.key === STATE_KEY || event.key === null;
-    const modeChanged = event.key === MODE_KEY || event.key === null;
+  function reread(modeChanged, stateChanged) {
     if (!stateChanged && !modeChanged) return;
     if (modeChanged) mode = readMode();
     if (stateChanged) {
@@ -272,6 +282,23 @@ async function start() {
       }
     }
     render();
+  }
+
+  addEventListener('storage', (event) => {
+    reread(
+      event.key === MODE_KEY || event.key === null,
+      event.key === STATE_KEY || event.key === null
+    );
+  });
+
+  // The back button can return a page just as it was left. If something was
+  // changed on another page since, catch up with it.
+  addEventListener('pageshow', (event) => {
+    if (!event.persisted || volatileState) return;
+    reread(
+      readMode() !== mode,
+      engine.exportState(readState(engine)) !== engine.exportState(state)
+    );
   });
 
   render();
@@ -287,9 +314,11 @@ async function getJson(path) {
   return response.json();
 }
 
-function readWords() {
+// The System page carries its own words, so it can speak even when a request
+// fails. Every other page asks for them, and only once the System is awake.
+function inlineWords() {
   const source = document.getElementById('learning-words');
-  if (!source) throw new Error('learning words missing');
+  if (!source) return null;
   const parsed = JSON.parse(source.textContent || '{}');
   if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
     throw new Error('learning words malformed');
@@ -354,18 +383,12 @@ function clearInjected() {
 }
 
 function updateDoor(words, snapshot, mode) {
-  const door = document.querySelector('[data-system-door]');
+  const door = document.querySelector('[data-system-door-words]');
   if (!door) return;
   door.textContent =
     mode === 'quiet'
-      ? `⚔ ${words.quietNav}`
-      : `⚔ ${words.nav} · ${snapshot.learning_rank.rank} · ${words.level} ${snapshot.xp.level}`;
-  door.setAttribute(
-    'aria-label',
-    mode === 'quiet'
-      ? `${words.nav}: ${words.paused}`
-      : `${words.nav}: ${words.rank} ${snapshot.learning_rank.rank}, ${words.level} ${snapshot.xp.level}`
-  );
+      ? words.quietNav
+      : `${words.nav} · ${snapshot.learning_rank.rank} · ${words.level} ${snapshot.xp.level}`;
 }
 
 function markCards(words, snapshot, mode) {
@@ -550,12 +573,21 @@ function renderDashboard({
   const dashboard = document.getElementById('learning-system-dashboard');
   if (!dashboard) return;
   dashboard.replaceChildren();
+  const modeButton = actionButton(
+    mode === 'quiet' ? words.wake : words.quiet,
+    () => setMode(mode === 'quiet' ? 'play' : 'quiet'),
+    false,
+    'system-mode'
+  );
 
   if (mode === 'quiet') {
     const paused = document.createElement('p');
     paused.className = 'system-boundary';
     paused.textContent = words.paused;
-    dashboard.append(paused);
+    const wake = document.createElement('div');
+    wake.className = 'system-actions';
+    wake.append(modeButton);
+    dashboard.append(paused, wake);
   } else {
     dashboard.append(
       statusWindow(words, snapshot, catalog),
@@ -575,15 +607,8 @@ function renderDashboard({
   hint.textContent = words.quietHelp;
   const actions = document.createElement('div');
   actions.className = 'system-actions';
-  actions.append(
-    actionButton(
-      mode === 'quiet' ? words.wake : words.quiet,
-      () => setMode(mode === 'quiet' ? 'play' : 'quiet'),
-      false,
-      'system-mode'
-    ),
-    actionButton(words.exportProgress, exportState, false, 'system-export')
-  );
+  if (mode !== 'quiet') actions.append(modeButton);
+  actions.append(actionButton(words.exportProgress, exportState, false, 'system-export'));
 
   if (mode !== 'quiet') {
     const fileLabel = document.createElement('label');
@@ -621,6 +646,7 @@ function statusWindow(words, snapshot, catalog) {
   heading.className = 'system-heading';
   const title = document.createElement('h2');
   title.id = 'system-window-title';
+  title.tabIndex = -1;
   title.textContent = `⚔ ${words.pageTitle}`;
   const truth = document.createElement('span');
   truth.textContent = words.selfAttested;
@@ -810,7 +836,7 @@ function showLoadFailure() {
     const message = document.createElement('p');
     message.className = 'notice';
     try {
-      message.textContent = readWords().loadFailed;
+      message.textContent = inlineWords().loadFailed;
     } catch {
       message.textContent = 'The System could not read the static tree. Every guide remains open.';
     }
