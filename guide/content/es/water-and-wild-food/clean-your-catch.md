@@ -37,7 +37,7 @@ La segunda mitad del trabajo es el fuego. La carne silvestre y el pescado de agu
 - **Reventar una tripa es el error clásico.** Si el contenido verde-café de las tripas toca la carne, enjuágala con fuerza con agua limpia, recorta cualquier parte manchada y cocina ese trozo con cuidado extra.
 - **Un animal enfermo no es comida.** Animales flacos, lentos o que se tambalean, o cualquier cuerpo con el hígado manchado o bultos de pus — entiérralo. Los conejos en especial pueden llevar enfermedades que entran por las heridas de tu piel, así que cúbrete cualquier corte en las manos antes de limpiar uno.
 - **Nunca comas pescado de agua dulce crudo o rosado.** Sus parásitos solo mueren con la cocción completa. El pescado de mar es más seguro, pero cocínalo bien de todas formas.
-- **El jabalí y el oso deben cocinarse hasta quedar grises en el centro.** Pueden llevar un gusano (la triquina) que sobrevive a una cocción ligera.
+- **El jabalí y el oso deben cocinarse hasta quedar grises en el centro.** Pueden llevar un gusano (la triquina) que sobrevive a una cocción ligera. Si tienes un termómetro de cocina, el centro debe llegar a 74 °C (165 °F).
 - **Cocinar no rescata la carne echada a perder.** El calor mata los gérmenes, pero no los venenos que dejan atrás. Olor agrio o textura babosa significa enterrarla, por mucha hambre que tengas.
 - **Termina limpio.** Lávate las manos y la hoja al acabar, y nunca te toques los ojos ni la boca a mitad del trabajo.
 

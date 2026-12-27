@@ -37,7 +37,7 @@ The second half of the job is heat. Wild meat and freshwater fish can carry para
 - **A burst gut is the classic mistake.** If green-brown gut contents touch the meat, rinse hard with clean water, cut away any stained flesh, and cook that piece extra thoroughly.
 - **A sick animal is not food.** Thin, slow, staggering animals, or any carcass with a spotted liver or lumps of pus — bury it. Rabbits especially can carry diseases that enter through cuts in your skin, so cover any wounds on your hands before cleaning one.
 - **Never eat freshwater fish raw or pink.** Its parasites die only with full cooking. Sea fish are safer but cook them fully too.
-- **Wild pig and bear must be cooked gray to the center.** They can carry a worm (trichinella) that survives light cooking.
+- **Wild pig and bear must be cooked gray to the center.** They can carry a worm (trichinella) that survives light cooking. If you have a meat thermometer, the center must reach 74°C (165°F).
 - **Cooking does not rescue spoiled meat.** Heat kills germs but not the poisons they leave behind. Sour smell or slimy feel means bury it, however hungry you are.
 - **Finish clean.** Wash hands and blade when done, and never touch your eyes or mouth mid-job.
 

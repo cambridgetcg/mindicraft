@@ -28,8 +28,8 @@ This guide assumes you already know the safety rules from "Pick wild plants with
    - **Dandelion** — the familiar yellow flower; every part is edible, leaves best when young.
    - **Stinging nettle** — grab with covered hands; two minutes of boiling kills the sting and makes a spinach-like green rich in iron.
    - **Broadleaf plantain** — the low ribbed-leaf weed of paths and lawns, not the banana. Edible raw when young.
-4. **Dig roots in autumn and winter,** when plants store their energy underground.
-   - **Cattail** (the tall marsh plant with a brown sausage-shaped head) has starchy roots and edible young shoots. Only harvest it when the brown head is present or you can trace the plant to one — **iris leaves look similar and are poisonous**, and **water hemlock**, the deadliest plant in the northern half of the world, grows in the same wet ground. Its carrot-family flowers and bundled roots must never touch your food.
+4. **In autumn and winter, dig cattail roots only, and only where you can see the brown heads.** That is when plants store their energy underground.
+   - **Cattail** (the tall marsh plant with a brown sausage-shaped head) has starchy roots and edible young shoots. Only harvest it when the brown head is present or you can trace the plant to one — **iris leaves look similar and are poisonous**, and **water hemlock**, the deadliest plant in the northern half of the world, grows in the same wet ground. Its carrot-family flowers and bundled roots must never touch your food. Wash cattail and cook it before you eat it: raw water plants can carry germs and worms.
 5. **Learn the calendar of your place.** Walk the same routes each month and note what appears: greens in spring, berries in summer, nuts and roots in autumn. In a year you will have a map of free food.
 6. **Take some, leave most.** Take no more than one part in three from any patch, so the plants — and the animals that also eat them — come back next year.
 
