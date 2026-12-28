@@ -39,6 +39,8 @@ the whole thing — content, builder, and site.
 - `wildfire-review.json` + `wildfire-review.mjs` — an exact-byte emergency
   review receipt with a due date. Any wording or source change stops the public
   build until the whole affected safety context is reviewed and re-pinned.
+- `wildfire-reading.mjs` — what a reader meets on the wildfire page and in its two
+  text files, in order. The build reads them back and stops at any difference.
 - `wildfire-sign.mjs` — the command a person runs after reading a changed
   wildfire edition. It shows the changes and writes the receipt.
 - `power-cut.json` + `power-cut.mjs` — a power cut at home, in all four
@@ -205,6 +207,20 @@ tracking, diagnosis, aid promises, donations, contractor recommendations, or
 crowdsourced emergency status. Source edits require full human review, an
 updated due date, and a deliberate exact-byte receipt update.
 
+### Changing words on the wildfire page
+
+Every word on the page, in `leave-now.txt`, and in `quick.txt` is in `wildfire.json`:
+headings, buttons, and short lines under `page_words`, where `{take-shelter}` stands
+for the number of that step. `build.mjs` only places them. At its end the build reads
+the three files back and compares them with `wildfire-reading.mjs`, word for word and
+in order, with every link. A new or moved line needs both files changed, and new words
+need a new signature. The warning at the top of `begin/get-found.md` is there too, in
+four languages.
+
+This covers the page inside `<main>`, its title, and its descriptions. It does not
+cover the site's shared header and footer, the style sheet, or what other pages say
+about wildfire.
+
 ### Reviewing a changed edition
 
 Until a person has read a changed edition, `npm test` and the public build stop.
@@ -215,15 +231,17 @@ the repository root:
 npm --prefix guide run wildfire:sign
 ```
 
-It shows every sentence, link, and source page that changed since the last signed
-edition, old beside new. It names each page that was last opened more than 31
+It shows every sentence, link, source page, and order that changed since the last
+signed edition, old beside new. It names each page that was last opened more than 31
 days ago and asks whether you opened it today. Then it asks for your name, as it
 should stand in the commit message, and for one typed sentence. Only then does it
 set the review dates and write `wildfire-review.json`. The next review is due 31
 days later. Any other answer stops it, and nothing is written.
 
-This is for a person. A script or an agent must not run it or answer for you, and
-it refuses to run without a terminal. Commit both files together.
+This is for a person. A script or an agent must not run it or answer for you. The
+command refuses to run without a terminal, which stops a pipe but not a program that
+opens a terminal of its own. So whoever merges the receipt checks who signed it.
+Commit both files together.
 
 ## Power cut at home
 

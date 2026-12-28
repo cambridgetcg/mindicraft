@@ -165,13 +165,94 @@ test('the list of changes misses no kind of change', () => {
   }
 });
 
+test('no word, address, or order can change without being shown', () => {
+  // Not shown on purpose: the dates, which signing sets or asks about, and the schema
+  // name, of which the validator allows only one.
+  const quiet = new Set(['schema_version', 'reviewed_at', 'next_review_due', 'observed_at']);
+  const places = [];
+  const visit = (value, path) => {
+    if (typeof value === 'string' && !quiet.has(path.at(-1))) places.push(path);
+    if (Array.isArray(value) && value.length > 1 && path.at(-1) !== 'card_notes') places.push(path);
+    if (value && typeof value === 'object') {
+      for (const [key, child] of Object.entries(value)) visit(child, [...path, key]);
+    }
+  };
+  visit(edition, []);
+  assert.ok(places.length > 500);
+  for (const path of places) {
+    const changed = structuredClone(edition);
+    const parent = path.slice(0, -1).reduce((value, key) => value[key], changed);
+    const key = path.at(-1);
+    // Ids join records, so another valid one is used here.
+    if (path.includes('card_links')) {
+      const { links } = edition.regions.find(({ id }) => id === key);
+      parent[key] = links.find((link) => link.source_id !== parent[key]).source_id;
+    } else if (path.includes('card_notes')) parent[key] = 'canada';
+    else if (Array.isArray(parent[key])) parent[key].reverse();
+    else if (key === 'source_id' || path.at(-2) === 'source_ids') {
+      parent[key] = edition.sources.at(parent[key] === edition.sources.at(-1).id ? 0 : -1).id;
+    } else parent[key] = `${parent[key]} changed`;
+    // A renamed step that "Go to step" still names stops the command instead.
+    let shown = 1;
+    try {
+      shown = wildfireChanges(edition, changed).length;
+    } catch (error) {
+      assert.match(error.message, /^wildfire: leave-now has no [a-z-]+ step$/u, path.join('.'));
+    }
+    assert.notEqual(shown, 0, path.join('.'));
+  }
+});
+
+test('the page a number comes from, a new order, and a new kind of source have names', () => {
+  const shown = (mutate) => {
+    const changed = structuredClone(edition);
+    mutate(changed);
+    return JSON.stringify(wildfireChanges(edition, changed));
+  };
+  const number = shown((value) => { value.regions[1].emergency.source_id = 'fema-hurt'; });
+  assert.match(number, /page the number comes from/u);
+  const links = shown((value) => { value.regions[1].links.reverse(); });
+  assert.match(links, /order of the links/u);
+  assert.ok(links.includes(`1. ${edition.regions[1].links[0].label}`));
+  assert.ok(links.includes(`1. ${edition.regions[1].links.at(-1).label}`));
+  assert.match(shown((value) => { value.support_needs.reverse(); }), /order of the requests/u);
+  assert.match(shown((value) => { value.sources[0].kind = 'public-health-guidance'; }), /\(public-health-guidance, /u);
+  const steps = shown((value) => {
+    value.page_words.text_files.shelter = value.page_words.text_files.shelter.replace('take-shelter', 'caught-outside');
+  });
+  assert.match(steps, /before: Told to take shelter, or too late to leave\? Go to step 5\./u);
+  assert.match(steps, /now: {4}Told to take shelter, or too late to leave\? Go to step 6\./u);
+});
+
+test('words that the last signed file did not hold are listed once, in groups, with a reason', async () => {
+  const last = structuredClone(edition);
+  delete last.page_words;
+  const changes = wildfireChanges(last, edition);
+  assert.equal(changes.length, 8);
+  assert.ok(changes.every(({ title }) => title.endsWith(', listed for the first time')));
+  const shown = changes.flatMap(({ lines }) => lines).join('\n');
+  assert.doesNotMatch(shown, /before:|nothing: this is new/u);
+  for (const words of [
+    'shelter answer: Take shelter now.',
+    'cannot leave: Cannot get out.',
+    'Go to step 5.',
+    'Leave at once, or take shelter if local authorities tell you to.',
+    'australia: State and territory warning services, with its note',
+  ]) {
+    assert.ok(shown.includes(words), words);
+  }
+  const { said } = await reader(['', '', '', '', '', '', '', 'no'], { last });
+  assert.match(said, /Many were on the page before, but no signature covered them\./u);
+  assert.match(said, /== The box at the top of the page, listed for the first time \(1 of 8\)/u);
+});
+
 test('pages wait only when they were opened too long ago', () => {
   const at = (date) => ({ sources: [{ id: 'x', observed_at: date }] });
   assert.equal(pagesToOpen(at(dayFrom(today, -WILDFIRE_SOURCE_AGE_DAYS)), today).length, 0);
   assert.equal(pagesToOpen(at(seen), today).length, 1);
 });
 
-test('without a person at a terminal the command refuses and writes nothing', () => {
+test('without a terminal, as from a pipe, the command refuses and writes nothing', () => {
   const files = ['wildfire.json', 'wildfire-review.json'].map((name) => join(GUIDE, name));
   const read = () => files.map((file) => readFileSync(file, 'utf8'));
   const untouched = read();
