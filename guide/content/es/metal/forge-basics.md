@@ -42,7 +42,7 @@ El color del metal es tu termómetro. Apréndelo con poca luz o a la sombra: el 
 - **Escamas que vuelan.** La costra gris y escamosa que salta del hierro caliente vuela directo a los ojos. Usa protección si tienes algún vidrio o malla; si no, mantén la cara fuera de la línea de los golpes.
 - **Oídos que zumban.** El martilleo constante daña el oído con los meses. Tápate los oídos con lana o cera.
 - **El fuego se propaga.** Las chispas del carbón viajan. Ten tierra o piedra desnuda bajo los pies, el balde de agua lleno, y ahoga el fuego por completo cuando termines.
-- **Mantén el fuego al aire libre.** El carbón encendido suelta monóxido de carbono, un gas que no se ve ni se huele y que mata en un lugar cerrado. Para tener sombra usa un techo o una pantalla, nunca cuatro paredes y una puerta cerrada. Si a alguien le duele la cabeza, se marea o le da sueño, que todos salgan de inmediato al aire fresco y busquen atención médica.
+- **Mantén el fuego al aire libre.** El carbón encendido suelta monóxido de carbono, un gas que no se ve ni se huele y que mata en un lugar cerrado. Para tener sombra usa un techo o una pantalla, nunca cuatro paredes y una puerta cerrada. Si a alguien le duele la cabeza, se marea o le da sueño, lleva a todos de inmediato al aire fresco y busca atención médica.
 
 ## Cómo funciona
 
