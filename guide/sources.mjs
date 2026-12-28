@@ -38,7 +38,7 @@ const keys = (value, required, optional, label) => {
 const text = (value, label, max = 700) => {
   if (typeof value !== 'string' || !value.trim() || value !== value.trim()) fail(`${label} must be trimmed text`);
   if (value.length > max) fail(`${label} is longer than ${max} characters`);
-  if (/[<>]/u.test(value)) fail(`${label} must be plain text`);
+  if (/<[/!a-z]/iu.test(value)) fail(`${label} must be plain text`);
   return value;
 };
 const address = (value, label) => {

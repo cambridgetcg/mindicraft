@@ -571,7 +571,15 @@ html:is([lang="zh"], [lang="yue"]) .guide h1 { line-height: 1.22; }
 .source-quote { padding-left: 1.2rem; color: var(--muted); font-style: italic; }
 .source-quote q:lang(zh), .source-quote q:lang(yue), html:is([lang="zh"], [lang="yue"]) .source-quote:not(:has(q:lang(en), q:lang(es))) { font-style: normal; }
 .source-rights { margin-top: 0.3rem; color: var(--muted); font-size: 0.95rem; }
-.plate-wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr)); gap: 1.4rem 1.2rem; }
+.library-body main { max-width: calc(var(--measure) + 2.2rem); }
+.library > :is(p, h1) { max-width: 44rem; }
+.guide .library-list { columns: 2 24rem; column-gap: 2.6rem; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.guide .library-list li { break-inside: avoid; margin: 0; padding: 0.6rem 0; border-bottom: 1px solid var(--line); line-height: 1.4; }
+.library-list a { font-weight: 700; }
+.library-list cite { font-style: normal; }
+.library-list span { display: block; color: var(--muted); font-size: 0.95rem; }
+.library-list span a { font-weight: 400; }
+.plate-wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.6rem), 1fr)); gap: 1.4rem 1.1rem; }
 .plate-wall a { color: var(--ink); text-decoration: none; line-height: 1.3; }
 .plate-wall .plate-cell { display: block; isolation: isolate; aspect-ratio: 1; margin-bottom: 0.4rem; background: var(--dye); }
 .plate-wall img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -585,11 +593,18 @@ html:is([lang="zh"], [lang="yue"]) .guide h1 { line-height: 1.22; }
 .model-note .source-rights { margin: 0; }
 /* A plate is a grey file printed in the page's own dye, like a cyanotype: dark
    lines take the dye by day, and by night the figure is left white. */
-.plate { margin: 1.2rem 0 1.6rem; }
-.plate > div { isolation: isolate; background: var(--dye); }
-.plate img { display: block; width: 100%; height: auto; }
+.plate { margin: 2.6rem 0 0; }
+.plate > div { width: fit-content; max-width: 100%; isolation: isolate; background: var(--dye); }
+.plate img { display: block; width: auto; max-width: 100%; height: auto; max-height: 30rem; }
+/* until the picture arrives, plain cloth */
+:is(.plate, .plate-wall) img { background: #fff; }
 :is(.plate, .plate-wall) img { mix-blend-mode: screen; }
 .plate figcaption { margin-top: 0.5rem; color: var(--muted); font-size: 0.98rem; line-height: 1.45; }
+@media screen and (min-width: 48rem) {
+  .plate { display: flex; align-items: flex-end; gap: 1.4rem; }
+  .plate > div { flex: 0 1 auto; max-width: 68%; }
+  .plate figcaption { flex: 1 1 11rem; margin: 0; }
+}
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="day"]) :is(.plate, .plate-wall) img { filter: invert(1); mix-blend-mode: multiply; }
 }

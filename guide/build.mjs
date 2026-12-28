@@ -378,7 +378,7 @@ const fill = (template, values) =>
 const GLANCE_WITHOUT_LEADS = new Set(['easy-wild-foods', 'small-sure-protein']);
 
 const parse = (markdown) => marked.parse(pairBold(markdown));
-function fieldCardHtml(lang, bodyLang, doc, path, slug) {
+function fieldCardHtml(lang, bodyLang, doc, path, slug, plate) {
   const S = lang.strings;
   const F = S.fieldCard;
   const card = splitFieldCard(doc.body, bodyLang.strings.fieldCard.headings);
@@ -419,7 +419,7 @@ ${
 </nav>
 ${parse(card.intro)}${card.front.map(section).join('\n')}
 </div>
-${
+${plate}${
   card.back.length
     ? `<div class="card-back">
 <p class="card-kicker">${esc(F.back)}</p>
@@ -530,14 +530,18 @@ const tocRow = (lang, domain, guide, gi) => {
 const longDate = (code, iso) =>
   new Intl.DateTimeFormat({ en: 'en-GB', zh: 'zh-CN', yue: 'zh-HK', es: 'es' }[code], { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`));
 const rightsWords = (W, rights) => W.rights[rights] || rights;
-function sourcesHtml(lang, slug) {
-  const { sources, plate, model_note: note } = SOURCES.forGuide(slug, lang.code);
+function plateHtml(lang, slug) {
+  const { plate } = SOURCES.forGuide(slug, lang.code);
   const W = lang.strings.sources;
-  if (!sources.length && !plate && !note) return '';
-  const plateHtml = plate
+  return plate
     ? `<figure class="plate"><div><img src="${esc(plate.file)}" width="${plate.width}" height="${plate.height}" alt="${esc(plate.shows)}" loading="lazy"></div>
 <figcaption>${esc(plate.shows)} <a href="${esc(plate.page_url)}" rel="external">${esc(plate.title)}</a>, ${esc(plate.creator)}, ${esc(plate.year)}. ${esc(rightsWords(W, plate.rights))}.</figcaption></figure>\n`
     : '';
+}
+function sourcesHtml(lang, slug) {
+  const { sources, model_note: note } = SOURCES.forGuide(slug, lang.code);
+  const W = lang.strings.sources;
+  if (!sources.length && !note) return '';
   const sourceHtml = (s) => `<li>
 <p class="source-work"><a href="${esc(s.url)}" rel="external"><cite lang="${esc(s.language)}">${esc(s.title)}</cite></a>${
     s.title_en ? ` (${esc(s.title_en)})` : ''
@@ -548,7 +552,7 @@ function sourcesHtml(lang, slug) {
 </li>`;
   return `<section class="guide-sources" id="sources" aria-labelledby="sources-title">
 <h2 id="sources-title">${esc(W.title)}</h2>
-${plateHtml}${
+${
     sources.length
       ? `<p class="sources-lede">${esc(fill(W.lede, { date: longDate(lang.code, SOURCES.checkedAt) }))}</p>
 <ol class="source-list">${sources.map(sourceHtml).join('\n')}</ol>\n`
@@ -873,7 +877,7 @@ ${oneMark(domain.key)}
 <p class="meta">${diffChip(S, guide.difficulty)}<span class="chip">${esc(meta.time || guide.time || '')}</span><span class="chip evid-${evidenceOf(guide.slug)}">${esc(evidenceOf(guide.slug) === 'hand-tested' ? S.evidenceTested : S.evidenceAsserted)}</span></p>
 </header>
 ${needs.length ? `<div class="box needs"><strong>${esc(S.youNeedFirst)}:</strong> ${needs.join(' · ')}</div>` : ''}
-${fieldCardHtml(lang, own ? lang : ENGLISH, doc, `${domain.key}/${guide.slug}/`, guide.slug)}
+${fieldCardHtml(lang, own ? lang : ENGLISH, doc, `${domain.key}/${guide.slug}/`, guide.slug, plateHtml(lang, guide.slug))}
 ${opens.length ? `<div class="box opens"><strong>${esc(S.unlocks)}:</strong> ${opens.join(' · ')}</div>` : ''}
 ${sourcesHtml(lang, guide.slug)}
 <details class="marginbox">
@@ -1018,6 +1022,7 @@ write(
     lang: ENGLISH,
     title: 'The library behind the book',
     path: '',
+    bodyClass: 'library-body',
     description: 'The books, papers, official guidance and plates the guides lean on, each quoted at its address, with its rights.',
     head: '<link rel="canonical" href="https://mindicraft.com/sources/">',
     body: `<article class="guide library">
@@ -1042,13 +1047,11 @@ ${Object.entries(KIND_TITLES)
     const works = SOURCES.works.filter((work) => work.kind === kind).sort((a, b) => a.title.localeCompare(b.title, 'en'));
     if (!works.length) return '';
     return `<h2>${heading}</h2>
-<ul class="source-list">${works
+<ul class="library-list">${works
       .map(
-        (work) => `<li id="work-${esc(work.id)}">
-<p class="source-work"><a href="${esc(work.page_url)}" rel="external"><cite lang="${esc(work.language)}">${esc(work.title)}</cite></a>${work.title_en ? ` (${esc(work.title_en)})` : ''}<br>${esc(work.creator)}, ${esc(work.year)}</p>
-<p class="source-rights">${esc(ENGLISH.strings.sources.rights[work.rights] || work.rights)}: ${esc(work.rights_basis)}${work.recorded_from ? ` · ${esc(fill(ENGLISH.strings.sources.recordedFrom, { people: work.recorded_from }))}` : ''}</p>
-<p>${usedByHtml(work.used_by)}</p>
-</li>`
+        (work) => `<li id="work-${esc(work.id)}"><a href="${esc(work.page_url)}" rel="external"><cite lang="${esc(work.language)}">${esc(work.title)}</cite></a>${work.title_en ? ` (${esc(work.title_en)})` : ''}
+<span>${esc(work.creator)}, ${esc(work.year)}. ${esc(ENGLISH.strings.sources.rights[work.rights] || work.rights)}.${work.recorded_from ? ` ${esc(fill(ENGLISH.strings.sources.recordedFrom, { people: work.recorded_from }))}.` : ''}</span>
+<span>For: ${usedByHtml(work.used_by)}</span></li>`
       )
       .join('\n')}</ul>`;
   })

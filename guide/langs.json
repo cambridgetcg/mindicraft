@@ -61,7 +61,7 @@
             "deeper": "Goes further.",
             "differs": "Disagrees."
           },
-          "recordedFrom": "knowledge of the {people}",
+          "recordedFrom": "Knowledge recorded from: {people}",
           "noteTitle": "Not from a source: a model's own knowledge",
           "test": "Test it.",
           "confidence": {
@@ -604,7 +604,7 @@
             "deeper": "Va más lejos.",
             "differs": "No coincide."
           },
-          "recordedFrom": "conocimiento de: {people}",
+          "recordedFrom": "Conocimiento recogido de: {people}",
           "noteTitle": "Sin fuente: lo que sabe un modelo",
           "test": "Compruébalo.",
           "confidence": {
