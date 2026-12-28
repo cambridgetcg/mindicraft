@@ -1,6 +1,6 @@
 // Help for natural disasters: written in advance, quoted step by step, and
 // published only after a person has read it. Pure rules: no file, clock or
-// network work. disasters-review.mjs decides whether this edition was signed.
+// network work. disasters-review.json holds what a person has signed.
 
 const SCHEMA_VERSION = 'mindicraft.disasters/1';
 const LANGUAGES = ['en', 'zh', 'yue', 'es'];
@@ -65,11 +65,9 @@ const list = (value, label, [least, most]) => {
 };
 
 export function prepareDisasters(source, { slugs }) {
-  keys(source, ['schema_version', 'checked_at', 'reviewed_at', 'next_review_due', 'works', 'hazards', 'regions'], [], 'source');
+  keys(source, ['schema_version', 'checked_at', 'works', 'hazards', 'regions'], [], 'source');
   if (source.schema_version !== SCHEMA_VERSION) fail('unsupported schema_version');
-  for (const key of ['checked_at', 'reviewed_at', 'next_review_due']) if (!DATE.test(source[key])) fail(`${key} must be YYYY-MM-DD`);
-  const window = (Date.parse(source.next_review_due) - Date.parse(source.reviewed_at)) / 86_400_000;
-  if (!(window > 0 && window <= MAX_REVIEW_WINDOW_DAYS)) fail(`the next review must fall within ${MAX_REVIEW_WINDOW_DAYS} days`);
+  if (!DATE.test(source.checked_at)) fail('checked_at must be YYYY-MM-DD');
 
   const used = new Set();
   for (const [id, work] of Object.entries(source.works)) {
@@ -177,19 +175,73 @@ export function prepareDisasters(source, { slugs }) {
 }
 
 // ---------- the signature ----------
+// The pages say that a person read them, so a person signs what they read: one
+// disaster in one language at a time, and 'places' for the emergency numbers
+// and warnings of that language. What is not signed is left out of the site.
+// What was changed after signing, or has run out, stops the build.
 
 export const HELP_REVIEW_SCOPE =
-  'A person read these exact words and accepted them for publication. Any change to disasters.json must be read and signed again.';
+  'A person read these exact words in this language and accepted them for publication. Any change to them must be read and signed again.';
 
-// null: not signed, so the pages stay out of the site. A signed edition that
-// was changed afterwards, or whose review has run out, stops the build.
-export function readSignature(receipt, { digest, source, today }) {
-  if (!receipt) return null;
-  keys(receipt, ['schema_version', 'reviewed_at', 'next_review_due', 'scope', 'sha256'], [], 'receipt');
-  if (receipt.schema_version !== 'mindicraft.disasters-review/1') fail('unsupported receipt');
+const inLanguages = (value, codes) => {
+  if (Array.isArray(value)) return value.map((item) => inLanguages(item, codes));
+  if (!value || typeof value !== 'object') return value;
+  const keysOf = Object.keys(value);
+  const words = keysOf.length === LANGUAGES.length && LANGUAGES.every((code) => code in value);
+  return Object.fromEntries((words ? codes : keysOf).map((key) => [key, inLanguages(value[key], codes)]));
+};
+const worksIn = (value, found = new Set()) => {
+  if (Array.isArray(value)) value.forEach((item) => worksIn(item, found));
+  else if (value && typeof value === 'object') {
+    if (typeof value.work === 'string') found.add(value.work);
+    Object.values(value).forEach((item) => worksIn(item, found));
+  }
+  return found;
+};
+const withWorks = (source, part) => ({ part, works: Object.fromEntries([...worksIn(part)].sort().map((id) => [id, source.works[id]])) });
+
+// Everything a reader of this language sees of one part, as one string to hash.
+export function partText(source, id, code) {
+  const part = id === 'places' ? source.regions : source.hazards.find((hazard) => hazard.id === id);
+  if (!part || !LANGUAGES.includes(code)) fail(`there is no part ${id}/${code} to sign`);
+  return JSON.stringify(withWorks(source, inLanguages(part, [code])));
+}
+
+// receipt: { schema_version, scope, read: { 'flood/yue': { sha256, reviewed_at, next_review_due } } }
+export function readSignatures(receipt, { source, today, hash }) {
+  const signed = new Map();
+  if (!receipt) return signed;
+  keys(receipt, ['schema_version', 'scope', 'read'], [], 'receipt');
+  if (receipt.schema_version !== 'mindicraft.disasters-review/2') fail('unsupported receipt');
   if (receipt.scope !== HELP_REVIEW_SCOPE) fail('the receipt must keep its scope');
-  if (receipt.sha256 !== digest) fail('disasters.json changed after it was signed; a person must read and sign it again');
-  if (receipt.reviewed_at !== source.reviewed_at || receipt.next_review_due !== source.next_review_due) fail('the receipt and the edition must carry the same dates');
-  if (today > receipt.next_review_due) fail(`review expired on ${receipt.next_review_due}; read it again and sign`);
-  return Object.freeze({ reviewed_at: receipt.reviewed_at, next_review_due: receipt.next_review_due });
+  for (const [part, line] of Object.entries(receipt.read)) {
+    keys(line, ['sha256', 'reviewed_at', 'next_review_due'], [], `receipt ${part}`);
+    const [id, code] = part.split('/');
+    if (line.sha256 !== hash(partText(source, id, code))) fail(`${part} changed after it was signed; a person must read and sign it again`);
+    for (const key of ['reviewed_at', 'next_review_due']) if (!DATE.test(line[key])) fail(`${part}: ${key} must be YYYY-MM-DD`);
+    const window = (Date.parse(line.next_review_due) - Date.parse(line.reviewed_at)) / 86_400_000;
+    if (!(window > 0 && window <= MAX_REVIEW_WINDOW_DAYS)) fail(`${part}: the next review must fall within ${MAX_REVIEW_WINDOW_DAYS} days`);
+    if (today > line.next_review_due) fail(`${part}: review expired on ${line.next_review_due}; read it again and sign`);
+    signed.set(part, Object.freeze({ reviewed_at: line.reviewed_at, next_review_due: line.next_review_due }));
+  }
+  for (const part of signed.keys()) {
+    const code = part.split('/')[1];
+    if (!signed.has(`places/${code}`)) fail(`${part} is signed, but its emergency numbers are not: sign places/${code} too`);
+  }
+  return signed;
+}
+
+// What may be shown in one language: the signed disasters, or all in a draft.
+export function editionFor(source, code, signed, draft = false) {
+  const hazards = source.hazards.filter(({ id }) => draft || signed.has(`${id}/${code}`));
+  return Object.freeze({ ...source, hazards });
+}
+
+// The same for tools: only signed words, in only the languages they were signed in.
+export function publishedEdition(source, signed) {
+  const codesOf = (id) => LANGUAGES.filter((code) => signed.has(`${id}/${code}`));
+  const hazards = source.hazards.filter(({ id }) => codesOf(id).length).map((hazard) => inLanguages(hazard, codesOf(hazard.id)));
+  const regions = codesOf('places').length ? inLanguages(source.regions, codesOf('places')) : [];
+  const { works } = withWorks(source, { hazards, regions });
+  return { schema_version: source.schema_version, checked_at: source.checked_at, works, hazards, regions };
 }

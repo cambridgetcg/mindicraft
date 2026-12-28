@@ -433,9 +433,20 @@ site never asks where anyone is, so the order follows the language edition
 (`HOME_PLACES` in `disasters.mjs`), every row carries its place's name, and
 "Anywhere else" follows for everyone who is not listed.
 
-The pages stay out of the site until `disasters-review.json` holds the hash of
-the exact words a person read. After that, a changed or expired edition stops
-the build, as with Wildfire help.
+A reader picks a place, which is an ordinary page of its own, and then every
+step shows only what that place's authority says, with its emergency numbers on
+top.
+
+The pages say that a person read them, so they are signed as they are read: one
+disaster in one language at a time (`flood/yue`), and `places/yue` for the
+emergency numbers and warnings of that language. `disasters-review.json` holds
+the hash of those exact words, the day, and when they must be read again (at
+most 184 days). What is not signed is left out of the site. What was changed
+after signing, or has run out, stops the build, as with Wildfire help.
+
+    node tools/sign-disasters.mjs flood/yue places/yue 2026-12-29
+
+writes the receipt. Run it only when the person has said yes to those words.
 
 ## The shelves
 

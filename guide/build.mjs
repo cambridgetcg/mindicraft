@@ -35,7 +35,7 @@ import { prepareRemedies } from './remedies.mjs';
 import { prepareSeason, seasonWords } from './season.mjs';
 import { prepareWildfireHelp } from './wildfire.mjs';
 import { prepareSources } from './sources.mjs';
-import { placesOf, prepareDisasters, readSignature } from './disasters.mjs';
+import { editionFor, placesOf, prepareDisasters, publishedEdition, readSignatures } from './disasters.mjs';
 import { disasterPages } from './disasters-pages.mjs';
 import { assertWildfireReview } from './wildfire-review.mjs';
 import { MARGIN_TERMS } from './xenia-worker.js';
@@ -197,23 +197,24 @@ const WILDFIRE = prepareWildfireHelp(
 const SOURCES = prepareSources(JSON.parse(readFileSync(join(ROOT, 'sources.json'), 'utf8')), {
   slugs: new Set(bySlug.keys()),
 });
-// Disaster help is published only when a person has read and signed this exact
-// edition; until then it is left out, and nothing on the site points to it.
+// Disaster help is published only as far as a person has read and signed it, one
+// disaster in one language at a time. The rest is left out, and nothing on the
+// site points to it.
 const DISASTERS = (() => {
   const path = join(ROOT, 'disasters.json');
   if (!existsSync(path)) return null;
   const bytes = readFileSync(path);
   const source = JSON.parse(bytes.toString('utf8'));
   const receiptPath = join(ROOT, 'disasters-review.json');
-  const signature = readSignature(existsSync(receiptPath) ? JSON.parse(readFileSync(receiptPath, 'utf8')) : null, {
-    digest: `sha256:${createHash('sha256').update(bytes).digest('hex')}`, source, today: BUILD_DATE,
-  });
   const prepared = prepareDisasters(source, { slugs: new Set(bySlug.keys()) });
-  if (!signature && process.env.MINDICRAFT_DRAFT !== 'show') {
-    console.log(`disasters: ${prepared.counts.hazards} pages are written but not signed, so they are left out`);
-    return null;
-  }
-  return { ...prepared, signature };
+  const signed = readSignatures(existsSync(receiptPath) ? JSON.parse(readFileSync(receiptPath, 'utf8')) : null, {
+    source, today: BUILD_DATE, hash: (words) => `sha256:${createHash('sha256').update(words).digest('hex')}`,
+  });
+  const draft = process.env.MINDICRAFT_DRAFT === 'show';
+  const editions = new Map(langs.map(({ code }) => [code, editionFor(source, code, signed, draft)]).filter(([, { hazards }]) => hazards.length));
+  const shown = [...editions].map(([code, { hazards }]) => `${code} ${hazards.length}`).join(', ');
+  console.log(`disasters: ${prepared.counts.hazards} pages written in ${langs.length} languages; ${draft ? 'DRAFT, all shown' : `signed and shown: ${shown || 'none'}`}`);
+  return editions.size ? { source, signed, editions, draft } : null;
 })();
 const SEASON = prepareSeason(
   JSON.parse(readFileSync(join(ROOT, 'season.json'), 'utf8')),
@@ -255,12 +256,13 @@ for (const remedySource of REMEDIES.sources) {
 
 // ---------- page pieces ----------
 
-const langSwitch = (currentCode, pathAfterLang) =>
+// only: the languages this page exists in, when not all; the others lead home.
+const langSwitch = (currentCode, pathAfterLang, only = null) =>
   `<nav class="langs">${langs
     .map((l) =>
       l.code === currentCode
         ? `<span class="lang on" aria-current="page">${esc(l.name)}</span>`
-        : `<a class="lang" href="/${l.code}/${pathAfterLang}">${esc(l.name)}</a>`
+        : `<a class="lang" href="/${l.code}/${!only || only.includes(l.code) ? pathAfterLang : ''}">${esc(l.name)}</a>`
     )
     .join('')}</nav>`;
 
@@ -322,6 +324,7 @@ function page({
   learning = null,
   description = null,
   showLanguageSwitch = true,
+  languages = null,
   bodyClass = '',
 }) {
   const S = lang.strings;
@@ -365,13 +368,13 @@ function page({
 <title>${esc(title)} · ${esc(S.siteTitle)}</title>
 <meta name="description" content="${esc(description || S.tagline)}">
 <link rel="stylesheet" href="${STYLE_HREF}">
-${songHead(lang.code)}${ICON_HEAD}
+${bodyClass === 'help-body' ? '' : songHead(lang.code)}${ICON_HEAD}
 ${learning ? `${CARD_HEAD}\n` : ''}${themeHead}${head}
 </head>
 <body${bodyClass ? ` class="${esc(bodyClass)}"` : ''}${learningAttrs}>
 <header class="top">
   <a class="brand" href="/${lang.code}/">${esc(S.siteTitle)}</a>
-  <div class="top-actions">${showLanguageSwitch ? langSwitch(lang.code, path) : ''}${themeToggle}${learningDoor}</div>
+  <div class="top-actions">${showLanguageSwitch ? langSwitch(lang.code, path, languages) : ''}${themeToggle}${learningDoor}</div>
 </header>
 <main>
 ${body}
@@ -761,7 +764,7 @@ for (const lang of langs) {
   </div>
   <a href="/wildfire/">Open now <span aria-hidden="true">→</span></a>
 </aside>${
-  DISASTERS
+  DISASTERS?.editions.has(lang.code)
     ? `\n<a class="disaster-door" href="/${lang.code}/disasters/"><strong>${esc(S.disasters.title)}</strong> <span>${esc(S.disasters.door)}</span></a>`
     : ''
 }
@@ -1121,6 +1124,7 @@ ${CARD_HEAD}
 </a>${
   DISASTERS
     ? `\n<p class="disaster-door"><strong>Other disasters</strong> ${langs
+        .filter((l) => DISASTERS.editions.has(l.code))
         .map((l) => `<a href="/${l.code}/disasters/" lang="${esc(l.code)}">${esc(l.strings.disasters.title)}</a>`)
         .join(' ')}</p>`
     : ''
@@ -1240,15 +1244,23 @@ const writeJson = (path, obj) => write(path, JSON.stringify(obj, null, 1));
 rmSync(join(DIST, 'api', 'disasters'), { recursive: true, force: true });
 for (const lang of langs) rmSync(join(DIST, lang.code, 'disasters'), { recursive: true, force: true });
 if (DISASTERS) {
-  const { hazardPage, indexPage, card } = disasterPages(DISASTERS, {
-    esc, fill, page, oneMark, longDate, guideLink: seasonGuide, signature: DISASTERS.signature,
-  });
-  for (const lang of langs) {
+  const { source, signed, editions, draft } = DISASTERS;
+  const has = (code, hazard, place) => {
+    const edition = editions.get(code);
+    return Boolean(edition) && (!hazard || edition.hazards.some(({ id }) => id === hazard)) && (!place || placesOf(edition).some(({ id }) => id === place));
+  };
+  for (const lang of langs.filter(({ code }) => editions.has(code))) {
+    const edition = editions.get(lang.code);
+    const { hazardPage, indexPage, card } = disasterPages(edition, {
+      esc, fill, page, oneMark, longDate, guideLink: seasonGuide,
+      signatureOf: (part) => signed.get(`${part}/${lang.code}`) ?? null,
+      languagesFor: (hazard, place) => langs.map(({ code }) => code).filter((code) => has(code, hazard, place)),
+    });
     // The page for nobody in particular, then one for each place a reader can pick.
-    for (const place of [null, ...placesOf(DISASTERS.source)]) {
+    for (const place of [null, ...placesOf(edition)]) {
       const at = (...path) => join(DIST, lang.code, 'disasters', ...path, ...(place ? [place.id] : []));
       write(join(at(), 'index.html'), indexPage(lang, place));
-      for (const hazard of DISASTERS.source.hazards) {
+      for (const hazard of edition.hazards) {
         write(join(at(hazard.id), 'index.html'), hazardPage(lang, hazard, place));
         write(join(at(hazard.id), 'card.txt'), card(lang, hazard, place));
       }
@@ -1257,9 +1269,8 @@ if (DISASTERS) {
   writeJson(join(DIST, 'api', 'disasters', 'index.json'), {
     this_is: 'help for natural disasters in four languages, every step resting on a quoted official source; written in advance, never live information',
     boundary: 'Local authorities override it. It knows no current warning, road, shelter, or water level. Show the steps whole and in order, with their sources.',
-    counts: DISASTERS.counts,
-    signature: DISASTERS.signature,
-    ...DISASTERS.source,
+    signed: Object.fromEntries(signed),
+    ...(draft ? source : publishedEdition(source, signed)),
   });
 }
 
@@ -3750,9 +3761,13 @@ const humanHtmlRoutes = (directory = DIST, prefix = '') =>
       return entry.isFile() && entry.name === 'index.html' ? [`${prefix}/`] : [];
     });
 
-// A place's copy of a disaster page names the shared page as its canonical one.
-const placeCopy = new RegExp(`/disasters/(?:[a-z-]+/)?(?:${DISASTERS ? placesOf(DISASTERS.source).map(({ id }) => id).join('|') : '$^'})/$`, 'u');
-const sitemapRoutes = humanHtmlRoutes().filter((route) => !placeCopy.test(route)).sort();
+// A page that names another page as its canonical one is a copy (a place's copy
+// of a disaster page), and only the page it names is listed.
+const isCopy = (route) => {
+  const canonical = readFileSync(join(DIST, route, 'index.html'), 'utf8').match(/<link rel="canonical" href="([^"]+)"/u);
+  return Boolean(canonical) && canonical[1] !== new URL(route, 'https://mindicraft.com').href;
+};
+const sitemapRoutes = humanHtmlRoutes().filter((route) => !isCopy(route)).sort();
 write(
   join(DIST, 'robots.txt'),
   `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /margin\n\nSitemap: https://mindicraft.com/sitemap.xml\n`

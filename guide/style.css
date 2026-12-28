@@ -1207,10 +1207,10 @@ html[lang="yue"] .help-body { --text: -apple-system, "Segoe UI", Roboto, "Helvet
 .help-region > div { padding: 0 1rem 0.9rem; }
 .help-numbers li { padding: 0.35rem 0; }
 .help-numbers a { display: inline-block; min-width: 3.6rem; font-size: 1.25rem; font-weight: 800; }
-.help-region dl { margin: 0.6rem 0; }
-.help-region dl > div { padding: 0.6rem 0; border-top: 1px solid var(--line); }
-.help-region dt { font-weight: 800; }
-.help-region dd { margin: 0.15rem 0 0; }
+:is(.help-region, .help-region-body) dl { margin: 0.6rem 0; }
+:is(.help-region, .help-region-body) dl > div { padding: 0.6rem 0; border-top: 1px solid var(--line); }
+:is(.help-region, .help-region-body) dt { font-weight: 800; }
+:is(.help-region, .help-region-body) dd { margin: 0.15rem 0 0; }
 .help-official li { padding: 0.3rem 0; }
 .disaster-door { display: flex; flex-wrap: wrap; gap: 0.1rem 0.9rem; margin: 0; padding: 0.55rem var(--gut); color: var(--ink); background: color-mix(in srgb, var(--ember) 5%, var(--panel)); text-decoration: none; }
 .disaster-door strong { color: var(--ember); }

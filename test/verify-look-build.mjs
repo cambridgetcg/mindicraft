@@ -63,6 +63,7 @@ for (const [name, colours] of [['day', day], ['night', night]]) {
 // Wildfire help fetches no typeface: nothing has to arrive but the words.
 assert.match(css, /\.wildfire-body \{\n  --text: -apple-system[^;]+;\n  --display: var\(--text\);/u);
 assert.match(read(join(DIST, 'wildfire', 'index.html')), /<body class="wildfire-body">/u);
+assert.match(css, /\.help-body \{\n  --text: -apple-system[^;]+;\n  --display: var\(--text\);/u);
 
 // Chinese headings: every character a heading shows was cut into the face.
 const kept = JSON.parse(read(join(GUIDE, 'brand', 'heading-characters.json')));
@@ -70,6 +71,10 @@ for (const [code, characters] of Object.entries(kept)) {
   const missing = new Set();
   for (const page of pages.filter((path) => path.startsWith(`${code}/`))) {
     const html = read(join(DIST, page));
+    if (html.includes('<body class="help-body">')) {
+      assert.doesNotMatch(html, /\/fonts\/|<script/u, `${page}: help for a disaster waits for nothing but its words`);
+      continue;
+    }
     assert.match(html, new RegExp(`<link rel="stylesheet" href="/fonts/song-${code}\\.css\\?v=[0-9a-f]{6}">`, 'u'), page);
     for (const [, inside] of html.matchAll(/<(?:h[123]|label class="search-label")[^>]*>([\s\S]*?)<\/(?:h[123]|label)>/gu)) {
       for (const character of inside.replace(/<[^>]+>/gu, '').match(/\p{Script=Han}/gu) || []) {

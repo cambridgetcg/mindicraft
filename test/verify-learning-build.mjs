@@ -159,7 +159,16 @@ const sitemapLocations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/gu)].map(
 const expectedLocations = humanHtmlRoutes().sort().map(
   (route) => new URL(route, 'https://mindicraft.com').href
 );
-assert.deepEqual(sitemapLocations, expectedLocations);
+// A page may be left out only when it is a copy: it names another page as its
+// canonical one, and that page is listed.
+const listed = new Set(sitemapLocations);
+const unlisted = expectedLocations.filter((location) => !listed.has(location));
+for (const location of unlisted) {
+  const html = read(join(DIST, new URL(location).pathname, 'index.html'));
+  const canonical = html.match(/<link rel="canonical" href="([^"]+)"/u)?.[1];
+  assert.ok(canonical && canonical !== location && listed.has(canonical), `${location} is in no sitemap and names no listed page`);
+}
+assert.deepEqual(sitemapLocations, expectedLocations.filter((location) => listed.has(location)));
 assert.equal(new Set(sitemapLocations).size, sitemapLocations.length);
 for (const required of [
   'https://mindicraft.com/',

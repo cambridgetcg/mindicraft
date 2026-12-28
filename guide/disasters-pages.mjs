@@ -3,8 +3,10 @@
 // no typeface to fetch. Words come from disasters.json and langs.json only.
 import { homeFirst, placesOf } from './disasters.mjs';
 
-export function disasterPages(DISASTERS, { esc, fill, page, oneMark, longDate, guideLink, signature }) {
-  const { source } = DISASTERS;
+// edition: what may be shown in this one language (see editionFor).
+// signatureOf(part) is null in a draft. languagesFor(hazard, place) says where
+// the same page exists, so the language switch never leads to nothing.
+export function disasterPages(source, { esc, fill, page, oneMark, longDate, guideLink, signatureOf, languagesFor }) {
   const cites = (sources, numberOf) =>
     `<span class="help-cites">${[...new Set(sources.map(({ work }) => work))].map((work) => `<a href="#source-${esc(work)}">${numberOf(work)}</a>`).join(' ')}</span>`;
 
@@ -31,6 +33,7 @@ ${chips(own.map(link))}
 
   // region: the place this copy of the page is for, or null.
   const hazardPage = (lang, hazard, region = null) => {
+    const signature = signatureOf(hazard.id);
     const W = lang.strings.disasters;
     const code = lang.code;
     const quotes = new Map();
@@ -129,13 +132,14 @@ ${lines.map((line) => `<q lang="${esc(work.language)}">${esc(line.quote)}</q>`).
 </article>`;
     return page({
       lang, title: region ? `${hazard.title[code]} · ${region.name[code]}` : hazard.title[code],
-      path: `disasters/${hazard.id}/${region ? `${region.id}/` : ''}`, description: hazard.first[code], bodyClass: 'help-body',
+      path: `disasters/${hazard.id}/${region ? `${region.id}/` : ''}`, description: hazard.first[code], bodyClass: 'help-body', languages: languagesFor(hazard.id, region?.id),
       head: `<link rel="canonical" href="https://mindicraft.com/${code}/disasters/${hazard.id}/">`, body,
     });
   };
 
   // The same steps as a few kilobytes of plain text, to save, send or print.
   const card = (lang, hazard, region = null) => {
+    const signature = signatureOf(hazard.id);
     const W = lang.strings.disasters;
     const code = lang.code;
     const choice = (key, i) => {
@@ -163,6 +167,7 @@ ${signature ? fill(W.signed, { date: longDate(code, signature.reviewed_at), due:
     return `<details class="help-region" id="${esc(region.id)}">
 <summary>${esc(region.name[code])}${region.emergency.length ? ` <b>${esc(region.emergency[0].number)}</b>` : ''}</summary>
 <div>
+${numbersOf(region, code)}
 ${regionBody(lang, region)}
 ${places.includes(region) ? `<p><a href="/${code}/disasters/${region.id}/">${esc(fill(W.allFor, { place: region.name[code] }))}</a></p>` : ''}
 </div>
@@ -171,8 +176,7 @@ ${places.includes(region) ? `<p><a href="/${code}/disasters/${region.id}/">${esc
   const regionBody = (lang, region) => {
     const W = lang.strings.disasters;
     const code = lang.code;
-    return `${numbersOf(region, code)}
-${region.text_or_deaf ? `<p><strong>${esc(W.deaf)}</strong> ${esc(region.text_or_deaf[code])}</p>` : ''}
+    return `${region.text_or_deaf ? `<p><strong>${esc(W.deaf)}</strong> ${esc(region.text_or_deaf[code])}</p>` : ''}
 ${
   region.warnings.length
     ? `<dl>${region.warnings
@@ -186,11 +190,12 @@ ${
   };
 
   const indexPage = (lang, here = null) => {
+    const signature = signatureOf('places');
     const W = lang.strings.disasters;
     const code = lang.code;
     const tile = (href, mark, name) => `<li><a href="${href}">${mark}<span>${esc(name)}</span></a></li>`;
     return page({
-      lang, title: here ? `${W.title} · ${here.name[code]}` : W.title, path: `disasters/${here ? `${here.id}/` : ''}`, description: W.lede, bodyClass: 'help-body',
+      lang, title: here ? `${W.title} · ${here.name[code]}` : W.title, path: `disasters/${here ? `${here.id}/` : ''}`, description: W.lede, bodyClass: 'help-body', languages: languagesFor(null, here?.id),
       head: `<link rel="canonical" href="https://mindicraft.com/${code}/disasters/">`,
       body: `<article class="help-page">
 <header class="help-first">
@@ -211,9 +216,14 @@ ${tile('/wildfire/', oneMark('fire'), W.wildfire)}
 <p class="help-limit">${esc(W.limit)}</p>
 <section id="numbers">
 <h2>${esc(W.numbers)}</h2>
-${here ? regionBody(lang, here) : `<p>${esc(W.numbersLede)}</p>`}
+${here ? `<div class="help-region-body">${regionBody(lang, here)}</div>` : `<p>${esc(W.numbersLede)}</p>`}
 ${here ? '' : Object.values(homeFirst(code, source.regions, ({ id }) => id)).flat().map((region) => regionHtml(lang, region)).join('\n')}
 </section>
+<p class="help-signed">${esc(
+        signature
+          ? fill(W.signed, { date: longDate(code, signature.reviewed_at), due: longDate(code, signature.next_review_due) })
+          : W.unsigned
+      )}</p>
 </article>`,
     });
   };
