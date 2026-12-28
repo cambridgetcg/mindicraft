@@ -107,7 +107,7 @@ test('nothing is written when any answer is missing or different', async () => {
 test('the first signing shows every line in every language and asks for every reader', async () => {
   const result = await reader(Array(40).fill('').concat('stop'), { last: null });
   const parts = [...result.said.matchAll(/^== (.+) \((\d+) of (\d+)\)$/gmu)];
-  assert.equal(parts[0][1], 'The three boxes at the top');
+  assert.equal(parts[0][1], 'The boxes at the top');
   assert.equal(Number(parts.at(-1)[3]), parts.length);
   for (const { words } of powerCutLines(edition))
     for (const said of typeof words === 'string' ? [words] : Object.values(words)) assert.ok(result.said.includes(said), said);
@@ -145,13 +145,13 @@ test('the list of changes misses no kind of change', () => {
   const ids = powerCutLines(edition).map(({ part, id }) => `${part}/${id}`);
   assert.equal(new Set(ids).size, ids.length, 'every line has a name of its own');
   const changed = structuredClone(edition);
-  changed.boxes[1].more.es = 'Otra frase.';
+  changed.boxes[2].more[0].text.es = 'Otra frase.';
   changed.never_indoors.text.yue = '另一句。';
   changed.boundary.zh = '另一句话。';
   changed.sections[2].title.en = 'New heading';
   changed.sections[3].steps[1].source_ids = [first.id];
   changed.sections[4].steps[0].confirm_by = ['electrician'];
-  changed.say[2].text.en = 'New words to say.';
+  changed.say[3].text.en = 'New words to say.';
   changed.places[0].numbers[0].display = '998';
   changed.places[1].name.en = 'New place name';
   changed.places_first.en.reverse();
@@ -159,9 +159,40 @@ test('the list of changes misses no kind of change', () => {
   changed.rights = 'New rights.';
   changed.sources[5].url = 'https://example.org/moved';
   const shown = powerCutChanges(edition, changed);
-  for (const expected of ['machine, more', 'never indoors', 'does not know', 'heading', 'drink', 'save-phone', 'cable', 'great-britain, danger 998', 'northern-ireland, name', 'shown first in English', 'numbers', 'rights', changed.sources[5].id])
+  for (const expected of ['machine, say', 'never indoors', 'does not know', 'heading', 'drink', 'save-phone', 'cable', 'great-britain, danger 998', 'northern-ireland, name', 'shown first in English', 'numbers', 'rights', changed.sources[5].id])
     assert.ok(shown.some(({ id }) => id === expected), expected);
   assert.ok(shown.some(({ words, was }) => words === null && was.id === 'great-britain, danger 999'), 'a number that was taken out is shown too');
+});
+
+test('taking a confirmer off a line is shown, and still asks the one who was taken off', async () => {
+  const last = structuredClone(edition);
+  last.reviewed_at = '2026-11-28';
+  const now = structuredClone(edition);
+  const step = now.sections.flatMap(({ steps }) => steps).find(({ confirm_by: who }) => who.join() === 'electrician');
+  step.confirm_by = [];
+  const [line, ...others] = powerCutChanges(last, now);
+  assert.deepEqual([line.id, line.confirm, line.lost, others], [step.id, [], ['electrician'], []]);
+  const result = await reader(['', 'no'], { from: write(now), last });
+  assert.match(result.said, /no longer names: an electrician/u);
+  assert.match(result.said, /1 lines need an electrician/u);
+  assert.match(result.error, /stopped at electrician; nothing was written/u);
+  // A line that is taken out whole asks them as well.
+  now.sections[5].steps.pop();
+  const gone = powerCutChanges(last, now).filter(({ words }) => words === null);
+  assert.deepEqual(gone.map(({ id, confirm }) => [id, confirm]), [['stairlift', last.sections[5].steps.at(-1).confirm_by]]);
+});
+
+test('how and when a page was opened is shown when it changed', async () => {
+  const last = structuredClone(edition);
+  last.reviewed_at = '2026-11-28';
+  const now = structuredClone(edition);
+  Object.assign(now.sources[4], { read: 'page', observed_at: dayFrom(today, -3) });
+  const [line, ...others] = powerCutChanges(last, now);
+  assert.deepEqual([line.part, line.id, others], ['Source pages', now.sources[4].id, []]);
+  assert.ok(line.was.words.endsWith(`last opened ${today}, by: person`), line.was.words);
+  assert.ok(line.words.endsWith(`last opened ${dayFrom(today, -3)}, by: page`), line.words);
+  const result = await reader(['stop'], { from: write(now), last });
+  assert.ok(result.said.includes(line.was.words) && result.said.includes(line.words));
 });
 
 test('numbers that change places are shown, because the first one stands at the top of the page', () => {
@@ -193,9 +224,11 @@ test('pages wait when they were opened too long ago, or when no person has opene
 test('a page is not taken as opened by a person because the file says so', async () => {
   const typed = structuredClone(edition);
   typed.sources[1].read = 'person'; // what only signing writes
-  const result = await reader(everyYes, { from: write(typed) });
+  // One more part to read, which shows the word that was typed in.
+  const result = await reader(['', ...everyYes], { from: write(typed) });
   assert.equal(result.error, undefined);
-  assert.equal(result.unused, 0, 'the same questions as before');
+  assert.equal(result.unused, 0, 'then the same questions as before');
+  assert.match(result.said, /== Source pages /u);
   assert.ok(result.said.includes(`${second.url}\nlast opened ${today}, but no signed edition says by whom`));
 });
 

@@ -471,7 +471,7 @@ test('the power-cut page answers with the page, with its data when asked, and wi
       async fetch(request) {
         const { pathname } = new URL(request.url);
         if (!signed) return new Response('not found', { status: 404 });
-        if (pathname === '/api/power-cut/index.json') return Response.json({ schema_version: 'mindicraft.power-cut-api/1' });
+        if (pathname === '/api/power-cut/index.json') return Response.json({ schema_version: 'mindicraft.power-cut-api/1', review: { next_review_due: '2999-01-01', past: {} } });
         return new Response('<h1>屋企停電點算好</h1>', { headers: { 'content-type': 'text/html' } });
       },
     },

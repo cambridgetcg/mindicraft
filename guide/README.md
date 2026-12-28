@@ -73,8 +73,8 @@ the whole thing — content, builder, and site.
   renews or removes it.
 - `sw.mjs` — the service worker that opens the saved copy. It writes nothing.
 - `xenia-worker.js` — the thin worker in front of the static files: JSON at a
-  page's own address, typed refusals, the season on the day it is read, and
-  the public margin.
+  page's own address, typed refusals, the season and the review of the
+  power-cut page on the day they are read, and the public margin.
 - `build.mjs` — turns all of the above into a static site in `dist/`.
 - `style.css` — the one stylesheet.
 - `emblems.mjs` — the drawn emblem of each shelf and of the rooms that had an
@@ -255,19 +255,31 @@ Commit both files together.
 ## Power cut at home
 
 `/{lang}/power-cut/` is one page in each language, for someone reading by phone
-light in a dark home. Three boxes come first and are never folded: feeling ill
-indoors, someone who needs a machine to stay alive, a cable down. Then the first
-minutes, the first hours, the cold, the heat, the phone and the car, medicine and
-machines, the power coming back, words for the phone, and numbers by place. The
-page has no script. `/{lang}/power-cut/quick.txt` is the plain text and
+light in a dark home. Four boxes come first and are never folded: feeling ill
+indoors or an alarm sounding, a smell of gas, someone who needs a machine to stay
+alive, a cable down. "Never use a barbecue, charcoal …" stands inside the first
+one, so that it is on the first screen of a small phone: look at 375 x 667 in all
+four languages after any change there. Each box leads to the emergency numbers,
+which stand right under the four, with the gas numbers. Then the first minutes,
+the first hours, the cold, the heat, the phone and the car, medicine and machines,
+the power coming back, words for the phone, and numbers by place. The page has no
+script. `/{lang}/power-cut/quick.txt` is the plain text and
 `/api/power-cut/index.json` the data.
 
 It does not stop the build. `openPowerCut()` compares `power-cut.json` with
 `power-cut-review.json` on the day of the build. When nobody has signed those
 exact bytes, or the signature has run out, the page, its data, its place in the
 sitemap and every link to it stay out, and the build prints one line that says
-why. A page that is already on the site stays there until the next build, so
-build again on the day after the signature runs out.
+why.
+
+A page that is already on the site stays there until the next build. From the day
+after the signature runs out (in UTC) the worker puts a notice at the top of the
+page and of the plain text, in the page's own language, and `review.state` in the
+data turns from `current` to `past_review`. The words, the numbers and the links
+stay. The notice is `words.past` in `power-cut.json`, and it goes where
+`power-cut.mjs` leaves the worker's mark, under the first heading. Browsers ask
+for these files again each time, and once the date has passed the worker never
+answers "not changed". A build takes the page away, or brings the newly signed one.
 
 `checkPowerCut()` keeps the safety in the words while they are edited: the order,
 the lines that may not be weakened, the same numbers in all four languages, a
@@ -282,10 +294,12 @@ npm --prefix guide run power-cut:sign
 ```
 
 It shows every line that changed since the last signed edition, in four
-languages. It asks whether a clinician, an electrician, a gas engineer and a
-fluent reader of each language have confirmed theirs. It asks about each page
-that was opened more than 31 days ago, and about the pages behind the three
-boxes until a person has opened them. Then it asks for a name, which is written
+languages, and every source whose address, date or way of being read changed. It
+asks whether a clinician, an electrician, a gas engineer and a fluent reader of
+each language have confirmed theirs. A line that no longer names one of the three
+still goes to that person. It asks about each page that was opened more than 31
+days ago, and about the pages behind the four boxes until a person has opened
+them. Then it asks for a name, which is written
 into the receipt, and for one typed sentence. Any other answer stops it, and
 nothing is written. A script or an agent must not run it.
 

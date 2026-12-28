@@ -19,13 +19,18 @@ const { stop, withDates, readThrough, mustBeYes, askName, askSentence, atTermina
 const TONGUES = { en: 'English', zh: '中文', yue: '廣東話', es: 'Español' };
 const PEOPLE = { clinician: 'a clinician', electrician: 'an electrician', 'gas-engineer': 'a gas engineer' };
 
+const TOP = 'The boxes at the top';
+
 /** The edition as one list: every line, the pages it rests on, and who has to confirm it. */
 export function powerCutLines(edition) {
   const lines = [];
   const pages = (ids) => ids.map((id) => edition.sources.find((source) => source.id === id)?.url ?? id);
   const add = (part, id, words, { source_ids: ids = [], confirm_by: confirm = [] } = {}) => lines.push({ part, id, words, pages: pages(ids), confirm });
-  for (const box of edition.boxes)
-    for (const field of ['title', 'now', 'more']) add('The three boxes at the top', `${box.id}, ${field}`, box[field], field === 'title' ? {} : box);
+  for (const box of edition.boxes) {
+    add(TOP, `${box.id}, title`, box.title);
+    add(TOP, `${box.id}, now`, box.now, box);
+    for (const { id, text } of box.more) add(TOP, `${box.id}, ${id}`, text, box);
+  }
   add('Never indoors, and what the page does not know', 'never indoors', edition.never_indoors.text, edition.never_indoors);
   add('Never indoors, and what the page does not know', 'does not know', edition.boundary);
   for (const section of edition.sections) {
@@ -53,7 +58,7 @@ export function powerCutLines(edition) {
   for (const field of ['title', 'description']) add('Small words around the page', field, edition[field]);
   for (const [field, words] of Object.entries(edition.words)) add('Small words around the page', field, words);
   for (const field of ['rights', 'correction']) add('Small words around the page', field, edition[field]);
-  for (const source of edition.sources) add('Source pages', source.id, `${source.title}, ${source.publisher} — ${source.url} — page date: ${source.page_date ?? 'none'}`);
+  for (const source of edition.sources) add('Source pages', source.id, `${source.title}, ${source.publisher} — ${source.url} — page date: ${source.page_date ?? 'none'} — last opened ${source.observed_at}, by: ${source.read}`);
   return lines;
 }
 
@@ -70,9 +75,9 @@ export function powerCutChanges(before, after) {
     const was = old.get(key(line));
     old.delete(key(line));
     if (was && JSON.stringify([was.words, was.pages, was.confirm]) === JSON.stringify([line.words, line.pages, line.confirm])) continue;
-    changed.push({ ...line, was });
+    changed.push({ ...line, was, lost: was?.confirm.filter((who) => !line.confirm.includes(who)) ?? [] });
   }
-  for (const was of old.values()) changed.push({ part: was.part, id: was.id, words: null, pages: [], confirm: was.confirm, was });
+  for (const was of old.values()) changed.push({ part: was.part, id: was.id, words: null, pages: [], confirm: was.confirm, was, lost: [] });
   return changed;
 }
 
@@ -87,6 +92,7 @@ const partsOf = (changes) => {
         `  now:${line.words === null ? ' (taken out)' : shown(line)}`,
         ...line.pages.map((page) => `  source: ${page}`),
         ...(line.confirm.length ? [`  to be confirmed by: ${line.confirm.map((who) => PEOPLE[who]).join(', ')}`] : []),
+        ...(line.lost.length ? [`  no longer names: ${line.lost.map((who) => PEOPLE[who]).join(', ')}`] : []),
       ].join('\n')
     );
   }
@@ -156,7 +162,8 @@ export async function signPowerCut({ text, before, today, ask, say, save }) {
 
   // Whoever signs vouches for the people who know. Only changed lines are asked about.
   for (const who of POWER_CUT_CONFIRMERS) {
-    const theirs = changes.filter(({ confirm }) => confirm.includes(who));
+    // A line that no longer names them is still theirs: taking the name out is a change too.
+    const theirs = changes.filter(({ confirm, lost }) => confirm.includes(who) || lost.includes(who));
     if (!theirs.length) continue;
     say(`\n${theirs.length} lines need ${PEOPLE[who]}:\n${theirs.map((line) => `  ${line.part}, ${line.id}: ${line.words ? wordsIn(line, 'en') : '(taken out)'}`).join('\n')}`);
     await mustBeYes(`Has ${PEOPLE[who]} read these lines and confirmed each one? (yes/no) `, who, { ask });
@@ -190,7 +197,7 @@ export async function signPowerCut({ text, before, today, ask, say, save }) {
   await askSentence({ ask, say });
   save(signed);
   say(
-    `\nSigned. Review again by ${addDays(today, POWER_CUT_REVIEW_DAYS)}: after that day the page leaves the site at the next build. Commit guide/${POWER_CUT_FILES.source} and guide/${POWER_CUT_FILES.receipt} together, with a message such as:\n\npower-cut: reviewed edition of ${today}\n\nReviewed by ${by}`
+    `\nSigned. Review again by ${addDays(today, POWER_CUT_REVIEW_DAYS)}: from the day after, the page itself says that its review ran out, and the next build leaves it out. Commit guide/${POWER_CUT_FILES.source} and guide/${POWER_CUT_FILES.receipt} together, with a message such as:\n\npower-cut: reviewed edition of ${today}\n\nReviewed by ${by}`
   );
   return by;
 }

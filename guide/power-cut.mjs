@@ -9,6 +9,8 @@
 
 import { createHash } from 'node:crypto';
 
+import { POWER_CUT_MARK } from './xenia-worker.js';
+
 export const POWER_CUT_FILES = Object.freeze({ source: 'power-cut.json', receipt: 'power-cut-review.json' });
 export const POWER_CUT_LANGUAGES = Object.freeze(['en', 'zh', 'yue', 'es']);
 export const POWER_CUT_SOURCE_AGE_DAYS = 31;
@@ -32,28 +34,35 @@ const fail = (message) => {
 // The receipt already pins every byte. These rules are for whoever edits the
 // words next: they stop a change that would take the safety out of them.
 
-// The three boxes and the parts stay in this order, and so do their steps.
-const BOXES = ['ill', 'machine', 'cable'];
-const PARTS = {
-  'first-minutes': ['hot-things-off', 'unplug', 'one-lamp', 'neighbours-light', 'write-time', 'tell-company', 'phone-low-power'],
-  'first-hours': ['keep-shut', 'fridge-food', 'freezer-food', 'never-taste', 'cook-outdoors', 'generator', 'fill-bottles', 'boil-water', 'light', 'baby-milk', 'check-neighbours'],
-  cold: ['one-room', 'layers', 'no-burning', 'indoor-fire', 'baby-sleep', 'too-cold', 'too-cold-wait', 'go-where-power'],
-  heat: ['coolest-room', 'drink', 'too-hot', 'heatstroke', 'fumes-first', 'go-where-cool'],
-  'phone-car': ['save-phone', 'no-signal', 'news', 'car-charge', 'car-air'],
-  medicine: ['oxygen', 'other-machine', 'fridge-medicine', 'ask-pharmacist', 'lift', 'stairlift'],
-  'power-back': ['wait', 'one-at-a-time', 'burning-smell', 'machine-settings', 'food-check'],
+// The four boxes and the parts stay in this order, and so do their lines.
+const BOXES = {
+  ill: ['signs', 'door'],
+  gas: ['who', 'air'],
+  machine: ['say'],
+  cable: ['hurt', 'car', 'who'],
 };
-const SAY = ['monoxide', 'machine', 'cable'];
+// "Never use a barbecue …" is printed after this line of the first box.
+const NEVER_AFTER = 'signs';
+const PARTS = {
+  'first-minutes': ['hot-things-off', 'unplug', 'one-lamp', 'neighbours-light', 'switch-box', 'write-time', 'tell-company', 'home-phone', 'phone-low-power'],
+  'first-hours': ['keep-shut', 'fridge-food', 'freezer-food', 'never-taste', 'cook-outdoors', 'generator', 'fill-bottles', 'boil-water', 'light', 'baby-milk', 'alone', 'check-neighbours'],
+  cold: ['one-room', 'layers', 'no-burning', 'indoor-fire', 'baby-sleep', 'baby-sofa', 'too-cold', 'too-cold-wait', 'go-where-power'],
+  heat: ['coolest-room', 'drink', 'too-hot', 'heatstroke', 'heatstroke-wait', 'fumes-first', 'go-where-cool'],
+  'phone-car': ['save-phone', 'no-signal', 'news', 'car-charge', 'car-air', 'car-snow'],
+  medicine: ['oxygen', 'other-machine', 'fridge-medicine', 'ask-pharmacist', 'lift', 'stairlift'],
+  'power-back': ['wait', 'one-at-a-time', 'burning-smell', 'fire', 'machine-settings', 'food-check'],
+};
+const SAY = ['monoxide', 'gas', 'machine', 'cable'];
 const PLACES = [
   'great-britain', 'northern-ireland', 'ireland', 'united-states', 'canada', 'australia', 'new-zealand',
   'singapore', 'hong-kong', 'macau', 'taiwan', 'mainland-china', 'spain', 'mexico',
 ];
 const WORDS = [
   'call', 'elsewhere', 'all_numbers', 'on_this_page', 'say', 'numbers', 'numbers_note', 'danger', 'power', 'gas',
-  'poison', 'read_on', 'sources_here', 'step', 'sources', 'opened', 'page_date', 'no_page_date', 'by_tool', 'reviewed',
+  'poison', 'read_on', 'sources_here', 'step', 'sources', 'opened', 'page_date', 'no_page_date', 'by_tool', 'reviewed', 'past',
   'carry', 'plain_text', 'data', 'mistake',
 ];
-const SLOTS = { step: ['{n}'], opened: ['{date}'], page_date: ['{date}'], reviewed: ['{reviewed}', '{due}'] };
+const SLOTS = { step: ['{n}'], opened: ['{date}'], page_date: ['{date}'], reviewed: ['{reviewed}', '{due}'], past: ['{due}'] };
 const USES = ['danger', 'power', 'gas', 'poison'];
 const READ = ['page', 'page-lines-joined', 'reading-tool', 'person'];
 const DATED_BY = ['page', 'review-line', 'file', 'address', 'none'];
@@ -62,22 +71,46 @@ export const POWER_CUT_CONFIRMERS = Object.freeze(['clinician', 'electrician', '
 // Words a life may hang on, in each language. A line may say more, never less.
 const MUST_SAY = {
   'boxes.ill.now': {
-    en: ['get everyone outside now', 'from outside', 'Do not go back in'],
+    en: ['Get everyone outside now', 'from outside', 'Do not go back in'],
     zh: ['所有人马上到屋外', '到了外面再打急救电话', '不要再进屋'],
     yue: ['所有人即刻出去屋外', '去到外面先打緊急電話', '唔好返入去'],
-    es: ['salgan todos al aire libre ahora', 'desde fuera', 'No vuelvan a entrar'],
+    es: ['Salgan todos al aire libre ahora', 'desde fuera', 'No vuelvan a entrar'],
+  },
+  'boxes.ill.signs': {
+    en: ['someone you cannot wake', 'carbon monoxide'],
+    zh: ['有人叫不醒', '一氧化碳'],
+    yue: ['有人叫唔醒', '一氧化碳'],
+    es: ['alguien que no despierta', 'monóxido de carbono'],
+  },
+  'boxes.gas.now': {
+    en: ['No flame', 'Do not touch any switch', 'Get everyone outside', 'call from there'],
+    zh: ['不要有明火', '不要碰任何开关', '所有人先到屋外', '再在那里打电话'],
+    yue: ['唔好有明火', '唔好掂任何開關', '所有人出咗屋外', '先喺嗰度打電話'],
+    es: ['Nada de llamas', 'No toques ningún interruptor', 'Salgan todos', 'llama desde fuera'],
   },
   'boxes.machine.now': {
-    en: ['backup now', 'emergency number at once'],
-    zh: ['马上换上备用', '立刻打急救电话'],
-    yue: ['即刻轉用後備', '即刻打緊急電話'],
-    es: ['respaldo ahora', 'Llama a emergencias enseguida'],
+    en: ['backup now', 'emergency number at once', 'No backup, or it fails: call now'],
+    zh: ['马上换上备用', '立刻打急救电话', '现在就打'],
+    yue: ['即刻轉用後備', '即刻打緊急電話', '而家就打'],
+    es: ['respaldo ahora', 'Llama a emergencias enseguida', 'llama ya'],
   },
   'boxes.cable.now': {
     en: ['at least 10 metres', 'as live'],
     zh: ['至少 10 米', '当它带电'],
     yue: ['最少 10 米', '當佢有電'],
     es: ['10 metros como mínimo', 'como si tuviera corriente'],
+  },
+  'boxes.cable.hurt': {
+    en: ['do not touch them or go near'],
+    zh: ['不要碰他，也不要靠近'],
+    yue: ['唔好掂佢，亦唔好行近'],
+    es: ['no toques a esa persona ni te acerques'],
+  },
+  'boxes.cable.car': {
+    en: ['stay in the car', 'only if the car is on fire'],
+    zh: ['留在车里', '只有车着火才下车'],
+    yue: ['留喺車入面', '架車着火先好落車'],
+    es: ['quédate dentro', 'Sal solo si el coche arde'],
   },
   never_indoors: {
     en: ['Never use', 'An open window does not make it safe'],
@@ -87,6 +120,10 @@ const MUST_SAY = {
   },
   boundary: { en: ['no live information'], zh: ['没有实时信息'], yue: ['冇即時消息'], es: ['no tiene información en directo'] },
   'sections.cold.no-burning': { en: ['Do not heat'], zh: ['不要用'], yue: ['唔好用'], es: ['No calientes'] },
+  'sections.cold.indoor-fire': { en: ['working chimney'], zh: ['烟囱通畅'], yue: ['煙囪通暢'], es: ['chimenea con buen tiro'] },
+  'sections.cold.baby-sofa': { en: ['Never fall asleep'], zh: ['绝对不要'], yue: ['絕對唔好'], es: ['Nunca te quedes dormido'] },
+  'sections.first-hours.baby-milk': { en: ['formula'], zh: ['婴儿配方奶'], yue: ['嬰兒配方奶'], es: ['fórmula'] },
+  'sections.phone-car.car-air': { en: ['Never sleep'], zh: ['绝对不要开着发动机睡觉'], yue: ['絕對唔好開住引擎瞓覺'], es: ['Nunca duermas'] },
   'sections.phone-car.car-charge': {
     en: ['Never in a garage, even with the door open'],
     zh: ['绝对不要在车库里开，车库门开着也不行'],
@@ -198,15 +235,23 @@ export function checkPowerCut(edition) {
       cited.add(id);
     }
   };
-  const line = (entry, fields, label, textLabel = label) => {
-    keys(entry, [...fields, 'source_ids', 'confirm_by'], label);
+  const line = (entry, fields, label, textLabel = label, also = []) => {
+    keys(entry, [...fields, ...also, 'source_ids', 'confirm_by'], label);
     for (const field of fields) if (field !== 'id') everyLanguage(entry[field], field === 'text' ? textLabel : `${label}.${field}`);
     cite(entry.source_ids, label);
     if (!Array.isArray(entry.confirm_by) || entry.confirm_by.some((who) => !POWER_CUT_CONFIRMERS.includes(who))) fail(`${label}.confirm_by is not known`);
   };
 
-  inOrder(edition.boxes, BOXES, 'boxes');
-  for (const box of edition.boxes) line(box, ['id', 'title', 'now', 'more'], `boxes.${box.id}`);
+  // Each box is a question, one line to act on, and then short plain lines.
+  inOrder(edition.boxes, Object.keys(BOXES), 'boxes');
+  for (const box of edition.boxes) {
+    line(box, ['id', 'title', 'now'], `boxes.${box.id}`, undefined, ['more']);
+    inOrder(box.more, BOXES[box.id], `boxes.${box.id}.more`);
+    for (const entry of box.more) {
+      keys(entry, ['id', 'text'], `boxes.${box.id}.${entry.id}`);
+      everyLanguage(entry.text, `boxes.${box.id}.${entry.id}`);
+    }
+  }
   line(edition.never_indoors, ['text'], 'never_indoors');
   inOrder(edition.sections, Object.keys(PARTS), 'sections');
   for (const section of edition.sections) {
@@ -307,11 +352,19 @@ const dateIn = (code, date) =>
     timeZone: 'UTC',
   }).format(new Date(`${date}-01-01`.slice(0, 10)));
 
+const pastNotice = (edition, code) => fill(edition.words.past[code], { due: dateIn(code, edition.next_review_due) });
+
 /** The places a language shows first, then all the others. */
 const placesFor = (edition, code) => {
   const first = edition.places_first[code].map((id) => edition.places.find((place) => place.id === id));
   return { first, all: [...first, ...edition.places.filter((place) => !first.includes(place))] };
 };
+// The whole UK shares 999, and the first list says "UK". Gas has two numbers
+// there, so the gas list names Great Britain and Northern Ireland apart.
+const gasFor = (edition, first) =>
+  first
+    .flatMap((place) => [place, ...(place.id === 'great-britain' ? edition.places.filter(({ id }) => id === 'northern-ireland') : [])])
+    .filter(({ numbers }) => numbers.some(({ use }) => use === 'gas'));
 const colon = (code) => (code === 'zh' || code === 'yue' ? '：' : ': ');
 const sourceLine = (edition, code, source) => {
   const W = edition.words;
@@ -340,12 +393,17 @@ function pageBody(edition, code) {
   const ring = ({ call, display }, name = '') => `<a href="${esc(call)}">${name}<strong>${esc(display)}</strong></a>`;
   const dangers = (place) => place.numbers.filter(({ use }) => use === 'danger');
   // At the top one number for each place, and two only where the ambulance and
-  // the fire service have different ones.
+  // the fire service have different ones. Then the gas emergency numbers.
   const topNumbers = first.flatMap((place) => {
     const [one, ...others] = dangers(place);
     const fire = one.label && others.find(({ label }) => label && label.en === 'fire');
-    return [one, ...(fire ? [fire] : [])].map((number) => ({ place, number, say: fire ? number.label : null }));
+    return [one, ...(fire ? [fire] : [])].map((number) => ({ name: place.short, number, say: fire ? number.label : null }));
   });
+  const gasNumbers = gasFor(edition, first).flatMap((place) => place.numbers.filter(({ use }) => use === 'gas').map((number) => ({ name: place.name, number, say: null })));
+  const rings = (list) => `<ul>${list.map(({ name, number, say }) => `<li>${ring(number, `<span>${t(name)}${say ? ` <small>${t(say)}</small>` : ''}</span> `)}</li>`).join('')}</ul>`;
+  // What not to do stands inside the first box, right under what the illness may
+  // be: on a small phone it is still on the first screen.
+  const never = `<p class="power-cut-never" id="never-indoors">${t(edition.never_indoors.text)}</p>`;
   // Where each number was read. Numbers from the same pages share one line.
   const readOn = ({ numbers }) =>
     Object.values(Object.groupBy(numbers.filter(({ call }) => call), (number) => number.source_ids.join()))
@@ -375,23 +433,23 @@ function pageBody(edition, code) {
 
   return `<article class="power-cut">
 <h1>${t(edition.title)}</h1>
+${POWER_CUT_MARK}
 <div class="power-cut-boxes">
 ${edition.boxes
   .map(
     (box) => `<section class="power-cut-box" id="${box.id}" aria-labelledby="${box.id}-title">
 <h2 id="${box.id}-title">${t(box.title)}</h2>
-<p><strong>${t(box.now)}</strong></p>
-<p>${t(box.more)}</p>
+<p><strong>${t(box.now)}</strong> <a class="power-cut-ring" href="#call-title">${esc(W.call)}</a></p>
+${box.more.flatMap(({ id, text }) => [`<p>${t(text)}</p>`, ...(id === NEVER_AFTER ? [never] : [])]).join('\n')}
 </section>`
   )
   .join('\n')}
 </div>
 <section class="power-cut-call" aria-labelledby="call-title">
 <h2 id="call-title">${esc(W.call)}</h2>
-<ul>${topNumbers.map(({ place, number, say }) => `<li>${ring(number, `<span>${t(place.short)}${say ? ` <small>${t(say)}</small>` : ''}</span> `)}</li>`).join('')}</ul>
-<p>${esc(W.elsewhere)} · <a href="#numbers">${esc(W.all_numbers)}</a></p>
+${rings(topNumbers)}
+${gasNumbers.length ? `<h3>${esc(W.gas)}</h3>\n${rings(gasNumbers)}\n` : ''}<p>${esc(W.elsewhere)} · <a href="#numbers">${esc(W.all_numbers)}</a></p>
 </section>
-<p class="power-cut-never" id="never-indoors">${t(edition.never_indoors.text)}</p>
 ${from([
   ...edition.boxes.map((box) => [t(box.title), box.source_ids]),
   [t(edition.never_indoors.text), edition.never_indoors.source_ids],
@@ -439,7 +497,7 @@ ${places}
 }
 
 // The same words without a stylesheet, for saving, sending or printing. The
-// three boxes come first here too, and the numbers right after them.
+// four boxes come first here too, and the numbers right after them.
 function plainText(edition, code, digest) {
   const W = Object.fromEntries(Object.entries(edition.words).map(([key, value]) => [key, value[code]]));
   const sep = colon(code);
@@ -453,15 +511,21 @@ function plainText(edition, code, digest) {
       .join('\n');
   const at = (ids) => ids.map((id) => `[${edition.sources.findIndex((source) => source.id === id) + 1}]`).join('');
   const heading = (text) => `== ${text} ==`;
+  const never = `${edition.never_indoors.text[code]} ${at(edition.never_indoors.source_ids)}`;
+  const numbersFor = (place, use) => `${place.name[code]}${sep}${place.numbers.filter((entry) => entry.use === use).map(number).join(', ')}`;
+  const gas = gasFor(edition, first);
   return `${edition.title[code].toUpperCase()}
 
-${edition.boxes.map((box, i) => `${i + 1}. ${box.title[code]}\n${box.now[code]}\n${box.more[code]} ${at(box.source_ids)}`).join('\n\n')}
+${edition.boxes
+  .map((box, i) => {
+    const more = box.more.flatMap(({ id, text }) => [text[code], ...(id === NEVER_AFTER ? [never] : [])]);
+    return `${[`${i + 1}. ${box.title[code]}`, box.now[code], ...more].join('\n')} ${at(box.source_ids)}`;
+  })
+  .join('\n\n')}
 
 ${heading(W.call)}
-${first.map((place) => `${place.name[code]}${sep}${place.numbers.filter(({ use }) => use === 'danger').map(number).join(', ')}`).join('\n')}
-${W.elsewhere}
-
-${edition.never_indoors.text[code]} ${at(edition.never_indoors.source_ids)}
+${first.map((place) => numbersFor(place, 'danger')).join('\n')}
+${gas.length ? `${W.gas}\n${gas.map((place) => `  ${numbersFor(place, 'gas')}`).join('\n')}\n` : ''}${W.elsewhere}
 
 ${edition.boundary[code]}
 
@@ -527,14 +591,19 @@ export function openPowerCut({ read, today }) {
       ),
       api: {
         schema_version: 'mindicraft.power-cut-api/1',
+        // The worker reads this on the day the page is opened. After the last day
+        // it puts these words at the top of the page and of the plain text.
+        review: {
+          reviewed_at: edition.reviewed_at,
+          next_review_due: edition.next_review_due,
+          past: Object.fromEntries(POWER_CUT_LANGUAGES.map((code) => [code, pastNotice(edition, code)])),
+        },
         edition,
         counts,
         links: { human: '/{lang}/power-cut/', plain_text: '/{lang}/power-cut/quick.txt', correction: edition.correction },
         provenance: {
           source: `guide/${POWER_CUT_FILES.source}`,
           source_digest: digest,
-          reviewed_at: edition.reviewed_at,
-          next_review_due: edition.next_review_due,
           build_network_requests: 0,
         },
       },

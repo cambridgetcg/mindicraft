@@ -9,41 +9,102 @@
     "es": "Apagón en casa"
   },
   "description": {
-    "en": "What to do first in a power cut at home, for reading by phone light: fumes, machines, cables, food, cold, heat, medicine, and the numbers to call.",
-    "zh": "家里停电时先做什么，摸黑用手机也能看：防中毒、医疗设备、掉落的电线、食物、寒冷、炎热、药品，还有该打的电话。",
-    "yue": "屋企停電先做乜，摸黑用電話都睇得：提防中毒、醫療儀器、跌落嚟嘅電線、食物、凍、熱、藥物，同埋要打嘅電話。",
-    "es": "Qué hacer primero en un apagón en casa, para leer con la luz del teléfono: gases, aparatos médicos, cables, comida, frío, calor, medicinas y a quién llamar."
+    "en": "What to do first in a power cut at home, for reading by phone light: fumes, gas, machines, cables, food, cold, heat, medicine, and the numbers to call.",
+    "zh": "家里停电时先做什么，摸黑用手机也能看：防中毒、燃气泄漏、医疗设备、掉落的电线、食物、寒冷、炎热、药品，还有该打的电话。",
+    "yue": "屋企停電先做乜，摸黑用電話都睇得：提防中毒、漏煤氣、醫療儀器、跌落嚟嘅電線、食物、凍、熱、藥物，同埋要打嘅電話。",
+    "es": "Qué hacer primero en un apagón en casa, para leer con la luz del teléfono: monóxido, fugas de gas, aparatos médicos, cables, comida, frío, calor, medicinas y a quién llamar."
   },
   "boxes": [
     {
       "id": "ill",
       "title": {
-        "en": "Feeling ill indoors?",
-        "zh": "在屋里觉得不舒服？",
-        "yue": "喺屋入面覺得唔舒服？",
-        "es": "¿Te sientes mal dentro de casa?"
+        "en": "Feeling ill indoors, or an alarm sounding?",
+        "zh": "在屋里觉得不舒服，或者报警器响了？",
+        "yue": "喺屋入面覺得唔舒服，或者警報器響？",
+        "es": "¿Te sientes mal dentro de casa, o suena una alarma?"
       },
       "now": {
-        "en": "Headache, dizzy, sick, weak, confused, or several of you ill at once: get everyone outside now. Call the emergency number from outside. Do not go back in.",
-        "zh": "头痛、头晕、恶心、没力气、神志不清，或者几个人同时不舒服：所有人马上到屋外去。到了外面再打急救电话。不要再进屋。",
-        "yue": "頭痛、頭暈、想嘔、冇力、神志唔清，或者幾個人一齊唔舒服：所有人即刻出去屋外。去到外面先打緊急電話。唔好返入去。",
-        "es": "Dolor de cabeza, mareo, náuseas, debilidad, confusión, o varias personas mal a la vez: salgan todos al aire libre ahora mismo. Llama a emergencias desde fuera. No vuelvan a entrar."
+        "en": "Get everyone outside now. Call the emergency number from outside. Do not go back in, even if you feel better, until they say you can.",
+        "zh": "所有人马上到屋外去。到了外面再打急救电话。就算觉得好些了，救援人员没说可以，就不要再进屋。",
+        "yue": "所有人即刻出去屋外。去到外面先打緊急電話。就算覺得好返啲，救援人員未話得，都唔好返入去。",
+        "es": "Salgan todos al aire libre ahora. Llama a emergencias desde fuera. No vuelvan a entrar, aunque se sientan mejor, hasta que les digan que pueden."
       },
-      "more": {
-        "en": "It may be carbon monoxide. You cannot see or smell it. Open a door or turn a heater off only if that does not slow you down.",
-        "zh": "可能是一氧化碳中毒。这种气体看不见，也闻不到。开门、关取暖器，只有顺手才做，别因此耽误出去。",
-        "yue": "可能係一氧化碳中毒。呢種氣體睇唔到，亦聞唔到。開門、熄暖爐，順手先好做，唔好因為咁遲咗出去。",
-        "es": "Puede ser monóxido de carbono, que no se ve ni se huele. Abre una puerta o apaga el calefactor o la estufa solo si eso no te retrasa."
-      },
+      "more": [
+        {
+          "id": "signs",
+          "text": {
+            "en": "Headache, dizzy, sick, weak, confused, several of you ill at once, or someone you cannot wake: it may be carbon monoxide. It comes from anything that burns. You cannot see or smell it.",
+            "zh": "头痛、头晕、恶心、没力气、神志不清，几个人同时不舒服，或者有人叫不醒：可能是一氧化碳中毒。凡是在烧东西，都可能放出这种气体。它看不见，也闻不到。",
+            "yue": "頭痛、頭暈、想嘔、冇力、神志唔清，幾個人一齊唔舒服，或者有人叫唔醒：可能係一氧化碳中毒。凡係燒緊嘢，都可能放出呢種氣體。佢睇唔到，亦聞唔到。",
+            "es": "Dolor de cabeza, mareo, náuseas, debilidad, confusión, varias personas mal a la vez o alguien que no despierta: puede ser monóxido de carbono. Sale de todo lo que arde. No se ve ni se huele."
+          }
+        },
+        {
+          "id": "door",
+          "text": {
+            "en": "Open a door or turn a heater off only if that does not slow you down.",
+            "zh": "开门、关取暖器，只有顺手才做，别因此耽误出去。",
+            "yue": "開門、熄暖爐，順手先好做，唔好因為咁遲咗出去。",
+            "es": "Abre una puerta o apaga el calefactor o la estufa solo si eso no te retrasa."
+          }
+        }
+      ],
       "source_ids": [
         "nhs-carbon-monoxide",
         "china-mem-winter-safety",
         "us-cpsc-carbon-monoxide",
+        "canada-power-outages",
+        "us-cdc-carbon-monoxide",
         "hong-kong-poisoning-watch",
         "madrid-112"
       ],
       "confirm_by": [
         "clinician",
+        "gas-engineer"
+      ]
+    },
+    {
+      "id": "gas",
+      "title": {
+        "en": "Smell of gas?",
+        "zh": "闻到燃气味？",
+        "yue": "聞到煤氣味？",
+        "es": "¿Huele a gas?"
+      },
+      "now": {
+        "en": "No flame. Do not touch any switch or plug. Get everyone outside, and call from there.",
+        "zh": "不要有明火，不要碰任何开关和插头。所有人先到屋外，再在那里打电话。",
+        "yue": "唔好有明火，唔好掂任何開關同插頭。所有人出咗屋外，先喺嗰度打電話。",
+        "es": "Nada de llamas. No toques ningún interruptor ni enchufe. Salgan todos y llama desde fuera."
+      },
+      "more": [
+        {
+          "id": "who",
+          "text": {
+            "en": "Call the gas emergency number. If you do not know it, call the emergency number.",
+            "zh": "打燃气公司的抢修电话。不知道号码，就打火警电话。",
+            "yue": "打煤氣公司嘅緊急電話。唔知號碼，就打緊急電話。",
+            "es": "Llama al teléfono de urgencias del gas. Si no lo sabes, llama a emergencias."
+          }
+        },
+        {
+          "id": "air",
+          "text": {
+            "en": "Open a door or window, or shut the gas valve, only if that does not slow you down.",
+            "zh": "开门窗、关燃气阀门，只有顺手才做，别因此耽误出去。",
+            "yue": "開門窗、閂煤氣閥門，順手先好做，唔好因為咁遲咗出去。",
+            "es": "Abre una puerta o ventana, o cierra la llave del gas, solo si eso no te retrasa."
+          }
+        }
+      ],
+      "source_ids": [
+        "gb-national-gas",
+        "ireland-gas-networks",
+        "ni-direct-utilities",
+        "madrid-112",
+        "liaoning-carbon-monoxide"
+      ],
+      "confirm_by": [
         "gas-engineer"
       ]
     },
@@ -56,17 +117,22 @@
         "es": "¿Alguien necesita una máquina para seguir con vida?"
       },
       "now": {
-        "en": "Switch to the backup now. Then call the emergency number at once.",
-        "zh": "马上换上备用电源或备用氧气瓶，然后立刻打急救电话。",
-        "yue": "即刻轉用後備電源或者後備氧氣樽，跟住即刻打緊急電話。",
-        "es": "Pasa al equipo de respaldo ahora. Llama a emergencias enseguida."
+        "en": "Switch to the backup now. Then call the emergency number at once. No backup, or it fails: call now.",
+        "zh": "马上换上备用电源或备用氧气瓶，然后立刻打急救电话。没有备用的，或者备用的坏了：现在就打。",
+        "yue": "即刻轉用後備電源或者後備氧氣樽，跟住即刻打緊急電話。冇後備，或者後備壞咗：而家就打。",
+        "es": "Pasa al equipo de respaldo ahora. Llama a emergencias enseguida. Si no hay respaldo, o falla, llama ya."
       },
-      "more": {
-        "en": "Say which machine it is and how long the backup lasts. Do not wait for it to run out.",
-        "zh": "说清是什么机器，备用的还能撑多久。不要等用完了才打。",
-        "yue": "講清楚係咩機器，後備仲撐到幾耐。唔好等到用完先打。",
-        "es": "Di qué máquina es y cuánto dura el respaldo. No esperes a que se agote."
-      },
+      "more": [
+        {
+          "id": "say",
+          "text": {
+            "en": "Say which machine it is and how long the backup lasts. Do not wait for it to run out.",
+            "zh": "说清是什么机器，备用的还能撑多久。不要等用完了才打。",
+            "yue": "講清楚係咩機器，後備仲撐到幾耐。唔好等到用完先打。",
+            "es": "Di qué máquina es y cuánto dura el respaldo. No esperes a que se agote."
+          }
+        }
+      ],
       "source_ids": [
         "andalusia-112-blackout",
         "us-fda-medical-devices",
@@ -86,23 +152,51 @@
         "es": "¿Hay un cable eléctrico caído o muy bajo?"
       },
       "now": {
-        "en": "Stay at least 10 metres away, about the length of a bus, and keep others away. Treat it as live, even in a power cut.",
-        "zh": "离它至少 10 米，大约一辆公交车的长度，也别让别人靠近。就算停电了，也要当它带电。",
-        "yue": "離開佢最少 10 米，大約一架巴士咁長，亦唔好俾其他人行近。就算停緊電，都要當佢有電。",
-        "es": "Mantente a 10 metros como mínimo, más o menos el largo de un autobús, y que nadie se acerque. Trátalo como si tuviera corriente, aunque haya apagón."
+        "en": "Stay at least 10 metres away, about the length of a bus, and out of any water near it. Keep others away. Treat it as live, even in a power cut.",
+        "zh": "离它至少 10 米，大约一辆公交车的长度，附近有积水也不要踩进去。别让别人靠近。就算停电了，也要当它带电。",
+        "yue": "離開佢最少 10 米，大約一架巴士咁長，附近有積水都唔好踩入去。唔好俾其他人行近。就算停緊電，都要當佢有電。",
+        "es": "Mantente a 10 metros como mínimo, más o menos el largo de un autobús, y no pises el agua que haya cerca. Que nadie se acerque. Trátalo como si tuviera corriente, aunque haya apagón."
       },
-      "more": {
-        "en": "Someone hurt or in danger: call the emergency number first. If not, call the power company.",
-        "zh": "有人受伤或有危险：先打紧急电话。没有人有危险：打给供电公司。",
-        "yue": "有人受傷或者有危險：先打緊急電話。冇人有危險：打俾電力公司。",
-        "es": "Si hay alguien herido o en peligro, llama primero a emergencias. Si no, llama a la compañía eléctrica."
-      },
+      "more": [
+        {
+          "id": "hurt",
+          "text": {
+            "en": "Someone hurt by it: do not touch them or go near. The current can pass to you. Call the emergency number.",
+            "zh": "有人触电：不要碰他，也不要靠近，电会传到你身上。打急救电话。",
+            "yue": "有人觸電：唔好掂佢，亦唔好行近，電會傳到你身上。打緊急電話。",
+            "es": "Si alguien está herido por el cable, no toques a esa persona ni te acerques: la corriente puede pasar a ti. Llama a emergencias."
+          }
+        },
+        {
+          "id": "car",
+          "text": {
+            "en": "Touching your car with you inside: stay in the car and call the emergency number. Get out only if the car is on fire: jump clear with feet together, never touching car and ground at once, then shuffle away.",
+            "zh": "电线搭在你坐的车上：留在车里，打紧急电话。只有车着火才下车：双脚并拢跳离，身体不要同时碰到车和地面，再脚不离地，小步挪开。",
+            "yue": "電線掂到你坐緊嘅車：留喺車入面，打緊急電話。架車着火先好落車：雙腳合埋跳開，唔好同時掂到車同地下，跟住對腳唔好離地，小步拖開。",
+            "es": "Si toca el coche o auto en el que estás: quédate dentro y llama a emergencias. Sal solo si el coche arde: salta con los pies juntos, sin tocar nunca a la vez el coche y el suelo, y aléjate arrastrando los pies."
+          }
+        },
+        {
+          "id": "who",
+          "text": {
+            "en": "Nobody in danger: call the power company. In Canada and the US, call 911 for any fallen cable.",
+            "zh": "没有人有危险：打给供电公司。在加拿大和美国，见到掉落的电线就打 911。",
+            "yue": "冇人有危險：打俾電力公司。喺加拿大同美國，見到跌落嚟嘅電線就打 911。",
+            "es": "Si nadie corre peligro, llama a la compañía eléctrica. En Canadá y Estados Unidos, llama al 911 por cualquier cable caído."
+          }
+        }
+      ],
       "source_ids": [
         "gb-ssen-emergencies",
         "gb-power-cut-105",
         "bc-hydro-storm-safety",
         "wuhan-electrical-safety",
-        "taipower-safety"
+        "taipower-safety",
+        "bc-hydro-vehicles",
+        "us-esfi-cables",
+        "gb-hse-overhead-lines",
+        "us-cdc-electrical",
+        "us-firstenergy-cables"
       ],
       "confirm_by": [
         "electrician"
@@ -114,7 +208,7 @@
       "en": "Never use a barbecue, charcoal, a camping stove or a generator indoors, in a garage or in a tent. An open window does not make it safe.",
       "zh": "烧烤炉、木炭、露营炉、发电机，绝对不能在室内、车库或帐篷里用。开着窗也不安全。",
       "yue": "燒烤爐、炭、露營爐、卡式爐、發電機，絕對唔可以喺室內、車房或者帳篷入面用。開咗窗都唔安全。",
-      "es": "Nunca uses una barbacoa o parrilla, carbón, un hornillo o estufa de camping ni un generador dentro de casa, en un garaje o en una carpa o tienda de campaña. Abrir una ventana no lo hace seguro."
+      "es": "Nunca uses barbacoas, parrillas, carbón, hornillos o estufas de camping ni generadores dentro de casa, en un garaje, una carpa o una tienda de campaña. Abrir una ventana no lo hace seguro."
     },
     "source_ids": [
       "nhs-carbon-monoxide",
@@ -145,16 +239,19 @@
         {
           "id": "hot-things-off",
           "text": {
-            "en": "Turn off the cooker, the iron, heaters and anything else hot.",
-            "zh": "关掉炉灶、熨斗、取暖器和其他会发热的电器。",
-            "yue": "熄咗煮食爐、熨斗、暖爐同其他會發熱嘅電器。",
-            "es": "Apaga la cocina, la plancha, los calefactores y todo lo que dé calor."
+            "en": "If you do not smell gas, turn off the cooker, the iron, heaters and anything else hot.",
+            "zh": "没有闻到燃气味，就关掉炉灶、熨斗、取暖器和其他会发热的电器。",
+            "yue": "冇聞到煤氣味，就熄咗煮食爐、熨斗、暖爐同其他會發熱嘅電器。",
+            "es": "Si no huele a gas, apaga la cocina o estufa, la plancha, los calefactores y todo lo que dé calor."
           },
           "source_ids": [
             "uk-be-ready-power-cuts",
-            "hong-kong-emsd-handbook"
+            "hong-kong-emsd-handbook",
+            "gb-national-gas"
           ],
-          "confirm_by": []
+          "confirm_by": [
+            "gas-engineer"
+          ]
         },
         {
           "id": "unplug",
@@ -187,13 +284,30 @@
         {
           "id": "neighbours-light",
           "text": {
-            "en": "Look outside. If the neighbours have light, the fault may be in your home: look at your switch box. If a switch will not stay on, leave it off.",
-            "zh": "看看窗外。如果邻居家有电，问题可能出在自己家：查看家里的配电箱。哪个开关推上去又跳下来，就别再推。",
-            "yue": "望下窗外。如果隔籬鄰舍有電，問題可能喺自己屋企：睇下屋企個電箱。邊個掣推上去又跳返落嚟，就由佢閂住，唔好再推。",
-            "es": "Mira fuera. Si los vecinos tienen luz, el fallo puede estar en tu casa: revisa el cuadro o caja de interruptores. Si un interruptor no se queda encendido, déjalo apagado."
+            "en": "Look outside. If the neighbours have light, the fault may be in your home: look at your switch box.",
+            "zh": "看看窗外。如果邻居家有电，问题可能出在自己家：查看家里的配电箱。",
+            "yue": "望下窗外。如果隔籬鄰舍有電，問題可能喺自己屋企：睇下屋企個電箱。",
+            "es": "Mira fuera. Si los vecinos tienen luz, el fallo puede estar en tu casa: revisa el cuadro o caja de interruptores."
           },
           "source_ids": [
             "victoria-power-outages"
+          ],
+          "confirm_by": [
+            "electrician"
+          ]
+        },
+        {
+          "id": "switch-box",
+          "text": {
+            "en": "Do not touch the switch box with wet hands, on a wet floor, or if water has got in. If a switch will not stay on, leave it off and call an electrician.",
+            "zh": "手湿、地湿，或者配电箱进过水，就不要碰它。哪个开关推上去又跳下来，就别再推，找电工来看。",
+            "yue": "手濕、地濕，或者個電箱入過水，就唔好掂佢。邊個掣推上去又跳返落嚟，就由佢閂住，搵電工嚟睇。",
+            "es": "No toques el cuadro o caja de interruptores con las manos mojadas, con el suelo mojado ni si le ha entrado agua. Si un interruptor no se queda encendido, déjalo apagado y llama a un electricista."
+          },
+          "source_ids": [
+            "canada-power-outages",
+            "us-cdc-electrical",
+            "taipower-safety"
           ],
           "confirm_by": [
             "electrician"
@@ -224,6 +338,21 @@
             "uk-be-ready-power-cuts",
             "spain-incibe-blackout",
             "gb-power-cut-105"
+          ],
+          "confirm_by": []
+        },
+        {
+          "id": "home-phone",
+          "text": {
+            "en": "A home phone or an alarm button may be dead without power. Keep a charged mobile by you.",
+            "zh": "停电后，家里的座机和求助按钮可能用不了。身边留一部有电的手机。",
+            "yue": "停電之後，屋企電話同平安鐘可能用唔到。身邊留部有電嘅手機。",
+            "es": "Sin luz, el teléfono fijo o el botón de teleasistencia pueden no funcionar. Ten a mano un móvil o celular con batería."
+          },
+          "source_ids": [
+            "uk-be-ready-power-cuts",
+            "uk-ofcom-landlines",
+            "us-ready-power-outages"
           ],
           "confirm_by": []
         },
@@ -267,10 +396,10 @@
         {
           "id": "fridge-food",
           "text": {
-            "en": "Eat fridge food first, in the first 2 hours if you can. After 4 hours without power, throw away meat, fish, eggs, milk, leftovers and cut fruit.",
-            "zh": "先吃冷藏的食物，最好在头 2 小时内吃。停电超过 4 小时，冷藏的肉、鱼、蛋、奶、剩菜和切开的水果都要扔掉。",
-            "yue": "先食雪櫃冷藏格嘅嘢，最好喺頭 2 個鐘內食。停電超過 4 個鐘，冷藏格嘅肉、魚、蛋、奶、剩餸同切開咗嘅生果都要掉。",
-            "es": "Come primero lo del refrigerador, si puedes en las primeras 2 horas. Pasadas 4 horas sin luz, tira la carne, el pescado, los huevos, la leche, las sobras y la fruta cortada."
+            "en": "If the cut goes on, eat fridge food first, and open the door as little as you can. After 4 hours without power, throw away meat, fish, eggs, milk, leftovers and cut fruit.",
+            "zh": "停电时间长，就先吃冷藏的食物，尽量少开门。停电超过 4 小时，冷藏的肉、鱼、蛋、奶、剩菜和切开的水果都要扔掉。",
+            "yue": "停電耐咗，就先食雪櫃冷藏格嘅嘢，盡量少開門。停電超過 4 個鐘，冷藏格嘅肉、魚、蛋、奶、剩餸同切開咗嘅生果都要掉。",
+            "es": "Si el corte se alarga, come primero lo del refrigerador y abre la puerta lo menos posible. Pasadas 4 horas sin luz, tira la carne, el pescado, los huevos, la leche, las sobras y la fruta cortada."
           },
           "source_ids": [
             "hong-kong-cfs-power-cut",
@@ -429,6 +558,19 @@
           ]
         },
         {
+          "id": "alone",
+          "text": {
+            "en": "Living alone? Tell a neighbour or a friend, and agree when they will check on you.",
+            "zh": "一个人住？告诉邻居或朋友，说好他们什么时候来看你。",
+            "yue": "一個人住？話俾鄰居或者朋友知，講好佢哋幾時嚟睇你。",
+            "es": "¿Vives solo? Avisa a un vecino o a un amigo y acuerda cuándo pasará a verte."
+          },
+          "source_ids": [
+            "nhs-hypothermia"
+          ],
+          "confirm_by": []
+        },
+        {
           "id": "check-neighbours",
           "text": {
             "en": "Knock on the door of a neighbour who is old, ill, alone or has a new baby.",
@@ -470,10 +612,10 @@
         {
           "id": "layers",
           "text": {
-            "en": "Wear several thin layers. Keep your feet off the floor. Get up and move every hour.",
-            "zh": "多穿几层薄衣服。坐着时把脚抬离地面。每小时起来活动一下。",
-            "yue": "着多幾層薄衫。坐嗰陣對腳唔好掂地。每個鐘起身郁下。",
-            "es": "Ponte varias capas finas. No apoyes los pies en el suelo. Levántate y muévete cada hora."
+            "en": "Wear several thin layers. When you sit, keep your feet off the floor. While you are awake, get up and move every hour.",
+            "zh": "多穿几层薄衣服。坐着时把脚抬离地面。醒着的时候，每小时起来活动一下。",
+            "yue": "着多幾層薄衫。坐嗰陣對腳唔好掂地。醒住嘅時候，每個鐘起身郁下。",
+            "es": "Ponte varias capas finas. Al sentarte, no apoyes los pies en el suelo. Mientras estés despierto, levántate y muévete cada hora."
           },
           "source_ids": [
             "uk-cmo-warm-or-cool"
@@ -486,7 +628,7 @@
             "en": "Do not heat the room with the oven, the hob, charcoal or a camping stove.",
             "zh": "不要用烤箱、炉灶、木炭或露营炉取暖。",
             "yue": "唔好用焗爐、煮食爐、炭、露營爐或者卡式爐取暖。",
-            "es": "No calientes la habitación con el horno, los quemadores de la cocina, carbón ni un hornillo o estufa de camping."
+            "es": "No calientes la habitación con el horno, los quemadores de la cocina o estufa, carbón, un anafre ni un hornillo o estufa de camping."
           },
           "source_ids": [
             "nhs-carbon-monoxide",
@@ -500,14 +642,16 @@
         {
           "id": "indoor-fire",
           "text": {
-            "en": "A fireplace, or a heater made for indoors: let fresh air in, stay with it, and make sure it is out before you sleep.",
-            "zh": "用壁炉或室内专用的炉子：保持通风，旁边一直有人，睡觉前确认火已经完全熄灭。",
-            "yue": "用壁爐或者室內專用嘅火爐：保持通風，一直有人睇住，瞓覺前確定啲火已經完全熄滅。",
-            "es": "Con una chimenea, o una estufa o calefactor para interiores: que entre aire fresco, no dejes el fuego solo y comprueba que está apagado antes de dormir."
+            "en": "Burn only in a fireplace with a working chimney, or in a heater made for indoors, and only the fuel it is made for. Let fresh air in, stay with it, and make sure it is out before you sleep.",
+            "zh": "只能用烟囱通畅的壁炉，或室内专用的取暖炉，而且只烧它该用的燃料。保持通风，旁边一直有人，睡觉前确认火已经完全熄灭。",
+            "yue": "淨係可以用煙囪通暢嘅壁爐，或者室內專用嘅暖爐，而且淨係燒佢應該用嘅燃料。保持通風，一直有人睇住，瞓覺前確定啲火已經完全熄滅。",
+            "es": "Enciende fuego solo en una chimenea con buen tiro o en un aparato de calefacción hecho para interiores, y solo con su propio combustible. Que entre aire fresco, no dejes el fuego solo y comprueba que está apagado antes de dormir."
           },
           "source_ids": [
             "uk-cmo-warm-or-cool",
-            "andalusia-carbon-monoxide"
+            "andalusia-carbon-monoxide",
+            "us-cdc-winter-storm",
+            "mexico-cenapred-carbon-monoxide"
           ],
           "confirm_by": [
             "gas-engineer"
@@ -516,13 +660,31 @@
         {
           "id": "baby-sleep",
           "text": {
-            "en": "A baby sleeps on the back, with face and head uncovered, and not too many covers.",
-            "zh": "婴儿要仰着睡，脸和头露在外面，别盖太多。",
-            "yue": "BB 要仰瞓，塊面同個頭露出嚟，唔好冚太多嘢。",
-            "es": "El bebé duerme boca arriba, con la cara y la cabeza descubiertas y sin demasiadas mantas."
+            "en": "A baby sleeps on the back in its own cot, in the same room as you, with face and head uncovered. No pillows and no loose covers: use a baby sleeping bag, or a light blanket tucked in no higher than the shoulders.",
+            "zh": "婴儿要仰着睡在自己的小床里，和你同一个房间，脸和头露在外面。不放枕头和松散的被毯：用婴儿睡袋，或者把薄毯掖紧，不高过肩膀。",
+            "yue": "BB 要仰瞓喺自己張床仔，同你同一間房，塊面同個頭露出嚟。唔好放枕頭同鬆身嘅被：用 BB 睡袋，或者將薄毯攝實，唔好高過膊頭。",
+            "es": "El bebé duerme boca arriba en su propia cuna, en la misma habitación que tú, con la cara y la cabeza descubiertas. Sin almohadas ni mantas sueltas: usa un saco de dormir para bebés o una manta ligera bien remetida, que no pase de los hombros."
           },
           "source_ids": [
-            "hong-kong-chp-cold"
+            "hong-kong-chp-cold",
+            "nhs-baby-sleep",
+            "nhs-baby-bedding"
+          ],
+          "confirm_by": [
+            "clinician"
+          ]
+        },
+        {
+          "id": "baby-sofa",
+          "text": {
+            "en": "Never fall asleep with a baby on a sofa or in an armchair.",
+            "zh": "绝对不要抱着婴儿在沙发或扶手椅上睡着。",
+            "yue": "絕對唔好抱住 BB 喺梳化或者扶手椅上面瞓着。",
+            "es": "Nunca te quedes dormido con un bebé en un sofá o un sillón."
+          },
+          "source_ids": [
+            "nhs-baby-sleep",
+            "nhs-baby-bedding"
           ],
           "confirm_by": [
             "clinician"
@@ -561,10 +723,10 @@
         {
           "id": "go-where-power",
           "text": {
-            "en": "If you cannot keep warm, go to someone who has power.",
-            "zh": "实在暖和不起来，就去有电的人家里。",
-            "yue": "點都暖唔返，就去有電嘅人屋企。",
-            "es": "Si no consigues entrar en calor, ve a casa de alguien que tenga luz."
+            "en": "If you cannot keep warm, go somewhere that has power: a neighbour, a friend, or a public place that is open.",
+            "zh": "实在暖和不起来，就去有电的地方：邻居家、朋友家，或者开着门的公共场所。",
+            "yue": "點都暖唔返，就去有電嘅地方：鄰居屋企、朋友屋企，或者開緊嘅公共場所。",
+            "es": "Si no consigues entrar en calor, ve a un lugar que tenga luz: la casa de un vecino o un amigo, o un sitio público abierto."
           },
           "source_ids": [
             "us-ready-power-outages"
@@ -627,13 +789,29 @@
         {
           "id": "heatstroke",
           "text": {
-            "en": "Not better after 30 minutes, or confused, having a fit or passed out: call the emergency number now.",
-            "zh": "30 分钟后还没好转，或者神志不清、抽搐、昏倒：马上打急救电话。",
-            "yue": "30 分鐘之後仲未好返，或者神志唔清、抽搐、暈低：即刻打緊急電話。",
-            "es": "Si no mejora en 30 minutos, o está confundido, convulsiona o se desmaya, llama ya a emergencias."
+            "en": "Not better after 30 minutes, or at any time confused, burning hot, breathing fast, having a fit or passed out: call the emergency number now.",
+            "zh": "30 分钟后还没好转，或者任何时候神志不清、身体滚烫、呼吸很快、抽搐、昏倒：马上打急救电话。",
+            "yue": "30 分鐘之後仲未好返，或者任何時候神志唔清、成身㷫辣辣、呼吸好快、抽搐、暈低：即刻打緊急電話。",
+            "es": "Si no mejora en 30 minutos, o si en cualquier momento está confundido, tiene la piel ardiendo, respira deprisa, convulsiona o se desmaya, llama ya a emergencias."
           },
           "source_ids": [
             "nhs-heat-exhaustion"
+          ],
+          "confirm_by": [
+            "clinician"
+          ]
+        },
+        {
+          "id": "heatstroke-wait",
+          "text": {
+            "en": "While you wait for help: keep wetting the skin and fanning it. Give no drink to someone confused, drowsy or passed out.",
+            "zh": "等救援时：继续打湿皮肤、扇风。人神志不清、昏昏欲睡或昏倒了，不要喂水。",
+            "yue": "等救援嘅時候：繼續整濕皮膚、撥扇。人神志唔清、好眼瞓或者暈咗，唔好餵水。",
+            "es": "Mientras llega la ayuda: sigue mojándole la piel y abanicándolo. No des de beber a alguien confundido, adormilado o desmayado."
+          },
+          "source_ids": [
+            "nhs-heat-exhaustion",
+            "us-nws-heat"
           ],
           "confirm_by": [
             "clinician"
@@ -738,13 +916,30 @@
         {
           "id": "car-air",
           "text": {
-            "en": "Sitting in the car with the engine on: keep a window open a little. In snow, clear the exhaust pipe first.",
-            "zh": "开着发动机坐在车里：车窗留一条缝。有积雪时，先把排气管周围清干净。",
-            "yue": "開住引擎坐喺車入面：車窗留返條罅。有積雪嘅話，先清走死氣喉附近嘅雪。",
-            "es": "Si te quedas en el coche con el motor en marcha, deja una ventanilla un poco abierta. Si hay nieve, limpia antes el tubo de escape."
+            "en": "Warming up in the car: only out in the open, engine on for about 10 minutes each hour, a window open a little. Never sleep with the engine on.",
+            "zh": "在车里取暖：车只能停在空旷的户外，每小时开发动机约 10 分钟，车窗留一条缝。绝对不要开着发动机睡觉。",
+            "yue": "喺車入面取暖：架車淨係可以停喺空曠嘅戶外，每個鐘開引擎大約 10 分鐘，車窗留返條罅。絕對唔好開住引擎瞓覺。",
+            "es": "Para calentarte en el coche (auto, carro): solo en un lugar abierto, con el motor en marcha unos 10 minutos cada hora y una ventanilla un poco abierta. Nunca duermas con el motor en marcha."
           },
           "source_ids": [
+            "us-cdc-winter-storm",
             "china-mem-winter-safety",
+            "hong-kong-poisoning-watch",
+            "liaoning-carbon-monoxide"
+          ],
+          "confirm_by": [
+            "gas-engineer"
+          ]
+        },
+        {
+          "id": "car-snow",
+          "text": {
+            "en": "In snow, clear the exhaust pipe before you start the engine.",
+            "zh": "有积雪时，先把排气管周围清干净，再发动车子。",
+            "yue": "有積雪嘅話，清走死氣喉附近嘅雪，先好開引擎。",
+            "es": "Si hay nieve, limpia el tubo de escape antes de encender el motor."
+          },
+          "source_ids": [
             "us-cdc-winter-storm"
           ],
           "confirm_by": [
@@ -797,10 +992,10 @@
         {
           "id": "fridge-medicine",
           "text": {
-            "en": "Fridge medicine: keep it as cool as you can. Never freeze it. Never put it right against ice.",
-            "zh": "要冷藏的药：尽量保持低温。不能冷冻，也不要直接贴着冰。",
-            "yue": "要放雪櫃嘅藥：盡量保持涼凍。唔可以結冰，亦唔好直接貼住冰。",
-            "es": "Medicinas que van en el refrigerador (la nevera): mantenlas lo más frescas que puedas. Que nunca se congelen ni toquen el hielo."
+            "en": "Fridge medicine: keep it as cool as you can. Never freeze it. Never put it right against ice. If it has frozen, ask a pharmacist before you use it.",
+            "zh": "要冷藏的药：尽量保持低温。不能冷冻，也不要直接贴着冰。如果冻过了，先问药剂师再用。",
+            "yue": "要放雪櫃嘅藥：盡量保持涼凍。唔可以結冰，亦唔好直接貼住冰。如果結過冰，問咗藥劑師先好用。",
+            "es": "Medicinas que van en el refrigerador (la nevera): mantenlas lo más frescas que puedas. Que nunca se congelen ni toquen el hielo. Si se han congelado, pregunta a un farmacéutico antes de usarlas."
           },
           "source_ids": [
             "us-fda-insulin",
@@ -813,10 +1008,10 @@
         {
           "id": "ask-pharmacist",
           "text": {
-            "en": "Do not skip a dose, and do not throw medicine away, on a guess. Ring a pharmacist.",
-            "zh": "不要凭猜测就漏服药，也不要凭猜测就把药扔掉。打电话问药剂师。",
-            "yue": "唔好靠估就唔食藥，亦唔好靠估就掉咗啲藥。打電話問藥劑師。",
-            "es": "Si tienes dudas, no te saltes una dosis ni tires la medicina. Llama a un farmacéutico."
+            "en": "Do not skip a dose, and do not throw medicine away, on a guess. Ring a pharmacist. If none is open, ring your doctor or a health advice line.",
+            "zh": "不要凭猜测就漏服药，也不要凭猜测就把药扔掉。打电话问药剂师。药房关门了，就打给医生或健康咨询热线。",
+            "yue": "唔好靠估就唔食藥，亦唔好靠估就掉咗啲藥。打電話問藥劑師。藥房閂咗，就打俾醫生或者健康諮詢熱線。",
+            "es": "Si tienes dudas, no te saltes una dosis ni tires la medicina. Llama a un farmacéutico. Si no hay ninguno abierto, llama a tu médico o a un teléfono de consulta sanitaria."
           },
           "source_ids": [
             "us-fda-insulin",
@@ -903,13 +1098,29 @@
         {
           "id": "burning-smell",
           "text": {
-            "en": "Burning smell, sparks or a strange noise: switch it off, unplug it, leave it off.",
-            "zh": "有焦味、火花或怪声：关掉，拔下插头，别再用。",
-            "yue": "有燶味、火花或者怪聲：熄咗佢，拔插頭，唔好再用。",
-            "es": "Olor a quemado, chispas o un ruido raro: apaga el aparato, desenchúfalo y no lo uses."
+            "en": "Burning smell, sparks or a strange noise: switch it off, at the switch box if it is sparking. Then unplug it and leave it off.",
+            "zh": "有焦味、火花或怪声：关掉它；在冒火花的，到配电箱断电。再拔下插头，别再用。",
+            "yue": "有燶味、火花或者怪聲：熄咗佢；彈緊火花嘅，喺電箱熄掣。跟住拔插頭，唔好再用。",
+            "es": "Olor a quemado, chispas o un ruido raro: apaga el aparato, desde el cuadro o caja de interruptores si echa chispas. Luego desenchúfalo y no lo uses."
           },
           "source_ids": [
-            "taipower-safety"
+            "taipower-safety",
+            "us-cdc-electrical"
+          ],
+          "confirm_by": [
+            "electrician"
+          ]
+        },
+        {
+          "id": "fire",
+          "text": {
+            "en": "Smoke or flames: get everyone out, stay out, and call the emergency number.",
+            "zh": "冒烟或起火：所有人出去，不要回头，打火警电话。",
+            "yue": "冒煙或者着火：所有人出去，唔好返轉頭，打緊急電話。",
+            "es": "Humo o llamas: salgan todos, no vuelvan a entrar y llama a emergencias."
+          },
+          "source_ids": [
+            "uk-be-ready-fire"
           ],
           "confirm_by": [
             "electrician"
@@ -954,6 +1165,15 @@
         "zh": "“我怀疑是一氧化碳中毒。我们在屋外，地址是____。一共____个人。其中一个人____。”",
         "yue": "「我懷疑係一氧化碳中毒。我哋喺屋外，地址係____。一共____個人。其中一個____。」",
         "es": "«Creo que es monóxido de carbono. Estamos fuera, en ____. Somos ____ personas. Una de ellas está ____.»"
+      }
+    },
+    {
+      "id": "gas",
+      "text": {
+        "en": "“I can smell gas. We are outside, at ____. Nobody is still inside / someone is still inside.”",
+        "zh": "“我闻到燃气味。我们在屋外，地址是____。屋里没有人了／屋里还有人。”",
+        "yue": "「我聞到煤氣味。我哋喺屋外，地址係____。入面冇人／仲有人喺入面。」",
+        "es": "«Huele a gas. Estamos fuera, en ____. Ya no queda nadie dentro / todavía hay alguien dentro.»"
       }
     },
     {
@@ -1059,10 +1279,16 @@
         },
         {
           "use": "gas",
-          "label": null,
+          "label": {
+            "en": "also if a gas appliance leaks fumes",
+            "zh": "燃气用具漏废气也打这个号码",
+            "yue": "煤氣用具漏廢氣都打呢個",
+            "es": "también si un aparato de gas suelta gases"
+          },
           "display": "0800 111 999",
           "call": "tel:0800111999",
           "source_ids": [
+            "gb-national-gas",
             "nhs-carbon-monoxide"
           ]
         }
@@ -1108,6 +1334,15 @@
           "call": "tel:03457643643",
           "source_ids": [
             "uk-be-ready-power-cuts"
+          ]
+        },
+        {
+          "use": "gas",
+          "label": null,
+          "display": "0800 002 001",
+          "call": "tel:0800002001",
+          "source_ids": [
+            "ni-direct-utilities"
           ]
         }
       ]
@@ -1157,6 +1392,20 @@
           "call": "tel:1800372999",
           "source_ids": [
             "ireland-esb-networks"
+          ]
+        },
+        {
+          "use": "gas",
+          "label": {
+            "en": "Gas Networks Ireland",
+            "zh": "Gas Networks Ireland",
+            "yue": "Gas Networks Ireland",
+            "es": "Gas Networks Ireland"
+          },
+          "display": "1800 20 50 50",
+          "call": "tel:1800205050",
+          "source_ids": [
+            "ireland-gas-networks"
           ]
         }
       ]
@@ -1374,6 +1623,20 @@
           "source_ids": [
             "singapore-sp-group"
           ]
+        },
+        {
+          "use": "gas",
+          "label": {
+            "en": "SP Group",
+            "zh": "SP 集团",
+            "yue": "SP 集團",
+            "es": "SP Group"
+          },
+          "display": "1800 752 1800",
+          "call": "tel:18007521800",
+          "source_ids": [
+            "singapore-sp-group"
+          ]
         }
       ]
     },
@@ -1442,6 +1705,21 @@
           "source_ids": [
             "hong-kong-had-guide",
             "hong-kong-emsd-supply-lines"
+          ]
+        },
+        {
+          "use": "gas",
+          "label": {
+            "en": "Towngas",
+            "zh": "煤气公司",
+            "yue": "煤氣公司",
+            "es": "Towngas"
+          },
+          "display": "2880 6999",
+          "call": "tel:28806999",
+          "source_ids": [
+            "hong-kong-towngas",
+            "hong-kong-had-guide"
           ]
         }
       ]
@@ -1730,10 +2008,10 @@
       "es": "En otro lugar: el número de emergencias local"
     },
     "all_numbers": {
-      "en": "All places, and power companies",
-      "zh": "所有地区和供电公司的电话",
-      "yue": "所有地區同電力公司嘅電話",
-      "es": "Todos los lugares y compañías eléctricas"
+      "en": "All places, with power and gas numbers",
+      "zh": "所有地区的电话，包括供电和燃气",
+      "yue": "所有地區嘅電話，包括電力同煤氣",
+      "es": "Todos los lugares, con los teléfonos de la luz y del gas"
     },
     "on_this_page": {
       "en": "On this page",
@@ -1772,10 +2050,10 @@
       "es": "Corte de luz"
     },
     "gas": {
-      "en": "Gas appliance leaking fumes",
-      "zh": "燃气用具漏废气",
-      "yue": "煤氣用具漏廢氣",
-      "es": "Aparato de gas que suelta gases"
+      "en": "Smell of gas",
+      "zh": "闻到燃气味",
+      "yue": "聞到煤氣味",
+      "es": "Olor a gas"
     },
     "poison": {
       "en": "Poison Control",
@@ -1837,6 +2115,12 @@
       "yue": "有人喺 {reviewed}讀過呢頁，簽咗名。最遲要喺 {due}再檢查一次。過咗嗰日，本頁連去嘅官方網頁，比呢頁更加信得過。",
       "es": "Una persona leyó y firmó esta página el {reviewed}. Hay que revisarla otra vez antes del {due}. Después de esa fecha, fíate más de las páginas oficiales que enlaza que de esta."
     },
+    "past": {
+      "en": "The review of this page ran out on {due}. Go by the official pages it links to.",
+      "zh": "本页的审核期到{due}为止，已经过期。请更相信本页链接的官方网页。",
+      "yue": "呢頁嘅檢查期限到 {due}，已經過咗。本頁連去嘅官方網頁更加信得過。",
+      "es": "La revisión de esta página venció el {due}. Fíate más de las páginas oficiales que enlaza."
+    },
     "carry": {
       "en": "Keep or share it",
       "zh": "保存或分享",
@@ -1871,7 +2155,7 @@
       "page_date": "2025-12-16",
       "page_date_from": "review-line",
       "read": "page",
-      "observed_at": "2026-12-27"
+      "observed_at": "2026-12-28"
     },
     {
       "id": "china-mem-winter-safety",
@@ -1881,7 +2165,7 @@
       "page_date": "2025-12-17",
       "page_date_from": "page",
       "read": "page",
-      "observed_at": "2026-12-27"
+      "observed_at": "2026-12-28"
     },
     {
       "id": "us-cpsc-carbon-monoxide",
@@ -1901,17 +2185,17 @@
       "page_date": "2017-12",
       "page_date_from": "page",
       "read": "page-lines-joined",
-      "observed_at": "2026-12-27"
+      "observed_at": "2026-12-28"
     },
     {
       "id": "madrid-112",
       "title": "Install smoke detectors at home",
       "publisher": "Comunidad de Madrid (Spain), ASEM 112",
       "url": "https://www.comunidad.madrid/seguridad-emergencias-asem-112/instala-detectores-humo-tu-hogar",
-      "page_date": null,
-      "page_date_from": "none",
+      "page_date": "2026-11-25",
+      "page_date_from": "page",
       "read": "page",
-      "observed_at": "2026-12-27"
+      "observed_at": "2026-12-28"
     },
     {
       "id": "andalusia-112-blackout",
@@ -1921,7 +2205,7 @@
       "page_date": "2025-04-28",
       "page_date_from": "page",
       "read": "page",
-      "observed_at": "2026-12-27"
+      "observed_at": "2026-12-28"
     },
     {
       "id": "us-fda-medical-devices",
@@ -1931,7 +2215,7 @@
       "page_date": "2024-04-16",
       "page_date_from": "page",
       "read": "page",
-      "observed_at": "2026-12-27"
+      "observed_at": "2026-12-28"
     },
     {
       "id": "hualien-life-support",
@@ -1941,7 +2225,7 @@
       "page_date": "2024-01-09",
       "page_date_from": "page",
       "read": "page",
-      "observed_at": "2026-12-27"
+      "observed_at": "2026-12-28"
     },
     {
       "id": "nhs-coventry-home-oxygen",
@@ -1951,7 +2235,7 @@
       "page_date": "2024-07-24",
       "page_date_from": "file",
       "read": "page-lines-joined",
-      "observed_at": "2026-12-27"
+      "observed_at": "2026-12-28"
     },
     {
       "id": "gb-ssen-emergencies",
@@ -1961,7 +2245,7 @@
       "page_date": null,
       "page_date_from": "none",
       "read": "page",
-      "observed_at": "2026-12-27"
+      "observed_at": "2026-12-28"
     },
     {
       "id": "gb-power-cut-105",
@@ -1971,7 +2255,7 @@
       "page_date": null,
       "page_date_from": "none",
       "read": "page",
-      "observed_at": "2026-12-27"
+      "observed_at": "2026-12-28"
     },
     {
       "id": "bc-hydro-storm-safety",
@@ -1981,7 +2265,7 @@
       "page_date": null,
       "page_date_from": "none",
       "read": "page",
-      "observed_at": "2026-12-27"
+      "observed_at": "2026-12-28"
     },
     {
       "id": "wuhan-electrical-safety",
@@ -2001,7 +2285,7 @@
       "page_date": "2026-07-12",
       "page_date_from": "file",
       "read": "page",
-      "observed_at": "2026-12-27"
+      "observed_at": "2026-12-28"
     },
     {
       "id": "mexico-cenapred-carbon-monoxide",
@@ -2011,7 +2295,7 @@
       "page_date": "2019-12-04",
       "page_date_from": "page",
       "read": "page",
-      "observed_at": "2026-12-27"
+      "observed_at": "2026-12-28"
     },
     {
       "id": "victoria-generators",
@@ -2021,7 +2305,7 @@
       "page_date": "2024-09-12",
       "page_date_from": "page",
       "read": "page",
-      "observed_at": "2026-12-27"
+      "observed_at": "2026-12-28"
     },
     {
       "id": "uk-be-ready-power-cuts",
@@ -2031,7 +2315,7 @@
       "page_date": "2026-10-21",
       "page_date_from": "page",
       "read": "page",
-      "observed_at": "2026-12-27"
+      "observed_at": "2026-12-28"
     },
     {
       "id": "hong-kong-emsd-handbook",
@@ -2101,7 +2385,7 @@
       "page_date": "2023-07-26",
       "page_date_from": "page",
       "read": "page",
-      "observed_at": "2026-12-27"
+      "observed_at": "2026-12-28"
     },
     {
       "id": "hong-kong-cfs-power-cut",
@@ -2111,7 +2395,7 @@
       "page_date": "2023-02-02",
       "page_date_from": "page",
       "read": "page",
-      "observed_at": "2026-12-27"
+      "observed_at": "2026-12-28"
     },
     {
       "id": "spain-food-after-blackout",
@@ -2181,7 +2465,7 @@
       "page_date": "2026-06-04",
       "page_date_from": "page",
       "read": "page",
-      "observed_at": "2026-12-27"
+      "observed_at": "2026-12-28"
     },
     {
       "id": "uk-cmo-warm-or-cool",
@@ -2191,7 +2475,7 @@
       "page_date": "2025-12-16",
       "page_date_from": "page",
       "read": "page",
-      "observed_at": "2026-12-27"
+      "observed_at": "2026-12-28"
     },
     {
       "id": "us-cdc-carbon-monoxide",
@@ -2341,7 +2625,7 @@
       "page_date": null,
       "page_date_from": "none",
       "read": "page",
-      "observed_at": "2026-12-27"
+      "observed_at": "2026-12-28"
     },
     {
       "id": "hong-kong-chp-cold",
@@ -2351,7 +2635,7 @@
       "page_date": "2026-01-27",
       "page_date_from": "page",
       "read": "page",
-      "observed_at": "2026-12-27"
+      "observed_at": "2026-12-28"
     },
     {
       "id": "nhs-hypothermia",
@@ -2361,7 +2645,7 @@
       "page_date": "2023-06-09",
       "page_date_from": "review-line",
       "read": "page",
-      "observed_at": "2026-12-27"
+      "observed_at": "2026-12-28"
     },
     {
       "id": "nhs-heat-exhaustion",
@@ -2371,7 +2655,7 @@
       "page_date": "2026-05-28",
       "page_date_from": "review-line",
       "read": "page",
-      "observed_at": "2026-12-27"
+      "observed_at": "2026-12-28"
     },
     {
       "id": "us-fema-power-outage",
@@ -2431,7 +2715,7 @@
       "page_date": "2026-09-28",
       "page_date_from": "page",
       "read": "page",
-      "observed_at": "2026-12-27"
+      "observed_at": "2026-12-28"
     },
     {
       "id": "nhs-lincolnshire-medicines",
@@ -2511,7 +2795,7 @@
       "page_date": null,
       "page_date_from": "none",
       "read": "page-lines-joined",
-      "observed_at": "2026-12-27"
+      "observed_at": "2026-12-28"
     },
     {
       "id": "hong-kong-had-guide",
@@ -2521,7 +2805,7 @@
       "page_date": "2026-07-29",
       "page_date_from": "page",
       "read": "page-lines-joined",
-      "observed_at": "2026-12-27"
+      "observed_at": "2026-12-28"
     },
     {
       "id": "hong-kong-emsd-supply-lines",
@@ -2571,7 +2855,7 @@
       "page_date": "2025-12-22",
       "page_date_from": "address",
       "read": "page",
-      "observed_at": "2026-12-27"
+      "observed_at": "2026-12-28"
     },
     {
       "id": "china-southern-grid",
@@ -2612,6 +2896,146 @@
       "page_date_from": "page",
       "read": "page",
       "observed_at": "2026-12-27"
+    },
+    {
+      "id": "gb-national-gas",
+      "title": "Emergency Contacts",
+      "publisher": "National Gas (Great Britain)",
+      "url": "https://www.nationalgas.com/emergency-contacts",
+      "page_date": null,
+      "page_date_from": "none",
+      "read": "page",
+      "observed_at": "2026-12-28"
+    },
+    {
+      "id": "ireland-gas-networks",
+      "title": "Gas safety in your home",
+      "publisher": "Gas Networks Ireland",
+      "url": "https://www.gasnetworks.ie/gas-safety/gas-safety-in-your-home",
+      "page_date": null,
+      "page_date_from": "none",
+      "read": "page",
+      "observed_at": "2026-12-28"
+    },
+    {
+      "id": "ni-direct-utilities",
+      "title": "Energy, power supply and utilities",
+      "publisher": "nidirect (Northern Ireland)",
+      "url": "https://www.nidirect.gov.uk/articles/energy-power-supply-and-utilities",
+      "page_date": "2025-10-23",
+      "page_date_from": "file",
+      "read": "page",
+      "observed_at": "2026-12-28"
+    },
+    {
+      "id": "hong-kong-towngas",
+      "title": "Home page",
+      "publisher": "Towngas (Hong Kong)",
+      "url": "https://www.towngas.com/en",
+      "page_date": null,
+      "page_date_from": "none",
+      "read": "page",
+      "observed_at": "2026-12-28"
+    },
+    {
+      "id": "bc-hydro-vehicles",
+      "title": "Motor vehicle accidents involving power lines",
+      "publisher": "BC Hydro (Canada)",
+      "url": "https://www.bchydro.com/safety-outages/electrical-safety/motor-vehicle-accidents.html",
+      "page_date": "2024-05-28",
+      "page_date_from": "file",
+      "read": "page",
+      "observed_at": "2026-12-28"
+    },
+    {
+      "id": "us-esfi-cables",
+      "title": "Downed Power Lines",
+      "publisher": "Electrical Safety Foundation International (United States)",
+      "url": "https://www.esfi.org/downed-power-lines/",
+      "page_date": null,
+      "page_date_from": "none",
+      "read": "page",
+      "observed_at": "2026-12-28"
+    },
+    {
+      "id": "gb-hse-overhead-lines",
+      "title": "Overhead power lines",
+      "publisher": "Health and Safety Executive (Great Britain)",
+      "url": "https://www.hse.gov.uk/electricity/information/overhead.htm",
+      "page_date": null,
+      "page_date_from": "none",
+      "read": "page",
+      "observed_at": "2026-12-28"
+    },
+    {
+      "id": "us-cdc-electrical",
+      "title": "What to Do to Protect Yourself From Electrical Hazards",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/natural-disasters/response/what-to-do-protect-yourself-from-electrical-hazards.html",
+      "page_date": "2026-08-26",
+      "page_date_from": "review-line",
+      "read": "page",
+      "observed_at": "2026-12-28"
+    },
+    {
+      "id": "us-firstenergy-cables",
+      "title": "Downed Power Lines",
+      "publisher": "FirstEnergy (United States)",
+      "url": "https://www.firstenergycorp.com/help/safety/downed-power-lines.html",
+      "page_date": null,
+      "page_date_from": "none",
+      "read": "page",
+      "observed_at": "2026-12-28"
+    },
+    {
+      "id": "uk-ofcom-landlines",
+      "title": "Your landline is going digital: what you need to know",
+      "publisher": "Ofcom (United Kingdom)",
+      "url": "https://www.ofcom.org.uk/phones-and-broadband/landline-phones/future-of-landline-calls",
+      "page_date": null,
+      "page_date_from": "none",
+      "read": "page",
+      "observed_at": "2026-12-28"
+    },
+    {
+      "id": "nhs-baby-sleep",
+      "title": "Sudden infant death syndrome (SIDS)",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/baby/caring-for-a-newborn/sudden-infant-death-syndrome-sids/",
+      "page_date": "2025-11-25",
+      "page_date_from": "review-line",
+      "read": "page",
+      "observed_at": "2026-12-28"
+    },
+    {
+      "id": "nhs-baby-bedding",
+      "title": "Baby safer sleep advice",
+      "publisher": "NHS Best Start in Life",
+      "url": "https://www.nhs.uk/best-start-in-life/baby/baby-basics/newborn-and-baby-sleeping-advice-for-parents/safe-sleep-advice-for-babies/",
+      "page_date": null,
+      "page_date_from": "none",
+      "read": "page",
+      "observed_at": "2026-12-28"
+    },
+    {
+      "id": "us-nws-heat",
+      "title": "Heat Cramps, Exhaustion, Stroke",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/safety/heat-illness",
+      "page_date": null,
+      "page_date_from": "none",
+      "read": "page",
+      "observed_at": "2026-12-28"
+    },
+    {
+      "id": "uk-be-ready-fire",
+      "title": "Be Ready: Fires in the home",
+      "publisher": "UK Government",
+      "url": "https://beready.campaign.gov.uk/be-informed-about-hazards/fires-in-the-home/",
+      "page_date": "2026-10-12",
+      "page_date_from": "file",
+      "read": "page",
+      "observed_at": "2026-12-28"
     }
   ],
   "rights": "The words of this page may be copied. Keep the review dates, the source links and the sentence about live information with any copy. The linked pages keep their own rights.",

@@ -92,10 +92,12 @@ Keep these edges honest:
   exact bytes and has not run out, the build leaves out the page, its data and
   every link to it, says so in one line, and goes on. Never sign it, or move its
   dates, for a person.
-- Carbon monoxide stays above everything else on that page. It never tells
+- Carbon monoxide stays above everything else on that page, and "Never use a
+  barbecue …" inside its box, on the first screen of a small phone. It never tells
   anyone to stop or throw away a medicine, never lets an open window make
   burning indoors sound safe, and says plainly that it knows no live conditions.
   Every line keeps its source and the kind of person who has to confirm it.
+  Once its review has run out, the worker says so at the top of the page.
 - Difficulty XP describes reading load only. It never grants permission to
   attempt a risky craft, and scores never become protection or access gates.
 - Preserve unrelated work, especially the user-owned `next-env.d.ts`.
