@@ -2,11 +2,14 @@
 //
 // A person at a terminal reads what changed, opens the source pages that are
 // due, gives a name and types a sentence. Nothing is written before that.
-// There are no options, so that no script or agent can answer for the reader.
+// There are no options, and answers from a pipe are refused, so that nobody
+// signs by accident or in passing. It is not a lock: a program that opens a
+// terminal of its own could type the same answers, and the receipt is a plain
+// file. Whoever merges a signature asks the person whose name it carries.
 
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { createInterface } from 'node:readline/promises';
 import { fileURLToPath } from 'node:url';
@@ -122,9 +125,17 @@ function lastSignedEdition(guide, file, pinned) {
   return null;
 }
 
-/** Runs a command only when its own file was started, and says why it stopped. */
+/** Runs a command only when its own file was started, and says why it stopped.
+    The file may be reached through a link: Node then names the link, not the file. */
 export function runCommand(url, main) {
-  if (process.argv[1] !== fileURLToPath(url)) return;
+  const file = (path) => {
+    try {
+      return realpathSync(path);
+    } catch {
+      return null; // not a file: node -e, for one, puts its first word here
+    }
+  };
+  if (file(process.argv[1]) !== file(fileURLToPath(url))) return;
   main().catch((error) => {
     console.error(error.message);
     process.exitCode = 1;

@@ -1,10 +1,10 @@
 // The season ahead: one dated, sourced outlook at the top of each home page.
 //
-// A forecast goes stale in weeks, so it carries its own check date. Until then
-// the build shows it; after that the build leaves it out instead of
-// publishing an old forecast, and copies already saved or printed say they are
-// out of date. Renewing it means reading the newest official outlook and
-// moving the dates on, never only the dates.
+// A forecast goes stale in weeks, so it carries its own check date. After that
+// day the worker (xenia-worker.js) sends the pages without it, the next build
+// leaves it out, and copies already saved say they are out of date. Renewing it
+// means reading the newest official outlook and moving the dates on, never only
+// the dates.
 
 const SCHEMA_VERSION = 'mindicraft.season/2';
 const DATE = /^\d{4}-\d{2}-\d{2}$/u;

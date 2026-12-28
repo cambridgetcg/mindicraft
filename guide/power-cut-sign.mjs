@@ -6,7 +6,8 @@
 // languages, asks whether the people who have to confirm those lines have done
 // so, asks about the source pages, and writes the dates, the exact-byte receipt
 // and the reader's name. It writes nothing unless a person at a terminal types
-// the last sentence, and it takes no options: no script or agent can answer.
+// the last sentence, and it takes no options. What that keeps out, and what it
+// cannot, stands at the top of review-sign.mjs.
 
 import { POWER_CUT_CONFIRMERS, POWER_CUT_FILES, POWER_CUT_LANGUAGES, POWER_CUT_REVIEW, POWER_CUT_SOURCE_AGE_DAYS, checkPowerCut, openPowerCut } from './power-cut.mjs';
 import { CONFIRMATION, addDays, digest, runCommand, signingSteps } from './review-sign.mjs';
@@ -45,6 +46,8 @@ export function powerCutLines(edition) {
         number
       );
     });
+    // The first number for danger to life is the one at the top of the page.
+    add('Numbers by place', `${place.id}, in this order`, place.numbers.map(({ use, display }) => `${use} ${display ?? 'without a number'}`).join(', '));
   }
   for (const code of POWER_CUT_LANGUAGES) add('Numbers by place', `shown first in ${TONGUES[code]}`, edition.places_first[code].join(', '));
   for (const field of ['title', 'description']) add('Small words around the page', field, edition[field]);
@@ -90,12 +93,23 @@ const partsOf = (changes) => {
   return [...parts].map(([title, lines]) => ({ title, lines }));
 };
 
+/** Only this command writes that a person opened a page. Where the file says so
+    and the last signed edition does not, somebody typed it in. */
+const personOpened = (before) => {
+  const opened = new Map(before?.sources.map((source) => [source.id, source]));
+  return ({ id, url, read, observed_at: seen }) => {
+    const was = opened.get(id);
+    return read === 'person' && was?.read === 'person' && was.url === url && was.observed_at === seen;
+  };
+};
+
 /** Pages opened too long ago, and pages that no person has opened yet although a
     life may hang on them: those behind the boxes, and any that only a tool has read. */
-export const pagesToOpen = (edition, today) => {
+export const pagesToOpen = (edition, today, before) => {
+  const byPerson = personOpened(before);
   const top = new Set([...edition.boxes, edition.never_indoors].flatMap(({ source_ids: ids }) => ids));
   return edition.sources.filter(
-    ({ id, observed_at: seen, read }) => addDays(seen, POWER_CUT_SOURCE_AGE_DAYS) < today || read === 'reading-tool' || (read !== 'person' && top.has(id))
+    (source) => addDays(source.observed_at, POWER_CUT_SOURCE_AGE_DAYS) < today || source.read === 'reading-tool' || (!byPerson(source) && (source.read === 'person' || top.has(source.id)))
   );
 };
 
@@ -153,7 +167,8 @@ export async function signPowerCut({ text, before, today, ask, say, save }) {
     await mustBeYes(`\nHas someone who speaks ${TONGUES[code]} read its ${theirs.length} changed lines against the English? (yes/no) `, TONGUES[code], { ask });
   }
 
-  const waiting = pagesToOpen(after, today);
+  const waiting = pagesToOpen(after, today, before);
+  const byPerson = personOpened(before);
   if (waiting.length) {
     say(
       `\n${waiting.length} source pages wait for a person: they were last opened more than ${POWER_CUT_SOURCE_AGE_DAYS} days ago, or no person has opened them yet and the boxes at the top rest on them. Open each one in a browser and compare it with the lines under it.`
@@ -163,7 +178,7 @@ export async function signPowerCut({ text, before, today, ask, say, save }) {
   for (const source of waiting) {
     const resting = lines.filter(({ part, pages }) => part !== 'Source pages' && pages.includes(source.url));
     say(
-      `\n${source.title}, ${source.publisher}\n${source.url}\nlast opened ${source.observed_at}${source.read === 'person' ? '' : ', but not by a person'}\n${resting
+      `\n${source.title}, ${source.publisher}\n${source.url}\nlast opened ${source.observed_at}${byPerson(source) ? '' : `, but ${source.read === 'person' ? 'no signed edition says by whom' : 'not by a person'}`}\n${resting
         .map((line) => `  ${line.id}: ${wordsIn(line, 'en')}`)
         .join('\n')}`
     );

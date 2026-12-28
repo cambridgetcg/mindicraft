@@ -15,21 +15,42 @@ const MODE_KEY = 'mindicraft.learning-mode/1';
 const MAX_IMPORT_BYTES = 32_768;
 const PAGE = document.body?.dataset.learningPage || '';
 
-if (PAGE) {
-  start().catch(() => showLoadFailure());
+if (PAGE) open();
+
+// The door on the other pages (learning-door.mjs) knows only whether this file
+// arrived. When what the System reads does not arrive, this looks again each
+// time the connection comes back, or the reader does.
+function open() {
+  load()
+    .then(start, () => {
+      showLoadFailure();
+      const again = () => {
+        removeEventListener('online', again);
+        removeEventListener('pageshow', again);
+        open();
+      };
+      addEventListener('online', again);
+      addEventListener('pageshow', again);
+    })
+    .catch(() => showLoadFailure());
 }
 
-async function start() {
+async function load() {
   const lang = document.documentElement.lang || 'en';
   const [words, tree, translated] = await Promise.all([
     inlineWords() || getJson(`/learning-words/${encodeURIComponent(lang)}.json`),
     getJson('/api/tree.json'),
     getJson(`/api/search/${encodeURIComponent(lang)}.json`).catch(() => []),
   ]);
+  return { lang, words, tree, translated };
+}
+
+function start({ lang, words, tree, translated }) {
   const engine = createLearningEngine(tree);
   const catalog = buildCatalog(tree, translated, lang, words);
   const announcer = ensureAnnouncer();
   let mode = readMode();
+  let modeKept = true;
   let state = readState(engine);
   let volatileState = null;
   let undoState = null;
@@ -72,8 +93,11 @@ async function start() {
     setMessage('');
     try {
       localStorage.setItem(MODE_KEY, mode);
+      modeKept = true;
     } catch {
-      // The preference still applies to this tab. No progress is inferred.
+      // The choice holds on this page only, and the reader is told.
+      modeKept = false;
+      setMessage(words.choiceNotKept);
     }
     justWoken = mode === 'play';
     render();
@@ -216,6 +240,7 @@ async function start() {
         lang,
         mode,
         message,
+        notKept: modeKept ? '' : words.choiceNotKept,
         lastReceipt,
         undoState,
         setMode,
@@ -270,7 +295,10 @@ async function start() {
 
   function reread(modeChanged, stateChanged) {
     if (!stateChanged && !modeChanged) return;
-    if (modeChanged) mode = readMode();
+    if (modeChanged) {
+      mode = readMode();
+      modeKept = true;
+    }
     if (stateChanged) {
       undoState = null;
       lastReceipt = null;
@@ -561,6 +589,7 @@ function renderDashboard({
   lang,
   mode,
   message,
+  notKept,
   lastReceipt,
   undoState,
   setMode,
@@ -590,7 +619,7 @@ function renderDashboard({
     dashboard.append(paused, wake);
   } else {
     dashboard.append(
-      statusWindow(words, snapshot, catalog),
+      statusWindow(words, snapshot, catalog, notKept),
       questSection(words, snapshot, catalog, clearGoal),
       readySection(words, snapshot, catalog),
       binderSection(words, snapshot, catalog)
@@ -631,13 +660,14 @@ function renderDashboard({
 
   const status = document.createElement('p');
   status.className = 'system-message';
-  status.textContent = message;
+  // Awake, that a choice was not kept stands in the window, where the learner is.
+  status.textContent = mode !== 'quiet' && message === notKept ? '' : message;
   controls.append(heading, hint, actions, status);
   dashboard.append(controls);
   if (lastReceipt) dashboard.append(receiptNode(words, lastReceipt, catalog));
 }
 
-function statusWindow(words, snapshot, catalog) {
+function statusWindow(words, snapshot, catalog, notKept) {
   const window = document.createElement('section');
   window.className = 'system-window';
   window.setAttribute('aria-labelledby', 'system-window-title');
@@ -696,6 +726,12 @@ function statusWindow(words, snapshot, catalog) {
   sigilHelp.className = 'system-sigil-help';
   sigilHelp.textContent = words.sigilHelp;
   window.append(heading, rankRow, xpLabel, progress, stats, sigilHelp);
+  if (notKept) {
+    const note = document.createElement('p');
+    note.className = 'system-not-kept';
+    note.textContent = notKept;
+    heading.after(note);
+  }
   return window;
 }
 

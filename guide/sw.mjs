@@ -11,7 +11,8 @@
 //      like all of them.
 //   3. One page and what it is drawn with come from one edition.
 //   4. Whatever is read from the copy says so, with its date; a shelf past its
-//      review date says that too. The words themselves are never changed.
+//      review date says that too, and so does a forecast past its check date.
+//      The words themselves are never changed.
 
 const PREFIX = 'mindicraft-offline/'; // mindicraft-offline/{lang}/{edition}/{when}
 const RECORD = '/offline/record.json'; // written last: a copy without it is not whole
@@ -28,7 +29,7 @@ let wait = WAIT;
 
 // The files a page is drawn with. Everything else on the site passes by.
 const PARTS =
-  /^\/(?:style\.css|offline-ui\.mjs|learning-ui\.mjs|learning-system\.mjs|learning-words\/[a-z]+\.json|api\/tree\.json)$/;
+  /^\/(?:style\.css|offline-ui\.mjs|learning-ui\.mjs|learning-system\.mjs|learning-words\/[a-z]+\.json|api\/tree\.json|api\/search\/[a-z]+\.json)$/;
 // The whole book as text is for keeping, not for opening from here.
 const DOWNLOAD = /^\/[a-z]+\/mindicraft-[a-z]+\.txt$/;
 
@@ -37,13 +38,18 @@ const readers = new Map();
 
 const kept = (copy, address) => caches.match(address, { cacheName: copy.name });
 
-// Every whole copy, newest edition first.
+// Every whole copy, newest edition first. When the browser cannot open its own
+// storage there is none, and the site is asked as if this worker were not here.
 async function copies() {
   const found = [];
-  for (const name of await caches.keys()) {
-    if (!name.startsWith(PREFIX)) continue;
-    const record = await caches.match(RECORD, { cacheName: name });
-    if (record) found.push({ ...(await record.json()), name });
+  try {
+    for (const name of await caches.keys()) {
+      if (!name.startsWith(PREFIX)) continue;
+      const record = await caches.match(RECORD, { cacheName: name });
+      if (record) found.push({ ...(await record.json()), name });
+    }
+  } catch {
+    return [];
   }
   const newest = (a, b) =>
     a.built === b.built ? (a.saved_at < b.saved_at ? 1 : -1) : a.built < b.built ? 1 : -1;
@@ -109,6 +115,19 @@ function notices(copy, place, today) {
   return { review, edition: copy.marks.edition };
 }
 
+// The season's forecast has a last day too, written on its leaf. After it, or
+// on a clock that shows a day before the copy was made, the leaf opens with its
+// own notice and the pin at the top of the page goes. The page has a script that
+// does this on most devices; a forecast must not depend on it.
+function withSeason(text, copy, today) {
+  const [, last] = text.match(/<section class="season"[^>]* data-check-by="([^"]+)"/) || [];
+  if (!last || (today <= last && today >= copy.built)) return text;
+  return text
+    .replace('<section class="season"', '<section class="season is-stale"')
+    .replace('<p class="season-stale" role="note" hidden>', '<p class="season-stale" role="note">')
+    .replace('<a class="season-pin"', '<a hidden class="season-pin"');
+}
+
 function withNotices(text, type, copy, place, today) {
   const { review, edition } = notices(copy, place, today);
   if (/^text\/plain/.test(type)) return `${review ? `${review}\n` : ''}${edition}\n\n${text}`;
@@ -119,7 +138,7 @@ ${review ? `<p class="copy-past"${lang} role="note">${escapeHtml(review)}</p>\n`
     edition
   )}<span class="copy-doors"> <a href="/${escapeHtml(copy.lang)}/offline/">${escapeHtml(copy.marks.about)}</a> · <a href="?live">${escapeHtml(copy.marks.live)}</a></span></p>`;
   // A function, so that a $ in the words stays a $.
-  return text.replace(/<main id="main">|<body[^>]*>(?![\s\S]*<main id="main">)/, (tag) => tag + lines);
+  return withSeason(text, copy, today).replace(/<main id="main">|<body[^>]*>(?![\s\S]*<main id="main">)/, (tag) => tag + lines);
 }
 
 async function fromCopy(copy, place, status = 200) {

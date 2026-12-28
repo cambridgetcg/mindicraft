@@ -79,10 +79,20 @@ async function tidy() {
 
 // ---------- fetching ----------
 
-async function newest() {
-  const answer = await fetch(`/offline/${lang}.json`, { cache: 'no-store' });
-  if (!answer.ok) throw new Trouble('offline');
-  return answer.json();
+// Why a request was given up: the line went still, or the reader pressed stop.
+const whyStopped = ({ signal }) => (signal.reason instanceof Trouble ? signal.reason : new Trouble('stopped'));
+
+async function newest(stop = new AbortController()) {
+  const timer = setTimeout(() => stop.abort(new Trouble('offline')), STALLED);
+  try {
+    const answer = await fetch(`/offline/${lang}.json`, { cache: 'no-store', signal: stop.signal });
+    if (!answer.ok) throw new Trouble('offline');
+    return await answer.json();
+  } catch {
+    throw stop.signal.aborted ? whyStopped(stop) : new Trouble('offline');
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 async function download(edition, stop) {
@@ -112,7 +122,7 @@ async function download(edition, stop) {
     if (got !== bytes.length || hex !== edition.sha256) throw new Trouble('cut');
     return JSON.parse(new TextDecoder().decode(bytes));
   } catch (error) {
-    if (stop.signal.aborted) throw stop.signal.reason instanceof Trouble ? stop.signal.reason : new Trouble('stopped');
+    if (stop.signal.aborted) throw whyStopped(stop);
     throw error instanceof Trouble ? error : new Trouble(got ? 'cut' : 'offline');
   } finally {
     clearTimeout(timer);
@@ -155,20 +165,21 @@ export async function save() {
   pressed = performance.now();
   stopping = new AbortController();
   try {
-    await take();
+    await inTurn(keep);
   } finally {
     stopping = null;
   }
 }
 
-async function take() {
-  // Clearing up takes a moment and holds the same lock; a second window that is
-  // saving holds it for longer, and is worth a word.
+// Clearing up takes a moment and holds the same lock; a second window that is
+// saving holds it for longer, and is worth a word. True when the work was done.
+async function inTurn(work) {
   for (let tries = 0; tries < 4; tries += 1) {
-    if (await alone(keep)) return;
+    if (await alone(work)) return true;
     await new Promise((done) => setTimeout(done, 250));
   }
   say(words.trouble.busy);
+  return false;
 }
 
 async function keep() {
@@ -180,9 +191,7 @@ async function keep() {
   say(words.fetching);
   let name = '';
   try {
-    const edition = await newest().catch((error) => {
-      throw error instanceof Trouble ? error : new Trouble('offline');
-    });
+    const edition = await newest(stopping);
     const space = await navigator.storage?.estimate?.().catch(() => null);
     if (space?.quota && space.quota - space.usage < edition.bytes * 1.5) throw new Trouble('room');
     const bundle = await download(edition, stopping);
@@ -198,7 +207,8 @@ async function keep() {
       if (old.name !== now && (!old.record || old.record.lang === lang)) await caches.delete(old.name);
     await show(words.saved);
     // Ask the browser not to clear the copy when space runs low. It may say no.
-    navigator.storage?.persist?.().then(() => list && show(words.saved), () => {});
+    // It may also ask the reader first, so the answer changes only that one line.
+    navigator.storage?.persist?.().then(howLong).catch(() => {});
   } catch (error) {
     if (name) await caches.delete(name).catch(() => false);
     if (!(await copies().catch(() => [])).length) await (await registration().catch(() => null))?.unregister();
@@ -218,13 +228,17 @@ async function keep() {
 
 async function remove(record) {
   if (!confirm(fill(words.sure, { language: record.language }))) return;
-  await alone(async () => {
+  const work = async () => {
     for (const { name, record: other } of await everyCache())
       if (!other || other.lang === record.lang) await caches.delete(name);
     if (!(await copies()).length) await (await registration())?.unregister();
     return true;
-  });
-  await show(words.removed);
+  };
+  try {
+    if (await inTurn(work)) await show(words.removed);
+  } catch {
+    await show(); // it did not go: the list shows what is still here
+  }
 }
 
 // ---------- what the page shows ----------
@@ -257,6 +271,14 @@ function row({ record }) {
   return item;
 }
 
+// Whether the browser means to keep what is here.
+async function howLong() {
+  if (!list) return;
+  const any = (await copies().catch(() => [])).length;
+  const lasting = any && (await navigator.storage?.persisted?.().catch(() => false));
+  part('lasting').textContent = !any ? '' : lasting ? words.lasting : words.fleeting;
+}
+
 // What is saved here, and whether the site has something newer. On the first
 // page one line is enough; the page about the copy lists everything.
 export async function show(news = '') {
@@ -267,8 +289,7 @@ export async function show(news = '') {
   if (list) {
     list.replaceChildren(...all.map(row));
     list.hidden = !all.length;
-    const lasting = all.length && (await navigator.storage?.persisted?.().catch(() => false));
-    part('lasting').textContent = !all.length ? '' : lasting ? words.lasting : words.fleeting;
+    await howLong();
   }
   if (!own) {
     button.textContent = words.save;

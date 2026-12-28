@@ -8,6 +8,7 @@
 // CHROME names the browser if it is not in the usual place on a Mac.
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import http from 'node:http';
 import { tmpdir } from 'node:os';
@@ -41,7 +42,11 @@ const ASSETS = {
     const path = join(DIST, pathname.endsWith('/') ? `${pathname}index.html` : pathname);
     if (text === undefined && !existsSync(path)) return new Response(read('404.html'), { status: 404, headers: { 'content-type': 'text/html' } });
     const type = TYPES[(pathname.endsWith('/') ? 'html' : pathname.split('.').at(-1))] ?? 'application/octet-stream';
-    return new Response(text ?? readFileSync(path), { headers: { 'content-type': type, 'cache-control': 'public, max-age=0, must-revalidate' } });
+    const body = text ?? readFileSync(path);
+    // Like the host: a browser that has these bytes already is told so.
+    const headers = { 'content-type': type, 'cache-control': 'public, max-age=0, must-revalidate', etag: `"${createHash('sha256').update(body).digest('hex').slice(0, 16)}"` };
+    if (request.headers.get('if-none-match') === headers.etag) return new Response(null, { status: 304, headers });
+    return new Response(body, { headers });
   },
 };
 const sockets = new Set();
@@ -51,6 +56,7 @@ const server = http.createServer(async (request, response) => {
   if (trouble.delay) await pause(trouble.delay);
   if (trouble.status) return response.writeHead(trouble.status).end('the site is unwell');
   const answer = await worker.fetch(new Request(SITE + request.url, { headers: request.headers }), { ASSETS }, {});
+  if (answer.status === 304) return response.writeHead(304, Object.fromEntries(answer.headers)).end();
   const body = gzipSync(Buffer.from(await answer.arrayBuffer()));
   response.writeHead(answer.status, { ...Object.fromEntries(answer.headers), 'content-encoding': 'gzip', 'content-length': body.length });
   if (trouble.cut && pathname.startsWith(trouble.cut)) {
@@ -290,7 +296,51 @@ try {
   await tab.goto('/wildfire/');
   told(`a clock that is wrong: ${await tab.run(`document.querySelector('.copy-past').textContent`)}`);
   await setConditions({ clock: null });
-  await online();
+
+  const checkBy = JSON.parse(read('api/season.json')).check_by;
+  const dayAfter = new Date(Date.parse(checkBy) + 864e5).toISOString().slice(0, 10);
+  const pinned = `(document.querySelector('.season-pin')?.getBoundingClientRect().height > 0)`;
+  const stale = `(document.querySelector('.season-stale')?.getBoundingClientRect().height > 0)`;
+  if (read('en/index.html').includes('class="season-pin"')) {
+    // Only the opener's clock is moved here: the page's own script sees today.
+    step(`the season's forecast past its check date (${checkBy}), in the copy`);
+    await setConditions({ clock: checkBy });
+    await tab.goto('/en/');
+    assert.deepEqual([await tab.run(pinned), await tab.run(stale)], [true, false], 'its last day still counts');
+    for (const clock of [dayAfter, '2020-01-01']) {
+      await setConditions({ clock });
+      await tab.goto('/en/');
+      assert.deepEqual([await tab.run(pinned), await tab.run(stale)], [false, true], clock);
+    }
+    told(await tab.run(`document.querySelector('.season-stale').textContent`));
+    await tab.run(`document.getElementById('season').scrollIntoView()`);
+    await tab.shot('offline-season-past');
+    await setConditions({ clock: null });
+    await online();
+
+    step('and on the live site, for a browser that kept the page of the day before');
+    const Real = globalThis.Date;
+    const siteClock = (day) => {
+      globalThis.Date = day ? class extends Real { constructor(...a) { super(...(a.length ? a : [`${day}T12:00:00Z`])); } } : Real;
+    };
+    try {
+      for (const [address, piece] of [['/', '.season-entry'], ['/en/', '.season-pin, #season']]) {
+        siteClock(checkBy);
+        await tab.goto(address);
+        assert.ok(await tab.run(`document.querySelectorAll('${piece}').length > 0`), `${address} on ${checkBy}`);
+        siteClock(dayAfter);
+        await tab.goto(address);
+        assert.equal(await tab.run(`document.querySelectorAll('${piece}').length`), 0, `${address} on ${dayAfter}`);
+        assert.ok(!(await tab.run(`document.body.innerText`)).replaceAll('\u00a0', ' ').includes('El Niño'), address);
+      }
+      await tab.shot('live-home-past-season');
+      told(`${checkBy}: on the cover and the home page. ${dayAfter}: on neither, with the same files`);
+    } finally {
+      siteClock(null);
+    }
+  } else {
+    await online();
+  }
 
   step('a line that is dead slow, half dead, or a site that is unwell');
   await tab.goto('/en/');
@@ -386,6 +436,17 @@ try {
   await tab.until(`document.querySelectorAll('[data-copy-list] li').length === 2`);
   told(await tab.run(`document.querySelector('[data-copy-list]').innerText.replace(/\\n+/g, ' ')`));
   await tab.shot('two-languages');
+  await offline();
+  await tab.goto('/zh/system/');
+  await tab.until(`document.querySelector('.system-button')`, 5000);
+  await tab.press('.system-button');
+  const ready = await tab.until(`document.querySelector('.system-ready-list strong')?.textContent`, 5000);
+  assert.match(ready, /\p{Script=Han}/u, 'the System names the guides in the language of the copy');
+  told(`the System in the Chinese copy: ${ready}`);
+  await tab.run(`localStorage.clear()`);
+  await online();
+  await tab.goto('/zh/offline/');
+  await tab.until(`document.querySelectorAll('[data-copy-list] li').length === 2`);
   const removeRow = async (i) => {
     const from = heard.length;
     tab.run(`document.querySelectorAll('[data-copy-list] button')[${i}].click()`);

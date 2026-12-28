@@ -27,6 +27,7 @@ import { cardData, editionOf, lineJson } from './card-data.mjs';
 import { prepareCognition } from './cognition.mjs';
 import { countItems, numberSteps, splitFieldCard } from './field-card.mjs';
 import { assertCognitionReview } from './cognition-review.mjs';
+import { finishDist, startDist } from './dist-folder.mjs';
 import { emblem } from './emblems.mjs';
 import { buildLantern, prepareFrontiers } from './frontiers.mjs';
 import { prepareHealingArts } from './healing-arts.mjs';
@@ -41,10 +42,11 @@ import { SEARCH_SOURCE, foldText } from './search.mjs';
 import { prepareSeason, seasonWords } from './season.mjs';
 import { prepareWildfireHelp } from './wildfire.mjs';
 import { assertWildfireReview } from './wildfire-review.mjs';
-import { MARGIN_KEEPS, MARGIN_TERMS } from './xenia-worker.js';
+import { MARGIN_KEEPS, MARGIN_TERMS, SEASON_MARKS } from './xenia-worker.js';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
-const DIST = join(ROOT, 'dist');
+// Empty from here on, and called dist only at the end; see dist-folder.mjs.
+const DIST = startDist(ROOT);
 const MINDICRAFT_ROOT = dirname(ROOT);
 const MINDICRAFT_INDEX = join(MINDICRAFT_ROOT, 'index');
 const BUILD_DATE = new Date().toISOString().slice(0, 10);
@@ -624,7 +626,10 @@ const tocRow = (lang, domain, guide, gi) => {
 };
 
 // ---------- the season ahead ----------
-// Rules and dates live in season.mjs; this only lays the leaf out.
+// Rules and dates live in season.mjs; this only lays the leaf out. Every piece
+// of the forecast on a page stands between two marks, so that the worker can
+// take it down on the day after its check date without a new build.
+const forecast = (html) => (SEASON.current ? `${SEASON_MARKS[0]}${html}${SEASON_MARKS[1]}` : '');
 
 const titleIn = (code, slug) =>
   content[code][slug]?.meta?.title || content.en[slug]?.meta?.title || bySlug.get(slug)?.guide.title || slug;
@@ -656,7 +661,6 @@ const seasonSvg = (d, anomaly) => `<svg viewBox="0 0 440 212" role="img" aria-la
 </svg>`;
 
 function seasonHtml(lang) {
-  if (!SEASON.current) return '';
   const { words: W, anomaly, relative, month, published, nextUpdate, checkBy } = seasonWords(SEASON, lang.code);
   const code = lang.code;
   // The dot stays with the words before it, so no line starts with one.
@@ -745,7 +749,6 @@ addEventListener('beforeprint', () => {
 
 // The notice pinned at the door: one line that leads to the season's leaf.
 function seasonPin(lang) {
-  if (!SEASON.current) return '';
   const W = SEASON.languages[lang.code];
   return `<a class="season-pin" href="#season"><span>${esc(W.kicker)}</span> <strong>${esc(
     W.title
@@ -894,7 +897,7 @@ for (const lang of langs) {
         S.rooms.wildfire.open
       )} <span aria-hidden="true">→</span></a>
 </aside>
-${seasonPin(lang)}
+${forecast(seasonPin(lang))}
 <section class="hero book-hero">
   ${hallSvg('hall-mark')}
   <p class="book-kicker">${esc(S.bookKicker)}</p>
@@ -916,7 +919,7 @@ ${seasonPin(lang)}
   ${planHtml}
 </section>
 ${offline.copyBox({ words: OFFLINE[lang.code], code: lang.code, ui: OFFLINE_UI_HREF, shelves: reviewedIn(lang) })}
-${seasonHtml(lang)}
+${forecast(seasonHtml(lang))}
 ${craftLawHtml(S)}
 <div class="book-contents hall" id="contents">${domainsHtml}</div>
 <nav class="home-shelves" aria-labelledby="home-shelves-title">
@@ -1037,6 +1040,7 @@ ${opens.length ? `<div class="box opens"><strong>${esc(S.unlocks)}${labelSep(lan
 </div>
 <button id="msend">${esc(S.marginSend)}</button>
 <p id="mmsg" class="hint" aria-live="polite"></p>
+<p id="mlook" class="hint" hidden><a href="/margin/${guide.slug}" target="_blank">/margin/${guide.slug}</a></p>
 <textarea id="mreceipt" class="marginreceipt" rows="4" readonly hidden aria-label="${esc(S.marginReceipt)}"></textarea>
 </details>
 <script>
@@ -1046,6 +1050,7 @@ ${opens.length ? `<div class="box opens"><strong>${esc(S.unlocks)}${labelSep(lan
   var MARGIN_CHOICE = ${JSON.stringify(S.marginChoiceRequired)};
   var MARGIN_SAVE = ${JSON.stringify(S.marginSaveRemoval)};
   var send = document.getElementById('msend');
+  var look = document.getElementById('mlook');
   document.querySelector('.marginbox').hidden = false; // without script it could not send
   send.addEventListener('click', function () {
     var note = document.getElementById('mnote').value.trim();
@@ -1060,6 +1065,7 @@ ${opens.length ? `<div class="box opens"><strong>${esc(S.unlocks)}${labelSep(lan
     }
     receipt.hidden = true;
     receipt.value = '';
+    look.hidden = true;
     send.disabled = true;
     fetch('/margin/${guide.slug}', {
       method: 'POST',
@@ -1080,6 +1086,8 @@ ${opens.length ? `<div class="box opens"><strong>${esc(S.unlocks)}${labelSep(lan
       return r.json().then(function (body) {
         if (!r.ok) {
           msg.textContent = body && body.detail ? body.detail : MARGIN_FAIL;
+          // The note may be public all the same: show where to look first.
+          look.hidden = !!body && !!body.detail && body.code !== 'margin_write_unknown';
           return;
         }
         msg.textContent = MARGIN_OK + ' ' + MARGIN_SAVE;
@@ -1092,7 +1100,10 @@ ${opens.length ? `<div class="box opens"><strong>${esc(S.unlocks)}${labelSep(lan
         document.getElementById('mretain').checked = false;
         document.getElementById('mfold').checked = false;
       });
-    }).catch(function () { msg.textContent = MARGIN_FAIL; })
+    }).catch(function () {
+      msg.textContent = MARGIN_FAIL;
+      look.hidden = false;
+    })
       .finally(function () { send.disabled = false; });
   });
 })();
@@ -1202,9 +1213,8 @@ ${dataLink('/api/index.json')}
     </p>
   </section>
 </article>
-${
-  SEASON.current
-    ? `<nav class="season-entry" aria-labelledby="season-entry-title">
+${forecast(
+  `<nav class="season-entry" aria-labelledby="season-entry-title">
   <p><strong id="season-entry-title">${esc(SEASON.languages.en.kicker)}: ${esc(
         SEASON.languages.en.title
       )}</strong><span>${esc(SEASON.languages.en.where)}, and the cards to print first. Forecast of ${esc(
@@ -1213,10 +1223,9 @@ ${
   <p class="season-entry-langs">${langs
     .map((language) => `<a ${speaks(language)} href="/${language.code}/#season">${esc(language.name)}</a>`)
     .join('')}</p>
-</nav>
-`
-    : ''
-}<section class="root-how" aria-labelledby="how-it-works">
+</nav>`
+)}
+<section class="root-how" aria-labelledby="how-it-works">
   <h2 id="how-it-works">How the book works</h2>
   <p>The practical chapters do not ask you to trust magic. Materials, conditions,
   and process lead to an expected result. Each chapter shows what you need, what
@@ -4375,6 +4384,7 @@ for (const lang of langs) {
       '/learning-system.mjs',
       `/learning-words/${code}.json`,
       '/api/tree.json',
+      `/api/search/${code}.json`, // the guides' names in this language, for the System
     ];
     const files = Object.fromEntries(addresses.sort().map((address) => [address, readFileSync(at(address), 'utf8')]));
     files[STYLE_HREF] = STYLE_BYTES.toString('utf8');
@@ -4594,10 +4604,13 @@ cpSync(join(ROOT, 'xenia-worker.js'), join(DIST, '_worker.js'));
 // The live CORS and cache-control headers come from decorated() in
 // xenia-worker.js. That is the one place they exist.
 
+// Everything is written: now it is the site.
+const SITE_FOLDER = finishDist(ROOT);
+
 // ---------- report ----------
 
 const total = tree.domains.reduce((n, d) => n + d.guides.length, 0);
-console.log(`built ${langs.length} languages × (${tree.domains.length} domains, ${total} guides) -> ${DIST}`);
+console.log(`built ${langs.length} languages × (${tree.domains.length} domains, ${total} guides) -> ${SITE_FOLDER}`);
 for (const lang of langs)
   if (missing[lang.code].length)
     console.log(`  ${lang.code}: ${missing[lang.code].length} file(s) missing (English shown instead):\n    ${missing[

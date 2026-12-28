@@ -8,8 +8,8 @@
 //   3. CORS + caching headers for the API (Pages ignores _headers in this mode)
 //   4. the margin (POST /margin/{slug}) — the one door where the book RECEIVES:
 //      reader notes into the MARGINS KV, guarded against floods and giants
-//   5. /api/season.json worked out on the day it is read, because a forecast
-//      goes stale between builds
+//   5. the season on the day it is read, because a forecast goes stale between
+//      builds: /api/season.json says so, and the pages give the forecast up
 // Everything not special-cased falls through to the static assets untouched.
 // Reviewed by a three-lens adversarial panel on 2026-07-13; the guards below
 // (body cap, rate caps, slug cache, allSettled, sanitization) are its findings.
@@ -956,23 +956,30 @@ async function handleMargin(request, env, url, ctx) {
       );
       if (!chosen) return notAcceptable(ORIGIN + '/margin/' + slug);
       const cursor = url.searchParams.get('cursor');
-      let listed;
-      try {
-        if (cursor !== null && !CURSOR_RE.test(cursor)) throw new Error('not a cursor');
-        listed = await env.MARGINS.list({
-          prefix: `margin:${slug}:`,
-          limit: NOTES_PER_READ,
-          ...(cursor === null ? {} : { cursor }),
-        });
-      } catch (error) {
-        if (cursor === null) throw error;
-        return problem({
+      const strangeCursor = () =>
+        problem({
           status: 400,
           code: 'margin_cursor_unreadable',
           title: 'That place in the notes could not be found',
           detail: 'Use the next address exactly as the last answer gave it, or start again from the first notes.',
           next_actions: [{ rel: 'first', href: ORIGIN + '/margin/' + slug, method: 'GET', accept: 'application/json', description: 'The first notes for this guide.' }],
         });
+      if (cursor !== null && !CURSOR_RE.test(cursor)) return strangeCursor();
+      const prefix = `margin:${slug}:`;
+      let listed;
+      try {
+        listed = await env.MARGINS.list({
+          prefix,
+          limit: NOTES_PER_READ,
+          ...(cursor === null ? {} : { cursor }),
+        });
+      } catch (error) {
+        // The store refuses a cursor and breaks down in the same way. If it can
+        // still list this guide without one, the cursor was at fault. If not,
+        // this throws too, and the answer says the notes cannot be read now.
+        if (cursor === null) throw error;
+        await env.MARGINS.list({ prefix, limit: 1 });
+        return strangeCursor();
       }
       const settled = await Promise.allSettled(listed.keys.map((k) => env.MARGINS.get(k.name, 'json')));
       const notes = settled
@@ -1074,12 +1081,21 @@ export function seasonNow(edition, today) {
   };
 }
 
-async function seasonAnswer(request, env, url) {
-  // No conditional headers: a 304 would hand back yesterday's state.
+const today = () => new Date().toISOString().slice(0, 10);
+
+// The edition this deployment was built with, or null when it has none. No
+// conditional headers: a 304 would hand back yesterday's state.
+async function readSeason(env, url) {
   const asset = await env.ASSETS.fetch(new Request(url.origin + '/api/season.json', { method: 'GET' }));
-  let edition = null;
+  if (asset.status === 404) return null;
+  if (!asset.ok) throw new Error('the season could not be read');
+  return asset.json();
+}
+
+async function seasonAnswer(env, url) {
+  let edition;
   try {
-    if (asset.status !== 404) edition = await asset.json();
+    edition = await readSeason(env, url);
   } catch {
     // Unreadable is not the same as absent, so it must not be told as absent.
     return problem({
@@ -1092,7 +1108,7 @@ async function seasonAnswer(request, env, url) {
     });
   }
   return new Response(
-    JSON.stringify(seasonNow(edition, new Date().toISOString().slice(0, 10)), null, 1),
+    JSON.stringify(seasonNow(edition, today()), null, 1),
     {
       status: 200,
       headers: {
@@ -1103,6 +1119,34 @@ async function seasonAnswer(request, env, url) {
       },
     }
   );
+}
+
+// The forecast also stands on five pages: the cover, and each language's home.
+// build.mjs puts these two marks around every piece of it. From the day after
+// check_by the worker sends those pages without what is between the marks, so
+// the forecast comes down on time whether or not anyone builds the site again.
+export const SEASON_MARKS = Object.freeze(['<!--season-->', '<!--/season-->']);
+const SEASON_PAGE = /^\/(?:(?:en|zh|yue|es)\/)?$/;
+const SEASON_PIECE = new RegExp(`${SEASON_MARKS[0]}[\\s\\S]*?${SEASON_MARKS[1]}\\n?`, 'g');
+
+// A deployment's files never change, so its check date is asked for once.
+const checkDates = new WeakMap();
+async function seasonIsOver(env, url) {
+  try {
+    if (!checkDates.has(env.ASSETS)) checkDates.set(env.ASSETS, (await readSeason(env, url))?.check_by ?? null);
+  } catch {
+    return true; // No date, no forecast: nobody can say it is still good.
+  }
+  const checkBy = checkDates.get(env.ASSETS);
+  return checkBy !== null && today() > checkBy;
+}
+
+async function withoutSeason(page) {
+  if (!page.ok) return page;
+  const headers = new Headers(page.headers);
+  // These describe the page with the forecast still on it.
+  for (const name of ['etag', 'last-modified', 'content-length', 'content-encoding']) headers.delete(name);
+  return new Response((await page.text()).replace(SEASON_PIECE, ''), { headers });
 }
 
 // ---- search engines ----
@@ -1198,14 +1242,16 @@ const house = {
         negotiate(request.headers.get('accept'), res.reps, res.def) ??
         (res.neverRefuse ? res.def : null);
       if (!chosen) return forRequest(request, notAcceptable(ORIGIN + path));
-      if (path === '/api/season.json') return forRequest(request, await seasonAnswer(request, env, url));
+      if (path === '/api/season.json') return forRequest(request, await seasonAnswer(env, url));
       const assetPath = chosen === 'application/json' ? (res.jsonAsset || path) : path;
-      const asset = await env.ASSETS.fetch(
-        new Request(url.origin + assetPath, {
-          method: request.method,
-          headers: request.headers,
-        })
+      const seasonPage = chosen === 'text/html' && SEASON_PAGE.test(path);
+      const over = seasonPage && (await seasonIsOver(env, url));
+      // Once the season is over the page is read whole, whatever the reader
+      // already has: a 304 would tell a browser to go on showing the forecast.
+      const found = await env.ASSETS.fetch(
+        new Request(url.origin + assetPath, over ? {} : { method: request.method, headers: request.headers })
       );
+      const asset = over ? await withoutSeason(found) : found;
       if (asset.status === 404 && chosen === 'application/json') {
         return forRequest(request, routeNotFound(path));
       }
@@ -1218,6 +1264,8 @@ const house = {
               ? 'application/json; charset=utf-8'
               : 'text/html; charset=utf-8',
           'access-control-allow-origin': '*',
+          // Asked for again each time, so no kept page outlives the forecast.
+          ...(seasonPage ? { 'cache-control': 'no-cache' } : {}),
         })
       );
     }

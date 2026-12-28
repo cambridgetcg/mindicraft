@@ -50,7 +50,7 @@ the whole thing — content, builder, and site.
 - `review-sign.mjs` — what the two signing commands share.
 - `season.json` + `season.mjs` — the season ahead: one dated, sourced outlook
   at the top of each home page, with a check date no more than 45 days after
-  the official outlook it rests on. After that date the build leaves it out.
+  the official outlook it rests on. After that date it comes down by itself.
 - `learning-system.mjs` — the pure, deterministic learning rules: local state,
   E–S craft ranks, levels, XP receipts, chosen quests, ready guides, and strict
   import validation. It performs no browser, file, clock, or network work.
@@ -79,6 +79,7 @@ the whole thing — content, builder, and site.
   emoji: one grid, one line, one accent, written into the pages. A new shelf
   needs a drawing here before the build will run. `tree.json` keeps its emoji
   for agents and older clients; `brand/CREDITS.md` names the maker.
+- `dist-folder.mjs` — empties `dist/` before a build and names it after one.
 - `../index/castle-*.json` — generated map cards for the Castle shelf. They
   contain titles, short descriptions, links, and pinned provenance, never full
   room or word-brick bodies.
@@ -88,9 +89,16 @@ the whole thing — content, builder, and site.
 ```sh
 cd guide
 npm ci               # once — installs pinned `marked` (markdown -> HTML)
-npm run verify       # tests, builds dist/, then checks wildfire + Castle + Frontier + medical shelves
-npx wrangler pages deploy dist --project-name=mindicraft
+# tests, builds dist/, then checks wildfire + Castle + Frontier + medical shelves;
+# deploys only if all of that passed
+npm run verify && npx wrangler pages deploy dist --project-name=mindicraft
 ```
+
+`verify` and `build` take the last `dist/` away first, and a new one gets that
+name only when it is whole. So a build that stops, for a review that ran out or
+for any other reason, leaves nothing to deploy, and a page that left the book
+does not stay in it. `dist-folder.mjs` deletes only those two folders, and stops
+if one is a link or holds something else.
 
 `verify` also proves the learning contract, patterns view, and cognition map: all four
 languages receive the same controls, every guide remains ordinary readable
@@ -100,6 +108,14 @@ The large drawing has a complete plain-language equivalent, medical and
 Frontier pages load no learning client, the Surface manifest remains within its
 eight-resource bound, and the browser script has no write request, bearer,
 telemetry, timer, notification, or unsafe HTML sink.
+
+It also runs the scripts. `test/verify-scripts-build.mjs` opens every finished
+page in a stand-in for a browser (`test/stand-in-page.mjs`, plain Node, no
+dependency) and uses each control once: the search, the night switch, the
+season's date check, the print button, the margin box and the Castle map. A
+script that does not parse, or that misspells a name, stops the verify. The
+stand-in knows only what the pages use today. When a script asks it something
+new, it stops and says what is missing: add that there.
 
 ## How the pieces connect
 
@@ -544,12 +560,20 @@ happened on the other. On a phone and on paper it is one column in the same
 order. The folds are plain `details`, so they work without script, and on
 paper every place prints whole.
 
-A forecast goes stale in weeks, so the edition carries `check_by`. Until then
-the build shows it. After that date the build leaves it out of every page and
-says so in its log. A copy saved or printed earlier marks itself out of date
-when opened with script, and the pin at the door comes down. To renew it, read the newest official outlook,
-re-check every place and source in all four languages, and then move `as_of`
-and `check_by` on. Never move only the dates. The tests in
+A forecast goes stale in weeks, so the edition carries `check_by`. From the day
+after it (in UTC) the worker sends the cover and the four homes without the
+forecast, to everyone, with or without script. Nobody has to build or deploy for
+that. The build puts the two marks in `SEASON_MARKS` around every piece of the
+forecast, and the worker cuts what stands between them, so a new piece needs the
+marks too. Browsers ask for these five pages again each time, and after the date
+the worker never answers "not changed", so no kept page outlives the forecast.
+A later build leaves the forecast out as well and says so in its log. In a copy
+saved for offline the leaf stays, under a notice that it may be out of date, and
+the pin at the door comes down; `sw.mjs` does that. A page kept in another way
+does the same when it is opened with script.
+
+To renew it, read the newest official outlook, re-check every place and source
+in all four languages, and then move `as_of` and `check_by` on. Never move only the dates. The tests in
 `test/season.test.mjs` check the rules, not the edition, so renewing the words
 and dates should leave them passing unchanged.
 
@@ -585,7 +609,8 @@ the files it is drawn with always come from one edition.
 
 **Honest dates.** A page read from the copy says so in one line, with its
 edition date. A shelf past its review date says that above it, and the words
-below stay. The date is the last good day: the notice starts the day after. An
+below stay. The season's forecast does the same after its check date. The date is
+the last good day: the notice starts the day after. An
 address that is not in the copy gets a page that says so and leads to what is.
 
 **A reviewed shelf joins by its receipt.** The build looks for
