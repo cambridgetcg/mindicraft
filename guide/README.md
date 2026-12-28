@@ -602,10 +602,18 @@ next visit clears it. So a save that is cut off, or runs out of room, leaves the
 earlier copy as it was, and the page says what happened.
 
 **The live page first.** `sw.mjs` asks the site and waits six seconds, then two
-and a half while the line stays dead. A live page must arrive whole; half a list
-of warnings looks like all of them. If the site answers that a page is gone, it
-is gone. Only silence or an error on the site's side opens the copy. A page and
-the files it is drawn with always come from one edition.
+and a half until a page gets through again. A live page must arrive whole; half
+a list of warnings looks like all of them. If the site answers that a page is
+gone, it is gone. Silence opens the copy, and so does any other error, such as
+"too many requests". A page and the files it is drawn with come from one edition.
+
+**A correction is never hidden for long.** A shelf with a review date, Wildfire
+help or the power cut, gets the six seconds every time, whatever the page before
+it did. If its saved page opens all the same, it asks for the live one again: at
+once, when the connection comes back, and when the reader comes back to it. When
+the live one comes and is not the same, a line at the top says so and leads to
+it. The page does not change by itself under someone who is reading. That line
+needs script; the worker adds it to the saved page, and the live page has none.
 
 **Honest dates.** A page read from the copy says so in one line, with its
 edition date. A shelf past its review date says that above it, and the words

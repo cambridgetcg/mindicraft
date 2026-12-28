@@ -238,6 +238,8 @@ export const copyMarks = (words, date) => ({
   edition: fill(words.marks.edition, { date }),
   about: words.marks.about,
   live: words.marks.live,
+  changed: words.marks.changed,
+  open: words.marks.open,
 });
 export const shelfMarks = (words, shelf) => {
   const values = { shelf: shelf.name, due: dayIn(words.locale, shelf.due) };

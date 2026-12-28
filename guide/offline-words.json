@@ -48,6 +48,8 @@
         "edition": "Read from your saved copy, edition of {date}.",
         "about": "About this copy",
         "live": "Try the live page",
+        "changed": "The live page can be reached now, and it is not the same as this copy.",
+        "open": "Open the live page",
         "past": "{shelf} in this copy is past its review date, {due}. Check official sources when you can.",
         "unsure": "This device's clock shows a day before this copy was made, so the copy cannot tell whether the review of {shelf} has run out. It runs to {due}."
       },
@@ -214,6 +216,8 @@
         "edition": "这一页读自你存下的副本，是{date}的版本。",
         "about": "关于这份副本",
         "live": "试试网上的页面",
+        "changed": "网上的页面现在打得开了，内容和这份副本不一样。",
+        "open": "打开网上的页面",
         "past": "这份副本里的“{shelf}”已过审核期限（{due}）。有条件时，请查看官方信息。",
         "unsure": "这台设备的日期比副本的制作日期还早，所以副本没法判断“{shelf}”的审核有没有过期。审核有效到{due}。"
       },
@@ -380,6 +384,8 @@
         "edition": "呢頁係由你存低嘅副本度攞出嚟嘅，係{date}嘅版本。",
         "about": "關於呢份副本",
         "live": "試吓開網上嗰頁",
+        "changed": "網上嗰頁而家開到喇，內容同呢份副本唔同。",
+        "open": "打開網上嗰頁",
         "past": "呢份副本入面嘅「{shelf}」過咗審核期限（{due}）。可以嘅話，睇返官方資訊。",
         "unsure": "呢部機嘅日期早過份副本整嗰日，所以副本判斷唔到「{shelf}」嘅審核過咗期未。審核有效到{due}。"
       },
@@ -546,6 +552,8 @@
         "edition": "Leído de tu copia guardada, edición del {date}.",
         "about": "Sobre esta copia",
         "live": "Probar la página en línea",
+        "changed": "Ya se puede llegar a la página en línea, y no es igual que esta copia.",
+        "open": "Abrir la página en línea",
         "past": "{shelf}: la revisión de esta parte de tu copia venció el {due}. Consulta fuentes oficiales cuando puedas.",
         "unsure": "El reloj de este dispositivo marca un día anterior a esta copia, así que la copia no puede saber si la revisión de «{shelf}» ha vencido. Vale hasta el {due}."
       },
