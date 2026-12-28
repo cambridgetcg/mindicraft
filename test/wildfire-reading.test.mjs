@@ -24,8 +24,8 @@ const tag = ({ mark }) => {
   if (mark === 'folded') return '<details class="wildfire-x">\n';
   if (mark === 'unfolded') return '</details>\n';
   const [, kind, value] = mark.match(/^(to|place|named by) (.*)$/u);
-  const name = { to: 'href', place: 'id', 'named by': 'aria-labelledby' }[kind];
-  return `<a ${name}="${escapeHtml(value)}"></a>\n`;
+  if (kind === 'to') return `<a href="${escapeHtml(value)}">\n`;
+  return `<p ${{ place: 'id', 'named by': 'aria-labelledby' }[kind]}="${escapeHtml(value)}"></p>\n`;
 };
 const [title, site, search, sharedTitle, shared, ...rest] = reading.html;
 const files = {
@@ -40,7 +40,10 @@ const files = {
 </head>
 <body>
 <main>
-${rest.map((piece) => (piece.mark ? tag(piece) : `<p>${escapeHtml(words(piece))}</p>\n`)).join('')}</main>
+${rest
+  .map((piece) => (piece.mark ? tag(piece) : `<p>${escapeHtml(words(piece))}</p>\n`))
+  .join('')
+  .replaceAll(/(<a [^>]*>\n<p>.*?<\/p>)/gu, '$1</a>')}</main>
 </body>
 </html>`,
   leaveNow: reading.leaveNow.map(words).join('\n'),
@@ -107,6 +110,11 @@ test('nothing hides outside the main part, in the head, in a class, or in a clos
   }
   // The style sheet hides .sr-only from everyone who can see.
   refuses('html', '<p>Take shelter now.</p>', '<p class="wildfire-now-shelter sr-only">Take shelter now.</p>', /is not expected/u);
+  // A link holds words, a spoken name has words, and both end where they should.
+  const shelter = '<a href="#leave-now-take-shelter">';
+  refuses('html', shelter, `${shelter}</a>`, /a link on the page has no words or no end/u);
+  refuses('html', '<p>New Zealand</p></a>', '<p>New Zealand</p>', /a link on the page has no words or no end/u);
+  refuses('html', shelter, '<a aria-label="—" href="#leave-now-take-shelter">', /is not expected/u);
   // A region that is not closed keeps the next countries and their numbers inside it.
   refuses('html', '</details>', '');
 });
