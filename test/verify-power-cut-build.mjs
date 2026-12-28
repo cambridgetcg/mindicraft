@@ -25,7 +25,8 @@ assert.ok(existsSync(join(DIST, 'wildfire', 'index.html')));
 if (!shelf.open) {
   for (const { code } of languages) assert.ok(!existsSync(join(DIST, code, 'power-cut')), `${code}: no page (${shelf.reason})`);
   assert.ok(!existsSync(join(DIST, 'api', 'power-cut')), 'no data');
-  const files = readdirSync(DIST, { recursive: true }).filter((path) => /\.(?:html|json|mjs|js|txt|xml)$/u.test(path));
+  // The worker knows the address and answers 404 there; no reader sees its code.
+  const files = readdirSync(DIST, { recursive: true }).filter((path) => /\.(?:html|json|mjs|js|txt|xml)$/u.test(path) && path !== '_worker.js');
   for (const path of files) assert.doesNotMatch(read(path), /\/power-cut\/|powerCut|power_cut/u, `${path}: no link to a page that is not there`);
   console.log(`verified power cut at home: closed, with no page, data or link in ${files.length} files (${shelf.reason})`);
 } else {
