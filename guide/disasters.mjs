@@ -124,7 +124,7 @@ export function prepareDisasters(source, { slugs }) {
         if (places.has(row.place)) fail(`${label} names ${row.place} twice`);
         places.add(row.place);
         four(row.who, `${label}.rows[${j}].who`, 170);
-        four(row.says, `${label}.rows[${j}].says`, 430);
+        four(row.says, `${label}.rows[${j}].says`, 500);
         sources(row.sources, `${label}.rows[${j}].sources`);
       }
       keys(choice.elsewhere, ['says', 'sources'], [], `${label}.elsewhere`);

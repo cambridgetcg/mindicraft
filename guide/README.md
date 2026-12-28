@@ -413,7 +413,7 @@ own idea goes in `note`, never beside a quote, and the page prints that nobody
 has tried it. `/sources/` lists every work; `/api/sources/index.json` carries
 the same for tools.
 
-`python3 tools/check-sources.py` fetches every cited page and looks for each
+`python3 tools/check-sources.py sources disasters` fetches every cited page and looks for each
 quote in it. It needs the network, so the build does not run it; run it before
 a release that changes sources. It shows that the words are where the entry
 says they are, not that they are true.

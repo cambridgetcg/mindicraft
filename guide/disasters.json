@@ -6997,6 +6997,40 @@
    "rights_basis": "official page, opened live on 2026-12-28",
    "page_url": "https://www.gob.pe/samu",
    "text_url": "https://www.gob.pe/samu"
+  },
+  "nhs-baby-foods-to-avoid": {
+   "title": "Foods to avoid giving babies and young children",
+   "creator": "NHS (United Kingdom)",
+   "year": "2026",
+   "kind": "guidance",
+   "language": "en",
+   "rights": "Open Government Licence v3.0",
+   "rights_basis": "NHS website content, © Crown copyright, reusable under the Open Government Licence as its terms page states",
+   "page_url": "https://www.nhs.uk/baby/weaning-and-feeding/foods-to-avoid-giving-babies-and-young-children/",
+   "text_url": "https://www.nhs.uk/baby/weaning-and-feeding/foods-to-avoid-giving-babies-and-young-children/"
+  },
+  "nhs-baby-formula": {
+   "title": "How to make up baby formula",
+   "creator": "NHS (United Kingdom)",
+   "year": "2026",
+   "kind": "guidance",
+   "language": "en",
+   "rights": "Open Government Licence v3.0",
+   "rights_basis": "NHS website content, © Crown copyright, reusable under the Open Government Licence as its terms page states",
+   "page_url": "https://www.nhs.uk/baby/breastfeeding-and-bottle-feeding/bottle-feeding/making-up-baby-formula/",
+   "text_url": "https://www.nhs.uk/baby/breastfeeding-and-bottle-feeding/bottle-feeding/making-up-baby-formula/"
+  },
+  "had-emergency": {
+   "title": "緊急事故服務",
+   "title_en": "Emergency services",
+   "creator": "香港民政事務總署 (Home Affairs Department, Hong Kong)",
+   "year": "2026",
+   "kind": "guidance",
+   "language": "zh-Hant",
+   "rights": "free to read, all rights reserved",
+   "rights_basis": "page of the Hong Kong government, read 28 December 2026",
+   "page_url": "https://www.had.gov.hk/tc/public_services/emergency_services/emergency.htm",
+   "text_url": "https://www.had.gov.hk/tc/public_services/emergency_services/emergency.htm"
   }
  },
  "hazards": [
@@ -7024,10 +7058,10 @@
    ],
    "differs": [
     {
-     "en": "Water coming into a car, in Britain: Essex Fire and Rescue says to get out onto the roof. South Yorkshire Fire and Rescue says the same when the water is high, but its page also says, once water is coming in, to get out, stay upstream and swim hard to safety. The list gives the roof, because this page warns against swimming in flood water.",
-     "zh": "水进到车里，在英国：埃塞克斯郡消防局说，出来，爬到车顶。南约克郡消防局说，水很深时也这样做；但它的网页又说，水一旦进到车里，就要出来，待在上游一侧，用力游到安全的地方。列表里写的是上车顶，因为本页提醒大家不要在洪水里游泳。",
-     "yue": "英國，水入緊車：埃塞克斯郡消防及救援服務話，要出去上車頂。南約克郡消防及救援服務話，水深嗰陣都係咁做，但佢嘅網頁亦話，一有水入緊車，就要出去、留喺上游、用力游去安全地方。清單寫上車頂，因為呢頁提醒唔好喺洪水入面游水。",
-     "es": "Agua que entra en un vehículo, en Gran Bretaña: los bomberos de Essex dicen que salgas al techo. Los de South Yorkshire dicen lo mismo cuando el agua está alta, pero su página también dice que, cuando ya entra agua, salgas, te quedes corriente arriba y nades con fuerza hasta un lugar seguro. La lista pone el techo, porque esta página advierte que no nades en el agua de una inundación."
+     "en": "Water coming into a car, in Britain: Essex Fire and Rescue says to get out onto the roof. South Yorkshire Fire and Rescue says the same when the water is high, but once water is coming in, its page says to get out, stay upstream and swim hard to safety. Both say to swim if the car starts to move fast. The list gives the roof first, and swimming only as the last resort for a car that is being swept away, because flood water can carry off even strong swimmers.",
+     "zh": "水进到车里，在英国：埃塞克斯郡消防局说，出来，爬到车顶。南约克郡消防局说，水很深时也这样做；但它的网页又说，水一旦进到车里，就要出来，待在上游一侧，用力游到安全的地方。两家都说，如果车开始快速移动，就要游泳离开。列表里先写上车顶；只有车正被水冲走时，才把游泳当作最后的办法，因为洪水连水性很好的人也能冲走。",
+     "yue": "英國，水入緊車：埃塞克斯郡消防及救援服務話，要出去上車頂。南約克郡消防及救援服務話，水深嗰陣都係咁做，但一有水入緊車，佢嘅網頁就話要出去、留喺上游、用力游去安全地方。兩個都話，如果架車開始快速郁動，就要游水離開。清單先寫上車頂；游水只係架車俾水沖走嗰陣嘅最後一步，因為洪水連好識游水嘅人都可以沖走。",
+     "es": "Agua que entra en un vehículo, en Gran Bretaña: los bomberos de Essex dicen que salgas al techo. Los de South Yorkshire dicen lo mismo cuando el agua está alta, pero, cuando ya entra agua, su página dice que salgas, te quedes corriente arriba y nades con fuerza hasta un lugar seguro. Los dos dicen que nades si el vehículo empieza a moverse rápido. La lista pone primero el techo, y nadar solo como último recurso cuando el agua se está llevando el vehículo, porque el agua de una inundación puede arrastrar hasta a quienes nadan muy bien."
     },
     {
      "en": "How deep is too deep for a car: the US National Weather Service and Britain's National Water Safety Forum say 30 cm (12 in); Hong Kong's Fire Services Department and Essex Fire and Rescue (UK) say two feet (60 cm); all four warn against driving in.",
@@ -7127,10 +7161,10 @@
     },
     {
      "text": {
-      "en": "Get out of basements, garages, underpasses, underground shops and stations at once, and go up; in a station, follow the staff. Do not use an ordinary lift: a power cut can stop it.",
-      "zh": "马上离开地下室、车库、地下通道、地下商场和地铁等地下车站，往上走；在车站里，听工作人员指挥。不要坐普通电梯：停电可能让电梯停住。",
-      "yue": "即刻離開地庫、停車場、行人隧道同行車隧道、地底商場同地底車站，向上走；喺車站就跟職員指示。唔好搭普通升降機：一停電就可能會停低。",
-      "es": "Sal de inmediato de sótanos, garajes, pasos subterráneos, y tiendas y estaciones bajo tierra, y sube; en una estación, haz lo que diga el personal. No uses un ascensor (elevador) normal: un corte de luz puede pararlo."
+      "en": "Get out of basements, ground floors, garages, underpasses, underground shops and stations at once, and go up; in a station, follow the staff. Do not use an ordinary lift: a power cut can stop it.",
+      "zh": "马上离开地下室、一楼、车库、地下通道、地下商场和地铁等地下车站，往上走；在车站里，听工作人员指挥。不要坐普通电梯：停电可能让电梯停住。",
+      "yue": "即刻離開地庫、地面層、停車場、行人隧道同行車隧道、地底商場同地底車站，向上走；喺車站就跟職員指示。唔好搭普通升降機：一停電就可能會停低。",
+      "es": "Sal de inmediato de sótanos, plantas bajas, garajes, pasos subterráneos, y tiendas y estaciones bajo tierra, y sube; en una estación, haz lo que diga el personal. No uses un ascensor (elevador) normal: un corte de luz puede pararlo."
      },
      "sources": [
       {
@@ -7244,10 +7278,10 @@
    "trapped": [
     {
      "text": {
-      "en": "If you fall in, do not fight the water. Float on your back until your breathing calms, feet up and pointing downstream. Hold anything that floats. Then paddle on your back to the side, and do not put your feet down until you are there.",
-      "zh": "如果掉进水里，不要和水流硬拼。仰面漂浮，脚抬起来，朝向下游，直到呼吸平稳。抓住任何能漂浮的东西。然后仰着划到岸边，没到岸边之前，不要把脚放下去。",
-      "yue": "如果跌咗落水，唔好同水鬥。仰面浮住，等呼吸平復，雙腳抬高，指住下游。捉住任何浮得起嘅嘢。之後仰住划去岸邊，未到岸之前，唔好將腳放落去。",
-      "es": "Si caes al agua, no luches contra ella. Flota boca arriba hasta que se calme tu respiración, con los pies en alto y apuntando hacia donde va la corriente. Agárrate a cualquier cosa que flote. Luego rema con los brazos, boca arriba, hasta la orilla, y no bajes los pies hasta que llegues."
+      "en": "If you fall into flood water, do not fight it. Float on your back until your breathing calms, feet up and pointing downstream. Hold anything that floats. Then paddle on your back to the side, and do not put your feet down until you are there.",
+      "zh": "如果掉进洪水里，不要和水流硬拼。仰面漂浮，脚抬起来，朝向下游，直到呼吸平稳。抓住任何能漂浮的东西。然后仰着划到岸边，没到岸边之前，不要把脚放下去。",
+      "yue": "如果跌咗落洪水，唔好同水鬥。仰面浮住，等呼吸平復，雙腳抬高，指住下游。捉住任何浮得起嘅嘢。之後仰住划去岸邊，未到岸之前，唔好將腳放落去。",
+      "es": "Si caes al agua de una inundación, no luches contra ella. Flota boca arriba hasta que se calme tu respiración, con los pies en alto y apuntando hacia donde va la corriente. Agárrate a cualquier cosa que flote. Luego rema con los brazos, boca arriba, hasta la orilla, y no bajes los pies hasta que llegues."
      },
      "sources": [
       {
@@ -7281,7 +7315,7 @@
      "text": {
       "en": "If water comes into the car, or the current starts to move it, be quick: doors soon jam. Call for help, undo belts, free the children. If no door or window will open, break a side window. Advice on where to go next differs. Do what your own place says:",
       "zh": "如果水进到车里，或者水流开始推动车子，动作要快：车门很快就会卡住。求救，解开安全带，把孩子解下来。如果车门车窗都打不开，砸破侧窗。出来以后往哪里去，各地的说法不同。请按你所在地的说法做：",
-      "yue": "如果水入咗車，或者水流開始推郁架車，手腳要快：車門好快就會開唔到。求救，解開安全帶，幫細路甩身。如果車門同車窗都開唔到，就打爛側窗。之後去邊，各地官方建議唔同。跟你身處地方嘅指引做：",
+      "yue": "如果水入咗車，或者水流開始推郁架車，手腳要快：車門好快就會開唔到。求救，解開安全帶，幫細路解開安全帶、離開座位。如果車門同車窗都開唔到，就打爛側窗。之後去邊，各地官方建議唔同。跟你身處地方嘅指引做：",
       "es": "Si entra agua en el vehículo, o la corriente empieza a moverlo, actúa rápido: las puertas se atascan pronto. Pide ayuda, suelta los cinturones, libera a los niños. Si no se abre ninguna puerta ni ventanilla, rompe una ventanilla lateral. Los consejos sobre adónde ir después no coinciden. Haz lo que se indica para el lugar donde estás:"
      },
      "sources": [
@@ -7421,10 +7455,10 @@
     },
     {
      "text": {
-      "en": "Call for help if someone wet is shivering, slurring or confused, or a baby is cold, limp or very quiet. Shelter them, take off wet clothes, wrap them, cover the head. If fully awake, give a warm drink, no alcohol, and something sweet. Stay; keep them awake.",
-      "zh": "如果身上湿了的人发抖、说话含糊或意识模糊，或者婴儿身体发凉、发软或特别安静，打电话求救。把人带到能避风雨的地方，脱掉湿衣服，裹好身体，盖住头。如果人完全清醒，给温热的饮料（不要酒）和甜的食物。陪着他，别让他睡着。",
-      "yue": "如果有人濕晒身，而且打冷震、講嘢唔清楚或者神志不清，又或者BB凍冰冰、軟腍腍或者好靜，就打電話求救。帶佢去有遮擋嘅地方，除低濕衫，用嘢包住身，頭頂都要包住。如果佢完全清醒，俾暖嘅飲品佢，唔好有酒精，再俾啲甜嘢。留喺佢身邊，唔好俾佢瞓着。",
-      "es": "Pide ayuda si una persona mojada tiembla, arrastra las palabras o está confundida, o si un bebé está frío, sin fuerza o muy callado. Ponla a cubierto, quítale la ropa mojada, abrígala y cúbrele la cabeza. Si está del todo despierta, dale una bebida tibia, sin alcohol, y algo dulce. Quédate con ella; mantenla despierta."
+      "en": "Call for help if someone wet is shivering, slurring or confused, or a baby is cold, limp or very quiet. Shelter them, take off wet clothes, wrap them, cover the head but not the face. If fully awake, give a warm drink, no alcohol, and something sweet, but never honey before the age of one. Stay; keep them awake.",
+      "zh": "如果身上湿了的人发抖、说话含糊或意识模糊，或者婴儿身体发凉、发软或特别安静，打电话求救。把人带到能避风雨的地方，脱掉湿衣服，裹好身体，盖住头，但不要盖住脸。如果人完全清醒，给温热的饮料（不要酒）和甜的食物，但不满一岁的孩子绝不能吃蜂蜜。陪着他，别让他睡着。",
+      "yue": "如果有人濕晒身，而且打冷震、講嘢唔清楚或者神志不清，又或者BB凍冰冰、軟腍腍或者好靜，就打電話求救。帶佢去有遮擋嘅地方，除低濕衫，用嘢包住身，個頭都要包住，但唔好冚住塊面。如果佢完全清醒，俾暖嘅飲品佢，唔好有酒精，再俾啲甜嘢，但未夠一歲千祈唔好食蜜糖。留喺佢身邊，唔好俾佢瞓着。",
+      "es": "Pide ayuda si una persona mojada tiembla, arrastra las palabras o está confundida, o si un bebé está frío, sin fuerza o muy callado. Ponla a cubierto, quítale la ropa mojada, abrígala y cúbrele la cabeza, pero no la cara. Si está del todo despierta, dale una bebida tibia, sin alcohol, y algo dulce, pero nunca miel antes de cumplir un año. Quédate con ella; mantenla despierta."
      },
      "sources": [
       {
@@ -7451,6 +7485,11 @@
        "work": "who-europe-flood",
        "at": "2. Hypothermia",
        "quote": "A baby with hypothermia may be: cold to touch ... unusually quiet and sleepy and may refuse to feed"
+      },
+      {
+       "work": "nhs-baby-foods-to-avoid",
+       "at": "Honey",
+       "quote": "until they're over 1 year old"
       }
      ]
     }
@@ -7483,10 +7522,10 @@
     },
     {
      "text": {
-      "en": "Get to safety at once on a \"severe flood warning\" in England, a \"flash flood warning\" in the US or an \"alarma\" in Peru. On Hong Kong's black rainstorm signal, stay indoors or in a safe place. Mainland China's red rainstorm signal stops classes and most work.",
-      "zh": "收到以下警报，马上去安全的地方：英格兰的“严重洪水警报”（severe flood warning）、美国的“突发洪水警报”（flash flood warning）、秘鲁的“警报”（alarma）。香港发出黑色暴雨警告信号时，留在室内或安全的地方。中国大陆发布暴雨红色预警信号时，停课，大部分工作也停止。",
-      "yue": "見到以下警告，即刻去安全地方：英格蘭嘅「嚴重洪水警告」（severe flood warning）、美國嘅「突發洪水警告」（flash flood warning）、秘魯嘅「警報」（alarma）。香港黑色暴雨警告生效時，留喺室內安全地方。中國內地發出暴雨紅色預警，會停課，大部分工作都會停。",
-      "es": "Ponte a salvo de inmediato ante un “severe flood warning” (inundación grave) en Inglaterra, un “flash flood warning” (inundación repentina) en Estados Unidos o una “alarma” en Perú. Con la señal negra de lluvia torrencial de Hong Kong, quédate bajo techo o en un lugar seguro. La señal roja de lluvia torrencial de China continental suspende las clases y la mayor parte del trabajo."
+      "en": "Get to safety at once on a \"severe flood warning\" in England, a \"flash flood warning\" in the US or an \"alarma\" in Peru. On Hong Kong's black rainstorm signal, stay indoors in a safe place. Mainland China's red rainstorm signal stops gatherings, classes and most work.",
+      "zh": "收到以下警报，马上去安全的地方：英格兰的“严重洪水警报”（severe flood warning）、美国的“突发洪水警报”（flash flood warning）、秘鲁的“警报”（alarma）。香港发出黑色暴雨警告信号时，留在室内安全的地方。中国大陆发布暴雨红色预警信号时，停止集会，停课，大部分工作也停止。",
+      "yue": "見到以下警告，即刻去安全地方：英格蘭嘅「嚴重洪水警告」（severe flood warning）、美國嘅「突發洪水警告」（flash flood warning）、秘魯嘅「警報」（alarma）。香港黑色暴雨警告生效時，留喺室內安全地方。中國內地發出暴雨紅色預警，會停止集會、停課，大部分工作都會停。",
+      "es": "Ponte a salvo de inmediato ante un “severe flood warning” (inundación grave) en Inglaterra, un “flash flood warning” (inundación repentina) en Estados Unidos o una “alarma” en Perú. Con la señal negra de lluvia torrencial de Hong Kong, quédate bajo techo en un lugar seguro. La señal roja de lluvia torrencial de China continental suspende las reuniones de gente, las clases y la mayor parte del trabajo."
      },
      "sources": [
       {
@@ -7513,6 +7552,11 @@
        "work": "cma-warning-signals",
        "at": "二、暴雨预警信号（四）红色",
        "quote": "3小时内降雨量将达100毫米以上，或者已达100毫米以上且降雨可能持续 ... 停止集会、停课、停业（除特殊行业外）"
+      },
+      {
+       "work": "hko-rainstorm",
+       "at": "黑色暴雨警告信號, 注意事項",
+       "quote": "市民應留在戶內，並到安全地方暫避，直至大雨過去。"
       }
      ]
     },
@@ -7565,10 +7609,10 @@
    "never": [
     {
      "text": {
-      "en": "Do not think a big car or a 4x4 will get through. 60 cm (2 ft) of rushing water can carry off SUVs and trucks, and in the US over half of flood drownings begin with driving into the water.",
-      "zh": "不要以为大车或四驱车就能开过去。60厘米（2英尺）深的急流能冲走SUV和卡车。在美国，洪水中淹死的人，一半以上都是先把车开进了水里。",
-      "yue": "唔好以為大車或者四驅車就過到。60厘米（2呎）深嘅急流可以沖走SUV同貨車；喺美國，超過一半嘅洪水溺斃個案，都係由揸車入水開始。",
-      "es": "No creas que un vehículo grande o un 4x4 podrá pasar. 60 cm (2 pies) de agua con fuerza pueden arrastrar SUV y camionetas, y en Estados Unidos más de la mitad de los ahogamientos en inundaciones empiezan al meterse en el agua con el vehículo."
+      "en": "Do not think a big car or a 4x4 will get through. 60 cm (2 ft) of rushing water can carry off SUVs and pick-up trucks, and in the US over half of flood drownings begin with driving into the water.",
+      "zh": "不要以为大车或四驱车就能开过去。60厘米（2英尺）深的急流能冲走SUV和皮卡。在美国，洪水中淹死的人，一半以上都是先把车开进了水里。",
+      "yue": "唔好以為大車或者四驅車就過到。60厘米（2呎）深嘅急流可以沖走SUV同細貨車（pick-up）；喺美國，超過一半嘅洪水溺斃個案，都係由揸車入水開始。",
+      "es": "No creas que un vehículo grande o un 4x4 podrá pasar. 60 cm (2 pies) de agua con fuerza pueden arrastrar SUV y camionetas pick-up, y en Estados Unidos más de la mitad de los ahogamientos en inundaciones empiezan al meterse en el agua con el vehículo."
      },
      "sources": [
       {
@@ -7919,10 +7963,10 @@
     },
     {
      "text": {
-      "en": "Drink bottled water, or boil water: 1 minute at a rolling boil, 3 minutes above 1,000 m. Boiling does not remove metals, salt or most chemicals. Throw away food that flood water touched.",
-      "zh": "喝瓶装水，或者把水烧到滚沸，保持1分钟；海拔1000米以上，保持3分钟。烧开不能去除金属、盐分和大多数化学物质。洪水碰过的食物都要扔掉。",
-      "yue": "飲樽裝水，或者將水煲滾：大滾之後再煲1分鐘，喺海拔1,000米以上就煲3分鐘。煲滾去除唔到金屬、鹽同大部分化學品。掂過洪水嘅食物要掉晒。",
-      "es": "Bebe agua embotellada, o hierve el agua: 1 minuto hirviendo a borbotones, 3 minutos a más de 1000 m de altitud. Hervir no elimina los metales, la sal ni la mayoría de los productos químicos. Tira los alimentos que hayan tocado el agua de la inundación."
+      "en": "Drink bottled water, or boil your water first. The US EPA says 1 minute at a rolling boil, or 3 minutes above 1,000 m; some places say longer. Boiling does not remove metals, salt or most chemicals. Throw away food that flood water touched.",
+      "zh": "喝瓶装水，或者先把水烧开再喝。美国国家环境保护局（EPA）说，烧到滚沸，保持1分钟；海拔1000米以上，保持3分钟。有些地方说要烧更久。烧开不能去除金属、盐分和大多数化学物质。洪水碰过的食物都要扔掉。",
+      "yue": "飲樽裝水，或者將水煲滾先飲。美國環境保護署（EPA）話，大滾之後再煲1分鐘，喺海拔1,000米以上就煲3分鐘；有啲地方話要煲耐啲。煲滾去除唔到金屬、鹽同大部分化學品。掂過洪水嘅食物要掉晒。",
+      "es": "Bebe agua embotellada, o hierve antes el agua. La EPA de Estados Unidos dice 1 minuto hirviendo a borbotones, o 3 minutos a más de 1000 m de altitud; en algunos lugares piden más tiempo. Hervir no elimina los metales, la sal ni la mayoría de los productos químicos. Tira los alimentos que hayan tocado el agua de la inundación."
      },
      "sources": [
       {
@@ -7944,10 +7988,10 @@
     },
     {
      "text": {
-      "en": "Wear rubber boots and waterproof gloves to clean, cover cuts, and wash your hands. Keep children out of the mud. Watch for snakes. Get medical help for a bite, a dirty wound, high fever or bad diarrhoea.",
-      "zh": "清理时，穿胶靴，戴防水手套，盖好伤口，并洗手。不要让孩子碰淤泥。小心有蛇。如果被咬伤、伤口脏了、发高烧或严重腹泻，要就医。",
-      "yue": "清理嗰陣着水鞋，戴防水手套，遮好傷口，洗手。唔好俾細路走入泥漿。小心有蛇。如果俾嘢咬親、傷口污糟、發高燒或者屙得好犀利，就要求醫。",
-      "es": "Usa botas de goma y guantes impermeables para limpiar, cubre los cortes y lávate las manos. Mantén a los niños lejos del lodo. Cuidado con las serpientes. Busca atención médica por una mordedura, una herida sucia, fiebre alta o diarrea fuerte."
+      "en": "Wear rubber boots and waterproof gloves to clean, cover cuts, and wash your hands. Keep children out of the mud. Watch for snakes and other animals. Get medical help for a snake or animal bite, a dirty wound, high fever or bad diarrhoea.",
+      "zh": "清理时，穿胶靴，戴防水手套，盖好伤口，并洗手。不要让孩子碰淤泥。小心有蛇和其他动物。如果被蛇或动物咬伤、伤口脏了、发高烧或严重腹泻，要就医。",
+      "yue": "清理嗰陣着水鞋，戴防水手套，遮好傷口，洗手。唔好俾細路走入泥漿。小心有蛇同其他動物。如果俾蛇或者其他動物咬親、傷口污糟、發高燒或者屙得好犀利，就要求醫。",
+      "es": "Usa botas de goma y guantes impermeables para limpiar, cubre los cortes y lávate las manos. Mantén a los niños lejos del lodo. Cuidado con las serpientes y otros animales. Busca atención médica por una mordedura de serpiente o de otro animal, una herida sucia, fiebre alta o diarrea fuerte."
      },
      "sources": [
       {
@@ -8030,10 +8074,10 @@
         "es": "Departamento de gestión de emergencias de la provincia de Hunan"
        },
        "says": {
-        "en": "If the engine stops, leave the car at once and go somewhere safe. If the water outside keeps getting deeper, get out in good time.",
-        "zh": "车子熄火，立即弃车，到安全的地方躲避。车外积水不断加深，要及时弃车逃生。",
-        "yue": "如果架車死火，即刻棄車，去安全地方避。如果車外面嘅水越嚟越深，就要及時棄車逃生。",
-        "es": "Si el motor se apaga, deja el vehículo de inmediato y ve a un lugar seguro. Si el agua de alrededor es cada vez más profunda, sal con tiempo."
+        "en": "If the engine stops, leave the car at once and go somewhere safe. If flood water has trapped you in the car, or the water outside keeps getting deeper, get out without delay.",
+        "zh": "车子熄火，立即弃车，到安全的地方躲避。如果被洪水困在车里，或者车外积水不断加深，要及时弃车逃生，不要拖。",
+        "yue": "如果架車死火，即刻棄車，去安全地方避。如果洪水將你困喺車入面，或者車外面嘅水越嚟越深，就唔好拖，快啲棄車逃生。",
+        "es": "Si el motor se apaga, deja el vehículo de inmediato y ve a un lugar seguro. Si el agua de la inundación te atrapa dentro del vehículo, o si el agua de alrededor es cada vez más profunda, sal sin demora."
        },
        "sources": [
         {
@@ -8051,16 +8095,16 @@
       {
        "place": "spain",
        "who": {
-        "en": "112 Valencia and Madrid 112",
+        "en": "112 Comunitat Valenciana and Madrid 112",
         "zh": "巴伦西亚大区112；马德里112",
         "yue": "瓦倫西亞112；馬德里112",
         "es": "112 Comunitat Valenciana y Madrid 112"
        },
        "says": {
-        "en": "Leave the car at once if it is stuck, or if water starts to surround it. Never stay in a car where it can flood. Go to a high, safe place.",
-        "zh": "车被困住，或者水开始围住车，立即弃车。在可能被淹的地方，千万不要留在车里。去地势高的安全地方。",
-        "yue": "如果架車郁唔到，或者水開始圍住架車，即刻離開架車。喺可能會水浸嘅地方，千祈唔好留喺車入面。去高而安全嘅地方。",
-        "es": "Abandona el vehículo de inmediato si queda inmovilizado o atrapado, o si el agua empieza a rodearlo. Nunca te quedes dentro de un coche en una zona inundable. Ve a un lugar elevado y seguro."
+        "en": "Leave the car at once if it is stuck, or if water starts to surround it or reaches its underside. Never stay in a car where it can flood. Go to a high, safe place.",
+        "zh": "车被困住，或者水开始围住车、碰到车底，立即弃车。在可能被淹的地方，千万不要留在车里。去地势高的安全地方。",
+        "yue": "如果架車郁唔到，或者水開始圍住架車，或者水浸到車底，即刻離開架車。喺可能會水浸嘅地方，千祈唔好留喺車入面。去高而安全嘅地方。",
+        "es": "Abandona el vehículo de inmediato si queda inmovilizado o atrapado, o si el agua empieza a rodearlo o le llega a la parte de abajo. Nunca te quedes dentro de un coche en una zona inundable. Ve a un lugar elevado y seguro."
        },
        "sources": [
         {
@@ -8236,10 +8280,10 @@
         "es": "Autoridad Nacional de Gestión de Desastres (NDMA)"
        },
        "says": {
-        "en": "If flood water rises around your car, leave it and move to higher ground if you can do so safely.",
-        "zh": "如果车周围的洪水上涨，弃车，转移到地势高的地方，前提是你能安全做到。",
-        "yue": "如果架車周圍嘅洪水升高，喺安全情況下離開架車，去高地。",
-        "es": "Si el agua de la inundación sube alrededor de tu vehículo, déjalo y ve a un terreno más alto si puedes hacerlo sin peligro."
+        "en": "If flood water rises around your car and you can do it safely, leave the car and move to higher ground.",
+        "zh": "如果车周围的洪水上涨，而你能安全做到，就弃车，转移到地势高的地方。",
+        "yue": "如果架車周圍嘅洪水升高，而你可以安全離開，就離開架車，去高地。",
+        "es": "Si el agua de la inundación sube alrededor de tu vehículo y puedes salir sin peligro, deja el vehículo y ve a un terreno más alto."
        },
        "sources": [
         {
@@ -8308,7 +8352,7 @@
       "says": {
        "en": "The Red Cross federation (IFRC) says: if the car stalls in water, leave it and climb to higher ground. Britain's National Water Safety Forum says do so if the wheels are on the ground and you can reach safety; if you cannot, call for rescue.",
        "zh": "红十字会与红新月会国际联合会（IFRC）说：如果车在水里熄火，弃车，爬到地势高的地方。英国国家水安全论坛说，车轮还着地、你又能走到安全的地方，就这样做；如果不能，就求救。",
-       "yue": "紅十字會與紅新月會國際聯合會（IFRC）話：如果架車喺水入面死火，就離開架車，爬上高地。英國全國水上安全論壇話：車轆仲貼住地、而你又去得到安全地方，就咁做；如果去唔到，就打電話求救。",
+       "yue": "紅十字會與紅新月會國際聯合會（IFRC）話：如果架車喺水入面死火，就離開架車，爬上高地。英國全國水上安全論壇話：車轆仲貼住地、而你又去得到安全地方，就即刻落車；如果去唔到，就打電話求救。",
        "es": "La Federación de la Cruz Roja (IFRC) dice: si el motor se apaga en el agua, deja el vehículo y sube a un terreno más alto. El Foro Nacional de Seguridad Acuática británico dice que lo hagas si las ruedas tocan el suelo y puedes llegar a un lugar seguro; si no puedes, llama para que te rescaten."
       },
       "sources": [
@@ -8376,10 +8420,10 @@
         "es": "Ministerio de Gestión de Emergencias; provincia de Hunan"
        },
        "says": {
-        "en": "Get out at once: just after the car goes in, doors and windows still open. If water is over the doors, smash a side window at its corners. Under water even a window hammer hardly works. Last chance: when the car has filled with water, take a deep breath and push the door open.",
-        "zh": "立即离开：车刚入水时，车门和车窗还打得开。如果水已经没过车门，用力敲打侧窗玻璃的四角，把它砸碎。在水下，就算用破窗锤也很难砸破玻璃。最后的机会：等车里灌满水，深吸一口气，用力推开车门。",
-        "yue": "即刻出嚟：架車啱啱落水嗰陣，車門同車窗仲開得到。如果水浸過車門，就打側窗嘅四角，打碎塊玻璃。喺水底，就算用破窗錘都好難打得爛。最後機會：等架車入滿水，深深吸一啖氣，用力推開車門。",
-        "es": "Sal de inmediato: justo después de que el vehículo cae al agua, las puertas y ventanillas todavía se abren. Si el agua cubre las puertas, rompe una ventanilla lateral golpeando las esquinas. Bajo el agua, ni un martillo rompeventanas sirve de mucho. Última oportunidad: cuando el vehículo se haya llenado de agua, respira hondo y empuja la puerta para abrirla."
+        "en": "Get out at once. Just after the car goes in, the doors and windows still open, for tens of seconds at least. If water is over the doors, smash a side window at its corners; under water even a window hammer hardly works. Last chance: a sunken car still holds some air. Keep calm, get close to the back, and when water covers the whole door, push it open and follow the bubbles up.",
+        "zh": "立即离开。车刚入水时，车门和车窗还打得开，至少有几十秒。如果水已经没过车门，用力敲打侧窗玻璃的四角，把它砸碎；在水下，就算用破窗锤也很难砸破。最后的机会：沉下去的车里还有一些空气。保持冷静，尽量靠近车尾，等水淹没整个车门，再推开车门，跟着气泡往上浮。",
+        "yue": "即刻出嚟。架車啱啱落水嗰陣，車門同車窗仲開得到，最少有幾十秒。如果水浸過車門，就打側窗嘅四角，打碎塊玻璃；喺水底，就算用破窗錘都好難打得爛。最後機會：沉咗嘅車入面仲有啲空氣。保持冷靜，盡量埋去車尾，等水浸過成道車門，就推開車門，跟住啲氣泡浮上水面。",
+        "es": "Sal de inmediato. Justo después de que el vehículo cae al agua, las puertas y ventanillas todavía se abren, al menos durante unas decenas de segundos. Si el agua cubre las puertas, rompe una ventanilla lateral golpeando las esquinas; bajo el agua, ni un martillo sirve de mucho. Última oportunidad: en un vehículo hundido aún queda algo de aire. Mantén la calma, acércate a la parte trasera y, cuando el agua cubra toda la puerta, ábrela y sigue las burbujas hacia arriba."
        },
        "sources": [
         {
@@ -8403,9 +8447,19 @@
          "quote": "即便是使用破窗锤，在水下也难以击破车窗玻璃。"
         },
         {
-         "work": "hunan-car-in-water",
-         "at": "车辆涉水自救逃生教程 三",
-         "quote": "等待水完全灌入车辆，车内外水压一致的那一刻。深吸一口气，用力打开车门"
+         "work": "mem-car-water-test",
+         "at": "救援：总结要点",
+         "quote": "等到水淹没了全部车门，内外部水压一致时再去打开车门，此时的车门是可以打开的"
+        },
+        {
+         "work": "mem-car-water-test",
+         "at": "救援：总结要点",
+         "quote": "此时，车内被困人员应尽量接近车尾部"
+        },
+        {
+         "work": "mem-car-water-test",
+         "at": "救援：打、砸、快、逃",
+         "quote": "离开车辆后，迅速逃离，跟着气泡上升的方向浮到水面上"
         }
        ]
       },
@@ -8487,10 +8541,10 @@
         "es": "Bomberos de Essex y de South Yorkshire"
        },
        "says": {
-        "en": "If the water is high or coming into the car, get out by a window, sunroof or door onto the car's roof. If the car starts to move fast with the water, get off it, stay upstream of it and swim hard to safety.",
-        "zh": "如果水很深，或者水正进到车里，从车窗、天窗或车门出去，爬到车顶。如果车开始随水快速移动，离开车，待在车的上游一侧，用力游到安全的地方。",
-        "yue": "如果水深，或者水入緊車，就由車窗、天窗或者車門出去，上車頂。如果架車開始俾水沖住快速郁動，就離開架車，留喺架車嘅上游，用力游去安全地方。",
-        "es": "Si el agua está alta o entra en el vehículo, sal por una ventanilla, el techo corredizo o una puerta y súbete al techo del vehículo. Si el vehículo empieza a moverse rápido con el agua, bájate, quédate corriente arriba del vehículo y nada con fuerza hasta un lugar seguro."
+        "en": "If the water is high or coming into the car, get out by a window, sunroof or door onto the car's roof. Stay with the car. Swim only as the last resort: if the car starts to move fast with the water, get off it, stay upstream of it and swim hard to safety. Both fire services say this.",
+        "zh": "如果水很深，或者水正进到车里，从车窗、天窗或车门出去，爬到车顶，不要离开车。游泳是最后的办法：只有车开始随水快速移动时，才离开车，待在车的上游一侧，用力游到安全的地方。两家消防局都这样说。",
+        "yue": "如果水深，或者水入緊車，就由車窗、天窗或者車門出去，上車頂，唔好離開架車。最後逼不得已先好游水：如果架車開始俾水沖住快速郁動，就離開架車，留喺架車嘅上游，用力游去安全地方。兩個消防部門都係咁講。",
+        "es": "Si el agua está alta o entra en el vehículo, sal por una ventanilla, el techo corredizo o una puerta y súbete al techo del vehículo. No te alejes del vehículo. Nadar es solo el último recurso: si el vehículo empieza a moverse rápido con el agua, bájate, quédate corriente arriba del vehículo y nada con fuerza hasta un lugar seguro. Lo dicen los dos cuerpos de bomberos."
        },
        "sources": [
         {
@@ -8551,28 +8605,6 @@
          "work": "bc-storms-2021",
          "at": "Flooded roads",
          "quote": "If a car begins to flood, abandon it quickly and head to higher ground."
-        }
-       ]
-      },
-      {
-       "place": "australia",
-       "who": {
-        "en": "New South Wales State Emergency Service",
-        "zh": "新南威尔士州应急服务部门（NSW SES）",
-        "yue": "新南威爾士州緊急服務處",
-        "es": "Servicio Estatal de Emergencias de Nueva Gales del Sur (NSW SES)"
-       },
-       "says": {
-        "en": "Go to the safest spot: in the car, on its roof or on higher ground. Keep moving to stay above the water. Call 000.",
-        "zh": "去最安全的位置：车内、车顶或地势高的地方。不断移动，让自己始终在水面以上。拨打000。",
-        "yue": "去最安全嘅位置：車入面、車頂或者高地。一路移位，保持喺水面以上。打000。",
-        "es": "Ve al punto más seguro: dentro del vehículo, sobre su techo o en un terreno más alto. Sigue moviéndote para mantenerte por encima del agua. Llama al 000."
-       },
-       "sources": [
-        {
-         "work": "nsw-ses-flood",
-         "at": "If you are trapped by rising flash flooding",
-         "quote": "If you are trapped in your car by rising flash flooding, seek refuge in the safest location. This may be in your car, on the roof or getting to higher ground. Keep moving to stay above the flood height. Call triple zero (000)."
         }
        ]
       },
@@ -8646,10 +8678,10 @@
     "es": "Tifón, huracán o ciclón: viento, marejada ciclónica y el ojo en calma"
    },
    "first": {
-    "en": "On low ground by the sea, or in a weak house? Go to a shelter before the wind comes. If not, stay in, away from windows.",
-    "zh": "你在海边低洼处，或者房子不坚固？大风到来之前就去避难所。如果不是，留在屋里，远离窗户。",
-    "yue": "你喺海邊低地，或者間屋唔堅固？趁未起風，去庇護中心。如果唔係，就留喺室內，遠離窗。",
-    "es": "¿Estás en una zona baja junto al mar, o en una casa frágil? Ve a un refugio antes de que llegue el viento. Si no, quédate dentro, lejos de las ventanas."
+    "en": "On low ground by the sea, or in a weak house? Go to a shelter before the wind comes. In a strong house on safe ground, or once the storm is on you: stay in, away from windows.",
+    "zh": "你在海边低洼处，或者房子不坚固？大风到来之前就去避难所。房子坚固、地点也安全，或者风暴已经到了：留在屋里，远离窗户。",
+    "yue": "你喺海邊低地，或者間屋唔堅固？趁未起風，去庇護中心。如果間屋堅固，又喺安全地方，或者風暴已經嚟到：留喺室內，遠離窗。",
+    "es": "¿Estás en una zona baja junto al mar, o en una casa frágil? Ve a un refugio antes de que llegue el viento. Si estás en una casa resistente en un lugar seguro, o ya tienes la tormenta encima: quédate dentro, lejos de las ventanas."
    },
    "guides": [
     "read-the-weather",
@@ -9141,10 +9173,10 @@
     },
     {
      "text": {
-      "en": "Do not run a generator, stove or charcoal indoors, in a garage or tent, or by an open window. Carbon monoxide is one of the leading causes of death after storms.",
-      "zh": "不要在室内、车库、帐篷里或开着的窗户旁边使用发电机、炉子或木炭。一氧化碳是风暴过后的主要死因之一。",
-      "yue": "唔好喺室內、車房或者帳篷入面用發電機、爐或者炭爐，亦唔好喺打開嘅窗旁邊用。一氧化碳係風暴之後嘅主要死因之一。",
-      "es": "No uses un generador, una cocina o estufa portátil ni carbón dentro de casa, en un garaje o una tienda de campaña (carpa), ni junto a una ventana abierta. El monóxido de carbono es una de las principales causas de muerte después de las tormentas."
+      "en": "Do not run a generator, camp stove or charcoal indoors, in a garage or tent, or by an open window. Carbon monoxide is one of the leading causes of death after storms.",
+      "zh": "不要在室内、车库、帐篷里或开着的窗户旁边使用发电机、露营炉或木炭。一氧化碳是风暴过后的主要死因之一。",
+      "yue": "唔好喺室內、車房或者帳篷入面用發電機、露營爐或者炭爐，亦唔好喺打開嘅窗旁邊用。一氧化碳係風暴之後嘅主要死因之一。",
+      "es": "No uses un generador, una cocina o estufa de camping ni carbón dentro de casa, en un garaje o una tienda de campaña (carpa), ni junto a una ventana abierta. El monóxido de carbono es una de las principales causas de muerte después de las tormentas."
      },
      "sources": [
       {
@@ -9450,10 +9482,10 @@
     },
     {
      "text": {
-      "en": "Get into fresh air at once if you feel sick, dizzy or weak where a generator, stove or charcoal is burning. It may be carbon monoxide. You cannot see or smell it, and it can kill fast.",
-      "zh": "在有发电机、炉子或木炭燃烧的地方，如果感到不舒服、头晕或没力气，马上到空气新鲜的地方去。这可能是一氧化碳。它看不见、闻不到，可能很快致命。",
-      "yue": "如果喺用緊發電機、爐或者炭爐嘅地方覺得作嘔、頭暈或者冇力，即刻去有新鮮空氣嘅地方。可能係一氧化碳。佢睇唔到、聞唔到，可以好快攞命。",
-      "es": "Sal de inmediato al aire fresco si sientes náuseas, mareo o debilidad donde haya un generador, una cocina o estufa, o carbón encendidos. Puede ser monóxido de carbono. No se ve ni se huele, y puede matar rápido."
+      "en": "Get into fresh air at once if you feel sick, dizzy or weak where a generator, camp stove, charcoal or any other fuel is burning. It may be carbon monoxide. You cannot see or smell it, and it can kill fast.",
+      "zh": "在有发电机、露营炉、木炭或其他燃料燃烧的地方，如果感到不舒服、头晕或没力气，马上到空气新鲜的地方去。这可能是一氧化碳。它看不见、闻不到，可能很快致命。",
+      "yue": "如果喺用緊發電機、露營爐、炭爐，或者燒緊任何其他燃料嘅地方，覺得作嘔、頭暈或者冇力，即刻去有新鮮空氣嘅地方。可能係一氧化碳。佢睇唔到、聞唔到，可以好快攞命。",
+      "es": "Sal de inmediato al aire fresco si sientes náuseas, mareo o debilidad donde esté encendido un generador o una cocina o estufa de camping, o donde se queme carbón o cualquier otro combustible. Puede ser monóxido de carbono. No se ve ni se huele, y puede matar rápido."
      },
      "sources": [
       {
@@ -9641,10 +9673,10 @@
       {
        "place": "colombia",
        "who": {
-        "en": "National disaster risk system (UNGRD)",
-        "zh": "国家灾害风险管理系统（UNGRD）",
+        "en": "National disaster risk unit (UNGRD)",
+        "zh": "国家灾害风险管理机构（UNGRD）",
         "yue": "國家災害風險管理局（UNGRD）",
-        "es": "Sistema Nacional de Información para la Gestión del Riesgo de Desastres (UNGRD)"
+        "es": "Unidad Nacional para la Gestión del Riesgo de Desastres (UNGRD)"
        },
        "says": {
         "en": "Put boards or sticky tape, or both, over the windows, so that they do not break violently.",
@@ -9854,7 +9886,7 @@
      "es": "Acostarse cuando los rayos están muy cerca: unas páginas del servicio meteorológico de China de 2018 y 2022 y una página del Ministerio de Salud de Perú dicen que te eches al suelo (la página de 2022 también ofrece ponerse en cuclillas). Una página de 2024 del mismo servicio chino dice que no te acuestes, y lo mismo dicen los servicios de Estados Unidos, el Reino Unido, Hong Kong, la India y Sudáfrica; el de Estados Unidos explica que un rayo envía una corriente mortal por el suelo. Esta página dice que no te acuestes."
     },
     {
-     "en": "A tornado far off when you are in a car: Ready.gov (US) and Alberta (Canada) say that if it is far away you may be able to drive out of its path at right angles, and SENAPRED (Chile) tells drivers who see one near them to move away and look for shelter; the US CDC, New South Wales (Australia), Auckland (New Zealand) and 112 Valencia (Spain) say not to try to outrun it.",
+     "en": "A tornado far off when you are in a car: Ready.gov (US) and Alberta (Canada) say that if it is far away you may be able to drive out of its path at right angles, and SENAPRED (Chile) tells drivers who see one near them to move away and look for shelter; the US CDC, New South Wales (Australia), Auckland (New Zealand) and 112 Comunitat Valenciana (Spain) say not to try to outrun it.",
      "zh": "你在车里，龙卷风还很远：美国Ready.gov和加拿大艾伯塔省说，如果它很远，你也许可以沿着与它路径成直角的方向开出去；智利国家灾害预防和应对局（SENAPRED）说，司机看到附近有龙卷风，要远离它并找地方躲避；美国疾病控制与预防中心（CDC）、澳大利亚新南威尔士州、新西兰奥克兰和西班牙巴伦西亚大区112说，不要想跑赢它。",
      "yue": "喺車入面，見到遠處有龍捲風：Ready.gov（美國）同亞伯達省（加拿大）話，如果佢離得好遠，你可能可以揸車打橫（成直角）離開佢嘅去路；SENAPRED（智利）叫見到附近有龍捲風嘅司機離開，搵地方避；美國疾病控制及預防中心（CDC）、新南威爾士州（澳洲）、奧克蘭（新西蘭）同瓦倫西亞112（西班牙）話唔好試住揸車甩開佢。",
      "es": "Un tornado lejano cuando vas en un vehículo: Ready.gov (Estados Unidos) y Alberta (Canadá) dicen que, si está muy lejos, quizá puedas salir de su camino conduciendo en ángulo recto, y el SENAPRED (Chile) dice a los conductores que ven uno cerca que se alejen y busquen refugio; los CDC de Estados Unidos, Nueva Gales del Sur (Australia), Auckland (Nueva Zelanda) y el 112 Comunitat Valenciana (España) dicen que no intentes ganarle en velocidad."
@@ -11373,7 +11405,7 @@
       {
        "place": "spain",
        "who": {
-        "en": "112 Valencia",
+        "en": "112 Comunitat Valenciana",
         "zh": "巴伦西亚大区112",
         "yue": "瓦倫西亞112",
         "es": "112 Comunitat Valenciana"
@@ -11450,10 +11482,10 @@
         "es": "SENAPRED, Servicio Nacional de Prevención y Respuesta ante Desastres"
        },
        "says": {
-        "en": "Look for shelter. If you are out in the open with none, lie down, best in a ditch or hollow, and cover your head and neck.",
-        "zh": "找地方躲避。如果在空旷处，没有地方躲，就趴下，最好趴在沟里或洼地里，护住头和脖子。",
-        "yue": "搵地方避。如果你喺空曠地方，冇地方避，就伏低，最好喺坑溝或者凹位，護住頭同頸。",
-        "es": "Busca refugio. Si estás al aire libre y no hay dónde refugiarte, recuéstate sobre el suelo, idealmente en una zanja o depresión del terreno, y cúbrete la cabeza y el cuello."
+        "en": "Tornado near your car: move away from it and look for shelter. If you are out in the open with none, lie down, best in a ditch or hollow, and cover your head and neck.",
+        "zh": "开车时附近有龙卷风：远离它，找地方躲避。如果在空旷处，没有地方躲，就趴下，最好趴在沟里或洼地里，护住头和脖子。",
+        "yue": "如果你架車附近有龍捲風：遠離龍捲風，搵地方避。如果你喺空曠地方，冇地方避，就伏低，最好喺坑溝或者凹位，護住頭同頸。",
+        "es": "Si hay un tornado cerca de tu vehículo: aléjate del tornado y busca refugio. Si estás al aire libre y no hay dónde refugiarte, recuéstate sobre el suelo, idealmente en una zanja o depresión del terreno, y cúbrete la cabeza y el cuello."
        },
        "sources": [
         {
@@ -11691,10 +11723,10 @@
      "es": "Hacia dónde: China dice en ángulo recto al flujo y hacia arriba; Ready.gov, de Estados Unidos, dice cuesta arriba lo más rápido posible; los CDC de Estados Unidos dicen al terreno alto más cercano, alejándote de su camino. Ninguno dice hacia abajo."
     },
     {
-     "en": "In a car: an expert of China's disaster institute, on Guangdong's emergency site, says abandon the car when a debris flow meets you; Hong Kong says avoid roads with landslip signs, or else drive through at a safe speed without stopping; Chile says do not cross the affected area.",
-     "zh": "在车里：中国一家灾害研究机构的专家在广东省应急管理厅网站上说，遇到泥石流要弃车；香港说，避开有山泥倾泻警告指示牌的道路，否则就以安全速度驶过，切勿停留；智利说，不要穿过受影响的区域。",
-     "yue": "喺車入面：中國災害研究機構一位專家喺廣東省應急管理廳網站話，遇到泥石流就棄車；香港話，避免行有山泥傾瀉警告指示牌嘅路，否則就以安全速度駛過，唔好停留；智利話，唔好穿過受影響嘅範圍。",
-     "es": "En un vehículo: un experto del instituto de desastres de China, en el sitio web de emergencias de Guangdong, dice que abandones el vehículo cuando te encuentres con un flujo de escombros; Hong Kong dice que evites las carreteras con señales de deslizamiento o, si no, que las cruces a una velocidad segura y sin detenerte; Chile dice que no cruces la zona afectada."
+     "en": "In a car: an expert of the National Institute of Natural Hazards, under China's Ministry of Emergency Management, says to abandon the car when a debris flow meets you; Hong Kong says avoid roads with landslip warning signs, or else drive through at a safe speed without stopping; Chile says do not cross the affected area.",
+     "zh": "在车里：应急管理部国家自然灾害防治研究院的一位专家说，遇到泥石流要弃车；香港说，避开有山泥倾泻警告指示牌的道路，否则就以安全速度驶过，切勿停留；智利说，不要穿过受影响的区域。",
+     "yue": "喺車入面：中國應急管理部國家自然災害防治研究院一位專家話，遇到泥石流就棄車；香港話，避免行有山泥傾瀉警告指示牌嘅路，否則就以安全速度駛過，唔好停留；智利話，唔好穿過受影響嘅範圍。",
+     "es": "En un vehículo: un experto del Instituto Nacional de Peligros Naturales, que depende del Ministerio de Gestión de Emergencias de China, dice que abandones el vehículo cuando te encuentres con un flujo de escombros; Hong Kong dice que evites las carreteras con señales que avisan de deslizamientos o, si no, que las cruces a una velocidad segura y sin detenerte; Chile dice que no cruces la zona afectada."
     },
     {
      "en": "Helping: US and Chilean pages say do not enter the slide area; Hunan's emergency office warns against trying your own rescue of someone buried.",
@@ -11863,10 +11895,10 @@
     },
     {
      "text": {
-      "en": "On ground that is sliding, and you cannot get off it to the side: hold on to a large tree or something else fixed, and wrap your head in clothing.",
-      "zh": "脚下的地面正在滑动，又没法从侧面离开：抱住大树或其他固定的东西，用衣服裹住头。",
-      "yue": "企喺滑緊嘅地面，又去唔到側邊離開：抱實大樹或者其他固定嘅嘢，用衫包住個頭。",
-      "es": "Si el suelo se desliza contigo encima y no puedes salir hacia un lado: agárrate a un árbol grande o a otra cosa fija, y envuélvete la cabeza con ropa."
+      "en": "On ground that is sliding, and you cannot get off it to the side: stay on a patch of open ground where the slope is gentler, or hold on to a large tree or something else fixed. Wrap your head in clothing.",
+      "zh": "脚下的地面正在滑动，又没法从侧面离开：找一块坡度较缓的开阔地停留，或者抱住大树或其他固定的东西。用衣服裹住头。",
+      "yue": "企喺滑緊嘅地面，又去唔到側邊離開：搵塊冇咁斜嘅空曠地停留，或者抱實大樹或者其他固定嘅嘢。用衫包住個頭。",
+      "es": "Si el suelo se desliza contigo encima y no puedes salir hacia un lado: quédate en un espacio abierto donde la ladera sea menos empinada, o agárrate a un árbol grande o a otra cosa fija. Envuélvete la cabeza con ropa."
      },
      "sources": [
       {
@@ -12134,9 +12166,9 @@
     },
     {
      "text": {
-      "en": "Never think you are safe because it is not raining where you are. A debris flow can travel many miles and reach places that had no rain.",
-      "zh": "千万不要以为你这里没有下雨就安全。泥石流可能冲出许多英里，到达没有下雨的地方。",
-      "yue": "千祈唔好以為你嗰度冇落雨就安全。泥石流可以流到好多英里之外，去到冇落過雨嘅地方。",
+      "en": "Never think you are safe because it is not raining where you are. A debris flow can travel many kilometres and reach places that had no rain.",
+      "zh": "千万不要以为你这里没有下雨就安全。泥石流可能冲出许多公里，到达没有下雨的地方。",
+      "yue": "千祈唔好以為你嗰度冇落雨就安全。泥石流可以流到好多公里之外，去到冇落過雨嘅地方。",
       "es": "Nunca creas que estás a salvo porque no llueve donde estás. Un flujo de escombros puede recorrer muchos kilómetros y llegar a lugares donde no llovió."
      },
      "sources": [
@@ -12412,10 +12444,10 @@
         "es": "Ministerio de Gestión de Emergencias; oficina de emergencias de Hunan"
        },
        "says": {
-        "en": "Do not climb a tree to hide: a debris flow can snap it and sweep it along. You may flee through thick woods close by, because dense trees can block the flow.",
-        "zh": "不要上树躲避：泥石流可能折断树木，把树卷走。可以就近选择树木生长密集的地方逃生，因为密集的树木可以阻挡泥石流。",
-        "yue": "唔好爬上樹避：泥石流可以剪斷棵樹，將佢捲走。可以就近穿過樹木密集嘅地方逃生，因為密集嘅樹木可以擋住泥石流。",
-        "es": "No te subas a un árbol para refugiarte: un flujo de escombros puede partirlo y arrastrarlo. Puedes huir por un bosque espeso cercano, porque los árboles muy juntos pueden cortarle el paso al flujo."
+        "en": "Run up the slopes at the side, out of the channel. You may flee through thick woods close by, because dense trees can block the flow. But do not climb a tree to hide: a debris flow can snap it and sweep it along.",
+        "zh": "往侧面的山坡上跑，离开沟谷。可以就近选择树木生长密集的地方逃生，因为密集的树木可以阻挡泥石流。但不要上树躲避：泥石流可能折断树木，把树卷走。",
+        "yue": "跑上側邊嘅山坡，離開條坑。可以就近穿過樹木密集嘅地方逃生，因為密集嘅樹木可以擋住泥石流。但唔好爬上樹避：泥石流可以剪斷棵樹，將佢捲走。",
+        "es": "Corre hacia arriba por las laderas de los lados, fuera del cauce. Puedes huir por un bosque espeso cercano, porque los árboles muy juntos pueden cortarle el paso al flujo. Pero no te subas a un árbol para refugiarte: un flujo de escombros puede partirlo y arrastrarlo."
        },
        "sources": [
         {
@@ -12427,6 +12459,11 @@
          "work": "hunan-debris-2026",
          "at": "如果突然遇到泥石流，我该怎么办？ 2",
          "quote": "不要上树躲避，可以就近选择树木生长密集的地带逃生，密集的树木可以阻挡泥石流的前进。"
+        },
+        {
+         "work": "gd-mem-debris-2024",
+         "at": "遇到泥石流如何逃生, 1",
+         "quote": "不能沿沟向下或向上跑，而应向两侧山坡上跑，离开沟道、河谷地带。"
         }
        ]
       },
@@ -12488,10 +12525,10 @@
         "es": "112 Comunitat Valenciana"
        },
        "says": {
-        "en": "Keep away from walls, trees and power poles. If rocks or other debris are coming at you, run to a shelter close by, such as a wood or a building.",
-        "zh": "远离墙、树木和电线杆。如果石头或其他泥石朝你冲来，跑到附近的躲避处，例如树林或建筑物。",
-        "yue": "遠離牆、樹同電線杆。如果有石頭或者其他泥石向你衝嚟，跑去附近嘅地方避，例如樹林或者建築物。",
-        "es": "Aléjate de muros, árboles y postes del tendido eléctrico. Si se aproximan rocas u otro tipo de derrubios, corre a un refugio cercano, como un bosque o un edificio."
+        "en": "Keep away from walls, trees and power poles. But if rocks or other debris are coming at you, run to a shelter close by: a building or a wood.",
+        "zh": "远离墙、树木和电线杆。但如果石头或其他泥石朝你冲来，就跑到附近的躲避处：建筑物或树林。",
+        "yue": "遠離牆、樹同電線杆。但如果有石頭或者其他泥石向你衝嚟，就跑去附近嘅地方避：建築物或者樹林。",
+        "es": "Aléjate de muros, árboles y postes del tendido eléctrico. Pero si se aproximan rocas u otros escombros, corre a un refugio cercano: un edificio o un bosque."
        },
        "sources": [
         {
@@ -12623,10 +12660,10 @@
         "es": "Departamento de Ingeniería Civil y Desarrollo"
        },
        "says": {
-        "en": "If your home could be in danger, leave at once if you still can, by an exit away from the slope. If you stay in, use a room on a higher floor or farthest from the slope.",
-        "zh": "如果你的住所可能有危险，还能走就立即离开，从远离斜坡的出口出去。如果留在屋里，要待在较高楼层的房间，或者离斜坡最远的房间。",
+        "en": "If your home could be in danger, leave at once if it is safe to, by an exit away from the slope. If you stay in, use a room on a higher floor or farthest from the slope.",
+        "zh": "如果你的住所可能有危险，又能安全离开，就立即离开，从远离斜坡的出口出去。如果留在屋里，要待在较高楼层的房间，或者离斜坡最远的房间。",
         "yue": "如果你屋企可能受山泥傾瀉威脅，喺安全情況下即刻離開，由遠離斜坡嘅出口走。如果留喺屋入面，去較高樓層嘅房，或者離斜坡最遠嘅房。",
-        "es": "Si tu casa puede correr peligro, vete de inmediato si todavía puedes, por una salida alejada de la ladera. Si te quedas dentro, usa una habitación en un piso más alto o la más alejada de la ladera."
+        "es": "Si tu casa puede correr peligro, vete de inmediato si es seguro hacerlo, por una salida alejada de la ladera. Si te quedas dentro, usa una habitación en un piso más alto o la más alejada de la ladera."
        },
        "sources": [
         {
@@ -12650,10 +12687,10 @@
         "es": "Agencia de Desarrollo Rural y Conservación de Suelos y Aguas"
        },
        "says": {
-        "en": "If it is an emergency and you could not leave early: go toward high ground on either side of the stream, or take shelter on the 3rd floor or above of a reinforced concrete house.",
-        "zh": "如果情况紧急，又没能事先撤离：往溪流两侧的高地走，或者到钢筋混凝土房屋的3楼或以上紧急避难。",
-        "yue": "如果情況緊急，又冇及早離開：向溪流兩側嘅高地走，或者去鋼筋混凝土房屋嘅3樓或以上避。",
-        "es": "Si es una emergencia y no pudiste irte antes: ve hacia el terreno alto a cualquiera de los dos lados del arroyo, o refúgiate en el piso 3 o más arriba de una casa de hormigón armado (concreto reforzado)."
+        "en": "If it is an emergency and you could not leave early: go toward high ground on either side of the stream, or take shelter on the 3rd floor or above of a reinforced concrete house. Floors are counted differently from place to place: if in doubt, go one higher.",
+        "zh": "如果情况紧急，又没能事先撤离：往溪流两侧的高地走，或者到钢筋混凝土房屋的3楼或以上紧急避难。各地数楼层的方法不同：拿不准，就再上一层。",
+        "yue": "如果情況緊急，又冇及早離開：向溪流兩側嘅高地走，或者去鋼筋混凝土房屋嘅3樓或以上避。各地計樓層嘅方法唔同：唔肯定係邊一層，就上多一層。",
+        "es": "Si es una emergencia y no pudiste irte antes: ve hacia el terreno alto a cualquiera de los dos lados del arroyo, o refúgiate en el piso 3 o más arriba de una casa de hormigón armado (concreto reforzado). Los pisos no se cuentan igual en todas partes: si dudas, sube un piso más."
        },
        "sources": [
         {
@@ -12738,10 +12775,10 @@
         "es": "INDECI"
        },
        "says": {
-        "en": "If the mudflow (huaico) is close and there is no time to reach a safe zone: go to the high part of the house, the upper floors or the roof.",
-        "zh": "如果泥流（huaico）已经很近，来不及到安全区：去房子的高处，楼上或屋顶。",
-        "yue": "如果泥流（huaico）好近，冇時間去到安全地帶：去屋嘅高處，即係上面嘅樓層或者屋頂。",
-        "es": "Si el huaico o aluvión está cerca y ya no hay tiempo para llegar a una zona segura: ve a la parte alta de la casa, los pisos superiores o el techo."
+        "en": "If the mudflow (huaico) is close and there is no time to reach a safe zone or meeting point: go to the high part of the house, the upper floors or the roof.",
+        "zh": "如果泥流（huaico）已经很近，来不及到安全区或集合点：去房子的高处，楼上或屋顶。",
+        "yue": "如果泥流（huaico）好近，冇時間去到安全地帶或者集合點：去屋嘅高處，即係上面嘅樓層或者屋頂。",
+        "es": "Si el huaico o aluvión está cerca y ya no hay tiempo para llegar a una zona segura o a un punto de reunión: ve a la parte alta de la casa, los pisos superiores o el techo."
        },
        "sources": [
         {
@@ -12973,10 +13010,10 @@
    ],
    "differs": [
     {
-     "en": "Old blocks of flats in China: a ministry page says people in old brick-and-concrete buildings should actively look for a chance and leave fast, because such buildings collapse more easily.",
-     "zh": "中国的老楼：应急管理部的一个网页说，住在砖混老楼里的人，应更主动地寻找机会，迅速撤离，因为这类房子更容易倒塌。",
-     "yue": "中國嘅舊住宅大廈：有個部委網頁話，住喺舊磚混樓嘅人應該主動搵機會，快啲離開，因為呢類建築物較易倒塌。",
-     "es": "Edificios viejos de apartamentos en China: una página del ministerio dice que quienes están en edificios antiguos de ladrillo y hormigón (concreto) deben buscar activamente la ocasión y salir rápido, porque esos edificios se derrumban con más facilidad."
+     "en": "Old blocks of flats in China: a page of the Ministry of Emergency Management (2019) says people in old brick-and-concrete buildings should actively look for a chance and leave fast, because such buildings collapse more easily.",
+     "zh": "中国的老楼：应急管理部的一个网页（2019年）说，住在砖混老楼里的人，应更主动地寻找机会，迅速撤离，因为这类房子更容易倒塌。",
+     "yue": "中國嘅舊住宅大廈：應急管理部有個網頁（2019年）話，住喺舊磚混樓嘅人應該主動搵機會，快啲離開，因為呢類建築物較易倒塌。",
+     "es": "Edificios viejos de apartamentos en China: una página del Ministerio de Gestión de Emergencias (2019) dice que quienes están en edificios antiguos de ladrillo y hormigón (concreto) deben buscar activamente la ocasión y salir rápido, porque esos edificios se derrumban con más facilidad."
     },
     {
      "en": "After the shaking: New Zealand says stay in the building unless it shows obvious damage or you are in a tsunami zone; Guatemala, Peru and China say move out to a safe open place once it stops.",
@@ -13003,10 +13040,10 @@
      "es": "Marcos de puertas: Estados Unidos y Nueva Zelanda dicen que no los uses; la NDMA de la India acepta una puerta interior o un marco que sepas que es resistente y de carga, y el Servicio Geológico de Estados Unidos dice que puede dar algo de protección en una casa antigua de adobe o de estructura de madera; Protección Civil de España incluye el marco de una puerta entre los lugares donde refugiarse."
     },
     {
-     "en": "Triangle of life: the US ShakeOut partners call it dangerous; a Chinese ministry page advises choosing a spot at home likely to form a triangular space.",
-     "zh": "“生命三角”：美国“ShakeOut”地震演练的合作机构说它很危险；中国应急管理部的一个网页建议，在家里选择容易形成三角空间的地方躲避。",
-     "yue": "生命三角：美國ShakeOut嘅合作機構話呢個做法危險；中國有個部委網頁就建議，喺屋企揀個可能會形成三角空間嘅位置。",
-     "es": "Triángulo de la vida: los socios de ShakeOut de Estados Unidos lo llaman peligroso; una página de un ministerio de China aconseja elegir en casa un lugar donde sea probable que se forme un espacio triangular."
+     "en": "Triangle of life: the US ShakeOut partners call it dangerous; a page of China's Ministry of Emergency Management (2019) advises choosing a spot at home likely to form a triangular space.",
+     "zh": "“生命三角”：美国“ShakeOut”地震演练的合作机构说它很危险；中国应急管理部的一个网页（2019年）建议，在家里选择容易形成三角空间的地方躲避。",
+     "yue": "生命三角：美國ShakeOut嘅合作機構話呢個做法危險；中國應急管理部有個網頁（2019年）就建議，喺屋企揀個可能會形成三角空間嘅位置。",
+     "es": "Triángulo de la vida: los socios de ShakeOut de Estados Unidos lo llaman peligroso; una página del Ministerio de Gestión de Emergencias de China (2019) aconseja elegir en casa un lugar donde sea probable que se forme un espacio triangular."
     },
     {
      "en": "Pinned under a weight: the resuscitation committee of Australia and New Zealand (ANZCOR, a medical body, not a government) says remove all crushing forces as soon as possible if it is safe, however long the person has been trapped; guidance written for ambulance crews and hospitals in the US, Canada and the UK speaks of giving treatment before release. We found no UK or Canadian advice for people who are not trained.",
@@ -13021,10 +13058,10 @@
      "es": "Fuegos de la cocina: Hong Kong incluye apagar todos los fuegos entre lo primero que hay que hacer durante el temblor, y los CDC de Estados Unidos dicen que apagues el fuego de la cocina y te protejas a la primera señal; la agencia meteorológica de Japón dice que no te empeñes en apagar un fuego mientras tiembla, y la ciudad de Sendai dice que lo hagas cuando haya dejado de temblar del todo."
     },
     {
-     "en": "A drink for someone buried a long time: a Chinese ministry page says give a salty drink first, then dig. The New Zealand ambulance service St John says let nobody with internal bleeding eat or drink, so we do not repeat it as advice.",
-     "zh": "被埋很久的人，能不能喝东西：中国应急管理部的一个网页说，先喂些含盐饮料，然后再挖。新西兰的救护机构St John说，有内出血的人什么都不能吃、不能喝，所以我们不把前一种做法当作建议。",
-     "yue": "俾埋住好耐嘅人飲嘢：中國有個部委網頁話，先俾佢飲啲有鹽嘅飲料，然後先挖。新西蘭救護服務St John話，有內出血嘅人，唔好俾佢食嘢，亦唔好俾佢飲嘢，所以我哋冇將呢個講法當做建議。",
-     "es": "Una bebida para alguien enterrado mucho tiempo: una página de un ministerio de China dice que se dé primero una bebida salada y luego se cave. El servicio de ambulancias St John de Nueva Zelanda dice que nadie con una hemorragia interna debe comer ni beber, así que no repetimos como consejo lo de la bebida."
+     "en": "A drink for someone buried a long time: a page of China's Ministry of Emergency Management (2019) says give a salty drink first, then dig. The New Zealand ambulance service St John says let nobody with internal bleeding eat or drink, so we do not repeat it as advice.",
+     "zh": "被埋很久的人，能不能喝东西：中国应急管理部的一个网页（2019年）说，先喂些含盐饮料，然后再挖。新西兰的救护机构St John说，有内出血的人什么都不能吃、不能喝，所以我们不把前一种做法当作建议。",
+     "yue": "俾埋住好耐嘅人飲嘢：中國應急管理部有個網頁（2019年）話，先俾佢飲啲有鹽嘅飲料，然後先挖。新西蘭救護服務St John話，有內出血嘅人，唔好俾佢食嘢，亦唔好俾佢飲嘢，所以我哋冇將呢個講法當做建議。",
+     "es": "Una bebida para alguien enterrado mucho tiempo: una página del Ministerio de Gestión de Emergencias de China (2019) dice que se dé primero una bebida salada y luego se cave. El servicio de ambulancias St John de Nueva Zelanda dice que nadie con una hemorragia interna debe comer ni beber, así que no repetimos como consejo lo de la bebida."
     },
     {
      "en": "Beside the furniture: Nicaragua's SINAPRED says curl up beside a piece of furniture, a bed or a safe structure and cover your head, then go out when the shaking has ended; Guatemala says get under a table.",
@@ -13106,10 +13143,10 @@
     },
     {
      "text": {
-      "en": "Staying in a weak house, or cannot get out in a few steps (upstairs, far from the door, cannot walk): get low by an inside wall, a column or a strong table, not under a roof beam or by a window. Cover your head. Do not use the stairs. Do not jump.",
-      "zh": "留在不结实的房子里，或者几步之内出不去（在楼上、离门远、走不了路）：靠着内墙、柱子或结实的桌子趴低，不要在房梁下面，也不要在窗边。护住头。不要走楼梯。不要跳楼。",
-      "yue": "留喺唔堅固嘅屋入面，或者幾步之內走唔出去（喺樓上、離門口遠、行唔到）：伏低身，匿喺內牆、柱或者堅固嘅枱旁邊，唔好喺屋頂橫樑下面或者窗邊。護住個頭。唔好用樓梯。唔好跳落去。",
-      "es": "Si te quedas en una casa frágil, o no puedes salir en pocos pasos (estás en un piso de arriba, lejos de la puerta o no puedes caminar): agáchate junto a una pared interior, una columna o una mesa resistente, no debajo de una viga del techo ni junto a una ventana. Cúbrete la cabeza. No uses las escaleras. No saltes."
+      "en": "Staying in a weak house, or cannot get out in a few steps (upstairs, far from the door, cannot walk): get low beside an inside wall or a column, or under a strong table, not under a roof beam or by a window. Cover your head. Do not use the stairs. Do not jump.",
+      "zh": "留在不结实的房子里，或者几步之内出不去（在楼上、离门远、走不了路）：靠着内墙或柱子趴低，或者躲到结实的桌子下面，不要在房梁下面，也不要在窗边。护住头。不要走楼梯。不要跳楼。",
+      "yue": "留喺唔堅固嘅屋入面，或者幾步之內走唔出去（喺樓上、離門口遠、行唔到）：伏低身，匿喺內牆或者柱旁邊，或者匿入堅固嘅枱底，唔好喺屋頂橫樑下面或者窗邊。護住個頭。唔好用樓梯。唔好跳落去。",
+      "es": "Si te quedas en una casa frágil, o no puedes salir en pocos pasos (estás en un piso de arriba, lejos de la puerta o no puedes caminar): agáchate junto a una pared interior o una columna, o debajo de una mesa resistente, pero no debajo de una viga del techo ni junto a una ventana. Cúbrete la cabeza. No uses las escaleras. No saltes."
      },
      "sources": [
       {
@@ -13350,10 +13387,10 @@
     },
     {
      "text": {
-      "en": "Do not go into a damaged building. Listen from outside for voices or knocking, so you can tell rescuers where. If no rescuers can come, work in a group: free the head first, clear the mouth and nose, never drag. Do not move a badly hurt person unless staying is more dangerous. Keep them warm.",
-      "zh": "不要进入受损的建筑物。在外面听有没有说话声或敲击声，好告诉救援人员位置。如果没有救援人员能来，几个人一起动手：先让头部露出来，清除口鼻里的灰土，千万不要强拉硬拖。不要移动重伤的人，除非留在原地更危险。给他们保暖。",
-      "yue": "唔好入受損嘅建築物。喺外面聽吓有冇人聲或者敲打聲，等你可以話俾救援人員知喺邊。如果冇救援人員可以嚟，就幾個人一齊做：先救出個頭，清走口鼻入面嘅嘢，千祈唔好拖。傷得好重嘅人，除非留喺度更加危險，否則唔好郁佢。幫佢哋保暖。",
-      "es": "No entres en un edificio dañado. Escucha desde fuera si hay voces o golpes, para poder decir a los equipos de rescate dónde están. Si no puede venir ningún equipo de rescate, trabaja en grupo: libera primero la cabeza, limpia la boca y la nariz, nunca arrastres a la persona. No muevas a nadie con heridas graves, salvo que quedarse ahí sea más peligroso. Mantén a la persona abrigada."
+      "en": "Do not go into a damaged building. Listen from outside for voices or knocking, so you can tell rescuers where. If no rescuers can come, work in a group: free the head first, clear the mouth and nose. Never drag anyone who may have a broken bone or a hurt neck or back. Do not move a badly hurt person unless staying is more dangerous. Keep them warm.",
+      "zh": "不要进入受损的建筑物。在外面听有没有说话声或敲击声，好告诉救援人员位置。如果没有救援人员能来，几个人一起动手：先让头部露出来，清除口鼻里的灰土。有人可能骨折，或者脖子、背部受伤，千万不要强拉硬拖。不要移动重伤的人，除非留在原地更危险。给他们保暖。",
+      "yue": "唔好入受損嘅建築物。喺外面聽吓有冇人聲或者敲打聲，等你可以話俾救援人員知喺邊。如果冇救援人員可以嚟，就幾個人一齊做：先救出個頭，清走口鼻入面嘅嘢。如果有人可能骨折，或者頸、背受傷，千祈唔好拖佢。傷得好重嘅人，除非留喺度更加危險，否則唔好郁佢。幫佢哋保暖。",
+      "es": "No entres en un edificio dañado. Escucha desde fuera si hay voces o golpes, para poder decir a los equipos de rescate dónde están. Si no puede venir ningún equipo de rescate, trabaja en grupo: libera primero la cabeza, limpia la boca y la nariz. Nunca arrastres a nadie que pueda tener un hueso roto o una lesión en el cuello o la espalda. No muevas a nadie con heridas graves, salvo que quedarse ahí sea más peligroso. Mantén a la persona abrigada."
      },
      "sources": [
       {
@@ -13753,10 +13790,10 @@
     },
     {
      "text": {
-      "en": "Put on strong shoes; expect broken glass. If you cannot see, go slowly: things have shifted and familiar sounds may be gone. If the building is damaged or making strange noises, leave by the stairs, never the lift, and move well away.",
-      "zh": "穿上结实的鞋，当心碎玻璃。如果你看不见，慢慢走：东西已经移位，熟悉的声音可能没有了。如果建筑物受损或发出怪声，走楼梯离开，千万不要坐电梯，然后走到远处。",
-      "yue": "着上堅固嘅鞋；預咗會有碎玻璃。如果你睇唔到嘢，就慢慢行：啲嘢移咗位，熟悉嘅聲可能冇晒。如果建築物受損或者有怪聲，行樓梯離開，千祈唔好搭升降機，行到遠遠。",
-      "es": "Ponte zapatos resistentes; cuenta con que habrá vidrios rotos. Si no puedes ver, avanza despacio: las cosas se han movido y puede que ya no oigas los sonidos conocidos. Si el edificio está dañado o hace ruidos extraños, sal por las escaleras, nunca por el ascensor, y aléjate bien."
+      "en": "Put on strong shoes; expect broken glass. If you are blind or cannot see well, go slowly: things have shifted and familiar sounds may be gone. If the building is damaged or making strange noises, leave by the stairs, never the lift, and move well away.",
+      "zh": "穿上结实的鞋，当心碎玻璃。如果你看不见或看不清，慢慢走：东西已经移位，熟悉的声音可能没有了。如果建筑物受损或发出怪声，走楼梯离开，千万不要坐电梯，然后走到远处。",
+      "yue": "着上堅固嘅鞋；預咗會有碎玻璃。如果你失明或者睇得唔清楚，就慢慢行：啲嘢移咗位，熟悉嘅聲可能冇晒。如果建築物受損或者有怪聲，行樓梯離開，千祈唔好搭升降機，行到遠遠。",
+      "es": "Ponte zapatos resistentes; cuenta con que habrá vidrios rotos. Si eres una persona ciega o no ves bien, avanza despacio: las cosas se han movido y puede que ya no oigas los sonidos conocidos. Si el edificio está dañado o hace ruidos extraños, sal por las escaleras, nunca por el ascensor, y aléjate bien."
      },
      "sources": [
       {
@@ -13934,10 +13971,10 @@
         "es": "Administración de Terremotos de China; Ministerio de Gestión de Emergencias"
        },
        "says": {
-        "en": "If a quake warning gives you time to get out, leave at once. If not, shelter under strong furniture or by an inside load-bearing wall. Once it shakes, the pages differ: the newest (December 2026, on winter quakes) says do not rush out; an older one (2021) says people on the ground floor may run to open ground.",
-        "zh": "如果地震预警给了你撤离的时间，立刻撤离。如果来不及，躲到结实的家具下面，或者室内承重墙的墙根。开始晃动以后，各网页说法不同：最新的一篇（2026年12月，讲冬季地震）说，不要贸然跑出建筑物；较早的一篇（2021年）说，住在一层或平房的人，可以尽快跑到室外开阔地带。",
-        "yue": "如果地震預警俾到你時間走，就即刻離開。如果唔夠時間，匿喺堅固嘅傢俬下面，或者室內主力牆旁邊。一旦震緊，唔同網頁講法唔同：最新嗰份（2026年12月，講冬天地震）話唔好衝出去；較舊嗰份（2021年）話喺地面層嘅人可以跑去室外空曠地方。",
-        "es": "Si una alerta sísmica te da tiempo de salir, sal de inmediato. Si no, refúgiate debajo de un mueble resistente o junto a un muro de carga interior. Cuando ya está temblando, las páginas no coinciden: la más nueva (diciembre de 2026, sobre terremotos en invierno) dice que no salgas corriendo; una más antigua (2021) dice que quienes están en la planta baja pueden correr a un lugar abierto."
+        "en": "If a quake warning gives you time to get out, leave at once. If not, shelter under strong furniture or by an inside load-bearing wall. Once it shakes, the pages differ. Newest (December 2026, winter quakes): do not rush out. 2021: on the ground floor or in a single-storey house you may run to open ground. 2019, single-storey house: take cover; run out only if you are right by a door or window with no unsafe building outside.",
+        "zh": "如果地震预警给了你撤离的时间，立刻撤离。如果来不及，躲到结实的家具下面，或者室内承重墙的墙根。开始晃动以后，各网页说法不同。最新的（2026年12月，讲冬季地震）：不要贸然跑出建筑物。2021年的：住在一层或平房，可以尽快跑到室外开阔地带。2019年的，讲平房：就地躲避；只有你就在门边或窗边，而且外面没有危险建筑，才跑出去。",
+        "yue": "如果地震預警俾到你時間走，就即刻離開。如果唔夠時間，匿喺堅固嘅傢俬下面，或者室內主力牆旁邊。一旦震緊，唔同網頁講法唔同。最新（2026年12月，講冬天地震）：唔好衝出去。2021年：喺地面層或者單層嘅屋，可以跑去室外空曠地方。2019年，講單層嘅屋：先搵掩護；只有當你就喺門口或者窗邊，而出面冇危險嘅建築物，先好跑出去。",
+        "es": "Si una alerta sísmica te da tiempo, sal ya. Si no, refúgiate bajo un mueble resistente o junto a un muro de carga interior. Si ya tiembla, las páginas no coinciden. La más nueva (diciembre de 2026, invierno): no salgas corriendo. 2021: en planta baja o casa de un piso, puedes correr a un lugar abierto. 2019, casa de un piso: cúbrete; corre afuera solo si estás junto a una puerta o ventana y afuera no hay edificios inseguros."
        },
        "sources": [
         {
@@ -13959,6 +13996,16 @@
          "work": "mem-indoor-2021",
          "at": "[the one paragraph of the page]",
          "quote": "如果住在一层或平房，可尽快跑到室外开阔地带"
+        },
+        {
+         "work": "mem-handbook",
+         "at": "F 假如你在平房里, 室内坠物最危险",
+         "quote": "住平房的居民，如地震发生时在室内，应立即躲到炕沿、墙根下、桌子及床下。"
+        },
+        {
+         "work": "mem-handbook",
+         "at": "F 假如你在平房里, 逃出谨防断电线",
+         "quote": "若正处在门边、窗边，且窗外无其它危险建筑，可立即逃到院子中间空地上。"
         }
        ]
       },
@@ -14179,7 +14226,7 @@
       {
        "place": "colombia",
        "who": {
-        "en": "Geological Survey (SGC); disaster agency (UNGRD)",
+        "en": "Geological Survey (SGC); national disaster risk unit (UNGRD)",
         "zh": "地质调查局（SGC）；国家灾害风险管理机构（UNGRD）",
         "yue": "地質調查局（SGC）；國家災害風險管理局（UNGRD）",
         "es": "Servicio Geológico Colombiano (SGC); Unidad Nacional para la Gestión del Riesgo de Desastres (UNGRD)"
@@ -14352,10 +14399,10 @@
         "es": "Autoridades nacionales (NDMA, NCS); distrito de Lucknow"
        },
        "says": {
-        "en": "Stay inside until the shaking stops (NDMA). Take cover under a table or bed and by an inside wall; do not rush out (NCS). But Lucknow's disaster plan says: if you live in a kutcha house, the best thing is to move to an open area with no trees and no electric or telephone wires.",
-        "zh": "留在屋内，直到晃动停止（NDMA）。躲到桌子或床下面、内墙旁边；不要往外冲（NCS）。但勒克瑙县的防灾计划说：如果住的是泥土、茅草搭的简陋房子（kutcha），最好的办法是转移到没有树、没有电线和电话线的空地。",
-        "yue": "留喺入面，直到唔再震（NDMA）。匿喺枱底或者床底，同埋內牆旁邊；唔好衝出去（NCS）。但勒克瑙嘅災害計劃話：如果你住喺簡陋土屋（kutcha house），最好就係走去空曠、冇樹、冇電線同電話線嘅地方。",
-        "es": "Quédate dentro hasta que deje de temblar (NDMA). Refúgiate debajo de una mesa o una cama y junto a una pared interior; no salgas corriendo (NCS). Pero el plan de desastres de Lucknow dice: si vives en una casa frágil (kutcha), lo mejor es ir a un lugar abierto, sin árboles ni cables de electricidad o de teléfono."
+        "en": "Stay inside until the shaking stops (NDMA). Take cover under a table or bed and by an inside wall; do not rush out (NCS). But Lucknow's disaster plan says: if you live in a kutcha house (a weak house of mud, thatch or the like), the best thing is to move to an open area with no trees and no electric or telephone wires.",
+        "zh": "留在屋内，直到晃动停止（NDMA）。躲到桌子或床下面、内墙旁边；不要往外冲（NCS）。但勒克瑙县的防灾计划说：如果住的是泥土、茅草等搭的不结实的房子（kutcha），最好的办法是转移到没有树、没有电线和电话线的空地。",
+        "yue": "留喺入面，直到唔再震（NDMA）。匿喺枱底或者床底，同埋內牆旁邊；唔好衝出去（NCS）。但勒克瑙嘅災害計劃話：如果你住喺簡陋土屋（kutcha house，用泥、茅草之類起、唔堅固嘅屋），最好就係走去空曠、冇樹、冇電線同電話線嘅地方。",
+        "es": "Quédate dentro hasta que deje de temblar (NDMA). Refúgiate debajo de una mesa o una cama y junto a una pared interior; no salgas corriendo (NCS). Pero el plan de desastres de Lucknow dice: si vives en una casa kutcha (casa frágil de barro, paja o algo parecido), lo mejor es ir a un lugar abierto, sin árboles ni cables de electricidad o de teléfono."
        },
        "sources": [
         {
@@ -14659,9 +14706,9 @@
         "es": "Superintendencia de Transporte Terrestre de Personas, Carga y Mercancías (SUTRAN)"
        },
        "says": {
-        "en": "Slow down until you stop in a safe place. Hazard lights on, engine off, handbrake on. Stay inside with your seat belt on. Do not go into tunnels.",
-        "zh": "减速，直到在安全的地方停下。打开双闪警示灯，熄火，拉好手刹。留在车内，系着安全带。不要进隧道。",
-        "yue": "減速，直到喺安全嘅地方停低。開死火燈，熄匙，拉手掣。留喺車入面，扣住安全帶。唔好入隧道。",
+        "en": "Slow down until you stop in a safe place. Hazard lights on, engine off, handbrake on. Stay inside with your seat belt on. Avoid going into tunnels.",
+        "zh": "减速，直到在安全的地方停下。打开双闪警示灯，熄火，拉好手刹。留在车内，系着安全带。尽量不要进隧道。",
+        "yue": "減速，直到喺安全嘅地方停低。開死火燈，熄匙，拉手掣。留喺車入面，扣住安全帶。避免入隧道。",
         "es": "Disminuye la velocidad hasta detener el vehículo en un lugar seguro. Enciende las luces intermitentes, apaga el motor y pon el freno de mano. Permanece dentro con el cinturón de seguridad puesto. Evita ingresar a los túneles."
        },
        "sources": [
@@ -14690,7 +14737,7 @@
       {
        "place": "colombia",
        "who": {
-        "en": "Geological Survey (SGC); disaster agency (UNGRD)",
+        "en": "Geological Survey (SGC); national disaster risk unit (UNGRD)",
         "zh": "地质调查局（SGC）；国家灾害风险管理机构（UNGRD）",
         "yue": "地質調查局（SGC）；國家災害風險管理局（UNGRD）",
         "es": "Servicio Geológico Colombiano (SGC); Unidad Nacional para la Gestión del Riesgo de Desastres (UNGRD)"
@@ -15036,7 +15083,7 @@
       {
        "place": "colombia",
        "who": {
-        "en": "Disaster agency (UNGRD)",
+        "en": "National disaster risk unit (UNGRD)",
         "zh": "国家灾害风险管理机构（UNGRD）",
         "yue": "國家災害風險管理局（UNGRD）",
         "es": "Unidad Nacional para la Gestión del Riesgo de Desastres (UNGRD)"
@@ -15174,10 +15221,10 @@
     "es": "Tsunami"
    },
    "first": {
-    "en": "After a strong or long earthquake near the sea, or at any tsunami warning: go up to high ground, on foot, now. Do not wait for a siren.",
-    "zh": "海边发生强烈或长时间的地震后，或者收到任何海啸警报时：现在就步行往高处去，到高地上。不要等警报声响起。",
+    "en": "After a strong or long earthquake when you are near the sea, or at any tsunami warning: go up to high ground, on foot, now. Do not wait for a siren.",
+    "zh": "在海边遇到强烈或长时间的地震后，或者收到任何海啸警报时：现在就步行往高处去，到高地上。不要等警报声响起。",
     "yue": "喺近海地方遇到強烈或者持續好耐嘅地震之後，或者一有任何海嘯警告：而家即刻徒步上高地。唔好等響警報。",
-    "es": "Tras un terremoto fuerte o largo cerca del mar, o ante cualquier alerta de tsunami: sube a un terreno alto, a pie, ya. No esperes a que suene una sirena."
+    "es": "Si estás cerca del mar tras un terremoto fuerte o largo, o ante cualquier alerta de tsunami: sube a un terreno alto, a pie, ya. No esperes a que suene una sirena."
    },
    "guides": [
     "treat-cuts",
@@ -15207,10 +15254,10 @@
      "es": "A pie o en vehículo: Nueva Zelanda, los CDC de Estados Unidos y el CENAPRED de México dicen que vayas a pie; la agencia de incendios de Japón dice que no te vayas en vehículo; Chile dice que dejes el vehículo y camines si estás en una calle costera de una ciudad, pero que en caminos rurales sigas conduciendo, lejos de la orilla y hacia arriba."
     },
     {
-     "en": "Boats in harbour: the US programme says do not try to take boats out; Mexico's CENAPRED says go to open sea if you are in port and ready to sail; Hong Kong says double the moorings and get everyone off to higher ground.",
-     "zh": "停在港口的船：美国的海啸项目说，不要试着把船开出去；墨西哥国家灾害预防中心（CENAPRED）说，如果你在港口而且已准备好开船，就开到外海；香港说，用双倍的系泊用具，所有人离船，前往地势较高的地方。",
-     "yue": "喺港口嘅船：美國嘅海嘯減災計劃話，唔好試住將船駛出去；墨西哥CENAPRED話，如果你喺港口而隻船準備好開航，就駛去外海；香港話，用雙倍嘅繫泊用具，所有人離開隻船，去高地。",
-     "es": "Barcos en el puerto: el programa de Estados Unidos dice que no intentes sacar los barcos; el CENAPRED de México dice que vayas a mar abierto si estás en el puerto con el barco listo para zarpar; Hong Kong dice que dobles los amarres y que todos bajen y vayan a un terreno más alto."
+     "en": "Boats in harbour: the US National Tsunami Hazard Mitigation Program says do not try to take boats out; Mexico's CENAPRED says go to open sea if you are in port and ready to sail; Hong Kong says double the moorings and get everyone off to higher ground.",
+     "zh": "停在港口的船：美国国家海啸减灾计划说，不要试着把船开出去；墨西哥国家灾害预防中心（CENAPRED）说，如果你在港口而且已准备好开船，就开到外海；香港说，用双倍的系泊用具，所有人离船，前往地势较高的地方。",
+     "yue": "喺港口嘅船：美國國家海嘯減災計劃話，唔好試住將船駛出去；墨西哥CENAPRED話，如果你喺港口而隻船準備好開航，就駛去外海；香港話，用雙倍嘅繫泊用具，所有人離開隻船，去高地。",
+     "es": "Barcos en el puerto: el Programa Nacional de Mitigación del Riesgo de Tsunamis de Estados Unidos dice que no intentes sacar los barcos; el CENAPRED de México dice que vayas a mar abierto si estás en el puerto con el barco listo para zarpar; Hong Kong dice que dobles los amarres y que todos bajen y vayan a un terreno más alto."
     },
     {
      "en": "Safe depth at sea: the IFRC says over 20 metres for boats and 100 for ships; Spain and the UNESCO Caribbean centre say over 100 metres; the US says typically 50 to 100 fathoms (about 90 to 180 metres).",
@@ -15219,10 +15266,10 @@
      "es": "Profundidad segura en el mar: la IFRC dice más de 20 metros para botes y 100 para buques; España y el centro de la UNESCO para el Caribe dicen más de 100 metros; Estados Unidos dice normalmente de 50 a 100 brazas (unos 90 a 180 metros)."
     },
     {
-     "en": "When to return: most say only when officials allow it, and Wellington says keep off the coast at least 24 hours; the IFRC says that where there was no official warning and nothing has happened you may return after two hours.",
-     "zh": "什么时候可以回去：大多数说，官方允许了才行；惠灵顿说，至少24小时内不要靠近海岸；红十字会与红新月会国际联合会（IFRC）说，如果没有官方警报，也没有发生任何情况，两小时后可以回去。",
-     "yue": "幾時可以返去：大部分話當局批准先好返，而惠靈頓話最少24小時唔好行近海岸；紅十字會與紅新月會國際聯合會（IFRC）話，如果一直冇官方警告，又冇事發生，兩個鐘之後可以返去。",
-     "es": "Cuándo volver: la mayoría dice que solo cuando lo permitan las autoridades, y Wellington dice que no te acerques a la costa durante al menos 24 horas; la IFRC dice que, donde no hubo alerta oficial y no ha pasado nada, puedes volver después de dos horas."
+     "en": "When to return: the IFRC says that where there was no official warning and nothing has happened, you may return after two hours. Wellington says keep off the coast at least 24 hours. Most say only when officials allow it.",
+     "zh": "什么时候可以回去：红十字会与红新月会国际联合会（IFRC）说，如果没有官方警报，也没有发生任何情况，两小时后可以回去。惠灵顿说，至少24小时内不要靠近海岸。大多数说，官方允许了才能回去。",
+     "yue": "幾時可以返去：紅十字會與紅新月會國際聯合會（IFRC）話，如果一直冇官方警告，又冇事發生，兩個鐘之後可以返去。惠靈頓話，最少24小時唔好行近海岸。大部分都話，當局批准先好返。",
+     "es": "Cuándo volver: la IFRC dice que, donde no hubo alerta oficial y no ha pasado nada, puedes volver después de dos horas. Wellington dice que no te acerques a la costa durante al menos 24 horas. La mayoría dice que solo cuando lo permitan las autoridades."
     }
    ],
    "now": [
@@ -15313,10 +15360,10 @@
     },
     {
      "text": {
-      "en": "No high ground in reach: climb a strong, tall concrete building, as high as you can. Do not stay in a house or small building on the low coast. A tree is the last resort. Official advice differs on which floor. Do what your own place says:",
-      "zh": "到不了高地：爬上坚固的混凝土高楼，尽量往高处上。不要留在低洼海岸的房子或小楼里。爬树是最后的办法。要上到几楼，各地官方的说法不同。请按你所在地的说法做：",
-      "yue": "附近冇高地：上堅固嘅高層混凝土大廈，越高越好。唔好留喺沿岸低地嘅屋或者細建築物入面。爬上樹係最後嘅選擇。去邊一層，各地官方建議唔同。跟你身處地方嘅指引做：",
-      "es": "Si no hay un terreno alto a tu alcance: sube a un edificio de hormigón (concreto) alto y resistente, lo más arriba que puedas. No te quedes en una casa o un edificio pequeño en la costa baja. Un árbol es el último recurso. Sobre qué piso, los consejos oficiales no coinciden. Haz lo que se indica para el lugar donde estás:"
+      "en": "No high ground in reach: climb a strong, tall concrete building, as high as you can. Do not stay in a house or small building on the low coast. A tree is the last resort. Official advice differs on which floor. Floors are counted differently from place to place: if in doubt, go one higher. Do what your own place says:",
+      "zh": "到不了高地：爬上坚固的混凝土高楼，尽量往高处上。不要留在低洼海岸的房子或小楼里。爬树是最后的办法。要上到几楼，各地官方的说法不同。各地数楼层的方法也不同：拿不准，就再上一层。请按你所在地的说法做：",
+      "yue": "附近冇高地：上堅固嘅高層混凝土大廈，越高越好。唔好留喺沿岸低地嘅屋或者細建築物入面。爬上樹係最後嘅選擇。去邊一層，各地官方建議唔同。各地計樓層嘅方法唔同：唔肯定係邊一層，就上多一層。跟你身處地方嘅指引做：",
+      "es": "Si no hay un terreno alto a tu alcance: sube a un edificio de hormigón (concreto) alto y resistente, lo más arriba que puedas. No te quedes en una casa o un edificio pequeño en la costa baja. Un árbol es el último recurso. Sobre qué piso, los consejos oficiales no coinciden. Los pisos no se cuentan igual en todas partes: si dudas, sube un piso más. Haz lo que se indica para el lugar donde estás:"
      },
      "sources": [
       {
@@ -15345,7 +15392,7 @@
      "text": {
       "en": "Boat tied up: leave it and go to high ground on foot. On the water near shore: land and climb if you safely can before it comes; if not, head for deep water fast. In deep water: go out past 100 metres deep and stay until the harbour says it is safe.",
       "zh": "船拴着：丢下船，步行去高地。船在近岸的水上：如果能在海啸到来之前安全上岸，就上岸往高处爬；如果不能，赶快开往深水区。船在深水区：开到水深超过100米的地方，留在那里，直到港口说安全了。",
-      "yue": "船綁咗喺岸邊：唔好理隻船，徒步上高地。喺近岸水面：如果可以喺佢到之前安全上岸再爬上高處，就咁做；如果唔得，快啲駛去深水。喺深水：駛出去水深超過100米嘅地方，留喺嗰度，等港口話安全先好返。",
+      "yue": "船綁咗喺岸邊：唔好理隻船，徒步上高地。喺近岸水面：如果可以喺海嘯到之前安全上岸再爬上高處，就咁做；如果唔得，快啲駛去深水。喺深水：駛出去水深超過100米嘅地方，留喺嗰度，等港口話安全先好返。",
       "es": "Barco amarrado: déjalo y ve a pie a un terreno alto. En el agua, cerca de la costa: desembarca y sube a un terreno alto si puedes hacerlo sin peligro antes de que llegue el tsunami; si no, ve rápido hacia aguas profundas. En aguas profundas: sal más allá de los 100 metros de profundidad y quédate ahí hasta que el puerto diga que es seguro."
      },
      "sources": [
@@ -16022,10 +16069,10 @@
         "es": "CDC; Ready.gov"
        },
        "says": {
-        "en": "To land at least 100 feet (30 metres) above the sea, or inland. How far inland differs: CDC says 2 miles (3 kilometres), Ready.gov says at least one mile.",
-        "zh": "去海拔至少100英尺（30米）的地方，或者往内陆走。往内陆走多远，说法不同：CDC说2英里（3公里），Ready.gov说至少一英里。",
-        "yue": "去高過海平面最少100呎（30米）嘅地方，或者去內陸。要入內陸幾遠，講法唔同：CDC話2英里（3公里），Ready.gov話最少一英里。",
-        "es": "A un terreno al menos 100 pies (30 metros) por encima del nivel del mar, o tierra adentro. La distancia tierra adentro no coincide: los CDC dicen 2 millas (3 kilómetros), Ready.gov dice al menos una milla."
+        "en": "Go to land at least 100 feet (30 metres) above the sea, or inland. How far inland differs: CDC says 2 miles (3 kilometres), Ready.gov says at least one mile (1.6 kilometres).",
+        "zh": "去海拔至少100英尺（30米）的地方，或者往内陆走。往内陆走多远，说法不同：CDC说2英里（3公里），Ready.gov说至少一英里（1.6公里）。",
+        "yue": "去高過海平面最少100呎（30米）嘅地方，或者去內陸。要入內陸幾遠，講法唔同：CDC話2英里（3公里），Ready.gov話最少1英里（1.6公里）。",
+        "es": "Ve a un terreno al menos 100 pies (30 metros) por encima del nivel del mar, o tierra adentro. La distancia tierra adentro no coincide: los CDC dicen 2 millas (3 kilómetros), Ready.gov dice al menos una milla (1.6 kilómetros)."
        },
        "sources": [
         {
@@ -16049,10 +16096,10 @@
         "es": "Provincia de Columbia Británica"
        },
        "says": {
-        "en": "Follow your marked evacuation route to high ground. With no map or plan: as high or as far inland as possible. On the outer coast that means at least 20 metres up.",
-        "zh": "沿着有标志的疏散路线去高地。如果没有地图或计划：尽量往高处走，或者尽量往内陆走。在外海沿岸，这表示至少要到20米高的地方。",
-        "yue": "跟住標示咗嘅疏散路線去高地。如果冇地圖或者計劃：去得越高越好，或者入內陸越遠越好。喺外海岸，即係最少要高20米。",
-        "es": "Sigue tu ruta de evacuación señalizada hasta un terreno alto. Si no tienes mapa ni plan: lo más alto o lo más tierra adentro posible. En la costa exterior, eso significa llegar al menos a 20 metros de altura."
+        "en": "Follow your marked evacuation route to high ground. With no map or plan: go as high or as far inland as possible. On the outer coast that means at least 20 metres above the sea.",
+        "zh": "沿着有标志的疏散路线去高地。如果没有地图或计划：尽量往高处走，或者尽量往内陆走。在外海沿岸，这表示至少要到海拔20米的地方。",
+        "yue": "跟住標示咗嘅疏散路線去高地。如果冇地圖或者計劃：去得越高越好，或者入內陸越遠越好。喺外海岸，即係要去到高過海平面最少20米嘅地方。",
+        "es": "Sigue tu ruta de evacuación señalizada hasta un terreno alto. Si no tienes mapa ni plan: ve lo más alto o lo más tierra adentro posible. En la costa exterior, eso significa al menos 20 metros sobre el nivel del mar."
        },
        "sources": [
         {
@@ -16081,9 +16128,9 @@
         "es": "Protección Civil; Instituto Geográfico Nacional"
        },
        "says": {
-        "en": "Go to high ground at least 30 metres above the sea, as high and as far inland as you can.",
-        "zh": "去海拔至少30米的高地，尽量往高处走，尽量往内陆走。",
-        "yue": "去高過海平面最少30米嘅高地，去得越高、入內陸越遠越好。",
+        "en": "Go to high natural ground, at least 30 metres above the sea, as high and as far inland as you can.",
+        "zh": "去海拔至少30米的天然高地，尽量往高处走，尽量往内陆走。",
+        "yue": "去天然高地，要高過海平面最少30米，去得越高、入內陸越遠越好。",
         "es": "Ve a una zona alta, en terreno natural, al menos 30 metros sobre el nivel del mar, lo más alto y lo más tierra adentro posible."
        },
        "sources": [
@@ -16146,7 +16193,7 @@
       {
        "place": "colombia",
        "who": {
-        "en": "Disaster agency (UNGRD)",
+        "en": "National disaster risk unit (UNGRD)",
         "zh": "国家灾害风险管理机构（UNGRD）",
         "yue": "國家災害風險管理局（UNGRD）",
         "es": "Unidad Nacional para la Gestión del Riesgo de Desastres (UNGRD)"
@@ -16174,10 +16221,10 @@
         "es": "SENAPRED"
        },
        "says": {
-        "en": "Go to high ground, a meeting point or a safety area. These lie outside the tsunami evacuation zone shown on SENAPRED's maps.",
-        "zh": "去高地、集合点或安全区。这些地方都在海啸疏散区之外，疏散区标在SENAPRED的地图上。",
-        "yue": "去高地、集合點或者安全區。呢啲地方喺SENAPRED地圖標示嘅海嘯疏散區以外。",
-        "es": "Dirígete hacia un terreno elevado, un Punto de Encuentro o un Área de Seguridad. Están fuera del Área de Evacuación por tsunami que muestran los Planos de Evacuación del SENAPRED."
+        "en": "Go at once to high ground, a meeting point or a safety area. Meeting points and safety areas lie outside the tsunami evacuation zone shown on SENAPRED's maps.",
+        "zh": "立即去高地、集合点或安全区。集合点和安全区都在海啸疏散区之外，疏散区标在SENAPRED的地图上。",
+        "yue": "即刻去高地、集合點或者安全區。集合點同安全區都喺SENAPRED地圖標示嘅海嘯疏散區以外。",
+        "es": "Dirígete de inmediato hacia un terreno elevado, un Punto de Encuentro o un Área de Seguridad. Los Puntos de Encuentro y las Áreas de Seguridad están fuera del Área de Evacuación por tsunami que muestran los Planos de Evacuación del SENAPRED."
        },
        "sources": [
         {
@@ -16194,6 +16241,11 @@
          "work": "senapred-tsunami",
          "at": "Si vives, trabajas o visitas zonas con riesgo de tsunami",
          "quote": "Identifica si te encuentras en un Área de Evacuación por tsunami consultando los Planos de Evacuación en www.senapred.cl."
+        },
+        {
+         "work": "senapred-tsunami",
+         "at": "Si vives, trabajas o visitas zonas con riesgo de tsunami",
+         "quote": "Un Área de Seguridad es un lugar con el menor de riesgo posible en relación con la amenaza, ubicado fuera del Área de Evacuación por tsunami."
         }
        ]
       },
@@ -16238,10 +16290,10 @@
         "es": "Servicio Estatal de Emergencias de Victoria (VICSES)"
        },
        "says": {
-        "en": "To ground at least 10 metres above the sea or, if possible, at least 1 kilometre from all beaches, harbours and estuaries.",
-        "zh": "去海拔至少10米的地方；或者，如果可能，去离所有海滩、港口和河口至少1公里的地方。",
-        "yue": "去高過海平面最少10米嘅地方，或者可以嘅話，離所有海灘、港口同河口最少1公里。",
-        "es": "A un terreno al menos 10 metros sobre el nivel del mar o, si es posible, al menos a 1 kilómetro de todas las playas, puertos y estuarios."
+        "en": "Go to higher ground, at least 10 metres above the sea. Or, if you can, go at least 1 kilometre away from all beaches, harbours and estuaries.",
+        "zh": "去地势更高的地方，海拔至少10米。或者，如果可能，去离所有海滩、港口和河口至少1公里的地方。",
+        "yue": "去高啲嘅地方，要高過海平面最少10米。或者可以嘅話，去到離所有海灘、港口同河口最少1公里嘅地方。",
+        "es": "Ve a un terreno más alto, al menos 10 metros sobre el nivel del mar. O, si puedes, aléjate al menos 1 kilómetro de todas las playas, puertos y estuarios."
        },
        "sources": [
         {
@@ -16382,7 +16434,7 @@
        "says": {
         "en": "The upper floors, above the third level, of a reinforced building.",
         "zh": "钢筋混凝土建筑物的较高楼层，要高过第三层。",
-        "yue": "鋼筋混凝土大廈嘅較高樓層，三樓以上。",
+        "yue": "鋼筋混凝土大廈嘅較高樓層，要高過三樓。",
         "es": "Los pisos altos, por encima del tercer nivel, de un edificio reforzado."
        },
        "sources": [
@@ -16879,6 +16931,11 @@
        "work": "ingemmet-49",
        "at": "Si tiene que ser evacuado",
        "quote": "Reúna rápidamente a su familia, especialmente a niños y ancianos, que son las personas más vulnerables en esos momentos"
+      },
+      {
+       "work": "canarias-pevolca-2021",
+       "at": "Servicio Canario de la Salud (supports 'moved out first'; the line itself is unchanged)",
+       "quote": "ya están atendiendo a unas 50 personas con movilidad reducida evacuadas previamente"
       }
      ]
     },
@@ -17140,10 +17197,10 @@
    "signs": [
     {
      "text": {
-      "en": "Listen for sirens, bells, whistles, horns and the radio. They can mean an eruption is close and it is time to leave.",
-      "zh": "留意警报声、钟声、哨声、喇叭声和收音机广播。它们可能表示火山快要喷发，该走了。",
-      "yue": "留意警報、鐘聲、哨子聲、響號同電台廣播。呢啲可能代表火山就快爆發，係時候要走。",
-      "es": "Presta atención a sirenas, campanas, silbatos, bocinas y a la radio. Pueden significar que una erupción está cerca y que es momento de evacuar."
+      "en": "Listen for sirens, bells, whistles, horns and the radio. They warn you that an eruption may come and it is time to leave.",
+      "zh": "留意警报声、钟声、哨声、喇叭声和收音机广播。它们在提醒你：火山可能要喷发，该走了。",
+      "yue": "留意警報、鐘聲、哨子聲、響號同電台廣播。呢啲係警告你火山可能會爆發，係時候要走。",
+      "es": "Presta atención a sirenas, campanas, silbatos, bocinas y a la radio. Te avisan de que puede haber una erupción y de que es momento de evacuar."
      },
      "sources": [
       {
@@ -17441,16 +17498,21 @@
     },
     {
      "text": {
-      "en": "Keep off fresh flows, however cool they look. Under the surface they can burn you badly for days or longer.",
-      "zh": "不要踩上刚流下来的熔岩或碎屑，不管看起来多凉。几天甚至更久以后，表面下面仍可能把你严重烫伤。",
-      "yue": "唔好踩上新流落嚟嘅熔岩或者灰石流，無論睇落幾涼都唔好。表面下面仲可以將你嚴重燒傷，持續幾日甚至更耐。",
-      "es": "No pises los flujos recientes, por fríos que parezcan. Debajo de la superficie pueden causarte quemaduras graves durante días o más tiempo."
+      "en": "Keep off fresh lava, flows of ash and rock, and mudflows, however cool they look. Under the surface they can burn you badly for days or longer.",
+      "zh": "刚流下来的熔岩、火山灰和石块，还有泥流，都不要踩上去，不管看起来多凉。几天甚至更久以后，表面下面仍可能把你严重烫伤。",
+      "yue": "唔好踩上新流落嚟嘅熔岩、灰石流或者泥流，無論睇落幾涼都唔好。表面下面仲可以將你嚴重燒傷，持續幾日甚至更耐。",
+      "es": "No pises la lava reciente, ni los flujos recientes de ceniza y rocas o de lodo, por fríos que parezcan. Debajo de la superficie pueden causarte quemaduras graves durante días o más tiempo."
      },
      "sources": [
       {
        "work": "alg-volcanic-safety-2024",
        "at": "5.5.1 Pyroclastic density currents",
        "quote": "Even after the surface has cooled, the subsurface can remain hot enough to cause severe burns, for days or longer"
+      },
+      {
+       "work": "alg-volcanic-safety-2024",
+       "at": "general section on volcanic deposits, before 5.5.1",
+       "quote": "Volcanic deposits (e.g., from PDCs, lava flows and lahars) may remain hot enough to burn skin or ignite fires for a considerable time after the initial eruptions"
       }
      ]
     },
@@ -17592,10 +17654,10 @@
     },
     {
      "text": {
-      "en": "Watch the roof. If ash is heavy or wet, do not stay under a flat or low-pitched roof. Move to a stronger building before it gives way.",
-      "zh": "留意屋顶。如果灰很重，或者湿了，不要待在平屋顶或坡度小的屋顶下面。趁屋顶还没塌，转移到更坚固的建筑物里。",
-      "yue": "留意屋頂。如果火山灰好重或者濕咗，唔好留喺平頂或者斜度細嘅屋頂下面。屋頂未頂唔順之前，搬去更堅固嘅建築物。",
-      "es": "Vigila el techo. Si hay mucha ceniza o está mojada, no te quedes debajo de un techo plano o con poca pendiente. Pasa a un edificio más resistente antes de que el techo ceda."
+      "en": "Watch the roof. If a lot of ash falls, or it is wet, do not stay under a flat or low-pitched roof. Move to a stronger building before it gives way.",
+      "zh": "留意屋顶。如果落下很多灰，或者灰湿了，不要待在平屋顶或坡度小的屋顶下面。趁屋顶还没塌，转移到更坚固的建筑物里。",
+      "yue": "留意屋頂。如果落咗好多火山灰，或者啲灰濕咗，唔好留喺平頂或者斜度細嘅屋頂下面。屋頂未頂唔順之前，搬去更堅固嘅建築物。",
+      "es": "Vigila el techo. Si cae mucha ceniza, o si está mojada, no te quedes debajo de un techo plano o con poca pendiente. Pasa a un edificio más resistente antes de que el techo ceda."
      },
      "sources": [
       {
@@ -18062,9 +18124,9 @@
     },
     {
      "text": {
-      "en": "Look at your roof. If it is flat, low or weak, choose now the stronger building you would go to.",
+      "en": "Look at your roof. If it is flat, low-pitched or weak, choose now the stronger building you would go to.",
       "zh": "看看你家的屋顶。如果它是平的、坡度小的，或者不结实，现在就选好你要去的更坚固的建筑物。",
-      "yue": "睇吓你個屋頂。如果係平頂、低矮或者唔堅固，而家就揀定會去邊座更堅固嘅建築物。",
+      "yue": "睇吓你個屋頂。如果係平頂、斜度細或者唔堅固，而家就揀定會去邊座更堅固嘅建築物。",
       "es": "Mira tu techo. Si es plano, con poca pendiente o débil, elige ahora el edificio más resistente al que irías."
      },
      "sources": [
@@ -18261,7 +18323,7 @@
       {
        "place": "colombia",
        "who": {
-        "en": "Geological Survey; national disaster office (UNGRD)",
+        "en": "Geological Survey; national disaster risk unit (UNGRD)",
         "zh": "地质调查局（SGC）；国家灾害风险管理机构（UNGRD）",
         "yue": "地質調查局；國家災害風險管理局（UNGRD）",
         "es": "Servicio Geológico Colombiano; Unidad Nacional para la Gestión del Riesgo de Desastres (UNGRD)"
@@ -18338,9 +18400,9 @@
         "es": "Servicio de salud de Nueva Zelanda (Health New Zealand)"
        },
        "says": {
-        "en": "Ash usually makes water taste sour, metallic or bitter before it can harm you. If it does, replace the water in your roof tank.",
-        "zh": "火山灰通常会先让水变酸、有金属味或发苦，然后才会伤害你。如果有这种味道，把屋顶水箱里的水换掉。",
-        "yue": "火山灰未去到會傷害你嘅份量，通常已經令啲水有酸味、金屬味或者苦味。如果有，就換走雨水缸入面嘅水。",
+        "en": "Ash usually makes water taste sour, metallic or bitter before it can harm you. If it does, replace the water in the tank that collects rain from your roof.",
+        "zh": "火山灰通常会先让水变酸、有金属味或发苦，然后才会伤害你。如果有这种味道，把收集屋顶雨水的水箱里的水换掉。",
+        "yue": "火山灰未去到會傷害你嘅份量，通常已經令啲水有酸味、金屬味或者苦味。如果有，就換走收集屋頂雨水嗰個水缸入面嘅水。",
         "es": "La ceniza suele dar al agua un sabor agrio, metálico o amargo antes de que pueda hacerte daño. Si pasa eso, cambia el agua del tanque que recoge la lluvia del techo."
        },
        "sources": [
@@ -18523,10 +18585,10 @@
       {
        "place": "united-kingdom",
        "who": {
-        "en": "Foreign Office (travel advice)",
+        "en": "Foreign, Commonwealth & Development Office (travel advice)",
         "zh": "英国外交、联邦和发展事务部（FCDO；旅行建议）",
         "yue": "外交、聯邦及發展事務部（FCDO，旅遊建議）",
-        "es": "Ministerio de Asuntos Exteriores británico (consejos de viaje)"
+        "es": "Ministerio de Asuntos Exteriores, Commonwealth y Desarrollo, FCDO (consejos de viaje)"
        },
        "says": {
         "en": "If you are outside, cover your skin and wear a mask or face covering. It does not say whether to wet it.",
@@ -18719,7 +18781,7 @@
       {
        "place": "colombia",
        "who": {
-        "en": "Geological Survey; national disaster office (UNGRD)",
+        "en": "Geological Survey; national disaster risk unit (UNGRD)",
         "zh": "地质调查局（SGC）；国家灾害风险管理机构（UNGRD）",
         "yue": "地質調查局；國家災害風險管理局（UNGRD）",
         "es": "Servicio Geológico Colombiano; Unidad Nacional para la Gestión del Riesgo de Desastres (UNGRD)"
@@ -18903,10 +18965,10 @@
    ],
    "differs": [
     {
-     "en": "Fans: the US CDC says use one only below 90 °F (32 °C) indoors, while the US EPA says the mid-90s °F and WHO says 40 °C.",
-     "zh": "风扇：美国疾病控制与预防中心（CDC）说，室内低于90°F（32°C）时才用；美国国家环境保护局（EPA）说的是95°F上下，世界卫生组织说的是40°C。",
-     "yue": "風扇：美國疾病控制及預防中心（CDC）話，室內低過華氏90度（攝氏32度）先好用，美國環境保護署（EPA）話華氏95度左右，世界衞生組織就話攝氏40度。",
-     "es": "Ventiladores: los CDC de Estados Unidos dicen que se usen solo por debajo de 90 °F (32 °C) dentro de casa, mientras que la EPA de Estados Unidos dice unos 95 °F y la OMS dice 40 °C."
+     "en": "Fans: the US CDC says use one only below 90 °F (32 °C) indoors, while the US EPA sets the limit at about 95 °F (35 °C) and WHO at 40 °C.",
+     "zh": "风扇：美国疾病控制与预防中心（CDC）说，室内低于90°F（32°C）时才用；美国国家环境保护局（EPA）的界限是约95°F（35°C），世界卫生组织的界限是40°C。",
+     "yue": "風扇：美國疾病控制及預防中心（CDC）話，室內低過華氏90度（攝氏32度）先好用，美國環境保護署（EPA）嘅界線係華氏95度左右（攝氏35度），世界衞生組織嘅就係攝氏40度。",
+     "es": "Ventiladores: los CDC de Estados Unidos dicen que se usen solo por debajo de 90 °F (32 °C) dentro de casa, mientras que la EPA de Estados Unidos pone el límite en unos 95 °F (35 °C) y la OMS en 40 °C."
     },
     {
      "en": "Shivering while being cooled: Hong Kong and Mexico say stop cooling and cover the person until it passes; the NHS and US CDC pages used here do not mention it.",
@@ -18921,10 +18983,10 @@
      "es": "Cuánto calor puede hacer en una habitación: los consejos de la OMS para Europa dicen que lo ideal es menos de 32 °C de día y de 24 °C de noche, mientras que la revisión de los forenses de Columbia Británica, Canadá, encontró peligro en casas que se mantenían a más de 26 °C."
     },
     {
-     "en": "Drinking at work: Hong Kong says about 250 ml every 15 to 20 minutes and never more than 1.5 litres an hour, and China says 200 to 300 ml every 15 to 20 minutes.",
+     "en": "Drinking at work: Hong Kong says about 250 ml every 15 to 20 minutes and never more than 1.5 litres an hour, and mainland China says 200 to 300 ml every 15 to 20 minutes.",
      "zh": "工作时喝水：香港说，每15至20分钟约250毫升，每小时绝不超过1.5升；中国大陆说，每15至20分钟200至300毫升。",
-     "yue": "返工時飲水：香港話每15至20分鐘飲大約250毫升，每個鐘千祈唔好超過1.5公升，中國就話每15至20分鐘飲200至300毫升。",
-     "es": "Beber en el trabajo: Hong Kong dice unos 250 ml cada 15 a 20 minutos y nunca más de 1.5 litros por hora, y China dice de 200 a 300 ml cada 15 a 20 minutos."
+     "yue": "返工時飲水：香港話每15至20分鐘飲大約250毫升，每個鐘千祈唔好超過1.5公升，中國內地就話每15至20分鐘飲200至300毫升。",
+     "es": "Beber en el trabajo: Hong Kong dice unos 250 ml cada 15 a 20 minutos y nunca más de 1.5 litros por hora, y China continental dice de 200 a 300 ml cada 15 a 20 minutos."
     },
     {
      "en": "Drinks in heatstroke, mainland China: China CDC's guide of 2014 said give no water at all; its pages of 2026 say small drinks for someone clear-headed who is not vomiting, and none for anyone confused or having a fit. The list follows the newer ones.",
@@ -19210,10 +19272,10 @@
     },
     {
      "text": {
-      "en": "Give babies and small children drinks often and dress them lightly. Never cover a pram with a dry cloth: it gets hotter inside. Use a thin wet cloth and wet it again.",
-      "zh": "经常给婴幼儿喝东西，给他们穿得轻薄。千万不要用干布盖住婴儿车：里面会更热。要用薄的湿布，干了再弄湿。",
-      "yue": "經常俾BB同細路仔飲嘢，幫佢哋着少啲。千祈唔好用乾布冚住BB車：入面會更熱。用薄嘅濕布，記得再整濕。",
-      "es": "Da de beber a menudo a los bebés y a los niños pequeños, y vístelos con ropa ligera. Nunca cubras el cochecito del bebé con un paño seco: dentro hace más calor. Usa un paño fino mojado y vuelve a mojarlo."
+      "en": "Small children: give drinks often; water is best. Breast-fed babies may need extra feeds, but under six months water is not recommended. Bottle-fed babies: extra feeds, and small amounts of cooled boiled water if needed. Dress them lightly. Never cover a pram with a dry cloth: it gets hotter inside. Use a thin wet cloth and wet it again.",
+      "zh": "小孩：经常给他们喝东西，最好是水。吃母乳的婴儿：可能要多喂几次奶，但不满六个月的，不建议喂水。用奶瓶喂的婴儿：多喂几次奶，需要时喂少量放凉的开水。给孩子穿得轻薄。千万不要用干布盖住婴儿车：里面会更热。要用薄的湿布，干了再弄湿。",
+      "yue": "細路仔：經常俾佢哋飲嘢，飲水最好。食母乳嘅BB：可能要餵多幾次，但未夠六個月，唔建議俾水。用奶樽餵嘅BB：餵多幾次，有需要就俾少量凍滾水。幫佢哋着少啲。千祈唔好用乾布冚住BB車：入面會更熱。用薄嘅濕布，記得再整濕。",
+      "es": "Niños pequeños: dales de beber a menudo; lo mejor es el agua. Los bebés que toman pecho pueden necesitar más tomas, pero antes de los seis meses no se recomienda darles agua. Bebés que toman biberón (mamadera): dales más tomas y, si hace falta, pequeñas cantidades de agua hervida y ya enfriada. Vístelos con ropa ligera. Nunca cubras el cochecito del bebé con un paño seco: dentro hace más calor. Usa un paño fino mojado y vuelve a mojarlo."
      },
      "sources": [
       {
@@ -19225,6 +19287,16 @@
        "work": "who-heat",
        "at": "Protect infants and children",
        "quote": "Never cover an infant stroller / pram with dry fabric – this makes it hotter inside the carriage"
+      },
+      {
+       "work": "sa-health-heat-guide-2026",
+       "at": "Babies and young children, page 13",
+       "quote": "In hot weather, breast-fed babies may need extra breast-feeds, but if they are under six months it is not recommended to give them water. Bottle-fed babies may need extra feeds and can be offered small amounts of cooled boiled water as needed."
+      },
+      {
+       "work": "sa-health-heat-guide-2026",
+       "at": "Babies and young children, page 13",
+       "quote": "Make sure young children have regular drinks throughout the day. Water is best."
       }
      ]
     },
@@ -19339,10 +19411,10 @@
    "never": [
     {
      "text": {
-      "en": "Never leave a child, an old person or an animal in a parked car, not for a minute, even with a window open. It can heat by almost 20 °F (11 °C) in ten minutes.",
+      "en": "Never leave a child, an old person or an animal in a parked car, not for a minute, even with a window open. The inside can heat by almost 20 °F (11 °C) in ten minutes.",
       "zh": "千万不要把孩子、老人或动物留在停着的车里，一分钟也不行，开着窗也不行。车里十分钟就可能升高近20°F（11°C）。",
       "yue": "千祈唔好將細路、長者或者動物留喺泊咗嘅車入面，一分鐘都唔好，就算開咗窗都唔好。十分鐘內，車入面嘅溫度可以升差不多華氏20度（攝氏11度）。",
-      "es": "Nunca dejes a un niño, a una persona mayor o a un animal en un vehículo estacionado, ni un minuto, ni siquiera con una ventanilla abierta. Puede calentarse casi 20 °F (11 °C) en diez minutos."
+      "es": "Nunca dejes a un niño, a una persona mayor o a un animal en un vehículo estacionado, ni un minuto, ni siquiera con una ventanilla abierta. El interior puede calentarse casi 20 °F (11 °C) en diez minutos."
      },
      "sources": [
       {
@@ -19659,10 +19731,10 @@
         "es": "CDC de China (2026, escrito para el trabajo con calor)"
        },
        "says": {
-        "en": "Clear-headed and not vomiting: give a drink with salts, a little at a time, less than 100 ml each time. Confused, having a fit, or vomiting often: never give water by mouth.",
+        "en": "Clear-headed and not vomiting: give a drink with salts, a little at a time, less than 100 ml each time. Confused, having a fit, or with nausea and vomiting again and again: never give water by mouth.",
         "zh": "意识清醒、没有呕吐：给电解质饮料，少量多次，每次不到100毫升。意识模糊、抽搐或频繁恶心呕吐：严禁喂水。",
         "yue": "神志清醒又冇嘔：俾電解質飲料，少量多次，每次少過100毫升。神志不清、抽搐，或者不停作嘔、嘔吐：千祈唔好餵佢飲水。",
-        "es": "Con la mente clara y sin vómitos: da una bebida con sales, poco a poco, menos de 100 ml cada vez. Con confusión, convulsiones o vómitos frecuentes: nunca des agua por la boca."
+        "es": "Con la mente clara y sin vómitos: da una bebida con sales, poco a poco, menos de 100 ml cada vez. Con confusión, convulsiones, o náuseas y vómitos una y otra vez: nunca des agua por la boca."
        },
        "sources": [
         {
@@ -19681,10 +19753,10 @@
         "es": "Administración de Promoción de la Salud"
        },
        "says": {
-        "en": "Only if the person's mind is clear, so that they can swallow: offer a drink with electrolytes, or cool water with a little salt.",
+        "en": "Only if the person's mind is clear, so that they can swallow: offer a drink with electrolytes, or cooled boiled water with a little salt.",
         "zh": "只有患者意识清楚、能自己吞咽时才可以：给他电解质饮料，或者加少许盐的凉开水。",
         "yue": "患者意識清楚、識得吞嚥先可以：俾佢飲電解質飲料，或者加咗少少鹽嘅凍滾水。",
-        "es": "Solo si la persona tiene la mente clara, para que pueda tragar: ofrécele una bebida con electrolitos, o agua fresca con un poco de sal."
+        "es": "Solo si la persona tiene la mente clara, para que pueda tragar: ofrécele una bebida con electrolitos, o agua hervida y ya enfriada con un poco de sal."
        },
        "sources": [
         {
@@ -20004,10 +20076,10 @@
         "es": "CDC de China (2026); guía nacional sobre el calor (2023)"
        },
        "says": {
-        "en": "Rest in the shade and drink. If you still feel ill, see a doctor soon. Go soon too for a headache that stays, cramps, fast shallow breathing or nausea. Babies, old people and pregnant women should be taken with any signs.",
+        "en": "Rest in the shade and drink. If you still feel ill, see a doctor soon. Go soon too for a headache that stays, cramps, fast shallow breathing or nausea. Take babies, small children, old people, pregnant women and women who have just given birth to a doctor promptly at any sign of heat illness.",
         "zh": "到阴凉处休息，补充水分。如果还是不舒服，及时就医。头痛不止、肌肉痉挛、呼吸又浅又快或恶心，也要及时就医。老人、婴幼儿和孕产妇，只要有中暑症状，就应及时送医。",
-        "yue": "去陰涼地方休息，飲水。如果一直唔舒服，就要及時求醫。持續頭痛、抽筋、呼吸又淺又快，或者作嘔，都要及時求醫。嬰幼兒、長者、孕婦同產婦一有徵狀，就要及時送去求醫。",
-        "es": "Descansa a la sombra y bebe. Si sigues sintiéndote mal, ve pronto al médico. Ve pronto también si tienes un dolor de cabeza que no se quita, calambres, respiración rápida y poco profunda o náuseas. A los bebés, las personas mayores y las embarazadas hay que llevarlos al médico ante cualquier síntoma."
+        "yue": "去陰涼地方休息，飲水。如果一直唔舒服，就要及時求醫。持續頭痛、抽筋、呼吸又淺又快，或者作嘔，都要及時求醫。嬰兒、細路仔、長者、孕婦同啱啱生完BB嘅女士，一有中暑徵狀，就要及時送去睇醫生。",
+        "es": "Descansa a la sombra y bebe. Si sigues sintiéndote mal, ve pronto al médico. Ve pronto también si tienes un dolor de cabeza que no se quita, calambres, respiración rápida y poco profunda o náuseas. A los bebés, los niños pequeños, las personas mayores, las embarazadas y las mujeres que acaban de dar a luz, llévalos pronto al médico ante cualquier señal de enfermedad por el calor."
        },
        "sources": [
         {
@@ -20391,10 +20463,10 @@
         "es": "CDC de China, instituto de salud laboral"
        },
        "says": {
-        "en": "Above 32 °C an electric fan does very little to prevent heatstroke. Cool water on the skin or an air-conditioned room works best.",
+        "en": "Above 32 °C an electric fan does very little to prevent heat illness. Cool water on the skin or an air-conditioned room works best.",
         "zh": "气温超过32°C，电扇对减少中暑的效果很小。用凉水擦身，或者待在空调房里，是最好的降温办法。",
         "yue": "超過攝氏32度，電風扇對預防中暑嘅作用好細。用涼水抹身，或者留喺冷氣房，效果最好。",
-        "es": "Por encima de 32 °C, un ventilador eléctrico hace muy poco para prevenir el golpe de calor. Lo que mejor funciona es agua fresca en la piel o una habitación con aire acondicionado."
+        "es": "Por encima de 32 °C, un ventilador eléctrico hace muy poco para prevenir las enfermedades por el calor. Lo que mejor funciona es agua fresca en la piel o una habitación con aire acondicionado."
        },
        "sources": [
         {
@@ -20523,10 +20595,10 @@
         "es": "Servicio Nacional de Meteorología (NWS); Agencia de Protección Ambiental (EPA)"
        },
        "says": {
-        "en": "US pages differ. Weather Service: do not aim a fan at yourself when the room is hotter than 90 °F (32 °C). EPA: do not use fans for cooling when the room is in the mid-90s °F (about 35 °C) or hotter.",
-        "zh": "美国各网页说法不同。国家气象局：室内高于90°F（32°C）时，不要对着自己吹风扇。国家环境保护局（EPA）：室内达到95°F上下（约35°C）或更热时，不要用风扇降温。",
+        "en": "US pages differ. Weather Service: do not aim a fan at yourself when the room is hotter than 90 °F (32 °C). EPA: do not use fans for cooling when the room is about 95 °F (35 °C) or hotter.",
+        "zh": "美国各网页说法不同。国家气象局：室内高于90°F（32°C）时，不要对着自己吹风扇。国家环境保护局（EPA）：室内达到约95°F（35°C）或更热时，不要用风扇降温。",
         "yue": "美國嘅網頁講法唔同。氣象局：房間熱過華氏90度（攝氏32度），就唔好將風扇對住自己。EPA：房間去到華氏95度左右（大約攝氏35度）或者更熱，就唔好用風扇降溫。",
-        "es": "Las páginas de Estados Unidos no coinciden. Servicio de Meteorología: no apuntes un ventilador hacia ti cuando la habitación esté a más de 90 °F (32 °C). EPA: no uses ventiladores para refrescarte cuando la habitación esté a unos 95 °F (unos 35 °C) o más."
+        "es": "Las páginas de Estados Unidos no coinciden. Servicio de Meteorología: no apuntes un ventilador hacia ti cuando la habitación esté a más de 90 °F (32 °C). EPA: no uses ventiladores para refrescarte cuando la habitación esté a unos 95 °F (35 °C) o más."
        },
        "sources": [
         {
@@ -20680,10 +20752,10 @@
         "es": "Centro de Seguridad Alimentaria"
        },
        "says": {
-        "en": "Keep the door shut: a closed fridge keeps food safe for 2 to 4 hours. Throw away risky food that was warmer than 4 °C for more than 4 hours.",
-        "zh": "关好冰箱门：门一直关着，冷藏室可以安全保存食物2至4小时。有潜在风险的食物，在高于4°C的温度下放了超过4小时，就要扔掉。",
-        "yue": "唔好開雪櫃門：門一直閂住，雪櫃可以安全保存食物2至4個鐘。有潛在風險嘅食物，如果喺攝氏4度以上超過4個鐘，就要掉咗佢。",
-        "es": "No abras la puerta: un refrigerador cerrado mantiene seguros los alimentos de 2 a 4 horas. Tira a la basura los alimentos de riesgo que hayan estado a más de 4 °C durante más de 4 horas."
+        "en": "Keep the door shut: a closed fridge keeps food safe for 2 to 4 hours. Risky food (such as meat, seafood, eggs, milk, cut fruit and cooked food) that was warmer than 4 °C for 2 to 4 hours: use it at once. For more than 4 hours: throw it away.",
+        "zh": "关好冰箱门：门一直关着，冷藏室可以安全保存食物2至4小时。有潜在风险的食物（例如肉类、海鲜、蛋、奶、切开的水果和熟食），在高于4°C的温度下放了2至4小时：马上用掉。超过4小时：扔掉。",
+        "yue": "唔好開雪櫃門：門一直閂住，雪櫃可以安全保存食物2至4個鐘。有潛在風險嘅食物（例如肉、海鮮、蛋、奶、切開咗嘅生果同煮熟嘅嘢），如果喺攝氏4度以上2至4個鐘：要即刻用。超過4個鐘：掉咗佢。",
+        "es": "No abras la puerta: un refrigerador cerrado mantiene seguros los alimentos de 2 a 4 horas. Alimentos de riesgo (como carne, pescado y mariscos, huevos, leche, fruta cortada y comida cocinada) que hayan estado a más de 4 °C de 2 a 4 horas: úsalos de inmediato. Si fueron más de 4 horas: tíralos a la basura."
        },
        "sources": [
         {
@@ -20734,10 +20806,10 @@
         "es": "Oficina de Salud de la ciudad de Taichung"
        },
        "says": {
-        "en": "Open the fridge less. Put milk, meat, fish and eggs on ice. Do not eat chilled ready-to-eat food such as sushi or salad, however long the power was off.",
-        "zh": "少开冰箱。把牛奶、肉、鱼和蛋放进有冰块的容器里。寿司、沙拉等冷藏的即食食品，无论停电多久，都不要吃。",
-        "yue": "少啲開雪櫃門。將奶、肉、魚同蛋放入有冰嘅容器。冷藏嘅即食食品，例如壽司或者沙律，無論停電幾耐都唔好食。",
-        "es": "Abre menos el refrigerador. Pon en hielo la leche, la carne, el pescado y los huevos. No comas alimentos refrigerados listos para comer, como sushi o ensalada, sin importar cuánto duró el corte de luz."
+        "en": "Open the fridge less. Put milk, meat, fish and eggs at once in a container with ice. Do not eat chilled ready-to-eat food such as sushi or salad, however long the power was off.",
+        "zh": "少开冰箱。马上把牛奶、肉、鱼和蛋放进有冰块的容器里。寿司、沙拉等冷藏的即食食品，无论停电多久，都不要吃。",
+        "yue": "少啲開雪櫃門。即刻將奶、肉、魚同蛋放入有冰嘅容器。冷藏嘅即食食品，例如壽司或者沙律，無論停電幾耐都唔好食。",
+        "es": "Abre menos el refrigerador. Pon de inmediato la leche, la carne, el pescado y los huevos en un recipiente con hielo. No comas alimentos refrigerados listos para comer, como sushi o ensalada, sin importar cuánto duró el corte de luz."
        },
        "sources": [
         {
@@ -21035,15 +21107,15 @@
      "es": "Fuegos de carbón dentro de casa: los CDC de Estados Unidos dicen que nunca se queme carbón vegetal dentro, y el Observatorio de Hong Kong dice que no se enciendan fuegos dentro para calentarse; el CDC de China acepta la calefacción de carbón mineral o vegetal si la estufa tiene un tubo que saque el humo, la habitación se ventila a menudo y, cuando es posible, la estufa se saca fuera antes de dormir."
     },
     {
-     "en": "When someone is overcome by carbon monoxide: the US safety commission says everyone out, count heads and do not go back in; China's CDC says to open the windows, shut off or put out the source, and quickly move the person to fresh air.",
+     "en": "When someone is overcome by carbon monoxide: the US Consumer Product Safety Commission says everyone out, count heads and do not go back in; China's CDC says to open the windows, shut off or put out the source, and quickly move the person to fresh air.",
      "zh": "有人一氧化碳中毒倒下时：美国消费品安全委员会说，所有人都出去，清点人数，不要再进去；中国疾控中心说，打开窗户，关掉或熄灭来源，迅速把人转移到空气新鲜处。",
      "yue": "有人俾一氧化碳焗暈：美國消費品安全委員會話，所有人出去，點人數，唔好返入去；中國疾病預防控制中心話，打開窗，閂咗或者熄咗源頭，盡快將個人移去有新鮮空氣嘅地方。",
-     "es": "Cuando el monóxido de carbono ha hecho desmayar a alguien: la comisión de seguridad de Estados Unidos dice que salgan todos, que se cuente a las personas y que no se vuelva a entrar; el CDC de China dice que se abran las ventanas, se cierre o apague la fuente y se lleve rápido a la persona al aire fresco."
+     "es": "Cuando el monóxido de carbono ha hecho desmayar a alguien: la Comisión de Seguridad de Productos del Consumidor de Estados Unidos dice que salgan todos, que se cuente a las personas y que no se vuelva a entrar; el CDC de China dice que se abran las ventanas, se cierre o apague la fuente y se lleve rápido a la persona al aire fresco."
     },
     {
-     "en": "Warming a frozen (frostbitten) part while you wait: the US CDC and India's disaster authority say to put it in warm, not hot, water; Spain's AEMET says not to warm it at all unless it will stay warm until help comes.",
-     "zh": "等救援时，要不要让冻伤的部位暖和起来：美国疾病控制与预防中心（CDC）和印度的灾害管理机构说，放进温水，不是热水；西班牙国家气象局（AEMET）说，完全不要加温，除非能一直保暖到救援到来。",
-     "yue": "等救援嗰陣，幫凍傷嘅位置回暖：美國疾病控制及預防中心（CDC）同印度嘅災害管理局話，放入暖水，唔好用熱水；西班牙國家氣象局（AEMET）話，除非可以一直保持溫暖到有人嚟救，否則完全唔好回暖。",
+     "en": "Warming a frozen (frostbitten) part while you wait: the US CDC and India's disaster authority say to put it in warm, not hot, water; Spain's AEMET says not to warm it at all unless you are sure it will stay warm until help comes.",
+     "zh": "等救援时，要不要让冻伤的部位暖和起来：美国疾病控制与预防中心（CDC）和印度的灾害管理机构说，放进温水，不是热水；西班牙国家气象局（AEMET）说，完全不要加温，除非你确定能一直保暖到救援到来。",
+     "yue": "等救援嗰陣，幫凍傷嘅位置回暖：美國疾病控制及預防中心（CDC）同印度嘅災害管理局話，放入暖水，唔好用熱水；西班牙國家氣象局（AEMET）話，除非你肯定可以一直保持溫暖到有人嚟救，否則完全唔好回暖。",
      "es": "Calentar una parte congelada mientras esperas: los CDC de Estados Unidos y la autoridad de desastres de la India dicen que se ponga en agua tibia, no caliente; la AEMET de España dice que en ningún caso se caliente, excepto si se está seguro de que seguirá caliente hasta que llegue la ayuda."
     },
     {
@@ -21827,10 +21899,10 @@
     },
     {
      "text": {
-      "en": "On snowy mountains, read the avalanche forecast first. Keep off steep slopes, and out from under them, when the danger is up. Carry a transceiver, probe and shovel, and know how to use them.",
-      "zh": "去雪山，先看雪崩预报。雪崩危险高时，不要上陡坡，也不要待在陡坡下面。带上雪崩信标、探杆和铲子，并且要会用。",
-      "yue": "去有雪嘅山，先睇雪崩預報。危險程度升高嗰陣，唔好上陡斜嘅山坡，亦唔好喺山坡下面。帶雪崩訊號收發器、探杆同鏟，並且識得用。",
-      "es": "En montañas con nieve, lee primero el pronóstico de avalanchas. No entres en pendientes fuertes, ni pases por debajo de ellas, cuando el peligro ha subido. Lleva un localizador de avalanchas (ARVA), una sonda y una pala, y aprende a usarlos."
+      "en": "On snowy mountains, read the avalanche forecast first. Avoid slopes steeper than 30 degrees, and places under steep slopes. Carry a transceiver, probe and shovel, and know how to use them.",
+      "zh": "去雪山，先看雪崩预报。避开坡度超过30度的山坡，也避开陡坡下面的地方。带上雪崩信标、探杆和铲子，并且要会用。",
+      "yue": "去有雪嘅山，先睇雪崩預報。避開斜過30度嘅山坡，同埋陡斜山坡下面嘅地方。帶雪崩訊號收發器、探杆同鏟，並且識得用。",
+      "es": "En montañas con nieve, lee primero el pronóstico de avalanchas. Evita las pendientes de más de 30 grados y los lugares que quedan debajo de pendientes fuertes. Lleva un localizador de avalanchas (ARVA), una sonda y una pala, y aprende a usarlos."
      },
      "sources": [
       {
@@ -21954,10 +22026,10 @@
     },
     {
      "text": {
-      "en": "Thaw frozen pipes slowly with warm air, such as a hair dryer, never with a flame. If snow is your only water, melt it and boil it hard for 1 minute, or 3 minutes above 1,000 metres. Boiling does not take out chemicals.",
-      "zh": "水管冻住了，用暖风慢慢化开，例如用吹风机，千万不要用明火。如果只有雪可以当水用，先把雪化开，煮到剧烈沸腾并保持1分钟，在海拔1000米以上保持3分钟。煮沸去不掉化学物质。",
-      "yue": "水管結咗冰，用暖風慢慢解凍，例如風筒，千祈唔好用火。如果淨係得雪做水源，溶咗佢，保持大滾1分鐘；喺1,000米以上就3分鐘。煲滾去唔到化學品。",
-      "es": "Descongela las tuberías despacio con aire tibio, como el de un secador de pelo, nunca con una llama. Si la nieve es tu única agua, derrítela y hiérvela a borbotones durante 1 minuto, o 3 minutos a más de 1000 metros de altitud. Hervir no quita los productos químicos."
+      "en": "Thaw frozen pipes slowly with warm air, such as a hair dryer, never with a flame. If snow is your only water, melt it and boil it hard: 1 minute, says the US CDC; 3 minutes above 1,000 metres, says the US EPA. Boiling does not take out chemicals.",
+      "zh": "水管冻住了，用暖风慢慢化开，例如用吹风机，千万不要用明火。如果只有雪可以当水用，先把雪化开，再煮到剧烈沸腾，并保持：美国疾病控制与预防中心（CDC）说1分钟；海拔1000米以上，美国国家环境保护局（EPA）说3分钟。煮沸去不掉化学物质。",
+      "yue": "水管結咗冰，用暖風慢慢解凍，例如風筒，千祈唔好用火。如果淨係得雪做水源，溶咗佢，再煲到大滾：美國CDC話滾1分鐘；喺1,000米以上，美國EPA話滾3分鐘。煲滾去唔到化學品。",
+      "es": "Descongela las tuberías despacio con aire tibio, como el de un secador de pelo, nunca con una llama. Si la nieve es tu única agua, derrítela y hiérvela a borbotones: 1 minuto, dicen los CDC de Estados Unidos; 3 minutos a más de 1000 metros de altitud, dice la EPA de Estados Unidos. Hervir no quita los productos químicos."
      },
      "sources": [
       {
@@ -22126,10 +22198,10 @@
         "es": "Ministerio de Salud (Minsa)"
        },
        "says": {
-        "en": "Warm them bit by bit, starting with the middle of the body: chest, neck, head and pelvis. If they can drink, give hot drinks, not alcohol. Get them quickly to a health centre.",
-        "zh": "让他一点一点暖和起来，从身体中部开始：胸部、脖子、头和骨盆。如果他能喝，给热饮，不要给酒。尽快送到医疗机构。",
-        "yue": "慢慢逐步幫佢回暖，由身體中間開始：胸口、頸、頭同盆骨。如果佢飲到嘢，俾熱飲，唔好俾酒。快啲送佢去醫療中心。",
-        "es": "Calienta a la persona poco a poco, empezando por la parte media del cuerpo: pecho, cuello, cabeza y pelvis. Si puede beber, dale bebidas calientes, no alcohol. Llévala rápidamente a un centro de salud."
+        "en": "Warm them bit by bit, starting with the middle of the body: chest, neck, head and pelvis. If they can drink, give hot drinks, not alcohol. Get them quickly to the nearest health centre or hospital.",
+        "zh": "让他一点一点暖和起来，从身体中部开始：胸部、脖子、头和骨盆。如果他能喝，给热饮，不要给酒。尽快送到最近的卫生中心或医院。",
+        "yue": "慢慢逐步幫佢回暖，由身體中間開始：胸口、頸、頭同盆骨。如果佢飲到嘢，俾熱飲，唔好俾酒。快啲送佢去最近嘅醫療中心或者醫院。",
+        "es": "Calienta a la persona poco a poco, empezando por la parte media del cuerpo: pecho, cuello, cabeza y pelvis. Si puede beber, dale bebidas calientes, no alcohol. Llévala rápidamente al centro de salud u hospital más cercano."
        },
        "sources": [
         {
@@ -22529,10 +22601,10 @@
         "es": "Centro Canadiense de Salud y Seguridad Ocupacional (CCOHS); Gobierno de Quebec"
        },
        "says": {
-        "en": "Two answers. The Centre: engine on for about 10 minutes every hour. Québec: about 10 minutes every 30 minutes. Both: clear the exhaust pipe, open a window a little on the side away from the wind, and do not fall asleep. The Centre: if there are several of you, sleep in turns.",
-        "zh": "两种说法。加拿大职业健康与安全中心：每小时开发动机约10分钟。魁北克：每30分钟开约10分钟。两家都说：清理排气管，在背风的一侧把窗户打开一点，不要睡着。加拿大职业健康与安全中心：如果有好几个人，轮流睡觉。",
-        "yue": "有兩種講法。職安中心：每個鐘開引擎大約10分鐘。魁北克省：每30分鐘開大約10分鐘。兩個都話：清走死氣喉嘅雪，喺背風嗰邊開少少窗，唔好瞓着。職安中心：如果有幾個人，就輪流瞓。",
-        "es": "Dos respuestas. El Centro: motor en marcha unos 10 minutos cada hora. Quebec: unos 10 minutos cada 30 minutos. Los dos: quita la nieve del tubo de escape, abre un poco una ventanilla del lado protegido del viento y no te duermas. El Centro: si hay varias personas, dormir por turnos."
+        "en": "Clear the exhaust pipe, and open a window a little on the side away from the wind. Run the engine for about 10 minutes every hour, says the Canadian Centre for Occupational Health and Safety; Québec says about 10 minutes every 30 minutes. Both say do not fall asleep. Only if there are several of you, says the Canadian Centre, sleep in turns.",
+        "zh": "清理排气管，在背风的一侧把窗户打开一点。加拿大职业健康与安全中心说，每小时开发动机约10分钟；魁北克说，每30分钟开约10分钟。两家都说，不要睡着。加拿大职业健康与安全中心说，只有车里有好几个人时，才可以轮流睡。",
+        "yue": "清走死氣喉嘅雪，喺背風嗰邊開少少窗。加拿大職業健康及安全中心話，每個鐘開引擎大約10分鐘；魁北克省話，每30分鐘開大約10分鐘。兩個都話唔好瞓着。職業健康及安全中心話，只有當你哋有幾個人，先好輪流瞓。",
+        "es": "Quita la nieve del tubo de escape y abre un poco una ventanilla del lado protegido del viento. Ten el motor en marcha unos 10 minutos cada hora, dice el Centro Canadiense de Salud y Seguridad Ocupacional; Quebec dice unos 10 minutos cada 30 minutos. Los dos dicen que no te duermas. Solo si hay varias personas, dice el Centro Canadiense, se puede dormir por turnos."
        },
        "sources": [
         {
@@ -22671,10 +22743,10 @@
      "es": "Quién va primero: Moquegua (Perú) dice primero la población y luego el ganado, mientras que el aviso de sequía de China pone primero, juntas, el agua de los hogares y la que bebe el ganado, antes que el riego, y en el nivel rojo permite limitar el agua de los hogares por horas o por cantidad."
     },
     {
-     "en": "Bleach: WHO says 3 to 5 drops of unscented 5 to 9% bleach in a litre and wait 30 minutes, while Veracruz, Mexico, says 10 drops of chlorine in a litre; it depends on the strength, so follow the label or your health office.",
+     "en": "Bleach: WHO says 3 to 5 drops of unscented 5 to 9% bleach in a litre and wait 30 minutes, while Veracruz, Mexico, says 10 drops of chlorine bleach in a litre; it depends on the strength, so follow the label or your health office.",
      "zh": "漂白水：世界卫生组织说，1升水加3到5滴不加香料、浓度5%到9%的漂白水，等30分钟；墨西哥韦拉克鲁斯州说，1升水加10滴含氯漂白水。用量要看浓度，所以请照标签或当地卫生部门说的做。",
      "yue": "漂白水：世界衞生組織話，每公升水加3至5滴冇加香味、濃度5%至9%嘅漂白水，等30分鐘；墨西哥韋拉克魯斯州就話每公升水加10滴氯漂白水。要睇濃度，所以跟標籤或者當地衞生部門講嘅做。",
-     "es": "Lejía (cloro): la OMS dice de 3 a 5 gotas de lejía sin perfume del 5 al 9 % en un litro y esperar 30 minutos, mientras que Veracruz (México) dice 10 gotas de cloro en un litro; depende de la concentración, así que sigue la etiqueta o lo que diga tu oficina de salud."
+     "es": "Lejía (cloro): la OMS dice de 3 a 5 gotas de lejía sin perfume del 5 al 9 % en un litro y esperar 30 minutos, mientras que Veracruz (México) dice 10 gotas de cloro (lejía) en un litro; depende de la concentración, así que sigue la etiqueta o lo que diga tu oficina de salud."
     },
     {
      "en": "How much water: WHO's emergency note gives 7.5 to 15 litres a person a day for bare needs and 20 litres as the least for health, and UNHCR uses 7.5 to 15 in an emergency and 20 or more as a basic service; these are emergency figures, not a target for normal life.",
@@ -22689,10 +22761,10 @@
      "es": "Carne de animales de la sequía: la OMS, al escribir sobre el ántrax en Zambia, dice que evites la carne de animales sacrificados de emergencia, mientras que la FAO acepta sacrificarlos para comer si antes un veterinario o un inspector capacitado ha aprobado al animal."
     },
     {
-     "en": "Boiling at height: the US EPA says 3 minutes above 5,000 feet (which it also writes as 1,000 metres), while the US CDC says 3 minutes above 6,500 feet (about 2,000 metres).",
-     "zh": "高海拔煮水：美国国家环境保护局（EPA）说，海拔5000英尺以上煮3分钟（它同时写作1000米）；美国疾病控制与预防中心（CDC）说，海拔6500英尺（约2000米）以上煮3分钟。",
-     "yue": "高地煲水：美國環境保護署（EPA）話5,000呎以上（佢又寫做1,000米）要滾3分鐘；美國疾病控制及預防中心（CDC）就話6,500呎以上（約2,000米）要滾3分鐘。",
-     "es": "Hervir en zonas altas: la EPA de Estados Unidos dice 3 minutos a más de 5000 pies (que también escribe como 1000 metros), mientras que los CDC de Estados Unidos dicen 3 minutos a más de 6500 pies (unos 2000 metros)."
+     "en": "Boiling at height: the US EPA says 3 minutes above 5,000 feet (about 1,500 metres, though it writes 1,000 metres), while the US CDC says 3 minutes above 6,500 feet (about 2,000 metres).",
+     "zh": "高海拔煮水：美国国家环境保护局（EPA）说，海拔5000英尺（约1500米，不过它写的是1000米）以上煮3分钟；美国疾病控制与预防中心（CDC）说，海拔6500英尺（约2000米）以上煮3分钟。",
+     "yue": "高地煲水：美國環境保護署（EPA）話5,000呎以上（約1,500米，但佢寫1,000米）要滾3分鐘；美國疾病控制及預防中心（CDC）就話6,500呎以上（約2,000米）要滾3分鐘。",
+     "es": "Hervir en zonas altas: la EPA de Estados Unidos dice 3 minutos a más de 5000 pies (unos 1500 metros, aunque su página escribe 1000 metros), mientras que los CDC de Estados Unidos dicen 3 minutos a más de 6500 pies (unos 2000 metros)."
     }
    ],
    "now": [
@@ -22803,10 +22875,10 @@
     },
     {
      "text": {
-      "en": "Treat diarrhoea at once with rehydration salts, or mix 1 litre of safe water, 6 level teaspoons of sugar and half a level teaspoon of salt. Go on breastfeeding. Then go to a clinic.",
-      "zh": "有人拉肚子，马上喝口服补液盐；或者自己调：1升安全的水，加6茶匙糖和半茶匙盐，每一匙都要刮平。母乳继续喂。然后去诊所。",
-      "yue": "肚屙要即刻處理。飲補液鹽，或者自己溝：1公升安全嘅水，加6平茶匙糖同半平茶匙鹽，茶匙要刮平。繼續餵母乳。跟住去診所。",
-      "es": "Trata la diarrea de inmediato con sales de rehidratación oral (suero oral), o mezcla 1 litro de agua segura, 6 cucharaditas rasas de azúcar y media cucharadita rasa de sal. Sigue dando el pecho. Después ve a un centro de salud."
+      "en": "Treat diarrhoea at once with rehydration salts, or mix 1 litre of safe water, 6 level teaspoons (5 ml each) of sugar and half a level teaspoon of salt. Go on breastfeeding. Then go to a clinic.",
+      "zh": "有人拉肚子，马上喝口服补液盐；或者自己调：1升安全的水，加6茶匙糖（每茶匙5毫升）和半茶匙盐，每一匙都要刮平。母乳继续喂。然后去诊所。",
+      "yue": "肚屙要即刻處理。飲補液鹽，或者自己溝：1公升安全嘅水，加6平茶匙（每茶匙5毫升）糖同半平茶匙鹽，茶匙要刮平。繼續餵母乳。跟住去診所。",
+      "es": "Trata la diarrea de inmediato con sales de rehidratación oral (suero oral), o mezcla 1 litro de agua segura, 6 cucharaditas rasas (de 5 ml cada una) de azúcar y media cucharadita rasa de sal. Sigue dando el pecho. Después ve a un centro de salud."
      },
      "sources": [
       {
@@ -22984,7 +23056,7 @@
    "signs": [
     {
      "text": {
-      "en": "Follow your own weather service's seasonal forecast. For January to March 2027 WMO forecasts less rain than normal in southern Africa and South-East Asia, and calls it more likely in southern Central America, the southern Caribbean and northern South America.",
+      "en": "Follow your own weather service's seasonal forecast. For January to March 2027 WMO forecasts less rain than normal in southern Africa and South-East Asia, and says less rain than normal is more likely in southern Central America, the southern Caribbean and northern South America.",
       "zh": "关注本国气象部门的季节预报。世界气象组织（WMO）预测，2027年1月到3月，非洲南部和东南亚的雨比常年少；中美洲南部、加勒比海南部和南美洲北部，雨偏少的可能性较大。",
       "yue": "留意你當地氣象部門嘅季度預報。2027年1月至3月，世界氣象組織（WMO）預測非洲南部同東南亞雨量會少過正常；中美洲南部、加勒比海南部同南美洲北部，就話較大機會少過正常。",
       "es": "Sigue el pronóstico de temporada de tu servicio meteorológico. Para enero a marzo de 2027, la Organización Meteorológica Mundial (OMM) pronostica menos lluvia de lo normal en el sur de África y el Sudeste Asiático, y dice que es más probable que llueva menos de lo normal en el sur de Centroamérica, el sur del Caribe y el norte de Sudamérica."
@@ -23421,10 +23493,10 @@
         "es": "CDC de China (2026, guía para después de un terremoto); Comisión Nacional de Salud (2020, inundaciones)"
        },
        "says": {
-        "en": "After the water boils, keep heating it for 3 to 5 minutes. If you must drink river, well or lake water, clear and disinfect it first, then boil it for at least 5 minutes.",
-        "zh": "水沸后，继续加热3到5分钟。不得不喝河水、井水或湖水时，先澄清、消毒，再煮沸至少5分钟。",
-        "yue": "水滾之後，繼續加熱3至5分鐘。如果迫不得已要飲河水、井水或者湖水，要先澄清同消毒，再煲滾，滾最少5分鐘。",
-        "es": "Cuando el agua hierva, sigue calentándola de 3 a 5 minutos. Si no tienes más remedio que beber agua de río, de pozo o de lago, primero quítale lo turbio y desinféctala, y luego hiérvela al menos 5 minutos."
+        "en": "After the water boils, keep heating it, usually for 3 to 5 minutes. If you must drink river, well or lake water, clear and disinfect it first, then boil it for at least 5 minutes.",
+        "zh": "水沸后，通常要继续加热3到5分钟。不得不喝河水、井水或湖水时，先澄清、消毒，再煮沸至少5分钟。",
+        "yue": "水滾之後，繼續加熱，一般要3至5分鐘。如果迫不得已要飲河水、井水或者湖水，要先澄清同消毒，再煲滾，滾最少5分鐘。",
+        "es": "Cuando el agua hierva, sigue calentándola, normalmente de 3 a 5 minutos. Si no tienes más remedio que beber agua de río, de pozo o de lago, primero quítale lo turbio y desinféctala, y luego hiérvela al menos 5 minutos."
        },
        "sources": [
         {
@@ -23448,10 +23520,10 @@
         "es": "Ministerio de Medio Ambiente (2026); Centros para el Control de Enfermedades de Taiwán (2001)"
        },
        "says": {
-        "en": "Boil tap water before you drink it, even if it looks normal. Keep it boiling for at least 1 minute. If it smells strongly of chlorine, take the lid off and boil 1 to 3 more minutes.",
+        "en": "Boil tap water before you drink it, even if it looks normal. Keep it boiling for at least 1 minute. If it smells strongly of chlorine, you can take the lid off once it boils and go on for 1 to 3 more minutes.",
         "zh": "自来水看起来正常，喝之前也要煮沸。水沸腾后，继续煮至少1分钟。消毒水味较重时，水开后可以掀开盖子，再煮1到3分钟。",
-        "yue": "自來水就算睇落正常，飲之前都要煲滾。水滾之後，繼續煲最少1分鐘。如果消毒水味好重，就打開個蓋，再煲多1至3分鐘。",
-        "es": "Hierve el agua del grifo (de la llave) antes de beberla, aunque se vea normal. Mantenla hirviendo al menos 1 minuto. Si huele mucho a cloro, quita la tapa y hiérvela de 1 a 3 minutos más."
+        "yue": "自來水就算睇落正常，飲之前都要煲滾。水滾之後，繼續煲最少1分鐘。如果消毒水味好重，可以等水滾之後打開個蓋，再煲多1至3分鐘。",
+        "es": "Hierve el agua del grifo (de la llave) antes de beberla, aunque se vea normal. Mantenla hirviendo al menos 1 minuto. Si huele mucho a cloro, puedes quitar la tapa cuando ya hierva y seguir hirviéndola de 1 a 3 minutos más."
        },
        "sources": [
         {
@@ -23659,10 +23731,10 @@
         "es": "Agencia de Protección Ambiental (EPA)"
        },
        "says": {
-        "en": "Keep a rolling boil for at least 1 minute. Above 5,000 feet, boil for 3 minutes.",
-        "zh": "保持滚沸至少1分钟。海拔5000英尺以上，煮沸3分钟。",
-        "yue": "要保持大滾最少1分鐘。喺高度5,000呎以上，要滾3分鐘。",
-        "es": "Mantén el agua hirviendo a borbotones durante al menos 1 minuto. A más de 5000 pies de altitud, hiérvela 3 minutos."
+        "en": "Keep a rolling boil for at least 1 minute. Above 5,000 feet (the EPA also writes 1,000 metres), boil for 3 minutes.",
+        "zh": "保持滚沸至少1分钟。海拔5000英尺（EPA也写作1000米）以上，煮沸3分钟。",
+        "yue": "要保持大滾最少1分鐘。喺高度5,000呎以上（EPA又寫做1,000米），要滾3分鐘。",
+        "es": "Mantén el agua hirviendo a borbotones durante al menos 1 minuto. A más de 5000 pies de altitud (la EPA escribe también 1000 metros), hiérvela 3 minutos."
        },
        "sources": [
         {
@@ -23867,16 +23939,16 @@
    ],
    "differs": [
     {
-     "en": "Boiling: WHO's 2026 cholera page says at least 1 minute, while its 2015 technical note says reaching a rolling boil is enough. The US CDC starts the 3 minutes above 6,500 feet, while the US EPA starts them above 5,000 feet (which it also writes as 1,000 metres). Michoacán in Mexico says 3 minutes on one page and at least 10 on another.",
-     "zh": "煮沸：世界卫生组织2026年的霍乱网页说至少1分钟，2015年的技术说明说达到滚沸就够了。从哪个高度起要煮3分钟：美国疾病控制与预防中心（CDC）说海拔6500英尺以上，美国国家环境保护局（EPA）说海拔5000英尺以上（它同时写作1000米）。墨西哥米却肯州，一个网页说3分钟，另一个说至少10分钟。",
-     "yue": "煲水：世界衞生組織2026年嘅霍亂網頁話最少1分鐘，2015年嘅技術文件就話煲到大滾就夠。美國CDC話6,500呎以上先要滾3分鐘，美國EPA就話5,000呎以上（佢又寫做1,000米）要滾3分鐘。墨西哥米卻肯州一頁話3分鐘，另一頁話最少10分鐘。",
-     "es": "Hervir: la página de la OMS sobre el cólera de 2026 dice al menos 1 minuto, mientras que su nota técnica de 2015 dice que basta con que llegue a hervir a borbotones. Los CDC de Estados Unidos piden los 3 minutos a más de 6500 pies de altitud, y la EPA de Estados Unidos a más de 5000 pies (que también escribe como 1000 metros). Michoacán (México) dice 3 minutos en una página y al menos 10 en otra."
+     "en": "Boiling: WHO's 2026 cholera page says at least 1 minute, while its 2015 technical note says reaching a rolling boil is enough. The US CDC starts the 3 minutes above 6,500 feet (about 2,000 metres), while the US EPA starts them above 5,000 feet (about 1,500 metres, though it writes 1,000 metres). Michoacán in Mexico says 3 minutes on one page and at least 10 on another.",
+     "zh": "煮沸：世界卫生组织2026年的霍乱网页说至少1分钟，2015年的技术说明说达到滚沸就够了。从哪个高度起要煮3分钟：美国疾病控制与预防中心（CDC）说海拔6500英尺（约2000米）以上，美国国家环境保护局（EPA）说海拔5000英尺（约1500米，不过它写的是1000米）以上。墨西哥米却肯州，一个网页说3分钟，另一个说至少10分钟。",
+     "yue": "煲水：世界衞生組織2026年嘅霍亂網頁話最少1分鐘，2015年嘅技術文件就話煲到大滾就夠。美國CDC話6,500呎以上（約2,000米）先要滾3分鐘，美國EPA就話5,000呎以上（約1,500米，但佢寫1,000米）要滾3分鐘。墨西哥米卻肯州一頁話3分鐘，另一頁話最少10分鐘。",
+     "es": "Hervir: la página de la OMS sobre el cólera de 2026 dice al menos 1 minuto, mientras que su nota técnica de 2015 dice que basta con que llegue a hervir a borbotones. Los CDC de Estados Unidos piden los 3 minutos a más de 6500 pies de altitud (unos 2000 metros), y la EPA de Estados Unidos a más de 5000 pies (unos 1500 metros, aunque su página escribe 1000 metros). Michoacán (México) dice 3 minutos en una página y al menos 10 en otra."
     },
     {
-     "en": "Charcoal and coal indoors: the US CDC says never burn charcoal indoors; China's CDC allows coal and charcoal heaters with a flue, open windows and a gas alarm, and this page follows the stricter rule.",
-     "zh": "在室内烧木炭和煤：美国疾病控制与预防中心（CDC）说，千万不要在室内烧木炭；中国疾控中心允许用有烟道的煤炉和炭炉取暖，同时要开窗，并装一氧化碳报警器。本页采用更严格的做法。",
-     "yue": "室內燒炭同燒煤：美國CDC話千祈唔好喺室內燒炭；中國疾病預防控制中心就容許用煤爐同炭爐，但要有煙囪、開窗同裝氣體警報器。呢頁跟嚴格啲嗰個做法。",
-     "es": "Carbón vegetal y mineral dentro de casa: los CDC de Estados Unidos dicen que nunca quemes carbón vegetal dentro; el CDC de China permite calefactores de carbón mineral y vegetal con tubo de salida de humos, ventanas abiertas y alarma de gas, y esta página sigue la regla más estricta."
+     "en": "Charcoal and coal indoors: the US CDC says never burn charcoal indoors; China's CDC allows coal and charcoal heaters with a flue, windows opened often and a carbon monoxide alarm, and this page follows the stricter rule.",
+     "zh": "在室内烧木炭和煤：美国疾病控制与预防中心（CDC）说，千万不要在室内烧木炭；中国疾控中心允许用有烟道的煤炉和炭炉取暖，同时要经常开窗，并装一氧化碳报警器。本页采用更严格的做法。",
+     "yue": "室內燒炭同燒煤：美國CDC話千祈唔好喺室內燒炭；中國疾病預防控制中心就容許用煤爐同炭爐，但要有煙囪、經常開窗，同埋裝一氧化碳警報器。呢頁跟嚴格啲嗰個做法。",
+     "es": "Carbón vegetal y mineral dentro de casa: los CDC de Estados Unidos dicen que nunca quemes carbón vegetal dentro; el CDC de China permite calefactores de carbón mineral y vegetal con tubo de salida de humos, ventanas que se abren a menudo y alarma de monóxido de carbono, y esta página sigue la regla más estricta."
     },
     {
      "en": "Leptospirosis: the Philippines advises doxycycline, on prescription, after any contact with floodwater; PAHO says a doctor may give it to certain groups while the risk lasts; Hong Kong and the US CDC pages speak of avoiding contact, washing and covering cuts.",
@@ -23967,7 +24039,7 @@
     },
     {
      "text": {
-      "en": "Oxygen, a machine or dialysis: act before it runs out. Life in danger: emergency number first. If not: power company, then supplier or dialysis unit; if neither helps, the emergency number. Dialysis missed? Start your emergency diet and drink less.",
+      "en": "Oxygen, a medical machine or dialysis: act before it runs out. Life in danger: emergency number first. If not: power company, then supplier or dialysis unit; if neither helps, the emergency number. Dialysis missed? Start your emergency diet and drink less.",
       "zh": "靠氧气、医疗设备或透析维持的人：趁还没断，赶快行动。有生命危险：先拨打紧急电话。没有生命危险：先找电力公司，再找设备供应商或透析中心；都帮不上忙，就拨打紧急电话。透析没做成？开始吃应急饮食，少喝水。",
       "yue": "要靠氧氣、醫療儀器或者洗腎：唔好等到用完先行動。有生命危險：先打緊急電話。如果唔係：先打電力公司，再打供應商或者洗腎中心；兩邊都幫唔到，就打緊急電話。漏咗洗腎？開始跟應急餐單食，同埋飲少啲嘢。",
       "es": "Oxígeno, un aparato médico o diálisis: actúa antes de que se agote. Si hay una vida en peligro: primero el número de emergencias. Si no: la compañía eléctrica, y luego el proveedor o la unidad de diálisis; si ninguno te ayuda, el número de emergencias. ¿Perdiste una sesión de diálisis? Empieza tu dieta de emergencia y bebe menos líquido."
@@ -24022,10 +24094,10 @@
     },
     {
      "text": {
-      "en": "Cannot boil? Let cloudy water settle and strain it through clean cloth. Then disinfect it, stir, and wait before you drink. If you use bleach, only plain, unscented bleach: read on the label how strong it is. Official advice differs on what to add and how much. Do what your own place says:",
-      "zh": "没法煮沸？先让浑水沉淀，再用干净的布过滤。然后消毒，搅匀，等一段时间再喝。如果用漂白水，只能用成分单纯、不加香料的：看清标签上的浓度。加什么、加多少，各地官方的说法不同。请按你所在地的说法做：",
-      "yue": "煲唔到滾水？混濁嘅水先等佢沉澱，再用乾淨嘅布隔一隔。然後消毒、攪勻，等夠時間先飲。如果用漂白水，只可以用普通、冇加香味嘅漂白水：睇清楚標籤寫濃度幾多。加乜嘢、加幾多，各地官方建議唔同。跟你身處地方嘅指引做：",
-      "es": "¿No puedes hervir? Deja reposar el agua turbia y cuélala con un paño limpio. Luego desinféctala, mezcla y espera antes de beber. Si usas lejía (cloro o lavandina: hipoclorito de sodio), que sea solo la común y sin perfume: lee en la etiqueta qué concentración tiene. Los consejos oficiales no coinciden en qué añadir ni en cuánto. Haz lo que se indica para el lugar donde estás:"
+      "en": "Cannot boil? Never use flood water. Let other cloudy water settle and strain it through clean cloth. Then disinfect it, stir, and wait before you drink. If you use bleach, only plain, unscented household bleach (sodium hypochlorite): read on the label how strong it is. Official advice differs on what to add and how much. Do what your own place says:",
+      "zh": "没法煮沸？绝不要用洪水。其他浑水先沉淀，再用干净的布过滤。然后消毒，搅匀，等一段时间再喝。如果用漂白水，只能用成分单纯、不加香料的家用漂白水（次氯酸钠）：看清标签上的浓度。加什么、加多少，各地官方的说法不同。请按你所在地的说法做：",
+      "yue": "煲唔到滾水？千祈唔好用洪水。其他混濁嘅水先等佢沉澱，再用乾淨嘅布隔一隔。然後消毒、攪勻，等夠時間先飲。如果用漂白水，只可以用普通、冇加香味嘅家用漂白水（次氯酸鈉）：睇清楚標籤寫濃度幾多。加乜嘢、加幾多，各地官方建議唔同。跟你身處地方嘅指引做：",
+      "es": "¿No puedes hervir? Nunca uses agua de la inundación. Deja reposar la otra agua turbia y cuélala con un paño limpio. Luego desinféctala, mezcla y espera antes de beber. Si usas lejía (cloro o lavandina: hipoclorito de sodio), que sea solo la doméstica común y sin perfume: lee en la etiqueta qué concentración tiene. Los consejos oficiales no coinciden en qué añadir ni en cuánto. Haz lo que se indica para el lugar donde estás:"
      },
      "sources": [
       {
@@ -24047,6 +24119,11 @@
        "work": "cdc-make-water-safe",
        "at": "Bleach tables",
        "quote": "check the \"active ingredient\" on the label to find the bleach's concentration of sodium hypochlorite"
+      },
+      {
+       "work": "nz-taumata-flood-water",
+       "at": "Notes",
+       "quote": "Water contaminated with floodwater or silt should never be used"
       }
      ]
     },
@@ -24134,10 +24211,10 @@
     },
     {
      "text": {
-      "en": "Taps dry? Melt ice cubes or drain the hot-water tank, then boil or treat that water. Leave water that is dark, smells odd or has things floating in it.",
-      "zh": "水龙头没水？把冰块化成水，或放出热水器水箱里的水，再煮沸或做消毒处理。发黑、有怪味或漂着东西的水，不要用。",
-      "yue": "水喉冇水？溶咗啲冰粒，或者放出熱水爐入面嘅水，然後煲滾或者消毒先用。深色、有怪味或者有嘢浮住嘅水，唔好用。",
-      "es": "¿No sale agua del grifo (de la llave)? Derrite cubitos de hielo o saca el agua del tanque de agua caliente, y luego hierve o trata esa agua. No uses agua oscura, que huela raro o que tenga cosas flotando."
+      "en": "Taps dry? Melt ice cubes or drain what is left in the pipes, then boil or treat that water. Leave water that is dark, smells odd or has things floating in it.",
+      "zh": "水龙头没水？把冰块化成水，或放出水管里剩下的水，再煮沸或做消毒处理。发黑、有怪味或漂着东西的水，不要用。",
+      "yue": "水喉冇水？溶咗啲冰粒，或者放出水管入面剩低嘅水，然後煲滾或者消毒先用。深色、有怪味或者有嘢浮住嘅水，唔好用。",
+      "es": "¿No sale agua del grifo (de la llave)? Derrite cubitos de hielo o saca el agua que quede en las tuberías, y luego hierve o trata esa agua. No uses agua oscura, que huela raro o que tenga cosas flotando."
      },
      "sources": [
       {
@@ -24154,10 +24231,10 @@
     },
     {
      "text": {
-      "en": "With a baby: keep breastfeeding if you can. If the baby has formula, ready-made is safest. Powder needs freshly boiled water.",
-      "zh": "带着婴儿：能喂母乳就继续喂。如果吃配方奶，即开即喝的液态配方奶最安全。奶粉要用刚烧开的水冲。",
-      "yue": "有BB：可以嘅話，繼續餵母乳。如果BB飲奶粉，即開即飲嘅水奶最安全。奶粉要用啱啱煲滾嘅水沖。",
-      "es": "Con un bebé: sigue dando el pecho si puedes. Si el bebé toma leche de fórmula, la más segura es la que viene lista para tomar. La leche en polvo necesita agua recién hervida."
+      "en": "With a baby: keep breastfeeding if you can. If the baby has formula, ready-made is safest. Powder needs freshly boiled water. Then cool the feed, and test a drop on the inside of your wrist: it must not feel hot.",
+      "zh": "带着婴儿：能喂母乳就继续喂。如果吃配方奶，即开即喝的液态配方奶最安全。奶粉要用刚烧开的水冲。冲好以后先放凉，滴一滴在手腕内侧试一试：不烫了才能喂。",
+      "yue": "有BB：可以嘅話，繼續餵母乳。如果BB飲奶粉，即開即飲嘅水奶最安全。奶粉要用啱啱煲滾嘅水沖。沖好要攤涼，滴一滴落手腕內側試吓：唔熱先好俾BB飲。",
+      "es": "Con un bebé: sigue dando el pecho si puedes. Si el bebé toma leche de fórmula, la más segura es la que viene lista para tomar. La fórmula en polvo necesita agua recién hervida. Después enfría la leche y prueba una gota en la cara interna de la muñeca: no debe sentirse caliente."
      },
      "sources": [
       {
@@ -24169,6 +24246,11 @@
        "work": "uk-power-cuts",
        "at": "During a power cut",
        "quote": "using ready-made or ready-to-feed formula is the safest option. Powdered formula is not sterile and should only be prepared using freshly boiled water."
+      },
+      {
+       "work": "nhs-baby-formula",
+       "at": "Steps 11 and 12",
+       "quote": "Test the temperature of the formula on the inside of your wrist before giving it to your baby. It should be body temperature, which means it should feel warm or cool, but not hot."
       }
      ]
     }
@@ -24410,10 +24492,10 @@
     },
     {
      "text": {
-      "en": "Never eat loose, fresh or opened food that flood water touched, or food packed in paper or card. Never taste food to see if it is still good. Official advice differs on sealed tins. Do what your own place says:",
-      "zh": "千万不要吃洪水碰过的这些食物：散装的、新鲜的、开过封的，或用纸、纸盒包装的。千万不要靠尝一口来判断食物有没有坏。密封罐头能不能留，各地官方的说法不同。请按你所在地的说法做：",
-      "yue": "洪水掂過嘅食物，散裝嘅、新鮮嘅、開咗嘅，或者用紙、紙盒包裝嘅，千祈唔好食。千祈唔好用試味嚟睇吓仲食唔食得。密封罐頭點處理，各地官方建議唔同。跟你身處地方嘅指引做：",
-      "es": "Nunca comas alimentos sueltos, frescos o abiertos que tocó el agua de la inundación, ni alimentos envasados en papel o cartón. Nunca pruebes un alimento para ver si todavía está bueno. Los consejos oficiales no coinciden sobre las latas cerradas. Haz lo que se indica para el lugar donde estás:"
+      "en": "Never eat food that flood water touched if it was loose, fresh or opened, packed in paper, card, plastic or cloth, or bottled at home. Never taste food to see if it is still good. Official advice differs on sealed tins. Do what your own place says:",
+      "zh": "千万不要吃洪水碰过的这些食物：散装的、新鲜的、开过封的；用纸、纸盒、塑料或布包装的；自己家装瓶的。千万不要靠尝一口来判断食物有没有坏。密封罐头能不能留，各地官方的说法不同。请按你所在地的说法做：",
+      "yue": "洪水掂過嘅食物，如果係散裝、新鮮、開咗嘅，或者用紙、紙盒、膠或者布包裝嘅，又或者係自己屋企入樽嘅，千祈唔好食。千祈唔好用試味嚟睇吓仲食唔食得。密封罐頭點處理，各地官方建議唔同。跟你身處地方嘅指引做：",
+      "es": "Nunca comas alimentos que tocó el agua de la inundación si estaban sueltos, frescos o abiertos, si venían en papel, cartón, plástico o tela, o si son conservas caseras en frasco. Nunca pruebes un alimento para ver si todavía está bueno. Los consejos oficiales no coinciden sobre las latas cerradas. Haz lo que se indica para el lugar donde estás:"
      },
      "sources": [
       {
@@ -24433,7 +24515,7 @@
       "en": "Never let children play in floodwater, and do not wade in it to look around. It hides sharp things and sewage, and even shallow standing water can drown a small child.",
       "zh": "千万不要让孩子在洪水里玩，也不要为了四处看看就蹚水。水里藏着尖锐的东西和污水，就算是不流动的浅水，也能淹死小孩。",
       "yue": "千祈唔好俾細路喺洪水度玩，亦唔好行落水周圍睇。洪水入面有睇唔到嘅利器同屎水，就算係淺淺嘅積水，都可以浸死細路仔。",
-      "es": "Nunca dejes que los niños jueguen en agua de inundación, ni te metas tú en ella para mirar. Esconde objetos cortantes y aguas fecales, y hasta el agua quieta y poco profunda puede ahogar a un niño pequeño."
+      "es": "Nunca dejes que los niños jueguen en agua de inundación, ni te metas tú en ella para mirar. Esa agua esconde objetos cortantes y aguas fecales, y hasta quieta y poco profunda puede ahogar a un niño pequeño."
      },
      "sources": [
       {
@@ -24497,7 +24579,7 @@
     },
     {
      "text": {
-      "en": "Need oxygen or a machine? Agree a plan with your care team, keep a back-up oxygen tank, and tell the power company and fire service. Ask how long each medicine keeps when it is warm.",
+      "en": "Need oxygen or a medical machine? Agree a plan with your care team, keep a back-up oxygen tank, and tell the power company and fire service. Ask how long each medicine keeps when it is warm.",
       "zh": "需要氧气或医疗设备？跟你的医护人员商定一个计划，备好一个备用氧气瓶，并告诉电力公司和消防部门。问清楚每种药受热后还能放多久。",
       "yue": "要用氧氣或者醫療儀器？同你嘅醫護團隊傾好計劃，留返樽後備氧氣，話定俾電力公司同消防部門知。問清楚每隻藥暖咗可以放幾耐。",
       "es": "¿Necesitas oxígeno o un aparato médico? Acuerda un plan con tu equipo de salud, ten un tanque de oxígeno de reserva y avisa a la compañía eléctrica y a los bomberos. Pregunta cuánto se conserva cada medicina cuando no está fría."
@@ -24788,10 +24870,10 @@
         "es": "Departamento de Salud"
        },
        "says": {
-        "en": "Stay calm. Leave, and go where there is fresh air. Get medical help at once. If someone is badly ill, has passed out or is not breathing, call 999.",
-        "zh": "保持冷静。离开现场，到有新鲜空气的地方。立即求医。如果病人情况严重、不省人事或没有呼吸，拨打999。",
+        "en": "Stay calm. Leave, and go where there is fresh air. Get medical help at once. If someone is badly ill, has passed out or is not breathing, call 999 at once.",
+        "zh": "保持冷静。离开现场，到有新鲜空气的地方。立即求医。如果病人情况严重、不省人事或没有呼吸，立即拨打999。",
         "yue": "保持冷靜。離開現場，去有新鮮空氣嘅地方。即刻求醫。如果有人情況嚴重、不省人事或者冇呼吸，即刻打999。",
-        "es": "Mantén la calma. Sal y ve a donde haya aire fresco. Busca atención médica de inmediato. Si alguien está muy grave, ha perdido el conocimiento o no respira, llama al 999."
+        "es": "Mantén la calma. Sal y ve a donde haya aire fresco. Busca atención médica de inmediato. Si alguien está muy grave, ha perdido el conocimiento o no respira, llama de inmediato al 999."
        },
        "sources": [
         {
@@ -24847,10 +24929,10 @@
         "es": "Agencia Nacional de Bomberos (en una página de la ciudad de Tainan)"
        },
        "says": {
-        "en": "If you feel ill: open the window and turn off the gas water heater. If you feel very ill: go outside first, then call 119. For someone else: open doors and windows, move them to fresh air, call 119.",
-        "zh": "自己不舒服：打开窗户，关掉燃气热水器。很不舒服：先到室外，再拨打119。别人中毒：打开门窗，把人移到空气新鲜的地方，拨打119。",
-        "yue": "自己覺得唔舒服：打開窗，熄咗個煤氣熱水爐。覺得好唔舒服：先出去室外，再打119。幫其他人：打開門窗，將佢搬去有新鮮空氣嘅地方，打119。",
-        "es": "Si te sientes mal: abre la ventana y apaga el calentador de agua a gas. Si te sientes muy mal: primero sal al exterior y luego llama al 119. Si es otra persona: abre puertas y ventanas, llévala al aire fresco y llama al 119."
+        "en": "If you feel dizzy, sick or sleepy while a gas water heater is on: stop washing at once, open a window to the outside and turn the heater off. If you feel very ill: go outside first, then call 119. For someone else: open doors and windows at once, move them to fresh air, loosen their clothes, lift their chin, and call 119 fast.",
+        "zh": "开着燃气热水器时，觉得头晕、恶心或想睡：立即停止洗澡、洗漱，打开通往室外的窗户，关掉热水器。很不舒服：先到室外，再拨打119。别人中毒：立即打开门窗，把人移到空气新鲜的地方，松开衣服，抬高下巴，赶快拨打119。",
+        "yue": "如果開住煤氣熱水爐嗰陣覺得頭暈、作嘔或者眼瞓：即刻停止沖涼或者洗嘢，打開通去室外嘅窗，熄咗個熱水爐。覺得好唔舒服：先出去室外，再打119。幫其他人：即刻打開門窗，將佢搬去有新鮮空氣嘅地方，鬆開佢啲衫，托高佢下巴，快啲打119。",
+        "es": "Si sientes mareo, náuseas o sueño con un calentador de agua a gas encendido: deja de inmediato de ducharte o lavarte, abre una ventana que dé al exterior y apaga el calentador. Si te sientes muy mal: primero sal al exterior y luego llama al 119. Si es otra persona: abre de inmediato puertas y ventanas, llévala al aire fresco, aflójale la ropa, levántale la barbilla y llama rápido al 119."
        },
        "sources": [
         {
@@ -24867,21 +24949,26 @@
          "work": "tw-nfa-carbon-monoxide",
          "at": "一氧化碳中毒急救步驟",
          "quote": "5.盡速撥打119求助"
+        },
+        {
+         "work": "tw-nfa-carbon-monoxide",
+         "at": "一氧化碳中毒處置措施",
+         "quote": "使用燃氣熱水器時，若有頭昏、噁心、嗜睡等身體不適情況發生，請立即停止盥洗，打開通往室外的窗戶通風，關閉燃氣熱水器"
         }
        ]
       },
       {
        "place": "spain",
        "who": {
-        "en": "112 Castile and León",
+        "en": "112 Castilla y León",
         "zh": "卡斯蒂利亚-莱昂大区112",
         "yue": "卡斯蒂利亞和萊昂112緊急服務",
         "es": "112 Castilla y León"
        },
        "says": {
-        "en": "Open every door and window you can. Call 112. If you can, move the people as far as possible from where the gas comes from.",
+        "en": "Open every door and window you can. Call 112. If you can, move the poisoned people as far as possible from where the gas comes from.",
         "zh": "能打开的门窗全部打开。拨打112。如果可以，把中毒的人移开，离毒气来源越远越好。",
-        "yue": "打開所有開到嘅門窗。打112。可以嘅話，將啲人搬走，離毒氣來源越遠越好。",
+        "yue": "打開所有開到嘅門窗。打112。可以嘅話，將中毒嘅人搬走，離毒氣來源越遠越好。",
         "es": "Abre todas las puertas y ventanas que puedas. Llama al 112. Si puedes, aleja todo lo posible a las personas intoxicadas del lugar de donde sale el gas."
        },
        "sources": [
@@ -25176,10 +25263,10 @@
         "es": "CDC de China (2026, guía para después de un terremoto); Comisión Nacional de Salud (2020, inundaciones)"
        },
        "says": {
-        "en": "After the water boils, keep heating it for 3 to 5 minutes. If you must drink river, well or lake water, clear and disinfect it first, then boil it for at least 5 minutes.",
-        "zh": "水沸后，继续加热3到5分钟。不得不喝河水、井水或湖水时，先澄清、消毒，再煮沸至少5分钟。",
-        "yue": "水滾之後，繼續加熱3至5分鐘。如果迫不得已要飲河水、井水或者湖水，要先澄清同消毒，再煲滾，滾最少5分鐘。",
-        "es": "Cuando el agua hierva, sigue calentándola de 3 a 5 minutos. Si no tienes más remedio que beber agua de río, de pozo o de lago, primero quítale lo turbio y desinféctala, y luego hiérvela al menos 5 minutos."
+        "en": "After the water boils, keep heating it, usually for 3 to 5 minutes. If you must drink river, well or lake water, clear and disinfect it first, then boil it for at least 5 minutes.",
+        "zh": "水沸后，通常要继续加热3到5分钟。不得不喝河水、井水或湖水时，先澄清、消毒，再煮沸至少5分钟。",
+        "yue": "水滾之後，繼續加熱，一般要3至5分鐘。如果迫不得已要飲河水、井水或者湖水，要先澄清同消毒，再煲滾，滾最少5分鐘。",
+        "es": "Cuando el agua hierva, sigue calentándola, normalmente de 3 a 5 minutos. Si no tienes más remedio que beber agua de río, de pozo o de lago, primero quítale lo turbio y desinféctala, y luego hiérvela al menos 5 minutos."
        },
        "sources": [
         {
@@ -25203,10 +25290,10 @@
         "es": "Ministerio de Medio Ambiente (2026); Centros para el Control de Enfermedades de Taiwán (2001)"
        },
        "says": {
-        "en": "Boil tap water before you drink it, even if it looks normal. Keep it boiling for at least 1 minute. If it smells strongly of chlorine, take the lid off and boil 1 to 3 more minutes.",
+        "en": "Boil tap water before you drink it, even if it looks normal. Keep it boiling for at least 1 minute. If it smells strongly of chlorine, you can take the lid off once it boils and go on for 1 to 3 more minutes.",
         "zh": "自来水看起来正常，喝之前也要煮沸。水沸腾后，继续煮至少1分钟。消毒水味较重时，水开后可以掀开盖子，再煮1到3分钟。",
-        "yue": "自來水就算睇落正常，飲之前都要煲滾。水滾之後，繼續煲最少1分鐘。如果消毒水味好重，就打開個蓋，再煲多1至3分鐘。",
-        "es": "Hierve el agua del grifo (de la llave) antes de beberla, aunque se vea normal. Mantenla hirviendo al menos 1 minuto. Si huele mucho a cloro, quita la tapa y hiérvela de 1 a 3 minutos más."
+        "yue": "自來水就算睇落正常，飲之前都要煲滾。水滾之後，繼續煲最少1分鐘。如果消毒水味好重，可以等水滾之後打開個蓋，再煲多1至3分鐘。",
+        "es": "Hierve el agua del grifo (de la llave) antes de beberla, aunque se vea normal. Mantenla hirviendo al menos 1 minuto. Si huele mucho a cloro, puedes quitar la tapa cuando ya hierva y seguir hirviéndola de 1 a 3 minutos más."
        },
        "sources": [
         {
@@ -25414,10 +25501,10 @@
         "es": "Agencia de Protección Ambiental (EPA)"
        },
        "says": {
-        "en": "Keep a rolling boil for at least 1 minute. Above 5,000 feet, boil for 3 minutes.",
-        "zh": "保持滚沸至少1分钟。海拔5000英尺以上，煮沸3分钟。",
-        "yue": "要保持大滾最少1分鐘。喺高度5,000呎以上，要滾3分鐘。",
-        "es": "Mantén el agua hirviendo a borbotones durante al menos 1 minuto. A más de 5000 pies de altitud, hiérvela 3 minutos."
+        "en": "Keep a rolling boil for at least 1 minute. Above 5,000 feet (the EPA also writes 1,000 metres), boil for 3 minutes.",
+        "zh": "保持滚沸至少1分钟。海拔5000英尺（EPA也写作1000米）以上，煮沸3分钟。",
+        "yue": "要保持大滾最少1分鐘。喺高度5,000呎以上（EPA又寫做1,000米），要滾3分鐘。",
+        "es": "Mantén el agua hirviendo a borbotones durante al menos 1 minuto. A más de 5000 pies de altitud (la EPA escribe también 1000 metros), hiérvela 3 minutos."
        },
        "sources": [
         {
@@ -25615,10 +25702,10 @@
         "es": "Departamento de Salud, Servicio de Salud para Viajeros (consejos para viajeros)"
        },
        "says": {
-        "en": "Use 2% iodine tincture. Clear water: 5 drops in 1 litre, wait 30 minutes. Cloudy or icy water: 10 drops, wait a few hours. Not if you have thyroid disease or react to iodine. This page gives no dose for bleach.",
-        "zh": "用2%的碘酊（碘酒）。清水：1升加5滴，等30分钟。浑水或冰冷的水：1升加10滴，等几小时。有甲状腺疾病或对碘敏感的人不要用。这个网页没有给出漂白水的用量。",
-        "yue": "用2%碘酊。清水：1公升加5滴，等30分鐘。混濁或者冰凍嘅水：加10滴，等幾個鐘。有甲狀腺病或者對碘敏感，就唔好用。呢頁冇講漂白水要落幾多。",
-        "es": "Usa tintura de yodo al 2 %. Agua clara: 5 gotas en 1 litro; espera 30 minutos. Agua turbia o helada: 10 gotas; espera unas horas. No la uses si tienes una enfermedad de la tiroides o eres sensible al yodo. Esta página no da una dosis de lejía (cloro)."
+        "en": "Use 2% iodine tincture. Clear water: 5 drops in 1 litre, wait 30 minutes. Cloudy or icy water: 10 drops in 1 litre, wait a few hours. Not if you have thyroid disease or react to iodine. The department's page gives no dose for bleach.",
+        "zh": "用2%的碘酊（碘酒）。清水：1升加5滴，等30分钟。浑水或冰冷的水：1升加10滴，等几小时。有甲状腺疾病或对碘敏感的人不要用。卫生署的网页没有给出漂白水的用量。",
+        "yue": "用2%碘酊。清水：1公升加5滴，等30分鐘。混濁或者冰凍嘅水：1公升加10滴，等幾個鐘。有甲狀腺病或者對碘敏感，就唔好用。衞生署嘅網頁冇講漂白水要落幾多。",
+        "es": "Usa tintura de yodo al 2 %. Agua clara: 5 gotas en 1 litro; espera 30 minutos. Agua turbia o helada: 10 gotas en 1 litro; espera unas horas. No la uses si tienes una enfermedad de la tiroides o eres sensible al yodo. La página del Departamento de Salud no da una dosis de lejía (cloro)."
        },
        "sources": [
         {
@@ -25647,9 +25734,9 @@
         "es": "CDC de China (guía de terremotos de 2026; guía de sequía de 2010)"
        },
        "says": {
-        "en": "Crush chlorine tablets, dissolve them in a bowl of water, pour the clear part into the bucket and stir. Cover it for 30 minutes. Follow the packet: usually 1 tablet (200 to 400 mg of chlorine) for 50 kg of water, about 50 litres.",
+        "en": "Crush chlorine tablets, dissolve them in a bowl of water, pour the clear part into the bucket and stir. Cover it for 30 minutes. Follow the packet: usually 1 tablet (200 to 400 mg of available chlorine) for 50 kg of water, about 50 litres.",
         "zh": "把含氯消毒片压碎，放进碗里加水化开，把上面的清液倒进水桶，搅匀。盖上盖子，等30分钟。按说明书用：一般1片（含有效氯200到400毫克）用于50公斤水，约50升。",
-        "yue": "將含氯消毒片壓碎，喺一碗水入面溶開，將上面清嘅水倒入水桶，攪勻。冚住30分鐘。跟包裝說明：一般50公斤水（大約50公升）落1片（含氯200至400毫克）。",
+        "yue": "將含氯消毒片壓碎，喺一碗水入面溶開，將上面清嘅水倒入水桶，攪勻。冚住30分鐘。跟包裝說明：一般50公斤水（大約50公升）落1片（含有效氯200至400毫克）。",
         "es": "Tritura pastillas de cloro, disuélvelas en un tazón de agua, vierte la parte clara en el balde o cubo y mezcla. Tápalo 30 minutos. Sigue el envase: lo habitual es 1 pastilla (de 200 a 400 mg de cloro activo) para 50 kg de agua, unos 50 litros."
        },
        "sources": [
@@ -25709,7 +25796,7 @@
         "en": "Add 2 drops of bleach sold as safe for drinking water to each litre. Wait 30 minutes. The guide does not say how strong the bleach is.",
         "zh": "每升水加2滴漂白水，要用标明可用于饮用水的那种。等30分钟。指南没有写漂白水的浓度。",
         "yue": "每公升水加2滴標明可以用喺飲用水嘅漂白水。等30分鐘。指引冇講漂白水濃度幾多。",
-        "es": "Añade 2 gotas de lejía apta para consumo humano por cada litro. Espera 30 minutos. La guía no dice qué concentración tiene la lejía."
+        "es": "Añade 2 gotas de lejía apta para el agua de beber por cada litro. Espera 30 minutos. La guía no dice qué concentración tiene la lejía."
        },
        "sources": [
         {
@@ -25728,7 +25815,7 @@
         "es": "Secretaría de Salud"
        },
        "says": {
-        "en": "Add 2 drops of household chlorine (6% sodium hypochlorite) to each litre. Let it stand 30 minutes in a plastic or glass container.",
+        "en": "Add 2 drops of household chlorine bleach (6% sodium hypochlorite) to each litre. Let it stand 30 minutes in a plastic or glass container.",
         "zh": "每升水加2滴家用含氯漂白水（次氯酸钠6%）。装在塑料或玻璃容器里，静置30分钟。",
         "yue": "每公升水加2滴家用漂白水（含6%次氯酸鈉）。放喺膠或者玻璃容器度，等30分鐘。",
         "es": "Agrega 2 gotas de cloro de uso doméstico (hipoclorito de sodio al 6 %) por cada litro. Deja reposar el agua 30 minutos en un recipiente de plástico o vidrio."
@@ -25750,10 +25837,10 @@
         "es": "Guatemala: Secretaría de Seguridad Alimentaria y Nutricional (SESAN), con el Ministerio de Salud"
        },
        "says": {
-        "en": "Add 1 drop of liquid chlorine to each litre. Mix well and wait 30 minutes. Do not add more than this. It does not say how strong the chlorine is.",
-        "zh": "每升水加1滴含氯漂白水（液体）。搅匀，等30分钟。不要多加。资料没有写漂白水的浓度。",
+        "en": "Add 1 drop of liquid chlorine bleach to each litre. Mix well and wait 30 minutes. Do not add more than this. The guide does not say how strong the bleach is.",
+        "zh": "每升水加1滴含氯漂白水（液体）。搅匀，等30分钟。不要多加。这份指南没有写漂白水的浓度。",
         "yue": "每公升水加1滴液體漂白水。攪勻，等30分鐘。唔好加多過呢個份量。指引冇講漂白水濃度幾多。",
-        "es": "Agrega 1 gota de cloro líquido por cada litro. Mezcla bien y espera 30 minutos. No agregues más cloro que eso. La guía no dice qué concentración tiene el cloro."
+        "es": "Agrega 1 gota de cloro líquido (lejía) por cada litro. Mezcla bien y espera 30 minutos. No agregues más cloro que eso. La guía no dice qué concentración tiene el cloro."
        },
        "sources": [
         {
@@ -25770,6 +25857,11 @@
          "work": "gt-sesan-water-2017",
          "at": "Cloración",
          "quote": "No se debe agregar más cloro del recomendado para purificar el agua"
+        },
+        {
+         "work": "gt-sesan-water-2017",
+         "at": "Cloración (shows that cloro here includes household bleach, lejía)",
+         "quote": "hipoclorito de sodio (lejía)"
         }
        ]
       },
@@ -25782,10 +25874,10 @@
         "es": "Unidad Administrativa Especial de Alimentación Escolar"
        },
        "says": {
-        "en": "Clear water: 2 drops of chlorine bleach in each litre. Cloudy water: filter it or let it settle, then 4 drops. Wait at least 30 minutes. The guide does not say how strong the bleach is.",
+        "en": "Clear water: 2 drops of chlorine bleach in each litre. Cloudy water: filter it or let it settle, then 4 drops in each litre. Wait at least 30 minutes. The guide does not say how strong the bleach is.",
         "zh": "清水：每升加2滴含氯漂白水。浑水：先过滤或沉淀，再每升加4滴。至少等30分钟。指南没有写漂白水的浓度。",
-        "yue": "清水：每公升加2滴含氯漂白水。混濁嘅水：先過濾或者等佢沉澱，再加4滴。等最少30分鐘。指引冇講漂白水濃度幾多。",
-        "es": "Agua clara: 2 gotas de blanqueador con cloro por cada litro. Agua turbia: fíltrala o deja que se asiente, y luego 4 gotas. Espera al menos 30 minutos. La guía no dice qué concentración tiene el blanqueador."
+        "yue": "清水：每公升加2滴含氯漂白水。混濁嘅水：先過濾或者等佢沉澱，再每公升加4滴。等最少30分鐘。指引冇講漂白水濃度幾多。",
+        "es": "Agua clara: 2 gotas de blanqueador con cloro por cada litro. Agua turbia: fíltrala o deja que se asiente, y luego 4 gotas por cada litro. Espera al menos 30 minutos. La guía no dice qué concentración tiene el blanqueador."
        },
        "sources": [
         {
@@ -26017,10 +26109,10 @@
      ],
      "elsewhere": {
       "says": {
-       "en": "Use water-treatment tablets as the packet says. If you have none, add 3 to 5 drops of unscented 5 to 9% bleach to each litre and wait at least 30 minutes (World Health Organization).",
-       "zh": "用净水消毒片，按包装说明用。没有的话，每升水加3到5滴不加香料、浓度5%到9%的漂白水，至少等30分钟（世界卫生组织）。",
-       "yue": "用食水消毒片，跟包裝寫嘅方法用。如果冇，每公升水加3至5滴冇加香味、濃度5%至9%嘅漂白水，等最少30分鐘（世界衞生組織）。",
-       "es": "Usa pastillas potabilizadoras como dice el envase. Si no tienes, añade de 3 a 5 gotas de lejía (cloro o lavandina) sin perfume del 5 al 9 % por cada litro y espera al menos 30 minutos (Organización Mundial de la Salud, OMS)."
+       "en": "Use water-treatment tablets as the packet says. If you have none, add 3 to 5 drops of unscented 5 to 9% household chlorine bleach to each litre and wait at least 30 minutes (World Health Organization).",
+       "zh": "用净水消毒片，按包装说明用。没有的话，每升水加3到5滴不加香料、浓度5%到9%的家用含氯漂白水，至少等30分钟（世界卫生组织）。",
+       "yue": "用食水消毒片，跟包裝寫嘅方法用。如果冇，每公升水加3至5滴冇加香味、濃度5%至9%嘅家用含氯漂白水，等最少30分鐘（世界衞生組織）。",
+       "es": "Usa pastillas potabilizadoras como dice el envase. Si no tienes, añade de 3 a 5 gotas de lejía doméstica (cloro o lavandina) sin perfume del 5 al 9 % por cada litro y espera al menos 30 minutos (Organización Mundial de la Salud, OMS)."
       },
       "sources": [
        {
@@ -26050,7 +26142,7 @@
         "es": "Centro de Seguridad Alimentaria"
        },
        "says": {
-        "en": "Save only undamaged double-seamed metal cans and sterilised foil pouches. Take off the label, wash with soap, dip in clean boiling water for 2 minutes, dry for 1 hour.",
+        "en": "Save only undamaged double-seamed metal cans and sterilised foil pouches. Take off the label, wash with soap, dip in clean boiling water for 2 minutes, dry for at least 1 hour.",
         "zh": "只有没损坏的双缝盖金属罐和杀菌软袋可以留。撕掉标签，用肥皂洗，放进干净的沸水中浸2分钟，再风干最少1小时。",
         "yue": "只有冇損壞嘅雙縫蓋金屬罐同殺菌軟袋（軟箔袋）可以留。撕走標籤，用水同番梘洗乾淨，浸入滾緊嘅乾淨水2分鐘，再風乾最少1個鐘。",
         "es": "Guarda solo las latas de metal con doble cierre y las bolsas de aluminio esterilizadas que no estén dañadas. Quita la etiqueta, lava con jabón, sumerge 2 minutos en agua limpia hirviendo y deja secar al menos 1 hora."
@@ -26121,10 +26213,10 @@
         "es": "Ministerio de Sanidad; Conselleria de Sanidad de la Generalitat Valenciana"
        },
        "says": {
-        "en": "Keep only undamaged airtight tins and jars: wash with soap, rinse, dip in boiling water for 2 minutes, dry for 1 hour. Valencia says throw away jars with screw caps.",
-        "zh": "只留没损坏的密封罐头和玻璃罐：用肥皂洗，冲干净，放进开水中浸2分钟，晾干1小时。巴伦西亚说，螺旋盖的玻璃罐要扔掉。",
-        "yue": "只可以留冇損壞嘅密封罐頭同玻璃樽：用番梘洗，過清水，浸入滾緊嘅水2分鐘，再晾乾1個鐘。瓦倫西亞話，扭蓋嘅玻璃樽要掉咗佢。",
-        "es": "Guarda solo las latas y los tarros herméticos sin daños: lávalos con agua y jabón, enjuágalos, sumérgelos 2 minutos en agua hirviendo y déjalos secar 1 hora. Valencia dice que tires los tarros y botellas con tapón de rosca."
+        "en": "Keep only undamaged airtight tins and jars: wash with soap, rinse, dip in boiling water for 2 minutes, dry for 1 hour. Valencia says throw away jars and bottles with screw caps, even if the food looks fine.",
+        "zh": "只留没损坏的密封罐头和玻璃罐：用肥皂洗，冲干净，放进开水中浸2分钟，晾干1小时。巴伦西亚说，螺旋盖的玻璃罐和瓶子要扔掉，就算里面的食物看起来没事也要扔。",
+        "yue": "只可以留冇損壞嘅密封罐頭同玻璃樽：用番梘洗，過清水，浸入滾緊嘅水2分鐘，再晾乾1個鐘。瓦倫西亞話，凡係扭蓋嘅樽都要掉咗佢，就算入面嘅食物睇落冇事都一樣。",
+        "es": "Guarda solo las latas y los tarros herméticos sin daños: lávalos con agua y jabón, enjuágalos, sumérgelos 2 minutos en agua hirviendo y déjalos secar 1 hora. Valencia dice que tires los tarros y botellas con tapón de rosca, aunque la comida parezca estar bien."
        },
        "sources": [
         {
@@ -26169,7 +26261,7 @@
       {
        "place": "colombia",
        "who": {
-        "en": "National disaster office (UNGRD)",
+        "en": "National disaster risk unit (UNGRD)",
         "zh": "国家灾害风险管理机构（UNGRD）",
         "yue": "國家災害風險管理局（UNGRD）",
         "es": "Unidad Nacional para la Gestión del Riesgo de Desastres (UNGRD)"
@@ -26197,10 +26289,10 @@
         "es": "Ministerio de Salud"
        },
        "says": {
-        "en": "Throw away any fresh food that flood water has touched. This page says nothing about tins.",
-        "zh": "洪水碰过的新鲜食物，全部扔掉。这个网页没有提到罐头。",
-        "yue": "洪水掂過嘅新鮮食物，全部要掉咗佢。呢頁冇講罐頭點處理。",
-        "es": "Desecha cualquier alimento fresco que haya tenido contacto con agua de inundación. Esta página no dice nada de las latas."
+        "en": "Throw away any fresh food that flood water has touched. The ministry's page says nothing about tins.",
+        "zh": "洪水碰过的新鲜食物，全部扔掉。卫生部的网页没有提到罐头。",
+        "yue": "洪水掂過嘅新鮮食物，全部要掉咗佢。衞生部嘅網頁冇講罐頭點處理。",
+        "es": "Desecha cualquier alimento fresco que haya tenido contacto con agua de inundación. La página del ministerio no dice nada de las latas."
        },
        "sources": [
         {
@@ -26403,10 +26495,10 @@
         "es": "PAGASA, el servicio meteorológico"
        },
        "says": {
-        "en": "Do not eat food until it has been checked for flood water.",
-        "zh": "食物先检查有没有沾过洪水，没检查之前不要吃。",
-        "yue": "食物未檢查過有冇掂過洪水之前，唔好食。",
-        "es": "No comas ningún alimento hasta comprobar si lo tocó el agua de la inundación."
+        "en": "Do not eat food or drink water until it has been checked and you know no flood water got into it.",
+        "zh": "食物和水都要先检查，确定没有混进洪水，才能吃喝。",
+        "yue": "食物同水，都要檢查過、知道冇洪水入過，先好食、先好飲。",
+        "es": "No comas alimentos ni bebas agua hasta haberlos revisado y saber que no les entró agua de la inundación."
        },
        "sources": [
         {
@@ -26621,10 +26713,10 @@
         "es": "Servicio Geológico Colombiano (guía para la ceniza volcánica)"
        },
        "says": {
-        "en": "Store one gallon for each person for each day, for at least 72 hours.",
-        "zh": "每人每天一加仑，至少存72小时的量。",
-        "yue": "每人每日一加侖，儲夠最少72小時。",
-        "es": "Almacena un galón por persona por día, para por lo menos 72 horas."
+        "en": "Store one gallon (about 3.8 litres) for each person for each day, for at least 72 hours.",
+        "zh": "每人每天一加仑（约3.8升），至少存72小时的量。",
+        "yue": "每人每日一加侖（大約3.8公升），儲夠最少72小時。",
+        "es": "Almacena un galón (unos 3.8 litros) por persona por día, para por lo menos 72 horas."
        },
        "sources": [
         {
@@ -26883,10 +26975,10 @@
         "es": "Centro de Seguridad Alimentaria"
        },
        "says": {
-        "en": "Keep the door shut: a closed fridge keeps food safe for 2 to 4 hours. Throw away risky food that was warmer than 4 °C for more than 4 hours.",
-        "zh": "关好冰箱门：门一直关着，冷藏室可以安全保存食物2至4小时。有潜在风险的食物，在高于4°C的温度下放了超过4小时，就要扔掉。",
-        "yue": "唔好開雪櫃門：門一直閂住，雪櫃可以安全保存食物2至4個鐘。有潛在風險嘅食物，如果喺攝氏4度以上超過4個鐘，就要掉咗佢。",
-        "es": "No abras la puerta: un refrigerador cerrado mantiene seguros los alimentos de 2 a 4 horas. Tira a la basura los alimentos de riesgo que hayan estado a más de 4 °C durante más de 4 horas."
+        "en": "Keep the door shut: a closed fridge keeps food safe for 2 to 4 hours. Risky food (such as meat, seafood, eggs, milk, cut fruit and cooked food) that was warmer than 4 °C for 2 to 4 hours: use it at once. For more than 4 hours: throw it away.",
+        "zh": "关好冰箱门：门一直关着，冷藏室可以安全保存食物2至4小时。有潜在风险的食物（例如肉类、海鲜、蛋、奶、切开的水果和熟食），在高于4°C的温度下放了2至4小时：马上用掉。超过4小时：扔掉。",
+        "yue": "唔好開雪櫃門：門一直閂住，雪櫃可以安全保存食物2至4個鐘。有潛在風險嘅食物（例如肉、海鮮、蛋、奶、切開咗嘅生果同煮熟嘅嘢），如果喺攝氏4度以上2至4個鐘：要即刻用。超過4個鐘：掉咗佢。",
+        "es": "No abras la puerta: un refrigerador cerrado mantiene seguros los alimentos de 2 a 4 horas. Alimentos de riesgo (como carne, pescado y mariscos, huevos, leche, fruta cortada y comida cocinada) que hayan estado a más de 4 °C de 2 a 4 horas: úsalos de inmediato. Si fueron más de 4 horas: tíralos a la basura."
        },
        "sources": [
         {
@@ -26937,10 +27029,10 @@
         "es": "Oficina de Salud de la ciudad de Taichung"
        },
        "says": {
-        "en": "Open the fridge less. Put milk, meat, fish and eggs on ice. Do not eat chilled ready-to-eat food such as sushi or salad, however long the power was off.",
-        "zh": "少开冰箱。把牛奶、肉、鱼和蛋放进有冰块的容器里。寿司、沙拉等冷藏的即食食品，无论停电多久，都不要吃。",
-        "yue": "少啲開雪櫃門。將奶、肉、魚同蛋放入有冰嘅容器。冷藏嘅即食食品，例如壽司或者沙律，無論停電幾耐都唔好食。",
-        "es": "Abre menos el refrigerador. Pon en hielo la leche, la carne, el pescado y los huevos. No comas alimentos refrigerados listos para comer, como sushi o ensalada, sin importar cuánto duró el corte de luz."
+        "en": "Open the fridge less. Put milk, meat, fish and eggs at once in a container with ice. Do not eat chilled ready-to-eat food such as sushi or salad, however long the power was off.",
+        "zh": "少开冰箱。马上把牛奶、肉、鱼和蛋放进有冰块的容器里。寿司、沙拉等冷藏的即食食品，无论停电多久，都不要吃。",
+        "yue": "少啲開雪櫃門。即刻將奶、肉、魚同蛋放入有冰嘅容器。冷藏嘅即食食品，例如壽司或者沙律，無論停電幾耐都唔好食。",
+        "es": "Abre menos el refrigerador. Pon de inmediato la leche, la carne, el pescado y los huevos en un recipiente con hielo. No comas alimentos refrigerados listos para comer, como sushi o ensalada, sin importar cuánto duró el corte de luz."
        },
        "sources": [
         {
@@ -27232,16 +27324,26 @@
     {
      "number": "2572 8427",
      "for": {
-      "en": "where the nearest temporary shelter is, when a landslip warning is in force",
-      "zh": "山泥倾泻警告生效时，查询最近的临时庇护中心在哪里",
-      "yue": "山泥傾瀉警告生效嗰陣，查最近嘅臨時庇護中心喺邊",
-      "es": "dónde está el refugio temporal más cercano, cuando hay aviso de deslizamientos de tierra (Landslip Warning)"
+      "en": "where the nearest temporary shelter is, when typhoon signal No. 8 or higher, a landslip warning, or a red or black rainstorm signal is in force",
+      "zh": "查询最近的临时庇护中心在哪里；八号或以上台风信号、山泥倾泻警告、红色或黑色暴雨警告信号生效时，24小时有人接听",
+      "yue": "查最近嘅臨時庇護中心喺邊；八號或以上風球、山泥傾瀉警告、紅雨或者黑雨生效嗰陣，24小時有人聽",
+      "es": "dónde está el refugio temporal más cercano, cuando está en vigor la señal de tifón n.º 8 o superior, el aviso de deslizamientos de tierra (Landslip Warning) o la señal roja o negra de lluvia"
      },
      "sources": [
       {
        "work": "hko-landslip",
        "at": "注意事項",
        "quote": "如需查詢就近庇護站資料，可致電民政事務總署緊急熱線2572 8427。"
+      },
+      {
+       "work": "hko-landslip",
+       "at": "注意事項 四",
+       "quote": "在山泥傾瀉警告發出後，民政事務總署將開放臨時庇護站。"
+      },
+      {
+       "work": "had-emergency",
+       "at": "緊急事故",
+       "quote": "當八號或以上熱帶氣旋警告、山泥傾瀉警告或紅／黑色暴雨警告信號生效時，民政事務總署緊急事故協調中心連同緊急事故熱線 將會二十四小時運作"
       }
      ]
     }
@@ -27274,10 +27376,10 @@
       "es": "Hay un ciclón tropical a unos 800 km o menos, y puede afectar a Hong Kong."
      },
      "do": {
-      "en": "Take care with plans, above all at sea. Watch for news.",
-      "zh": "安排活动要小心，尤其是海上活动。留意最新消息。",
-      "yue": "安排活動要小心，尤其係出海。留意消息。",
-      "es": "Ten cuidado con tus planes, sobre todo en el mar. Sigue las noticias."
+      "en": "Take precautions against the wind. If you plan to go out, remember that the storm may affect your trip, above all at sea. Watch for news.",
+      "zh": "采取防风措施。如果打算外出，记住风暴可能影响你的行程，尤其是在海上。留意最新消息。",
+      "yue": "做好防風措施。如果打算出門，記住風暴可能會影響你嘅行程，尤其係出海。留意消息。",
+      "es": "Toma precauciones contra el viento. Si piensas salir, recuerda que la tormenta puede afectar tu viaje, sobre todo en el mar. Sigue las noticias."
      },
      "sources": [
       {
@@ -27289,6 +27391,11 @@
        "work": "hko-signal-precautions",
        "at": "一號",
        "quote": "請採取防風措施，如擬外出，應緊記熱帶氣旋可能影響你的行程"
+      },
+      {
+       "work": "hko-signal-precautions",
+       "at": "一號",
+       "quote": "並注意離岸海域可能有強風及有湧浪。留意電台、電視台廣播或瀏覽天文台網頁"
       }
      ]
     },
@@ -27349,7 +27456,7 @@
     {
      "name": "九號烈風或暴風風力增強信號 T9 (Increasing Gale or Storm)",
      "means": {
-      "en": "The gale or storm is getting much stronger.",
+      "en": "The gale or storm is getting much stronger, or is expected to.",
       "zh": "烈风或暴风正在或预料会显著加强。",
       "yue": "烈風或暴風嘅風力，現正或者預料會顯著加強。",
       "es": "El temporal o la tormenta se está volviendo mucho más fuerte, o se espera que lo haga."
@@ -27376,10 +27483,10 @@
     {
      "name": "十號颶風信號 T10 (Hurricane)",
      "means": {
-      "en": "Hurricane-force wind of 118 km/h or more.",
+      "en": "Hurricane-force wind, 118 km/h or more, is blowing or expected.",
       "zh": "风力正在或预料会达到飓风程度，风速每小时118公里或以上。",
       "yue": "風力現正或者預料會達到颶風程度：每小時118公里或以上。",
-      "es": "Viento con fuerza de huracán, de 118 km/h o más."
+      "es": "Sopla, o se espera, viento con fuerza de huracán, de 118 km/h o más."
      },
      "do": {
       "en": "Stay in shelter. If the wind suddenly drops, it may be the eye: it can come back from another side at any moment. Do not go out.",
@@ -27403,10 +27510,10 @@
     {
      "name": "黃色暴雨警告信號 黃雨 (Amber Rainstorm Signal)",
      "means": {
-      "en": "More than 30 mm of rain in an hour over much of Hong Kong. Low places can flood.",
+      "en": "More than 30 mm of rain in an hour has fallen or is expected over much of Hong Kong. Low places can flood.",
       "zh": "香港广泛地区一小时的雨量，已经或预料会超过30毫米。低洼地方可能水淹。",
       "yue": "香港廣泛地區錄得或者預料會有每小時超過30毫米嘅大雨。低窪地方可能水浸。",
-      "es": "Más de 30 mm de lluvia en una hora en gran parte de Hong Kong. Las zonas bajas pueden inundarse."
+      "es": "Han caído, o se esperan, más de 30 mm de lluvia en una hora en gran parte de Hong Kong. Las zonas bajas pueden inundarse."
      },
      "do": {
       "en": "Take care and stay away from streams and rivers that flood.",
@@ -27424,16 +27531,21 @@
        "work": "hko-rainstorm",
        "at": "黃色暴雨警告信號",
        "quote": "市民亦應避免接近容易氾濫的河道"
+      },
+      {
+       "work": "hko-rainstorm",
+       "at": "暴雨警告系統",
+       "quote": "一些低窪地帶及排水情況欠佳的地區會出現水淹。"
       }
      ]
     },
     {
      "name": "紅色暴雨警告信號 紅雨 (Red Rainstorm Signal)",
      "means": {
-      "en": "More than 50 mm of rain in an hour. Roads can flood badly.",
+      "en": "More than 50 mm of rain in an hour has fallen or is expected over much of Hong Kong. Roads can flood badly.",
       "zh": "香港广泛地区一小时的雨量，已经或预料会超过50毫米。道路可能严重水淹。",
-      "yue": "錄得或者預料會有每小時超過50毫米嘅大雨。道路可能嚴重水浸。",
-      "es": "Más de 50 mm de lluvia en una hora. Las calles y carreteras pueden inundarse mucho."
+      "yue": "香港廣泛地區錄得或者預料會有每小時超過50毫米嘅大雨。道路可能嚴重水浸。",
+      "es": "Han caído, o se esperan, más de 50 mm de lluvia en una hora en gran parte de Hong Kong. Las calles y carreteras pueden inundarse mucho."
      },
      "do": {
       "en": "Stop work outdoors in the open. Before going out, think whether weather and roads allow it. Children not yet on the way to school stay home.",
@@ -27451,16 +27563,21 @@
        "work": "hko-rainstorm",
        "at": "紅/黑色暴雨警告信號",
        "quote": "未離家上學的學生應留在家中"
+      },
+      {
+       "work": "hko-rainstorm",
+       "at": "暴雨警告系統",
+       "quote": "大雨將引致道路嚴重水淹並造成交通擠塞"
       }
      ]
     },
     {
      "name": "黑色暴雨警告信號 黑雨 (Black Rainstorm Signal)",
      "means": {
-      "en": "More than 70 mm of rain in an hour.",
+      "en": "More than 70 mm of rain in an hour has fallen or is expected over much of Hong Kong.",
       "zh": "香港广泛地区一小时的雨量，已经或预料会超过70毫米。",
-      "yue": "錄得或者預料會有每小時超過70毫米嘅豪雨。",
-      "es": "Más de 70 mm de lluvia en una hora."
+      "yue": "香港廣泛地區錄得或者預料會有每小時超過70毫米嘅豪雨。",
+      "es": "Han caído, o se esperan, más de 70 mm de lluvia en una hora en gran parte de Hong Kong."
      },
      "do": {
       "en": "Stay indoors in a safe place until the heavy rain has passed. If your home may flood badly, think about leaving it until the water goes down. If you have nowhere safe, go to a temporary shelter.",
@@ -27489,16 +27606,16 @@
     {
      "name": "山泥傾瀉警告 (Landslip Warning)",
      "means": {
-      "en": "Long, heavy rain makes many landslips very likely. Single ones can also happen with no warning.",
+      "en": "Long, heavy rain makes many landslips very likely. Single ones can also happen when no warning is in force.",
       "zh": "持续大雨极有可能造成大量山泥倾泻。没有发出警告时，也可能有个别山泥倾泻。",
-      "yue": "大雨持續，極有可能引致大量山泥傾瀉。個別嘅山泥傾瀉，冇警告都可以發生。",
-      "es": "Con la lluvia larga y fuerte es muy probable que haya muchos deslizamientos de tierra. También puede haber alguno aislado sin ningún aviso."
+      "yue": "大雨持續，極有可能引致大量山泥傾瀉。個別嘅山泥傾瀉，冇警告生效嗰陣都可以發生。",
+      "es": "Con la lluvia larga y fuerte es muy probable que haya muchos deslizamientos de tierra. También puede haber alguno aislado cuando no hay ningún aviso vigente."
      },
      "do": {
-      "en": "Stay home or somewhere safe. Keep away from steep slopes and retaining walls. If a slope or wall threatens your home, leave at once.",
-      "zh": "留在家中或其他安全地方。远离陡峭的斜坡和护土墙。如果斜坡或护土墙威胁到你的住所，立即离开。",
-      "yue": "留喺屋企或者其他安全地方。遠離陡峭嘅斜坡同護土牆。如果斜坡或者護土牆威脅到你屋企，即刻離開。",
-      "es": "Quédate en casa o en un lugar seguro. Aléjate de laderas empinadas y muros de contención. Si una ladera o un muro amenaza tu casa, sal de inmediato."
+      "en": "Stay home or somewhere safe. Keep away from steep slopes and retaining walls. If a dangerous slope, a retaining wall or an overhanging boulder threatens your home, leave at once and go somewhere safe.",
+      "zh": "留在家中或其他安全地方。远离陡峭的斜坡和护土墙。如果危险的斜坡、护土墙或悬在上方的大石威胁到你的住所，立即离开，到安全的地方去。",
+      "yue": "留喺屋企或者其他安全地方。遠離陡峭嘅斜坡同護土牆。如果危險斜坡、護土牆或者懸垂嘅大石威脅到你屋企，即刻離開，去安全地方。",
+      "es": "Quédate en casa o en un lugar seguro. Aléjate de laderas empinadas y muros de contención. Si una ladera peligrosa, un muro de contención o una roca que sobresale amenaza tu casa, sal de inmediato y ve a un lugar seguro."
      },
      "sources": [
       {
@@ -27510,6 +27627,11 @@
        "work": "hko-landslip",
        "at": "注意事項",
        "quote": "如果你認為你居住的地方受到危險斜坡、護土牆或懸垂大石所威脅，你亦應立即撤離居所，到安全地方暫避。"
+      },
+      {
+       "work": "hko-landslip",
+       "at": "山泥傾瀉警告",
+       "quote": "所以一些因雨勢較小而未能預測到的局部地區性山泥傾瀉，仍會在山泥傾瀉警告沒有生效的時候出現。"
       }
      ]
     },
@@ -27658,10 +27780,10 @@
     {
      "name": "蓝色预警 (Blue warning)",
      "means": {
-      "en": "The lowest of four levels: ordinary danger. For rain: 50 mm within 12 hours.",
-      "zh": "四级中最低的一级：程度一般。暴雨：12小时内降雨量达50毫米以上。",
-      "yue": "四級入面最低：危險程度一般。落雨：12小時內50毫米。",
-      "es": "El más bajo de cuatro niveles: peligro ordinario. Para la lluvia: 50 mm en 12 horas."
+      "en": "The lowest of four levels: ordinary danger. For rain: 50 mm or more within 12 hours, fallen or expected.",
+      "zh": "四级中最低的一级：程度一般。暴雨：12小时内降雨量将达或已达50毫米以上。",
+      "yue": "四級入面最低：危險程度一般。落雨：12小時內50毫米或以上，已經落咗或者預料會落。",
+      "es": "El más bajo de cuatro niveles: peligro ordinario. Para la lluvia: 50 mm o más en 12 horas, caídos o previstos."
      },
      "do": {
       "en": "Take note and prepare. Drivers watch for water on roads.",
@@ -27679,16 +27801,21 @@
        "work": "china-warning-signals-2007",
        "at": "暴雨蓝色预警信号",
        "quote": "驾驶人员应当注意道路积水和交通阻塞，确保安全"
+      },
+      {
+       "work": "china-warning-signals-2007",
+       "at": "暴雨蓝色预警信号",
+       "quote": "12小时内降雨量将达50毫米以上，或者已达50毫米以上且降雨可能持续"
       }
      ]
     },
     {
      "name": "黄色预警 (Yellow warning)",
      "means": {
-      "en": "The second level: more serious. For rain: 50 mm within 6 hours.",
-      "zh": "从低到高第二级：程度较重。暴雨：6小时内降雨量达50毫米以上。",
-      "yue": "由低數起第二級：較為嚴重。落雨：6小時內50毫米。",
-      "es": "El segundo nivel: más serio. Para la lluvia: 50 mm en 6 horas."
+      "en": "The second of four levels, counting up from the lowest: more serious. For rain: 50 mm or more within 6 hours, fallen or expected.",
+      "zh": "四级中从低到高的第二级：程度较重。暴雨：6小时内降雨量将达或已达50毫米以上。",
+      "yue": "四級入面，由低數起第二級：較為嚴重。落雨：6小時內50毫米或以上，已經落咗或者預料會落。",
+      "es": "El segundo de cuatro niveles, contando desde el más bajo: más serio. Para la lluvia: 50 mm o más en 6 horas, caídos o previstos."
      },
      "do": {
       "en": "Stop work in the open. People in dangerous places or unsafe houses move to shelter.",
@@ -27712,10 +27839,10 @@
     {
      "name": "橙色预警 (Orange warning)",
      "means": {
-      "en": "The third level: severe. For rain: 50 mm within 3 hours.",
-      "zh": "从低到高第三级：程度严重。暴雨：3小时内降雨量达50毫米以上。",
-      "yue": "由低數起第三級：嚴重。落雨：3小時內50毫米。",
-      "es": "El tercer nivel: grave. Para la lluvia: 50 mm en 3 horas."
+      "en": "The third of four levels, counting up from the lowest: severe. For rain: 50 mm or more within 3 hours, fallen or expected.",
+      "zh": "四级中从低到高的第三级：程度严重。暴雨：3小时内降雨量将达或已达50毫米以上。",
+      "yue": "四級入面，由低數起第三級：嚴重。落雨：3小時內50毫米或以上，已經落咗或者預料會落。",
+      "es": "El tercero de cuatro niveles, contando desde el más bajo: grave. Para la lluvia: 50 mm o más en 3 horas, caídos o previstos."
      },
      "do": {
       "en": "Stop work outdoors. In dangerous places, schools and businesses close.",
@@ -27739,10 +27866,10 @@
     {
      "name": "红色预警 (Red warning)",
      "means": {
-      "en": "The highest level: extremely severe. For rain: 100 mm within 3 hours. For a typhoon: hurricane-force wind within 6 hours.",
-      "zh": "最高的一级：特别严重。暴雨：3小时内降雨量达100毫米以上。台风：6小时内可能或已经出现平均风力12级以上的大风。",
-      "yue": "最高級：特別嚴重。落雨：3小時內100毫米。颱風：6小時內有颶風程度嘅風。",
-      "es": "El nivel más alto: extremadamente grave. Para la lluvia: 100 mm en 3 horas. Para un tifón: viento con fuerza de huracán en las próximas 6 horas."
+      "en": "The highest level: extremely severe. For rain: 100 mm or more within 3 hours, fallen or expected. For a typhoon: average wind of force 12 (hurricane force) or more, or gusts of force 14 or more, already here or possible within 6 hours.",
+      "zh": "最高的一级：特别严重。暴雨：3小时内降雨量将达或已达100毫米以上。台风：6小时内可能或已经出现平均风力12级以上，或阵风14级以上的大风。",
+      "yue": "最高級：特別嚴重。落雨：3小時內100毫米或以上，已經落咗或者預料會落。颱風：平均風力12級（颶風程度）或以上，或者陣風14級或以上，已經出現，或者6小時內可能出現。",
+      "es": "El nivel más alto: extremadamente grave. Para la lluvia: 100 mm o más en 3 horas, caídos o previstos. Para un tifón: viento medio de fuerza 12 (fuerza de huracán) o más, o rachas de fuerza 14 o más, que ya están aquí o pueden llegar en las próximas 6 horas."
      },
      "do": {
       "en": "Gatherings, schools and businesses stop. Stay somewhere safe from the wind; people in unsafe houses move out. Beware flash floods, landslides and debris flows. If the wind drops as a typhoon passes, stay in: it comes back suddenly.",
@@ -27776,7 +27903,7 @@
     {
      "name": "台风白色预警 (White typhoon warning, Shenzhen)",
      "means": {
-      "en": "Shenzhen has its own scale and adds white: a typhoon may affect the city within 48 hours.",
+      "en": "Shenzhen has its own scale and adds white: a typhoon will affect the city within 48 hours.",
       "zh": "深圳有自己的分级，多了白色这一级：48小时内将受台风影响。",
       "yue": "深圳有自己一套級別，多咗白色：48小時內會受颱風影響。",
       "es": "Shenzhen tiene su propia escala y añade el blanco: un tifón afectará a la ciudad en las próximas 48 horas."
@@ -27948,10 +28075,10 @@
     {
      "name": "豪雨特報 (Extremely heavy rain advisory)",
      "means": {
-      "en": "200 mm or more in 24 hours, or 100 mm in 3 hours. 大豪雨 and 超大豪雨 are higher levels.",
+      "en": "200 mm or more in 24 hours, or 100 mm or more in 3 hours. 大豪雨 and 超大豪雨 are higher levels.",
       "zh": "24小时雨量达200毫米以上，或3小时达100毫米以上。“大豪雨”和“超大豪雨”是更高的级别。",
       "yue": "24小時雨量200毫米或以上，或者3小時100毫米或以上。「大豪雨」同「超大豪雨」級別更高。",
-      "es": "200 mm o más en 24 horas, o 100 mm en 3 horas. 大豪雨 y 超大豪雨 son niveles más altos."
+      "es": "200 mm o más en 24 horas, o 100 mm o más en 3 horas. 大豪雨 y 超大豪雨 son niveles más altos."
      },
      "do": {
       "en": "In mountains beware landslides, falling rocks and debris flows; in low places and by rivers beware floods and sudden rises.",
@@ -28276,10 +28403,10 @@
       "es": "Peligro para la vida."
      },
      "do": {
-      "en": "Act now: stay somewhere safe, be ready to leave, and do what the emergency services tell you. In immediate danger, call 999.",
-      "zh": "立即行动：待在安全的地方，准备好撤离，照救援部门说的做。马上有危险时，拨打999。",
-      "yue": "即刻行動：留喺安全嘅地方，準備好隨時走，緊急服務人員點講就點做。有即時危險，打999。",
-      "es": "Actúa ya: quédate en un lugar seguro, prepárate para salir y haz lo que te digan los servicios de emergencia. Si estás en peligro inmediato, llama al 999."
+      "en": "Act now: get to a safe place and stay there. Be ready to leave your home. Do what the emergency services tell you. In immediate danger, call 999.",
+      "zh": "立即行动：去安全的地方，留在那里。准备好撤离你的家。照救援部门说的做。马上有危险时，拨打999。",
+      "yue": "即刻行動：去安全嘅地方，留喺嗰度。準備好隨時離開屋企。緊急服務人員點講就點做。有即時危險，打999。",
+      "es": "Actúa ya: ve a un lugar seguro y quédate ahí. Prepárate para salir de tu casa. Haz lo que te digan los servicios de emergencia. Si estás en peligro inmediato, llama al 999."
      },
      "sources": [
       {
@@ -28291,6 +28418,11 @@
        "work": "uk-flood-warnings",
        "at": "Severe flood warning",
        "quote": "be ready to evacuate your home do as the emergency services tell you call 999 if you are in immediate danger"
+      },
+      {
+       "work": "uk-flood-warnings",
+       "at": "Severe flood warning: what you should do",
+       "quote": "stay in a safe place"
       }
      ]
     },
@@ -28765,7 +28897,7 @@
       "es": "El peligro es bajo, pero las personas y los bienes expuestos podrían sufrir algunos daños."
      },
      "do": {
-      "en": "Estate atento: stay alert and follow the forecast.",
+      "en": "Esté atento: stay alert and follow the forecast.",
       "zh": "Esté atento：保持警惕，关注天气预报。",
       "yue": "「Esté atento」：保持警覺，留意天氣預報。",
       "es": "Estate atento: sigue la predicción meteorológica más actualizada."
@@ -28814,10 +28946,10 @@
       "es": "El peligro es extraordinario. Los daños pueden ser catastróficos."
      },
      "do": {
-      "en": "Act as the authorities say. Do not travel unless you must.",
-      "zh": "按官方的指示行动。除非万不得已，不要出行。",
-      "yue": "跟當局講嘅做。唔係必要就唔好出門。",
-      "es": "Actúa según las indicaciones de las autoridades. No viajes salvo que sea estrictamente necesario."
+      "en": "Take precautions and act as the authorities say. Do not travel unless you must.",
+      "zh": "采取预防措施，并按官方的指示行动。除非万不得已，不要出行。",
+      "yue": "做好預防措施，跟當局講嘅做。唔係必要就唔好出門。",
+      "es": "Toma precauciones y actúa según las indicaciones de las autoridades. No viajes salvo que sea estrictamente necesario."
      },
      "sources": [
       {
@@ -29324,8 +29456,8 @@
     {
      "name": "Alerta naranja (orange)",
      "means": {
-      "en": "Something is there that could cause them, but it is not about to hit.",
-      "zh": "已经出现可能引发这些灾情的现象，但还不会马上袭来。",
+      "en": "Something is there that could cause floods or other events, but it is not about to hit.",
+      "zh": "已经出现可能引发洪水或其他灾情的现象，但还不会马上袭来。",
       "yue": "出現咗可能引致水災或者其他事件嘅現象，但唔係即刻就會發生。",
       "es": "Hay un fenómeno que podría causar inundaciones u otros eventos, aunque no es una amenaza inminente."
      },
@@ -29371,9 +29503,9 @@
      "label": "UNGRD",
      "url": "https://portal.gestiondelriesgo.gov.co/",
      "purpose": {
-      "en": "national disaster unit",
+      "en": "national disaster risk unit",
       "zh": "国家灾害风险管理机构",
-      "yue": "國家災害管理機構",
+      "yue": "國家災害風險管理局",
       "es": "Unidad Nacional para la Gestión del Riesgo de Desastres"
      }
     },
@@ -29540,10 +29672,10 @@
     {
      "number": "122",
      "for": {
-      "en": "Guatemala: fire and rescue (Bomberos Voluntarios 122, Bomberos Municipales 123) (Bomberos Voluntarios)",
-      "zh": "危地马拉：消防和救援。122是志愿消防队（Bomberos Voluntarios），123是市消防队（Bomberos Municipales）",
-      "yue": "危地馬拉：消防同救援（122係志願消防隊Bomberos Voluntarios，123係市消防隊Bomberos Municipales）",
-      "es": "Guatemala: incendios y rescate, Bomberos Voluntarios (Bomberos Voluntarios 122, Bomberos Municipales 123)"
+      "en": "Guatemala: fire and rescue (Bomberos Voluntarios)",
+      "zh": "危地马拉：消防和救援（志愿消防队，Bomberos Voluntarios）",
+      "yue": "危地馬拉：消防同救援（志願消防隊Bomberos Voluntarios）",
+      "es": "Guatemala: incendios y rescate (Bomberos Voluntarios)"
      },
      "sources": [
       {
@@ -29556,10 +29688,10 @@
     {
      "number": "123",
      "for": {
-      "en": "Guatemala: fire and rescue (Bomberos Voluntarios 122, Bomberos Municipales 123) (Bomberos Municipales)",
-      "zh": "危地马拉：消防和救援。122是志愿消防队（Bomberos Voluntarios），123是市消防队（Bomberos Municipales）",
-      "yue": "危地馬拉：消防同救援（122係志願消防隊Bomberos Voluntarios，123係市消防隊Bomberos Municipales）",
-      "es": "Guatemala: incendios y rescate, Bomberos Municipales (Bomberos Voluntarios 122, Bomberos Municipales 123)"
+      "en": "Guatemala: fire and rescue (Bomberos Municipales)",
+      "zh": "危地马拉：消防和救援（市消防队，Bomberos Municipales）",
+      "yue": "危地馬拉：消防同救援（市消防隊Bomberos Municipales）",
+      "es": "Guatemala: incendios y rescate (Bomberos Municipales)"
      },
      "sources": [
       {
@@ -29925,7 +30057,7 @@
     }
    ],
    "text_or_deaf": {
-    "en": "TTY users call 106. You cannot text Triple Zero.",
+    "en": "TTY users call 106. You cannot text Triple Zero (000).",
     "zh": "用TTY（文字电话）的人拨打106。不能给000发短信。",
     "yue": "用文字電話（TTY）嘅人打106。「Triple Zero」（000）收唔到短訊。",
     "es": "Si usas un teléfono de texto (TTY), llama al 106. No puedes enviar mensajes de texto al 000 (Triple Zero)."
@@ -30474,10 +30606,10 @@
     {
      "name": "Cyclone Alert, Cyclone Warning, Post Landfall Outlook",
      "means": {
-      "en": "Bad weather on the coast within 48 hours (alert), within 24 hours (warning), and landfall within about 12 hours (outlook).",
-      "zh": "沿海48小时内有恶劣天气（Cyclone Alert）；24小时内有恶劣天气（Cyclone Warning）；约12小时内登陆（Post Landfall Outlook）。",
-      "yue": "Cyclone Alert：48小時內沿岸有惡劣天氣。Cyclone Warning：24小時內。Post Landfall Outlook：大約12小時內登陸。",
-      "es": "Mal tiempo en la costa en las próximas 48 horas (Cyclone Alert) o en las próximas 24 horas (Cyclone Warning), y llegada del ciclón a tierra en un plazo de unas 12 horas (Post Landfall Outlook)."
+      "en": "Cyclone Alert: bad weather is expected on the coast; it comes out at least 48 hours before. Cyclone Warning: at least 24 hours before. Post Landfall Outlook: at least 12 hours before the cyclone reaches land; it says where it will go inland and what weather to expect there.",
+      "zh": "Cyclone Alert：预计沿海会有恶劣天气，至少提前48小时发布。Cyclone Warning：至少提前24小时发布。Post Landfall Outlook：在气旋登陆前至少12小时发布，说明它进入内陆后往哪里去，那里会有什么天气。",
+      "yue": "Cyclone Alert：預料沿岸會有惡劣天氣，最少提早48小時發出。Cyclone Warning：最少提早24小時發出。Post Landfall Outlook：氣旋登陸之前最少12小時發出，講佢會向內陸邊度去，同埋嗰度預料會有咩天氣。",
+      "es": "Cyclone Alert: se espera mal tiempo en la costa; sale al menos 48 horas antes. Cyclone Warning: al menos 24 horas antes. Post Landfall Outlook: al menos 12 horas antes de que el ciclón llegue a tierra; dice por dónde irá tierra adentro y qué tiempo se espera allí."
      },
      "do": {
       "en": "Follow each bulletin and what the local authorities tell you.",
@@ -30495,6 +30627,11 @@
        "work": "imd-four-stage",
        "at": "Third stage",
        "quote": "issued at least 24 hours in advance of the expected commencement of adverse weather over the coastal areas"
+      },
+      {
+       "work": "imd-four-stage",
+       "at": "Fourth stage",
+       "quote": "at least 12 hours in advance of expected time of landfall. It gives likely direction of movement of the cyclone after its landfall and adverse weather likely to be experienced in the interior areas."
       }
      ]
     }
@@ -30713,10 +30850,10 @@
     {
      "name": "Rainfall warning: Heavy, Intense, Torrential",
      "means": {
-      "en": "Rain in 1 hour of 7.5 to 15 mm, 15 to 30 mm, or more than 30 mm.",
-      "zh": "1小时的雨量，依次是：7.5到15毫米，15到30毫米，超过30毫米。",
+      "en": "Rain in 1 hour. Heavy: 7.5 to 15 mm. Intense: 15 to 30 mm. Torrential: more than 30 mm.",
+      "zh": "1小时的雨量。Heavy：7.5到15毫米。Intense：15到30毫米。Torrential：超过30毫米。",
       "yue": "1小時雨量：Heavy係7.5至15毫米，Intense係15至30毫米，Torrential係超過30毫米。",
-      "es": "Lluvia en 1 hora de 7.5 a 15 mm, de 15 a 30 mm, o de más de 30 mm."
+      "es": "Lluvia en 1 hora. Heavy (fuerte): de 7.5 a 15 mm. Intense (intensa): de 15 a 30 mm. Torrential (torrencial): más de 30 mm."
      },
      "do": {
       "en": "Heavy: watch the weather. Intense: be ready to leave. Torrential: evacuate.",
@@ -30734,6 +30871,21 @@
        "work": "pagasa-legend",
        "at": "Rainfall Warning Icons",
        "quote": "Serious flooding expected in low lying areas Evacuation"
+      },
+      {
+       "work": "pagasa-legend",
+       "at": "Rainfall Warning Icons: Heavy",
+       "quote": "Rain Measurement is 7.5-15mm Observed in 1hour"
+      },
+      {
+       "work": "pagasa-legend",
+       "at": "Rainfall Warning Icons: Intense",
+       "quote": "Rain Measurement is 15-30mm Observed in 1hour"
+      },
+      {
+       "work": "pagasa-legend",
+       "at": "Rainfall Warning Icons: Torrential",
+       "quote": "Rain Measurement is more than 30mm"
       }
      ]
     }
@@ -31106,10 +31258,10 @@
     {
      "name": "Watch, alert, warning, or a colour",
      "means": {
-      "en": "Colours and words mean different things in different countries: green is 'normal' in Guatemala and the second of five danger levels in Mexico.",
+      "en": "Colours and words mean different things in different countries: green is 'normal' in Guatemala, but in Mexico it is the second lowest of five danger levels.",
       "zh": "颜色和用词在各国意思不同：绿色在危地马拉表示“正常”，在墨西哥却是五个危险级别中从低到高的第二级。",
       "yue": "同一隻顏色、同一個字，喺唔同國家有唔同意思：綠色喺危地馬拉係「正常」，喺墨西哥就係五級危險入面，由低數起第二級。",
-      "es": "Los colores y las palabras significan cosas distintas en países distintos: el verde es “normal” en Guatemala y el segundo de cinco niveles de peligro en México."
+      "es": "Los colores y las palabras significan cosas distintas en países distintos: el verde es “normal” en Guatemala, pero en México es el segundo más bajo de cinco niveles de peligro."
      },
      "do": {
       "en": "Learn your own country's words. Follow your weather service, local government and radio.",
@@ -31127,6 +31279,11 @@
        "work": "mexico-siat-ct",
        "at": "Colores",
        "quote": "Alerta verde – Peligro bajo"
+      },
+      {
+       "work": "mexico-siat-ct",
+       "at": "Colores",
+       "quote": "divididos en cinco niveles de alerta identificados por un código de colores: Alerta azul – Peligro mínimo Alerta verde – Peligro bajo Alerta amarilla – Peligro moderado Alerta naranja – Peligro alto Alerta roja – Peligro máximo"
       }
      ]
     }

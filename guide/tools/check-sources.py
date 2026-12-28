@@ -75,27 +75,47 @@ def find(quote, body):
     return f"scanned text, {best:.0%} alike" if best >= 0.9 else None
 
 
+def quoted(value, where):
+    """Every {work, quote} in the file, with a name for the place it stands in."""
+    if isinstance(value, list):
+        for i, item in enumerate(value):
+            yield from quoted(item, f"{where}/{item.get('id', i) if isinstance(item, dict) else i}")
+    elif isinstance(value, dict):
+        if "work" in value and "quote" in value:
+            yield where, value
+        for key, item in value.items():
+            yield from quoted(item, f"{where}/{key}")
+
+
 def main():
+    names = sys.argv[1:] or ["sources"]
+    if any(name not in ("sources", "disasters") for name in names):
+        sys.exit("say sources, disasters, or both")
     CACHE.mkdir(exist_ok=True)
-    book = json.loads((HERE.parent / "sources.json").read_text("utf-8"))
+    return max(check(name) for name in names)
+
+
+def check(name):
+    book = json.loads((HERE.parent / f"{name}.json").read_text("utf-8"))
     problems, found, bodies = [], 0, {}
-    for name, work in book["works"].items():
+    for work_id, work in book["works"].items():
         code, path = fetch(work["text_url"])
         if code == "200":
-            bodies[name] = plain(words_of(path))
+            bodies[work_id] = plain(words_of(path))
         else:
-            problems.append(f"work {name}: {work['text_url']} answers {code}")
+            problems.append(f"work {work_id}: {work['text_url']} answers {code}")
         if fetch(work["page_url"])[0] != "200":
-            problems.append(f"work {name}: {work['page_url']} does not answer")
-    for slug, entry in book["guides"].items():
-        for item in entry["sources"]:
-            if item["work"] not in bodies:
-                continue
-            if find(item["quote"], bodies[item["work"]]):
-                found += 1
-            else:
-                problems.append(f"{slug}: not found in {item['work']}: {item['quote'][:80]}")
-    print(f"{found} quotations found, {len(problems)} problems")
+            problems.append(f"work {work_id}: {work['page_url']} does not answer")
+    done = set()
+    for where, item in quoted({key: value for key, value in book.items() if key != "works"}, name):
+        if item["work"] not in bodies or (item["work"], item["quote"]) in done:
+            continue
+        done.add((item["work"], item["quote"]))
+        if find(item["quote"], bodies[item["work"]]):
+            found += 1
+        else:
+            problems.append(f"{where}: not found in {item['work']}: {item['quote'][:80]}")
+    print(f"{name}: {found} quotations found, {len(problems)} problems")
     for problem in problems:
         print(" -", problem)
     return 1 if problems else 0
