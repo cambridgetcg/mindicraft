@@ -128,7 +128,7 @@
   },
   "boundary": {
     "en": "This page has no live information. It does not know when your power will come back, whether a cable is dead, whether your water is safe, or what is open tonight. If the emergency service, your doctor or your power company tells you something else, do what they say.",
-    "zh": "本页没有实时信息。它不知道你家什么时候来电，不知道电线有没有断电，不知道水能不能喝，也不知道今晚哪里开门。急救人员、医生或供电公司的说法如果不一样，照他们说的做。",
+    "zh": "本页没有实时信息。它不知道你家什么时候来电，不知道电线有没有断电，不知道水能不能喝，也不知道今晚哪里开门。急救人员、医生或供电公司说的要是跟本页不一样，照他们说的做。",
     "yue": "呢頁冇即時消息。佢唔知你屋企幾時返電，唔知條電線仲有冇電，唔知啲水飲唔飲得，亦唔知今晚邊度有開。如果救援人員、醫生或者電力公司講嘅唔同，就照佢哋講嘅做。",
     "es": "Esta página no tiene información en directo. No sabe cuándo volverá la luz, si un cable tiene corriente, si tu agua es segura ni qué lugares están abiertos esta noche. Si los servicios de emergencia, tu médico o la compañía eléctrica te dicen otra cosa, hazles caso."
   },
@@ -287,7 +287,7 @@
           "id": "freezer-food",
           "text": {
             "en": "A shut freezer may hold for a day or two, less if it is half full. Food with ice still in it: cook it and eat it. If the ice is gone and you do not know since when, throw the food away.",
-            "zh": "冷冻室一直关着，大约能撑一两天；只装了半满，时间更短。食物里还带冰的，煮熟吃掉。冰已经化完、又不知道什么时候化的，扔掉。",
+            "zh": "冷冻室一直关着，大约能撑一两天；只装了一半，时间更短。食物里还带冰的，煮熟吃掉。冰已经化完、又不知道什么时候化的，扔掉。",
             "yue": "冰格一直閂住，大約撐到一兩日；得半滿就冇咁耐。啲嘢仲有冰嘅，煮熟食咗佢。冰已經溶晒、又唔知幾時溶嘅，掉咗佢。",
             "es": "Un congelador cerrado puede aguantar un día o dos, y menos si está medio lleno. Si la comida todavía tiene hielo, cocínala y cómela. Si ya no tiene hielo y no sabes desde cuándo, tírala."
           },
@@ -416,7 +416,7 @@
           "id": "baby-milk",
           "text": {
             "en": "Baby: breastfeed as usual, or use ready-made formula. For powder, boil fresh water each time, mix within 30 minutes of boiling, and cool the bottle before you feed.",
-            "zh": "婴儿：照常喂母乳，或用开瓶即喝的液态奶。冲奶粉，每次都用新烧开的水，水开后 30 分钟内冲好，奶瓶放凉了再喂。",
+            "zh": "婴儿：照常喂母乳，或用开瓶即喝的液态婴儿配方奶。冲奶粉，每次都用新烧开的水，水开后 30 分钟内冲好，奶瓶放凉了再喂。",
             "yue": "BB：照常餵人奶，或者用開樽即飲嘅奶。沖奶粉，每次都用新煲滾嘅水，水滾之後 30 分鐘內沖好，奶樽攤涼先餵。",
             "es": "Bebés: sigue dando el pecho o usa leche de fórmula lista para tomar. Si es en polvo, hierve agua nueva cada vez, mezcla el polvo antes de que pasen 30 minutos desde que hirvió y enfría el biberón antes de dárselo."
           },
@@ -696,7 +696,7 @@
           "id": "no-signal",
           "text": {
             "en": "No signal? Try the emergency number anyway. It may get through on another network.",
-            "zh": "没有信号？照样试着打紧急电话。它可能会接通别家的网络。",
+            "zh": "没有信号？照样试着打紧急电话。它可能借别家的网络打通。",
             "yue": "冇訊號？照試打緊急電話。佢可能會用到其他網絡。",
             "es": "¿Sin señal? Prueba a llamar a emergencias igualmente. La llamada puede entrar por otra red."
           },
@@ -722,7 +722,7 @@
           "id": "car-charge",
           "text": {
             "en": "A car can charge a phone. Run the engine only outdoors, away from the house. Never in a garage, even with the door open.",
-            "zh": "汽车可以给手机充电。发动机只能在户外开，离房屋远一点。绝对不要在车库里开，车库门开着也不行。",
+            "zh": "汽车可以给手机充电。只能在户外发动车子，离房屋远一点。绝对不要在车库里开，车库门开着也不行。",
             "yue": "架車可以幫電話叉電。引擎淨係可以喺戶外開，離開間屋遠啲。絕對唔好喺車房入面開，開咗車房門都唔得。",
             "es": "El coche puede cargar el teléfono. Enciende el motor solo al aire libre, lejos de la casa. Nunca en un garaje, ni con la puerta abierta."
           },
@@ -846,7 +846,7 @@
           "id": "stairlift",
           "text": {
             "en": "A stairlift may still have a battery. Do not start a ride it may not finish.",
-            "zh": "楼梯升降椅可能还有电池能用。怕走不完全程，就别坐。",
+            "zh": "楼梯升降椅的电池可能还有电。没把握走完全程，就别坐。",
             "yue": "樓梯升降椅可能仲有電池用到。驚行唔完成程，就唔好坐。",
             "es": "Una silla salvaescaleras puede seguir con batería. No empieces un trayecto que quizá no termine."
           },
@@ -1833,7 +1833,7 @@
     },
     "reviewed": {
       "en": "A person read and signed this page on {reviewed}. It has to be checked again by {due}. After that date, trust the official pages it links to more than this one.",
-      "zh": "有人在 {reviewed}读过并签署了本页。最迟要在 {due}再检查一次。过了那天，请更相信本页链接的官方网页。",
+      "zh": "有人在{reviewed}读过并签署了本页。最迟要在{due}再检查一次。过了那天，请更相信本页链接的官方网页。",
       "yue": "有人喺 {reviewed}睇過同簽署咗呢頁。最遲要喺 {due}再檢查一次。過咗嗰日，請信本頁連結嘅官方網頁多啲。",
       "es": "Una persona leyó y firmó esta página el {reviewed}. Hay que revisarla otra vez antes del {due}. Después de esa fecha, fíate más de las páginas oficiales que enlaza que de esta."
     },
