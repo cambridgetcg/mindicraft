@@ -18,8 +18,9 @@ const SIGN = '\u0001';
 const to = (href) => ({ mark: `to ${href}` });
 const place = (id) => ({ mark: `place ${id}` });
 const namedBy = (id) => ({ mark: `named by ${id}` });
-// Closed until the reader opens it, as each region is.
+// Closed until the reader opens it, as each region is, and where that part ends.
 const folded = { mark: 'folded' };
+const unfolded = { mark: 'unfolded' };
 const written = ({ mark }) => `${SIGN}${mark}${SIGN}`;
 
 /** The three files as lists of pieces: words, list numbers, links, and places. */
@@ -58,6 +59,10 @@ export function wildfireReading({ source: edition, sourceDigest }) {
     labels.search_description,
     edition.title,
     labels.share_description,
+
+    // The site's own line above the page
+    to('/en/'),
+    labels.site_name,
 
     // The box at the top
     namedBy('wildfire-now-title'),
@@ -160,6 +165,7 @@ export function wildfireReading({ source: edition, sourceDigest }) {
         labels.checked,
         page(link.source_id).observed_at,
       ]),
+      unfolded,
     ]),
 
     // Sources, and copies to carry
@@ -186,6 +192,9 @@ export function wildfireReading({ source: edition, sourceDigest }) {
     labels.carry_correction,
     edition.rights.reuse,
     sourceDigest,
+
+    // The site's own line below the page
+    labels.site_footer,
   ];
 
   const danger = [
@@ -310,9 +319,11 @@ function assertNoWordsOfItsOwn(readings, edition, sourceDigest) {
 }
 
 const TAGS = new Set(
-  'a article aside br code details div h1 h2 h3 header li nav ol p section small span strong summary ul'
+  'a article aside br code details div footer h1 h2 h3 header li main nav ol p section small span strong summary ul'
     .split(' ')
 );
+// A style can hide what a class names, so no class from elsewhere in the site.
+const CLASSES = /^(?:(?:wildfire-[a-z-]+|urgent|top|top-actions|brand|foot)(?: |$))+$/u;
 const ENTITIES = { '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"' };
 const decode = (value) =>
   value.replace(
@@ -322,37 +333,48 @@ const decode = (value) =>
 // A tag with quoted attributes, or text. Anything else that starts with "<" (a script,
 // a comment, a bare "hidden") cannot be read, and what cannot be read is refused.
 const HTML = /<\/?([a-z][a-z0-9]*)((?:\s+[a-z:-]+="[^"]*")*)\s*>|([^<]+)|</gu;
-const part = (html, tag) => {
-  const parts = html.split(new RegExp(`</?${tag}>`, 'u'));
-  if (parts.length !== 3) fail(`the page must have one plain <${tag}>`);
-  return parts[1];
-};
+// The whole file. Nothing may stand before the head, after the body, or between them.
+const PAGE =
+  /^<!doctype html>\s*<html lang="en">\s*<head>(.*)<\/head>\s*<body>(.*)<\/body>\s*<\/html>\s*$/su;
 
 const attributesOf = (text = '') =>
   [...text.matchAll(/([a-z:-]+)="([^"]*)"/gu)].map(([, name, value]) => [name, value]);
-// What the head says about the file itself, and not to a reader.
-const FILE_NOTES = new Set(['viewport', 'og:url', 'og:type']);
+// What the head says about the file itself, and not to a reader. Whole tags, because a
+// tag that only starts like one of these can send a reader elsewhere or load more words.
+const FILE_NOTES = [
+  /^<meta charset="utf-8">$/u,
+  /^<meta name="viewport" content="width=device-width, initial-scale=1">$/u,
+  /^<meta property="og:url" content="https:\/\/mindicraft\.com\/wildfire\/">$/u,
+  /^<meta property="og:type" content="article">$/u,
+  /^<link rel="canonical" href="https:\/\/mindicraft\.com\/wildfire\/">$/u,
+  /^<link rel="stylesheet" href="\/style\.css(?:\?v=[0-9a-f]+)?">$/u,
+  /^<link rel="icon" href="data:image\/svg\+xml,[^"]*">$/u,
+];
 
 /** Everything a page says or links to, in order, seen or read aloud. */
 function readPage(html) {
+  const [, head, body] = PAGE.exec(html) ?? fail('the page must have one plain head and one plain body');
   const said = [];
-  for (const [whole, tag, attributes, words] of part(html, 'head').matchAll(HTML)) {
+  for (const [whole, tag, attributes, words] of head.matchAll(HTML)) {
     if (words) said.push(decode(words));
+    else if (FILE_NOTES.some((note) => note.test(whole))) continue;
     else if (tag === 'meta') {
-      const { charset, name, property, content = whole } = Object.fromEntries(attributesOf(attributes));
-      if (!charset && !FILE_NOTES.has(name ?? property)) said.push(`${decode(content)}\n`);
-    } else if (tag !== 'title' && tag !== 'link') fail(`cannot read ${whole} in the head`);
+      const { content = whole } = Object.fromEntries(attributesOf(attributes));
+      said.push(`${decode(content)}\n`);
+    } else if (tag !== 'title') fail(`cannot read ${whole} in the head`);
   }
-  for (const [whole, tag, attributes, words] of part(html, 'main').matchAll(HTML)) {
+  for (const [whole, tag, attributes, words] of body.matchAll(HTML)) {
     if (words) said.push(decode(words));
     else if (!TAGS.has(tag)) fail(`cannot read ${whole} on the page`);
-    else if (whole.startsWith('<details')) said.push(written(folded));
+    else if (tag === 'details') said.push(written(whole.startsWith('</') ? unfolded : folded));
     for (const [name, value] of attributesOf(attributes)) {
       if (name === 'href') said.push(written(to(decode(value))));
       else if (name === 'id') said.push(written(place(value)));
       else if (name === 'aria-labelledby') said.push(written(namedBy(value)));
       else if (name === 'aria-label') said.push(`\n${decode(value)}\n`);
-      else if (name !== 'class') fail(`${name}="${value}" is not expected on the page`);
+      else if (name !== 'class' || !CLASSES.test(value)) {
+        fail(`${name}="${value}" is not expected on the page`);
+      }
     }
   }
   return said.join('');

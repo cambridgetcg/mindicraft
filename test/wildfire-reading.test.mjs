@@ -21,7 +21,8 @@ const escapeHtml = (value) =>
 const reading = wildfireReading(prepared);
 const words = (piece) => fillWildfireWords(edition, String(piece));
 const tag = ({ mark }) => {
-  if (mark === 'folded') return '<details class="x"></details>\n';
+  if (mark === 'folded') return '<details class="wildfire-x">\n';
+  if (mark === 'unfolded') return '</details>\n';
   const [, kind, value] = mark.match(/^(to|place|named by) (.*)$/u);
   const name = { to: 'href', place: 'id', 'named by': 'aria-labelledby' }[kind];
   return `<a ${name}="${escapeHtml(value)}"></a>\n`;
@@ -87,8 +88,62 @@ test('words that only search engines, link previews, or screen readers show coun
   ]) {
     refuses('html', from, to, /cannot read/u);
   }
-  refuses('html', '<main>', '<main hidden>', /must have one plain <main>/u);
-  refuses('html', '<p>Take shelter now.</p>', '<details class="x"><p>Take shelter now.</p></details>');
+  refuses('html', '<main>', '<main hidden>', /cannot read/u);
+  refuses('html', '<p>Take shelter now.</p>', '<details class="wildfire-x"><p>Take shelter now.</p></details>');
+});
+
+test('nothing hides outside the main part, in the head, in a class, or in a closed section', () => {
+  const plain = /must have one plain head and one plain body/u;
+  refuses('html', '<main>', '<p>Stay at home.</p><main>');
+  refuses('html', '</main>', '</main><p>Ignore the order.</p>', /goes on after the signed words/u);
+  refuses('html', '<body>', '<p>Stay at home.</p><body>', plain);
+  refuses('html', '</html>', '</html><p>Stay at home.</p>', plain);
+  refuses('html', '<body>', '<body hidden>', plain);
+  // A reader is not sent elsewhere, and no second style sheet can print words.
+  refuses('html', '</head>', '<meta name="viewport" http-equiv="refresh" content="0;url=https://example.com/"></head>');
+  refuses('html', '</head>', '<meta charset="utf-8" name="description" content="Stay"></head>');
+  for (const href of ['/other.css', 'data:text/css,p::after{content:%27Stay%27}']) {
+    refuses('html', '</head>', `<link rel="stylesheet" href="${href}"></head>`, /in the head/u);
+  }
+  // The style sheet hides .sr-only from everyone who can see.
+  refuses('html', '<p>Take shelter now.</p>', '<p class="wildfire-now-shelter sr-only">Take shelter now.</p>', /is not expected/u);
+  // A region that is not closed keeps the next countries and their numbers inside it.
+  refuses('html', '</details>', '');
+});
+
+test('every sentence that stands on the page or in quick.txt today stays there', () => {
+  // Without this a line could be taken out of build.mjs and wildfire-reading.mjs
+  // together, and nobody who signs would hear of it.
+  const { boundary, care, page_words: page, paths, regions, sources, support_needs: needs } = edition;
+  const both = [
+    ...Object.values(care),
+    ...['live_status', 'authority', 'emergency', 'privacy'].map((key) => boundary[key]),
+    page.limits.lost_person,
+    ...paths.flatMap(({ summary, say, steps }) => [summary, say, ...steps.map(({ text }) => text)]),
+    ...needs.flatMap(({ title, ask }) => [title, ask]),
+    ...regions.flatMap(({ title, scope, emergency, links }) => [
+      title, scope, ...(emergency ? [emergency.display] : []),
+      ...links.flatMap(({ label, purpose }) => [label, purpose]),
+    ]),
+    ...sources.flatMap(({ title, publisher }) => [title, publisher]),
+  ];
+  const onPage = [
+    ...both, ...paths.map(({ title }) => title),
+    ...[page.top_box, page.leave_steps].flatMap((group) => Object.values(group)),
+    ...['exception', 'choose_region', 'reopen', 'danger', 'call'].map((key) => page.limits[key]),
+  ];
+  const onCard = [
+    page.text_files.shelter, page.text_files.cannot_leave, page.text_files.caught_outside,
+    page.text_files.call, page.top_box.call_elsewhere, ...paths[0].steps.map(({ text }) => text),
+    ...regions.flatMap(({ emergency }) => (emergency ? [emergency.display] : [])),
+  ];
+  for (const [name, expected] of [
+    ['html', onPage],
+    ['quick', [...both, ...onCard, page.limits.saved_copy]],
+    ['leaveNow', [...onCard, boundary.authority, page.limits.live]],
+  ]) {
+    for (const line of expected) assert.ok(reading[name].includes(line), `${name}: ${line}`);
+  }
 });
 
 test('order counts: steps, countries, links, and numbers stay with their own words', () => {
