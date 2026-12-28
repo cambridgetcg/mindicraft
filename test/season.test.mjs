@@ -34,7 +34,7 @@ test('a check date cannot be pushed far past the outlook it rests on', () => {
 
 test('a check date cannot fall before the next official update', () => {
   const value = copy();
-  value.check_by = '2026-11-01';
+  value.check_by = '2027-01-10';
   assert.throws(() => prepare(value), /next official update/u);
 });
 
@@ -77,14 +77,14 @@ test('the source line and the stale note keep their dates', () => {
 test('dates and the sea number are written the way each reader writes them', () => {
   const season = prepare();
   const en = seasonWords(season, 'en');
-  assert.equal(en.published, '8 October 2026');
-  assert.equal(en.anomaly, '2.1 °C');
-  assert.equal(en.month, 'September');
+  assert.equal(en.published, '10 December 2026');
+  assert.equal(en.anomaly, '3.2 °C');
+  assert.equal(en.month, 'November');
   const es = seasonWords(season, 'es');
-  assert.equal(es.checkBy, '19 de noviembre de 2026');
-  assert.equal(es.anomaly, '2,1 °C');
-  assert.equal(seasonWords(season, 'zh').nextUpdate, '2026年11月12日');
-  assert.equal(seasonWords(season, 'yue').published, '2026年10月8日');
+  assert.equal(es.checkBy, '21 de enero de 2027');
+  assert.equal(es.anomaly, '3,2 °C');
+  assert.equal(seasonWords(season, 'zh').nextUpdate, '2027年1月14日');
+  assert.equal(seasonWords(season, 'yue').published, '2026年12月10日');
 });
 
 test('a slot nobody fills is refused, so raw {text} never ships', () => {
