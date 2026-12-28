@@ -4605,7 +4605,7 @@ assertWildfireReading(WILDFIRE, {
 // The lost-person guide tells a reader to stay put. In a wildfire that can kill, so
 // its first words, in every language, are the warning in the signed file.
 for (const lang of langs) {
-  const warning = `> ${WILDFIRE_WORDS.get_found_page[lang.code]}\n`;
+  const warning = `> ${WILDFIRE_WORDS.get_found_page[lang.code]}\n\n`;
   if (!content[lang.code]['get-found']?.body.trimStart().startsWith(warning)) {
     throw new Error(`wildfire: ${lang.code}/begin/get-found.md must open with its signed warning`);
   }

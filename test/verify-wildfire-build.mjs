@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -62,6 +62,10 @@ assert.deepEqual(api.links, {
   official_help: '/wildfire/#official-help',
   correction: source.correction,
 });
+
+// No other file may stand beside these four: it would look as reviewed as they do.
+assert.deepEqual(readdirSync(join(DIST, 'wildfire')).sort(), ['index.html', 'leave-now.txt', 'quick.txt']);
+assert.deepEqual(readdirSync(join(DIST, 'api', 'wildfire')), ['index.json']);
 
 // The finished files read as the signed edition says, word for word and in order.
 const prepared = prepareWildfireHelp(source, { sourceBytes, today: source.reviewed_at });
@@ -232,7 +236,19 @@ for (const lang of langs) {
     lostGuide.indexOf('href="/wildfire/"') < lostGuide.indexOf('<h2>'),
     `${lang.code} wildfire exception must precede stay-put instructions`
   );
+  // The first box of the finished page holds the signed warning and nothing else.
+  const box = lostGuide.match(/<blockquote>([\s\S]*?)<\/blockquote>/u)?.[1] ?? '';
+  assert.equal(
+    box.replaceAll(/<[^>]*>/gu, '').trim(),
+    source.page_words.get_found_page[lang.code].replaceAll(/\*\*|\[([^\]]*)\]\([^)]*\)/gu, '$1'),
+    `${lang.code} lost-person warning as a reader sees it`
+  );
+  assert.ok(
+    home.includes('<span>Leave safely, find official help, return and rebuild.</span>'),
+    `${lang.code} words on the door`
+  );
 }
+assert.ok(root.includes('<span>Leave safely · find official help · return and rebuild</span>'));
 
 assert.equal(apiIndex.counts.wildfire_paths, 6);
 assert.equal(apiIndex.counts.wildfire_regions, 7);
@@ -257,14 +273,48 @@ assert.match(
 const hiddenInPrint = style.match(/^.*\.wildfire-now-actions \{ display: none !important; \}$/mu)?.[0];
 assert.ok(hiddenInPrint, 'the print rule that hides buttons');
 assert.doesNotMatch(hiddenInPrint, /wildfire-now-call|wildfire-now-shelter/u);
+// Paper leaves out what carries one of these classes, so each stands in one place only.
+for (const name of ['top', 'foot', 'wildfire-choices', 'wildfire-now-actions']) {
+  const places = html.match(new RegExp(`class="(?:[^"]* )?${name}(?: [^"]*)?"`, 'gu'));
+  assert.equal(places?.length, 1, `one place for the class ${name}`);
+}
 assert.match(style, /min-height: 3\.1rem/u);
-// A style sheet can print words too. Only the door on the cover page may.
-const wordsInStyle = [
-  ...style
-    .replaceAll(/\\[0-9a-f]{1,6}/giu, '')
-    .matchAll(/([^{}]*)\{[^{}]*content:\s*["'][^"']*\p{L}/gu),
-].map(([, selector]) => selector.trim());
-assert.deepEqual([...new Set(wordsInStyle)], ['.wildfire-entry::after']);
+// A style sheet can print words and numbers too: in any quoted string, with escaped
+// letters, from a variable, a picture, a font, or a second sheet. Only the door on the
+// cover page may. What a style hides or paints over is not seen here; a person looks.
+const printedByStyle = (sheet) => {
+  const plain = sheet.replaceAll(/("[^"]*"|'[^']*')|\/\*[\s\S]*?\*\//gu, '$1');
+  const strings = plain
+    // Not printed: attribute values, names of fonts and of grid areas, small drawings.
+    .replaceAll(/\[[\w-]+[~|^$*]?="[^"]*"\]|url\("data:image\/svg\+xml,[^"]*"\)|grid-template-areas\s*:[^;}]*/gu, '')
+    .replaceAll(/(?:--[\w-]+|font|font-family)\s*:[^;}]*(?:serif|monospace)(?=\s*[;}])/gu, '')
+    .replaceAll(/\\([0-9a-f]{1,6})\s?/giu, (_, code) => String.fromCodePoint(Number.parseInt(code, 16)))
+    .match(/"[^"]*"|'[^']*'/gu);
+  return [
+    ...strings.filter((string) => /[\p{L}\p{N}]/u.test(string)),
+    ...(plain.match(
+      /@import|@counter-style|@font-face|bidi-override|content\s*:[^;}]*var\(|url\((?!"data:image\/svg\+xml,)|(?:<|%3c)(?:text|foreignobject|image)/giu
+    ) ?? []),
+    ...(plain.match(/counter-[a-z]+\s*:[^;}]*wildfire-step[^;}]*/gu) ?? []),
+  ];
+};
+const printed = ['"Open now →"', '"Open now →"', 'counter-reset: wildfire-step', 'counter-increment: wildfire-step'];
+assert.deepEqual(printedByStyle(style), printed);
+for (const rule of [
+  'p::after { content: "Drive out."; }',
+  'p::after { content: "→ " "Drive out."; }',
+  'p::after { content: "\\44 \\72 \\69 \\76 \\65 "; }',
+  'p::after { content: " 999"; }',
+  'p::after { content: "[Drive out] /* now */"; }',
+  ':root { --words: "Drive out."; } p::after { content: var(--words); }',
+  'li { list-style: "Drive out " inside; }',
+  'p { background: url(data:image/svg+xml,%3Csvg%3E%3Ctext%3EDrive%20out%3C/text%3E%3C/svg%3E); }',
+  '@import url(/more.css);',
+  'strong { unicode-bidi: bidi-override; direction: rtl; }',
+  'ol { counter-reset: wildfire-step 3; }',
+]) {
+  assert.notDeepEqual(printedByStyle(`${style}\n${rule}`), printed, rule);
+}
 
 console.log(
   `verified wildfire help: ${api.counts.paths} paths, ${api.counts.regions} regional routers, ${api.counts.sources} sources, exact reviewed bytes`
