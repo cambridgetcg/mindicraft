@@ -8,6 +8,7 @@
 // has to be a sentence from the signed file, a place, a link, or a small list number.
 
 import { fillWildfireWords } from './wildfire.mjs';
+import { ABOVE, BELOW } from './wildfire-frame.mjs';
 
 const fail = (message) => {
   throw new Error(`wildfire-reading: ${message}`);
@@ -59,10 +60,6 @@ export function wildfireReading({ source: edition, sourceDigest }) {
     labels.search_description,
     edition.title,
     labels.share_description,
-
-    // The site's own line above the page
-    to('/en/'),
-    labels.site_name,
 
     // The box at the top
     namedBy('wildfire-now-title'),
@@ -192,9 +189,6 @@ export function wildfireReading({ source: edition, sourceDigest }) {
     labels.carry_correction,
     edition.rights.reuse,
     sourceDigest,
-
-    // The site's own line below the page
-    labels.site_footer,
   ];
 
   const danger = [
@@ -353,7 +347,12 @@ const FILE_NOTES = [
 
 /** Everything a page says or links to, in order, seen or read aloud. */
 function readPage(html) {
-  const [, head, body] = PAGE.exec(html) ?? fail('the page must have one plain head and one plain body');
+  const [, head, framed] = PAGE.exec(html) ?? fail('the page must have one plain head and one plain body');
+  const page = framed.trim();
+  if (!page.startsWith(ABOVE) || !page.endsWith(BELOW)) {
+    fail('what the site puts around the page is not what wildfire-frame.mjs holds');
+  }
+  const body = page.slice(ABOVE.length, -BELOW.length);
   const said = [];
   for (const [whole, tag, attributes, words] of head.matchAll(HTML)) {
     if (words) said.push(decode(words));

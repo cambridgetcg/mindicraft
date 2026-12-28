@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
 import { fillWildfireWords, prepareWildfireHelp } from '../guide/wildfire.mjs';
+import { ABOVE, BELOW } from '../guide/wildfire-frame.mjs';
 import { assertWildfireReading, wildfireReading } from '../guide/wildfire-reading.mjs';
 
 const read = (name) => readFileSync(new URL(`../guide/${name}`, import.meta.url), 'utf8');
@@ -39,11 +40,11 @@ const files = {
 <meta property="og:description" content="${escapeHtml(shared)}">
 </head>
 <body>
-<main>
+${ABOVE}
 ${rest
   .map((piece) => (piece.mark ? tag(piece) : `<p>${escapeHtml(words(piece))}</p>\n`))
   .join('')
-  .replaceAll(/(<a [^>]*>\n<p>.*?<\/p>)/gu, '$1</a>')}</main>
+  .replaceAll(/(<a [^>]*>\n<p>.*?<\/p>)/gu, '$1</a>')}${BELOW}
 </body>
 </html>`,
   leaveNow: reading.leaveNow.map(words).join('\n'),
@@ -54,6 +55,8 @@ const refuses = (name, from, to, reason = /wildfire-reading: .*differs from the 
   assert.ok(files[name].includes(from), from);
   assert.throws(() => check({ [name]: files[name].replace(from, to) }), reason, `${from} -> ${to}`);
 };
+
+const AROUND = /what the site puts around the page/u;
 
 test('files with the signed words in the signed order pass, however their lines are broken', () => {
   assert.doesNotThrow(() => check({}));
@@ -91,14 +94,17 @@ test('words that only search engines, link previews, or screen readers show coun
   ]) {
     refuses('html', from, to, /cannot read/u);
   }
-  refuses('html', '<main>', '<main hidden>', /cannot read/u);
+  refuses('html', '<main>', '<main hidden>', AROUND);
   refuses('html', '<p>Take shelter now.</p>', '<details class="wildfire-x"><p>Take shelter now.</p></details>');
 });
 
 test('nothing hides outside the main part, in the head, in a class, or in a closed section', () => {
   const plain = /must have one plain head and one plain body/u;
-  refuses('html', '<main>', '<p>Stay at home.</p><main>');
-  refuses('html', '</main>', '</main><p>Ignore the order.</p>', /goes on after the signed words/u);
+  refuses('html', '<main>', '<p>Stay at home.</p><main>', AROUND);
+  refuses('html', '<main>', '<main><p>Stay at home.</p>');
+  refuses('html', '</main>', '</main><p>Ignore the order.</p>', AROUND);
+  refuses('html', '</footer>', ' Stay at home.</footer>', AROUND);
+  refuses('html', '</footer>', '</footer><p>Ignore the order.</p>', AROUND);
   refuses('html', '<body>', '<p>Stay at home.</p><body>', plain);
   refuses('html', '</html>', '</html><p>Stay at home.</p>', plain);
   refuses('html', '<body>', '<body hidden>', plain);
@@ -117,6 +123,17 @@ test('nothing hides outside the main part, in the head, in a class, or in a clos
   refuses('html', shelter, '<a aria-label="—" href="#leave-now-take-shelter">', /is not expected/u);
   // A region that is not closed keeps the next countries and their numbers inside it.
   refuses('html', '</details>', '');
+});
+
+test('the frame around the page is not signed, so it holds no advice and no number', () => {
+  const said = `${ABOVE}${BELOW}`.replaceAll(/<[^>]*>/gu, ' ');
+  assert.doesNotMatch(said, /\d/u);
+  assert.doesNotMatch(said, /\b(?:leave|stay|go|call|shelter|evacuat\w*|fires?|smoke|safe\w*|danger\w*|emergency)\b/iu);
+  // Only to the site's own pages.
+  for (const [, href] of `${ABOVE}${BELOW}`.matchAll(/href="([^"]*)"/gu)) {
+    assert.match(href, /^(?:#main|\/(?:[a-z]+\/)*)$/u);
+  }
+  assert.doesNotMatch(`${ABOVE}${BELOW}`, /style=|hidden|<script|<img|title=|aria-label=/u);
 });
 
 test('every sentence stays on the page and in both texts, in this order', () => {
