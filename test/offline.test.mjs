@@ -507,6 +507,17 @@ test('the site sends the worker fresh, and keeps the raw files out of search', a
   for (const path of ['/en/offline/', '/en/privacy/', '/privacy/']) assert.equal((await headers(path)).get('x-robots-tag'), null, path);
 });
 
+test('the words name what the copy asks the site for, and when the saved page comes instead', () => {
+  const names = Object.fromEntries(JSON.parse(read('langs.json')).languages.map(({ code, strings }) => [code, strings.rooms.wildfire.name.toLowerCase()]));
+  for (const code of codes) {
+    const { page, privacy } = source.languages[code];
+    const said = privacy.sections.find(({ saving }) => saving).p.join('\n');
+    assert.ok(said.split('/sw.mjs').length === 3, `${code}: the program is fetched on a press, and asked for again later`);
+    assert.ok(said.includes(`(/${code}/offline/)`), code);
+    assert.ok(page.how.some((line) => line.toLowerCase().includes(names[code])), `${code}: the shelf that goes on asking`);
+  }
+});
+
 test('the privacy page names exactly the keys it is given', () => {
   const words = source.languages.es;
   const keys = Object.keys(words.privacy.keys);
