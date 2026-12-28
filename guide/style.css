@@ -509,7 +509,7 @@ html:is([lang="zh"], [lang="yue"]) .guide h1 { line-height: 1.22; }
 .field-card { margin: 1.4rem 0 0; }
 .card-kicker { margin: 0 0 0.5rem; font: 700 1.3rem/1.25 var(--display); }
 .card-glance { padding: 1.2rem 1.3rem 1.3rem; color: var(--cloth); background: var(--vat); }
-.guide .card-before { margin: 0 0 0.5rem; color: var(--ember); font-size: 1.12rem; }
+.guide .card-before { margin: 0.2rem 0 0.8rem; padding: 0.15rem 0 0.15rem 0.8rem; border-left: 4px solid; font-size: 1.12rem; }
 .card-leads { margin: 0; padding: 0; list-style: none; }
 .guide .card-leads { padding: 0; }
 .guide .card-leads li { position: relative; margin: 0; padding-left: 2.2rem; }
@@ -595,8 +595,9 @@ html:is([lang="zh"], [lang="yue"]) .guide h1 { line-height: 1.22; }
 /* A plate is a grey file printed in the page's own dye, like a cyanotype: dark
    lines take the dye by day, and by night the figure is left white. */
 .plate { margin: 2.6rem 0 0; }
-.plate > div { width: fit-content; max-width: 100%; isolation: isolate; background: var(--dye); }
-.plate img { display: block; width: auto; max-width: 100%; height: auto; max-height: 30rem; }
+/* The build writes each picture's width, so the page holds its place before it loads. */
+.plate > div { max-width: 100%; isolation: isolate; background: var(--dye); }
+.plate img { display: block; width: 100%; height: auto; }
 /* until the picture arrives, plain cloth */
 :is(.plate, .plate-wall) img { background: #fff; }
 :is(.plate, .plate-wall) img { mix-blend-mode: screen; }

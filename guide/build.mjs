@@ -560,7 +560,7 @@ function plateHtml(lang, slug) {
   const { plate } = SOURCES.forGuide(slug, lang.code);
   const W = lang.strings.sources;
   return plate
-    ? `<figure class="plate"><div><img src="${esc(plate.file)}" width="${plate.width}" height="${plate.height}" alt="${esc(plate.shows)}" loading="lazy"></div>
+    ? `<figure class="plate"><div style="width: min(100%, ${plate.width}px, calc(30rem * ${(plate.width / plate.height).toFixed(4)}))"><img src="${esc(plate.file)}" width="${plate.width}" height="${plate.height}" alt="${esc(plate.shows)}" loading="lazy"></div>
 <figcaption>${esc(plate.shows)} ${PLATE_OF_ITS_TIME.has(slug) ? `<strong>${esc(W.plateThen)}</strong> ` : ''}<a href="${esc(plate.page_url)}" rel="external">${esc(plate.title)}</a>, ${esc(plate.creator)}, ${esc(plate.year)}. ${esc(rightsWords(W, plate.rights))}.</figcaption></figure>\n`
     : '';
 }
