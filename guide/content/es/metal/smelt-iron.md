@@ -36,7 +36,7 @@ Prepárate para fallar. Casi todas las primeras fundiciones producen solo escori
 - **Polvo de piedra.** Romper 10–20 kg de mineral quebradizo levanta mucho polvo fino, y puede dejar cicatrices en los pulmones para siempre. Trabaja afuera, con el viento a tu espalda, rocía el mineral mientras lo rompes y vuelve a secarlo antes de echarlo al horno.
 - **Explosiones de vapor.** El agua que toca escoria fundida se convierte en vapor con violencia. El agua es para las personas y los pastos encendidos, nunca para el horno.
 - **Quemaduras y fuego.** La lupia está a unos 1,200 °C: pone a humear hasta las tenazas de madera. Despeja el pasto seco y todo lo que pueda arder 5 metros a la redonda antes de empezar.
-- **¿Pura escoria y nada de lupia?** Causas comunes: mineral muy pobre (prueba una roca más rica), aire muy débil (fuelle más grande, tubo más ajustado) o mineral cargado muy rápido (inclínate hacia más carbón).
+- **¿Pura escoria y nada de lupia?** Causas comunes: mineral muy pobre (prueba una roca más rica), aire muy débil (fuelle más grande, menos fugas de la bolsa a la boquilla; deja el pequeño espacio donde la boquilla sopla en el tubo) o mineral cargado muy rápido (inclínate hacia más carbón).
 - **¿La lupia se desmorona al martillarla?** Se enfrió demasiado. Martilla solo al amarillo brillante; recalienta seguido.
 
 ## Cómo funciona

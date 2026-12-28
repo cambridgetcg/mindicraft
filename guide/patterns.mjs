@@ -50,7 +50,7 @@ const CARE_QUESTIONS = Object.freeze([
     question:
       'Are inability, refusal, missed work, changing capacity, access, review, and exit all handled without shame or permanent debt?',
     keep_separate: 'Shared access, contribution, stewardship, and compulsory obligation.',
-    source_sha256: 'b30896de5d1e26f938186a58e46a93086c9059750432f073597dd1a98b877118',
+    source_sha256: '4b666dac6693e0024850deb7c8c29783b950bd6a3e797ab6a0c6cd733f5161af',
   },
   {
     id: 'continuity-and-obligation',

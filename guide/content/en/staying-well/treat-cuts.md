@@ -25,7 +25,7 @@ The rule to remember under stress: **pressure stops bleeding, water cleans, cove
    - Keep pressing without peeking for a full ten minutes. Lifting the cloth to check restarts the bleeding.
    - If blood soaks through, lay a second cloth on top and press harder.
    - Raise the wounded part above the level of the heart if you can.
-   - **If blood spurts or pours from an arm or leg and hard pressure cannot stop it, do not wait out the ten minutes.** Tie a wide strip of cloth or a belt around the limb above the wound, on the side nearer the heart — never over the wound itself or a break. Push a stick into the knot and twist until the bleeding stops. Fix the stick, note the time, leave the band on, keep pressing on the wound, and go: skilled care should take over within two hours. This can cost the limb, so use it only for bleeding that would otherwise kill.
+   - **If blood spurts or pours from an arm or leg and hard pressure cannot stop it, do not wait out the ten minutes.** Tie a wide strip of cloth or a belt around the limb above the wound, on the side nearer the heart — never over the wound itself or a break. Push a stick into the knot and twist until the bleeding stops. Fix the stick, note the time, leave the band on, keep pressing on the wound, call the emergency number if a phone works, and go: skilled care should take over within two hours. This can cost the limb, so use it only for bleeding that would otherwise kill.
 2. Wash your own hands with soap and safe water before going further.
 3. Clean the wound once bleeding has slowed.
    - Pour clean water over and through the wound, generously. Let it flow out, carrying dirt with it.

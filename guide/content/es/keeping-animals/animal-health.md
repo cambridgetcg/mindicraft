@@ -15,7 +15,7 @@ La otra mitad es lograr que la siguiente generación nazca viva. La mayoría de 
 - **Agua limpia, todos los días** — el agua sucia es el camino más rápido hacia un rebaño enfermo.
 - **Cama seca** — paja, pasto seco u hojas secas. La humedad, no el frío, es la gran asesina de los animales encerrados.
 - **Un corral de enfermos** — un espacio aparte, fuera del alcance y de los estornudos del resto, con sus propios platos.
-- **Jabón, o ceniza y agua** — para tus manos después de tocar a cualquier animal.
+- **Jabón y agua limpia** — para tus manos después de tocar a cualquier animal. ¿No hay jabón? Frótalas largo rato y fuerte bajo un chorro de agua limpia.
 - **Paños limpios y guantes impermeables** — listos para la temporada de partos.
 
 ## Pasos

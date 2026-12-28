@@ -20,7 +20,7 @@ The good news: children are learning machines. They copy everything they see, as
 
 ## Steps
 
-1. **Keep children beside the work, from the start.** Babies watch from a sling; toddlers hand you things; five-year-olds fetch and carry. Most learning is soaked up, not taught. A child who has watched bread made two hundred times is already half a baker.
+1. **Keep children beside the work, from the start.** Babies watch from a sling, faces clear and in your sight, chins up off their chests (see "Make a needle and sew clothes" first); toddlers hand you things; five-year-olds fetch and carry. Most learning is soaked up, not taught. A child who has watched bread made two hundred times is already half a baker.
 2. **Teach every skill in three passes: show, share, hand over.**
    - **Show:** do the task slowly while saying out loud what you do and why. "I feed the fire small sticks first, because big logs smother a young flame."
    - **Share:** do it together, their hands under yours, then yours under theirs.

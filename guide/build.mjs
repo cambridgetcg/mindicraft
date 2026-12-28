@@ -426,7 +426,7 @@ function fieldCardHtml(lang, bodyLang, doc, path, slug, plate) {
 <div class="field-card">
 <nav class="card-glance" aria-labelledby="card-glance-title">
 <p class="card-kicker" id="card-glance-title">${esc(F.kicker)} · ${esc(F.glance)}</p>
-${
+${steps.before ? `<p class="card-before"><strong>${steps.before}</strong></p>\n` : ''}${
   steps.leads && !GLANCE_WITHOUT_LEADS.has(slug)
     ? `<ol class="card-leads">${steps.leads
         .map(({ html, whole }, i) => `<li><a href="#step-${i + 1}"${whole ? '' : ' class="cut"'}>${html}</a></li>`)

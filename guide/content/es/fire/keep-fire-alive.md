@@ -60,7 +60,7 @@ Y la idea de fondo: un fuego conservado cambia la forma del día. Ni una hora pe
 ## Para ir más lejos
 
 - **Pruébalo esta noche, en miniatura.** En un hogar fijo al aire libre, legal y que cumpla todas las reglas de arriba, arropa un montón de brasas del tamaño de un puño antes de que oscurezca y ábrelo por la mañana. Una brasa viva saliendo de un montículo gris y muerto enseña más que cualquier página. La noche siguiente, arropa un montón bajo 2 cm de ceniza y otro bajo 5 cm — la brasa que amanezca más fuerte te afina a tu madera y a tu clima.
-- **Busca madera podrida y hongos de repisa en tu próxima caminata.** Aprende a ver los árboles muertos en pie con madera esponjosa y los hongos duros con forma de repisa en los troncos viejos; seca lo que te quepa en un bolsillo — pilas de repuesto para el fuego.
+- **Busca madera podrida y hongos de repisa en tu próxima caminata.** Busca madera esponjosa y hongos duros con forma de repisa en troncos caídos y en la parte baja de los viejos, no debajo de árboles grandes muertos ni de ramas colgantes, que caen sin avisar; seca lo que te quepa en un bolsillo — pilas de repuesto para el fuego.
 - **Cronometra tus mañanas.** Despierta un fuego arropado con un reloj andando; otro día, empieza desde cero. Esa diferencia es lo que esta habilidad te regala, todos los días.
 - **Esto desbloquea la cocina y el calor.** Las brasas parejas de todo el día — no las llamas — hornean, asan, ahúman y mantienen habitable un refugio; cuidar el hogar es su cimiento.
 - **Profundiza las raíces.** La guía del pozo y el armado del fuego explica el pozo y el suelo despejado a su alrededor; las guías de encender fuego muestran aquello que ya no tendrás que repetir.

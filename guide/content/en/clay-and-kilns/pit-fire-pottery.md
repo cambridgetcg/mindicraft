@@ -6,7 +6,7 @@ time: two days
 needs: [shape-pots, keep-fire-alive]
 ---
 
-An unfired pot is just dried mud — one rain and it is a puddle again. Fire changes the clay itself: heat it past about 600 °C and the clay is remade so it can never soak apart. That change goes only one way — firing is a door that locks behind you. The lock is the whole point: it is why a fired pot can never turn back into mud, and it is also why every mistake in the fire is permanent. A simple pit in the ground reaches 700–900 °C — plenty.
+An unfired pot is just dried mud — one rain and it is a puddle again. Fire changes the clay itself: heat it past about 600 °C and the clay is remade so it can never soak apart. That change goes only one way — firing is a door that locks behind you. The lock is the whole point: it is why a fired pot can never turn back into mud, and it is also why every mistake in the fire is permanent. A simple pit in the ground can reach about 800 °C — plenty.
 
 The firing takes two days: one to burn, one to cool — but the pots must be truly dry first, and that drying takes a week or more. Water trapped inside a pot turns to steam in the fire and bursts it like a kettle with no spout. Almost every rule below is one rule in different clothes: never let two parts of a pot live at two different temperatures.
 

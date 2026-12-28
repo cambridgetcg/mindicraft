@@ -12,7 +12,7 @@ Pero el agua también es el asesino más rápido de toda esta guía. Una balsa e
 
 ## Necesitas
 
-- **5 a 9 troncos secos**, cada uno de unos 20 a 30 centímetros de grosor y 2.5 a 3 metros de largo. Secos es la palabra clave: árboles muertos aún en pie, o troncos cortados y secados durante meses. La madera verde recién cortada ya es mitad agua y apenas flota.
+- **5 a 9 troncos secos**, cada uno de unos 20 a 30 centímetros de grosor y 2.5 a 3 metros de largo. Secos es la palabra clave: troncos que ya estén en el suelo, secos, sanos y ligeros, o troncos cortados y secados durante meses. Un árbol muerto aún en pie es un peligro para quien esté cerca: túmbalo solo según las reglas de "Tala árboles y parte tablones". La madera verde recién cortada ya es mitad agua y apenas flota.
   - Prueba cada tronco por separado primero: tíralo al agua. Debería flotar con al menos un tercio de su cuerpo fuera del agua. Si queda hundido, recházalo.
   - Las maderas ligeras flotan mejor: pino, abeto, cedro, álamo. Las maderas densas como el roble flotan mal.
 - **2 a 4 palos transversales**, del grosor de un brazo, un poco más largos que el ancho de la balsa. Ellos atan los troncos en un solo cuerpo.

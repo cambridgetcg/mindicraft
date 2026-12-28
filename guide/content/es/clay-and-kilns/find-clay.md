@@ -33,7 +33,7 @@ La buena noticia: la arcilla abunda, y por una razón. No es un tipo especial de
 5. **Haz la prueba del rollito — la que decide.** Rueda un trozo húmedo entre las palmas hasta hacer una culebrita del grosor de un lápiz, y luego dóblala despacio alrededor de tu dedo.
    - **Se dobla en un anillo sin agrietarse:** buena arcilla. Llévatela.
    - **Se dobla, pero se agrieta por fuera de la curva:** sirve. Amásala bien y trabájala un poco más húmeda.
-   - **Se rompe en pedazos cortos:** demasiada arena o limo. Cava más hondo en el mismo hoyo — la arcilla suele estar debajo de capas arenosas — o prueba en otro lugar.
+   - **Se rompe en pedazos cortos:** demasiada arena o limo. Cava más hondo en el mismo hoyo — la arcilla suele estar debajo de capas arenosas — o prueba en otro lugar. Nadie se mete en un hoyo de más de 1.5 m si las paredes no están sostenidas o cortadas en talud, y nadie cava solo.
    - Una culebrita que se estira como caramelo tibio es señal de arcilla muy rica: una delicia para moldear, pero se agrieta al secarse. El remedio está en «Cuidado».
 6. **Lleva a casa más de la que crees necesitar.** La mitad de la arcilla cruda suele ser piedras, arena y raíces — una carga completa puede quedarse en la mitad.
 7. **Límpiala.** Hay dos maneras — elige una:
@@ -50,7 +50,7 @@ La buena noticia: la arcilla abunda, y por una razón. No es un tipo especial de
 - **La arcilla demasiado rica se agrieta al secarse.** Una culebrita que se estira como caramelo tibio y unos recortes secos cubiertos de grietas dicen lo mismo: la arcilla encoge demasiado cuando el agua se va. La salvación: amásale más o menos una parte de arena fina y limpia por cada cuatro partes de arcilla. Los alfareros llaman «desgrasante» a la arena añadida — granos que se quedan del mismo tamaño mientras la arcilla encoge a su alrededor, y le dan algo firme de dónde agarrarse para secarse sin desgarrarse. La cerámica vieja, cocida y molida, funciona aún mejor.
 - **No caves donde el agua esté sucia.** La arcilla de una zanja de aguas negras o de un estanque apestoso puede llevar enfermedades a las cortadas y a la boca. Elige una orilla limpia; lávate las manos después de cavar y antes de comer.
 - **El lodo gris y baboso no siempre es arcilla.** Si huele a podrido, mancha de negro por dentro y falla la prueba del rollito, es cieno orgánico — plantas muertas, no polvo de roca. Encoge hasta quedar en nada y apesta en el fuego. Sigue buscando.
-- **Ojo con el barranco.** Una orilla cortada que socavas puede derrumbarse encima de ti. Cava desde arriba o desde el lado, nunca debajo de un saliente.
+- **Ojo con el barranco.** Una orilla cortada que socavas puede derrumbarse encima de ti. Cava desde arriba o desde el lado, nunca debajo de un saliente, y nunca solo. Nadie se mete en un hoyo de más de 1.5 m si las paredes no están sostenidas o cortadas en talud.
 
 ## Cómo funciona
 

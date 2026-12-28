@@ -33,7 +33,7 @@ The good news: clay is common, for a reason. It is not a special kind of dirt �
 5. **Do the roll test — the one that decides.** Roll a wet lump between your palms into a pencil-thick snake, then bend it slowly around your finger.
    - **Bends into a ring without cracking:** good clay. Take it.
    - **Bends but cracks on the outside of the curve:** usable. Knead it well and work it a little wetter.
-   - **Breaks into short pieces:** too much sand or silt. Dig deeper in the same hole — clay often sits under sandy layers — or try another spot.
+   - **Breaks into short pieces:** too much sand or silt. Dig deeper in the same hole — clay often sits under sandy layers — or try another spot. Nobody stands in a hole deeper than 1.5 m unless its sides are held or sloped, and nobody digs alone.
    - A snake that stretches like warm toffee means very rich clay: lovely to shape, but it cracks drying. The fix is in "Watch out."
 6. **Carry home more than you think you need.** Half of raw clay is often stones, sand, and roots — a full carry may boil down to half.
 7. **Clean it.** Two ways — pick one:
@@ -50,7 +50,7 @@ The good news: clay is common, for a reason. It is not a special kind of dirt �
 - **Too-rich clay cracks as it dries.** A snake that stretches like warm toffee, and dried scraps covered in cracks, both say the same thing: the clay shrinks too much as its water leaves. The save: knead in about one part clean fine sand to four parts clay. Potters call added sand "temper" — grains that stay the same size while the clay shrinks around them, giving it something firm to hold onto so it dries without tearing itself apart. Crushed old fired pottery works even better.
 - **Don't dig where the water is foul.** Clay from a sewage ditch or a stinking pond can carry disease into cuts and mouths. Pick a clean bank; wash your hands after digging and before eating.
 - **Grey slimy mud is not always clay.** If it smells of rot, stains black inside, and fails the roll test, it is organic muck — dead plants, not rock dust. It shrinks to nothing and stinks in the fire. Move on.
-- **Mind the bank.** A cut bank you undermine can slump onto you. Dig from the top or the side, never from under an overhang.
+- **Mind the bank.** A cut bank you undermine can slump onto you. Dig from the top or the side, never from under an overhang, and never alone. Nobody stands in a hole deeper than 1.5 m unless its sides are held or sloped.
 
 ## How it works
 

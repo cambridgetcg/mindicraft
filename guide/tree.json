@@ -27,7 +27,7 @@
     {
      "slug": "stay-calm-take-stock",
      "title": "Stop, breathe, take stock",
-     "summary": "Slow your breathing, check what you have and what hurts, and make a simple plan before doing anything else.",
+     "summary": "Slow your breathing, check what you have and what hurts, and make a simple plan before you go anywhere.",
      "needs": [],
      "difficulty": "easy",
      "time": "ten minutes"
@@ -322,7 +322,7 @@
     {
      "slug": "make-charcoal",
      "title": "Make charcoal",
-     "summary": "Cook wood slowly with almost no air so it becomes light black fuel that burns far hotter than wood — the key to lime, glass, and metal.",
+     "summary": "Cook wood slowly with almost no air so it becomes light black fuel that burns hotter and steadier than wood — the key to the forge and the small furnace.",
      "needs": [
       "keep-fire-alive"
      ],
@@ -510,7 +510,7 @@
     {
      "slug": "build-kiln",
      "title": "Build a simple kiln",
-     "summary": "Build a clay oven with a fire hole and a draft so pots fire harder and fewer of them crack.",
+     "summary": "Build a clay oven with a fire hole and a draft so pots heat slowly and evenly and fewer of them crack.",
      "needs": [
       "pit-fire-pottery"
      ],
@@ -584,14 +584,14 @@
     {
      "slug": "smoke-food",
      "title": "Smoke fish and meat",
-     "summary": "Salt-cure fish and meat, then hang them in cool smoke for two days until they dry hard and keep for weeks.",
+     "summary": "Salt fish or meat, smoke it, then cook it hot right through, and eat it the same day or keep it truly cold.",
      "needs": [
       "dry-food",
       "keep-fire-alive",
       "make-salt"
      ],
      "difficulty": "steady",
-     "time": "two days"
+     "time": "a day"
     },
     {
      "slug": "make-salt",
@@ -612,12 +612,12 @@
       "cook-in-pots"
      ],
      "difficulty": "steady",
-     "time": "two weeks, mostly waiting"
+     "time": "three to six weeks, mostly waiting"
     },
     {
      "slug": "make-vinegar",
      "title": "Make vinegar",
-     "summary": "Let fruit juice ferment and then sour in open air into vinegar for keeping food and cleaning.",
+     "summary": "Let fruit juice ferment and then sour in open air into vinegar for the kitchen and for cleaning.",
      "needs": [
       "cook-in-pots"
      ],
@@ -821,7 +821,7 @@
     {
      "slug": "burns-breaks-sprains",
      "title": "Handle burns, breaks, and sprains",
-     "summary": "Cool burns with clean water, splint broken bones straight and still, rest sprains — and get the hurt person to real care.",
+     "summary": "Cool burns with clean water, splint broken bones still, as they lie, rest sprains — and get the hurt person to real care.",
      "needs": [
       "treat-cuts"
      ],
@@ -831,7 +831,7 @@
     {
      "slug": "fever-and-belly-care",
      "title": "Care for fever and gut sickness",
-     "summary": "Give rest and lots of safe water with a pinch of salt and sweet, and learn the danger signs that mean go for help now.",
+     "summary": "Give rest and lots of safe water with measured salt and sugar, and learn the danger signs that mean go for help now.",
      "needs": [
       "boil-water",
       "make-salt"
@@ -1018,7 +1018,7 @@
     {
      "slug": "keep-chickens",
      "title": "Keep chickens",
-     "summary": "Build a coop that foxes cannot open, feed the birds your scraps, and collect eggs almost every day.",
+     "summary": "Build a coop that foxes cannot open, feed the birds grain and garden greens, and collect eggs almost every day.",
      "needs": [
       "build-fences"
      ],
@@ -1038,7 +1038,7 @@
     {
      "slug": "milk-an-animal",
      "title": "Milk an animal",
-     "summary": "With clean hands, a calm animal, and a clean pot, get fresh milk morning and evening.",
+     "summary": "With clean hands, a calm animal, and a clean pot, get fresh milk morning and evening, and boil it before anyone drinks it.",
      "needs": [
       "keep-goats",
       "keep-clean"
@@ -1049,7 +1049,7 @@
     {
      "slug": "butter-and-cheese",
      "title": "Make butter and simple cheese",
-     "summary": "Shake cream until it turns to butter, and let milk sour and drain into soft cheese that keeps longer than milk.",
+     "summary": "Boil the milk, shake its cream until it turns to butter, and let the rest sour and drain into soft cheese that keeps longer than milk.",
      "needs": [
       "milk-an-animal",
       "make-salt"
@@ -1160,7 +1160,7 @@
       "stone-tools"
      ],
      "difficulty": "hard",
-     "time": "a month, mostly waiting"
+     "time": "a month for a small skin, mostly waiting"
     },
     {
      "slug": "lamps-and-candles",
@@ -1176,7 +1176,7 @@
     {
      "slug": "melt-glass",
      "title": "Melt sand into glass",
-     "summary": "In your very hottest furnace, sand with plant ash and lime melts into glass for beads and small vessels.",
+     "summary": "In your very hottest furnace, sand with plant ash melts into glass for beads and small vessels.",
      "needs": [
       "build-kiln",
       "make-charcoal",

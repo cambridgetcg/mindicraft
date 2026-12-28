@@ -23,7 +23,7 @@ The work runs: cook, beat, lift, press, dry. Beating is most of the labor and ne
 ## Steps
 
 1. Cut the fiber small — pieces the size of a fingernail. Shred rags along their threads.
-2. Cook it. Simmer the fiber in lye water for 2 to 4 hours, until a piece pulls apart easily between your fingers. This dissolves the plant glue holding fibers together. Then rinse in several changes of clean water until the water runs clear.
+2. Cook it outdoors, or under a roof with open sides, never in a closed room: a fire gives off carbon monoxide, a gas with no smell and no color that kills. Simmer the fiber in lye water for 2 to 4 hours, until a piece pulls apart easily between your fingers. This dissolves the plant glue holding fibers together. Then rinse in several changes of clean water until the water runs clear.
 3. Beat it. Work small wet handfuls on the hard surface with the mallet, folding and turning, for 30 to 60 minutes per batch. Test: drop a pinch into a jar of clean water and shake. Done when it clouds evenly, with no visible lumps or strings. Not done? Keep beating.
 4. Mix the vat: about one double-handful of beaten pulp per bucket of clean water — it should look like thin, milky soup. Stir hard.
 5. Lift a sheet. Set the deckle on the mould, screen up. Stir the vat, slide the mould in nearly upright at the far side, level it under the surface, and lift straight up. As water drains, shake gently side to side and front to back — this locks the fibers in all directions. The thin even layer left on the screen is one sheet.

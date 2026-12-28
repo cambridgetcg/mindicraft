@@ -30,7 +30,7 @@ Stay calm and speak calmly. A hurt person copies the calmest voice near them.
    - After cooling, lay a clean, dry, non-fluffy cloth loosely over the burn. No pressing, no tight wrapping.
    - Never put butter, oil, toothpaste, mud, or ash on a burn. They seal heat in and add germs.
    - Give the person water to sip. Big burns leak a lot of body fluid.
-   - **Lye, lime, wood-ash water or any other chemical on the skin:** without touching it yourself, take off soaked clothing, brush off dry powder first, then run water over it for about 1 hour, and get medical help at once. In an eye: rinse at once, at least 30 minutes, keep rinsing on the way, and a doctor must look the same day even if it feels better.
+   - **Lye, lime, wood-ash water or any other chemical on the skin:** without touching it yourself, take off soaked clothing, brush off dry powder first, then run water over it for about 1 hour, and get medical help at once (if a phone works, call the emergency number). In an eye: rinse at once, at least 30 minutes, keep rinsing on the way, and a doctor must look the same day even if it feels better.
    - **A burn from electricity:** make sure the current is off before you touch the person. Go for real care even if the mark is small — the damage inside can be large.
 2. **Breaks: keep the bone perfectly still, as it lies.**
    - Suspect a break if the limb looks bent wrong, grinds, swells fast, or the person cannot put any weight on it.
@@ -50,7 +50,7 @@ Stay calm and speak calmly. A hurt person copies the calmest voice near them.
 
 ## Watch out
 
-- **Go for real care immediately, not tomorrow, for:** any burn bigger than the person's own palm; burns on the face, hands, feet, joints, or groin; burns that look white, leathery, or charred (deep burns can be painless — that is worse, not better); any burn from a chemical or from electricity; any burn on a baby or small child; any open break; a limb that is cold, blue, or numb; or a suspected broken thigh, hip, or pelvis.
+- **Go for real care immediately, not tomorrow (if a phone works, call the emergency number first), for:** any burn bigger than the person's own palm; burns on the face, hands, feet, joints, or groin; burns that look white, leathery, or charred (deep burns can be painless — that is worse, not better); any burn from a chemical or from electricity; any burn on a baby or small child; any open break; a limb that is cold, blue, or numb; or a suspected broken thigh, hip, or pelvis.
 - **Never move someone who may have hurt their neck or back** — after a fall from height or a blow to the head or spine — unless fire, water, or collapse forces you. Moving them can paralyze. Keep the head still, keep them warm, bring help to them.
 - **Ties always feel fine at first, then swelling makes them tight.** Re-check splints, wraps, and slings every hour on the first day. Loosen early.
 - **Shock is the quiet killer after big injuries** — pale, cold, sweaty skin, fast weak pulse, confusion. Lie the person flat, leave the legs down if they were hurt in a fall, a blow or a crash, keep them warm, and treat the trip to real care as urgent.

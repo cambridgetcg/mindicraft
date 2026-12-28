@@ -83,8 +83,12 @@ export function numberSteps(html) {
     leads.push(lead && { html: lead[1], whole: [textOf(lead[1]), textOf(lead[1]) + lead[2].trim()].some((words) => ENDS.test(words)) });
     return `<li id="step-${leads.length}">`;
   });
+  // What must be done before step 1 ("If anyone is bleeding hard…") is said in
+  // bold ahead of the list; the glance must not hurry a reader past it.
+  const before = html.slice(0, Math.max(0, html.search(/<(?:ol|ul)\b/u))).match(/<p><strong>(.*?)<\/strong>/su);
   return {
     html: numbered,
+    before: before ? before[1] : null,
     count: leads.length,
     leads: leads.length && lists === 1 && leads.every(Boolean) ? leads : null,
   };

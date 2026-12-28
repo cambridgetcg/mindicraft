@@ -60,7 +60,7 @@ And the deeper idea: a kept fire changes the shape of a day. No hour lost each d
 ## Go further
 
 - **Try it tonight, in miniature.** At a fixed, legal outdoor hearth that meets every rule above, bank a fist-sized pile of coals before dark and open it in the morning. A live coal out of a dead-grey mound teaches more than any page. Next night, bank one pile under 2 cm and one under 5 cm — the stronger morning coal tunes you to your wood and weather.
-- **Hunt punk wood and bracket fungus on your next walk.** Spot standing dead trees with spongy wood and hard shelf fungi on old trunks; dry a pocketful — spare batteries for fire.
+- **Hunt punk wood and bracket fungus on your next walk.** Look for spongy wood and hard shelf fungi on fallen trunks and low on old ones, not under big dead trees or hanging branches, which fall without warning; dry a pocketful — spare batteries for fire.
 - **Time your mornings.** Wake a banked fire with a watch running; another day, start from scratch. The gap is what this skill buys you, every day.
 - **This unlocks cooking and warmth.** Steady all-day coals — not flames — bake, roast, smoke, and keep a shelter livable; hearth-keeping is their foundation.
 - **Deepen the roots.** The fire-pit-and-lay guide explains the pit and the clear ground around it; the fire-starting guides show what you are saved from repeating.

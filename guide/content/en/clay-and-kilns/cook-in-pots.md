@@ -32,6 +32,7 @@ Your pit-fired pot is unglazed — no glassy coating — so its walls are slight
 
 ## Watch out
 
+- **Carbon monoxide.** A deep bed of coals gives off this poison gas, which has no smell and no colour. Burn coals outdoors or under a roof with open sides, never in a closed room. Headache, dizziness, sickness or confusion, above all in several people: everyone out into open air first, stay out, then get help.
 - **Thermal shock is the pot-killer, and it strikes both ways.** Thermal shock is simply one part of the pot changing temperature much faster than the rest: cold pot into hot fire; cold water into hot pot; hot pot onto wet ground; even a cold wind on one side of a very hot pot. Each ends with a sharp *tick* — clay tearing. The save is pure habit: everything in stages, heating and cooling both.
 - **A cracked pot near the fire is a doused fire and a lost meal.** A fine crack shows early: the ring goes dull, a dark damp line creeps up the outside while boiling, or it hisses faintly. Retire it the day you notice — pots fail mid-boil, at the hottest moment, all at once.
 - **Boiling does not fix everything.** It kills germs; it does not take out salt, metals, fuel, farm chemicals, mine waste, the poison of green or paint-like scum, mud, or rot. Never boil water that smells foul or sits below obvious filth — boiled sewage is sterile sewage — the germs in it are dead, but it is still sewage. Find better water first.

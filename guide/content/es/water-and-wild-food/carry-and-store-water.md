@@ -32,7 +32,7 @@ La naturaleza ya fabrica recipientes. Las calabazas crecen hasta volverse botell
 3. **Corta una cantimplora de bambú.** Sierra el tallo justo *debajo* de un nudo, y otra vez justo debajo del nudo *siguiente* hacia arriba: el nudo de abajo queda dentro de tu pieza como fondo sellado, y el corte de arriba — hecho antes del siguiente nudo — deja la boca abierta. Amarra un aro de cordel alrededor del borde para que no se raje, y agrégale un colgador.
 4. **Recoge la lluvia.** Estira tu tela o lona en pendiente entre unos palos, con la esquina baja escurriendo hacia un recipiente. ¿No hay tela? Acomoda hojas grandes en cadena, cada una goteando sobre la siguiente.
    - Después de una racha seca, deja que los primeros minutos de lluvia laven el polvo de tu recolector antes de empezar a juntar.
-   - La lluvia que ha corrido por tela, corteza, hojas o un techo es agua cruda: por el camino recoge polvo, gérmenes y excrementos. Hiérvela antes de beberla.
+   - La lluvia que ha corrido por tela, corteza, hojas o un techo es agua cruda: por el camino recoge polvo, gérmenes y excrementos. Hiérvela antes de beberla. Hervir no quita lo que le agrega un techo con plomo, alquitrán o pintura: no bebas de un techo así si tienes cualquier otra agua.
 5. **Arma el almacén en el campamento.** Mantén la reserva principal levantada del suelo sobre piedras o una repisa, a la sombra, con cada boca tapada — una tela bien amarrada como mínimo, una tapa o un tapón ajustado cuando puedas.
 6. **Divide tu agua en dos familias y márcalas.** Agua hervida de beber en un juego de recipientes, agua cruda de lavar en otro; nunca las mezcles, y sirve vertiendo en vez de meter cosas adentro.
 

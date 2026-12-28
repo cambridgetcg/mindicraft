@@ -61,7 +61,7 @@ Luego viene la magia lenta que cierra el círculo. Extendida como mortero o lech
 
 ## Para ir más lejos
 
-- **Primer experimento seguro, hoy mismo:** revuelve una pizca de cal apagada en una taza de agua, deja que se asiente hasta quedar clara, y luego sopla con una pajilla dentro del agua clara. Se pone lechosa — tu propio aliento convirtiendo la cal otra vez en piedra caliza ante tus ojos. El círculo entero en una taza.
+- **Primer experimento seguro, hoy mismo:** revuelve una pizca de cal apagada en una taza de agua, deja que se asiente hasta quedar clara, cúbrete los ojos con algo transparente, y luego sopla suavemente con una pajilla dentro del agua clara — nunca sorbas: el agua de cal quema. Se pone lechosa — tu propio aliento convirtiendo la cal otra vez en piedra caliza ante tus ojos. El círculo entero en una taza.
 - **Mira respirar una pared:** encala dos tablas, deja una bajo techo y otra afuera, al aire. Ráscalas después de un mes — la de afuera está más dura. Ha inhalado más.
 - **Compara tus piedras:** quema conchas junto a roca y fíjate cuál se apaga con más viveza. La cal de concha suele ser más pura y más blanca — muy valorada para el revoque fino.
 - **Mejor mortero:** la arena importa tanto como la cal. Los tamaños mezclados importan mucho; los granos filosos y ásperos agarran, y la arena redonda y lisa de un solo tamaño resbala y pide más cal. Aprieta un puñado húmedo — debe conservar la forma y morder un poco.

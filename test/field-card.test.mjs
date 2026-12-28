@@ -181,3 +181,23 @@ test('every language carries the card words', () => {
     for (const value of Object.values(words.headings)) assert.ok(value.trim(), language.code);
   }
 });
+
+test('what must be done before step 1 is not lost from the glance', () => {
+  const beforeOf = (markdown) => numberSteps(parse(markdown)).before;
+  assert.equal(beforeOf('## Steps\n\n**If anyone is bleeding, deal with that first.** Press.\n\n1. **Sit.** Rest.\n'), 'If anyone is bleeding, deal with that first.');
+  assert.equal(beforeOf('## Steps\n\nPlain words.\n\n1. **Sit.** Rest.\n'), null);
+  assert.equal(beforeOf('1. **Sit.** Rest.\n\n**After.** Go.\n'), null);
+  for (const { path, headings, body } of guides.filter(({ path }) => path.includes('stay-calm-take-stock'))) {
+    assert.ok(stepsOf(splitFieldCard(body, headings)).before, path);
+  }
+});
+
+test('the index of guides says what the guides say', () => {
+  for (const domain of tree.domains) for (const guide of domain.guides) {
+    const front = readFileSync(guideUrl(`content/en/${domain.key}/${guide.slug}.md`), 'utf8').split('---')[1];
+    for (const key of ['title', 'summary', 'time', 'difficulty']) {
+      const said = front.match(new RegExp(`^${key}: (.*)$`, 'mu'))[1].trim().replace(/^"(.*)"$/u, '$1');
+      assert.equal(guide[key], said, `${guide.slug}: ${key} in tree.json`);
+    }
+  }
+});

@@ -33,6 +33,7 @@ La solución es el aislamiento — cualquier cosa que atrape aire quieto a tu al
 - **El sudor es una trampa lenta.** Si empapas la ropa de sudor mientras recolectas, luego te vas a congelar dentro de ella. Trabaja a un ritmo suave y con el cuello abierto; cuando pares, ciérrate todo.
 - **No te saltes la cama por cansancio.** Acostado directo sobre el suelo, este te roba calor toda la noche, más rápido que el aire. Diez minutos armando la cama compran ocho horas de calor.
 - **El algodón se queda mojado.** Si alguna capa de ropa está empapada, exprímela con fuerza y pon capas más secas, o relleno de hojas, entre ella y tu piel.
+- **La ropa rellena arde rápido.** Las hojas y el pasto secos son yesca: con la ropa ya rellena, mantente lejos de toda llama.
 - **Conoce las señales de peligro.** Un temblor fuerte significa que tu cuerpo ya le está perdiendo la pelea al frío: agrega aislamiento seco, sal del viento y consigue ayuda ya. Si el temblor se detiene mientras tu cuerpo sigue frío, o te vuelves torpe o confundido, es una emergencia: hipotermia grave — el cuerpo fallando por el frío. Sigue agregando aislamiento, hazte bolita y consigue ayuda médica de verdad lo más rápido que puedas.
 
 ## Cómo funciona

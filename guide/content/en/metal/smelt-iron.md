@@ -36,7 +36,7 @@ Be ready to fail. Almost everyone's first smelt makes only slag (melted rock was
 - **Stone dust.** Smashing 10–20 kg of crumbly ore makes a lot of fine dust, and it can scar your lungs for good. Work outside, wind behind you, sprinkle the ore as you go, and dry it again before it goes into the furnace.
 - **Steam explosions.** Water touching molten slag flashes to steam violently. Keep water for people and grass fires, never the furnace.
 - **Burns and fire.** The bloom is around 1,200 °C — it sets wooden tongs smouldering. Clear dry grass and anything else that burns for 5 metres around before you start.
-- **All slag, no bloom?** Usual causes: ore too poor (test richer rock), air too weak (bigger bellows, tighter pipe), or ore charged too fast (lean toward more charcoal).
+- **All slag, no bloom?** Usual causes: ore too poor (test richer rock), air too weak (bigger bellows, fewer leaks from bag to nozzle; keep the little gap where the nozzle blows into the pipe), or ore charged too fast (lean toward more charcoal).
 - **Bloom crumbles when hammered?** It cooled too much. Hammer only at bright yellow heat; reheat often.
 
 ## How it works

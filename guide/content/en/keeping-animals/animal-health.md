@@ -15,7 +15,7 @@ The other half is getting the next generation born alive. Most births need only 
 - **Clean water, every day** — dirty water is the fastest road to a sick flock.
 - **Dry bedding** — straw, dried grass, or dry leaves. Damp, not cold, is the great killer of penned animals.
 - **A sick pen** — a separate space out of touch and sneezing range of the flock, with its own dishes.
-- **Soap, or ash and water** — for your hands after every handling.
+- **Soap and clean water** — for your hands after every handling. No soap? Rub them long and hard under clean poured water.
 - **Clean cloths and waterproof gloves** — ready for birth season.
 
 ## Steps

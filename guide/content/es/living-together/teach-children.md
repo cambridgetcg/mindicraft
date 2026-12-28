@@ -20,7 +20,7 @@ La buena noticia: los niños son máquinas de aprender. Copian todo lo que ven, 
 
 ## Pasos
 
-1. **Ten a los niños junto al trabajo, desde el principio.** Los bebés miran cargados al cuerpo; los que apenas caminan te alcanzan cosas; los de cinco años traen y llevan. La mayor parte del aprendizaje se absorbe, no se enseña. Un niño que ha visto hacer el pan doscientas veces ya es medio panadero.
+1. **Ten a los niños junto al trabajo, desde el principio.** Los bebés miran cargados al cuerpo, con la cara descubierta y a tu vista, sin que la barbilla les toque el pecho (mira antes "Haz una aguja y cose ropa"); los que apenas caminan te alcanzan cosas; los de cinco años traen y llevan. La mayor parte del aprendizaje se absorbe, no se enseña. Un niño que ha visto hacer el pan doscientas veces ya es medio panadero.
 2. **Enseña cada destreza en tres pasos: muestra, comparte, entrega.**
    - **Muestra:** haz la tarea despacio mientras dices en voz alta qué haces y por qué. "Primero le doy al fuego ramitas pequeñas, porque los troncos grandes ahogan una llama joven."
    - **Comparte:** háganla juntos, sus manos bajo las tuyas, y luego las tuyas bajo las suyas.

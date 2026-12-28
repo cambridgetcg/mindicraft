@@ -12,7 +12,7 @@ But water is also the fastest killer in this whole guide. A raft is for calm, sl
 
 ## You need
 
-- **5 to 9 dry logs**, each about 20 to 30 centimetres thick and 2.5 to 3 metres long. Dry is the key word: dead standing trees, or logs cut and dried for months. Fresh green wood is half water already and barely floats.
+- **5 to 9 dry logs**, each about 20 to 30 centimetres thick and 2.5 to 3 metres long. Dry is the key word: logs already on the ground, dry, sound and light, or logs cut and dried for months. A dead tree still standing is a danger to everyone near it: fell one only by the rules in "Fell trees and split planks". Fresh green wood is half water already and barely floats.
   - Test each log alone first: throw it in. It should float with at least a third of its body above the water. If it sits low, reject it.
   - Light woods float best: pine, spruce, cedar, poplar. Dense woods like oak float poorly.
 - **2 to 4 cross-poles**, arm-thick, a bit longer than the raft is wide. They tie the logs into one body.

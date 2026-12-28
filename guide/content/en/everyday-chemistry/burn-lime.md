@@ -61,7 +61,7 @@ Then comes the slow magic that closes the circle. Spread as mortar or whitewash,
 
 ## Go further
 
-- **First safe experiment, today:** stir a pinch of slaked lime into a cup of water, let it settle clear, then blow through a straw into the clear water. It turns milky — your own breath turning lime back into limestone before your eyes. The whole circle in a cup.
+- **First safe experiment, today:** stir a pinch of slaked lime into a cup of water, let it settle clear, cover your eyes with something see-through, then blow gently through a straw into the clear water — never suck: lime water burns. It turns milky — your own breath turning lime back into limestone before your eyes. The whole circle in a cup.
 - **Watch a wall breathe:** whitewash two boards, keep one indoors and one out in the air. Scratch both after a month — the outdoor one is harder. It has inhaled more.
 - **Compare your stones:** burn shells beside rock and note which slakes livelier. Shell lime is often purer and whiter — prized for fine plaster.
 - **Better mortar:** the sand matters as much as the lime. Mixed grain sizes matter a great deal; sharp, gritty grains grip, and smooth round sand of one size slides and wants more lime. Squeeze a damp handful — it should hold its shape and bite.

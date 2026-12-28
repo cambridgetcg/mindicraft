@@ -6,7 +6,7 @@ time: dos días
 needs: [shape-pots, keep-fire-alive]
 ---
 
-Una vasija sin cocer es solo lodo seco — una lluvia y vuelve a ser charco. El fuego cambia la arcilla misma: caliéntala por encima de unos 600 °C y la arcilla se rehace para no volver a deshacerse en agua nunca más. Ese cambio va en una sola dirección — cocer es una puerta que se cierra con llave detrás de ti. La llave es justo el punto: por eso una vasija cocida nunca vuelve a ser lodo, y por eso también cada error en el fuego es permanente. Un simple hoyo en la tierra alcanza los 700–900 °C — y con eso sobra.
+Una vasija sin cocer es solo lodo seco — una lluvia y vuelve a ser charco. El fuego cambia la arcilla misma: caliéntala por encima de unos 600 °C y la arcilla se rehace para no volver a deshacerse en agua nunca más. Ese cambio va en una sola dirección — cocer es una puerta que se cierra con llave detrás de ti. La llave es justo el punto: por eso una vasija cocida nunca vuelve a ser lodo, y por eso también cada error en el fuego es permanente. Un simple hoyo en la tierra puede alcanzar unos 800 °C — y con eso sobra.
 
 La cocción toma dos días: uno para arder, uno para enfriarse — pero antes las vasijas deben estar de verdad secas, y ese secado toma una semana o más. El agua atrapada dentro de una vasija se vuelve vapor en el fuego y la revienta como una tetera sin pico. Casi todas las reglas de abajo son una sola regla con distintos disfraces: nunca dejes que dos partes de una vasija vivan a dos temperaturas distintas.
 
