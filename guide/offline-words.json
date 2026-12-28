@@ -24,6 +24,7 @@
         "none": "No copy is saved in this browser.",
         "newest": "That is the newest edition.",
         "newer": "A newer edition is out, of {date}. Your copy stays as it is until you renew it.",
+        "other": "The site now has another edition, of {date}. Your copy stays as it is until you renew it.",
         "renew": "Renew the copy (about {size} MB)",
         "unasked": "Whether there is a newer edition could not be checked just now.",
         "kept": "Your earlier copy, edition of {date}, is still here and still whole.",
@@ -48,6 +49,8 @@
         "edition": "Read from your saved copy, edition of {date}.",
         "about": "About this copy",
         "live": "Try the live page",
+        "changed": "The live page can be reached now, and it is not the same as this copy.",
+        "open": "Open the live page",
         "past": "{shelf} in this copy is past its review date, {due}. Check official sources when you can.",
         "unsure": "This device's clock shows a day before this copy was made, so the copy cannot tell whether the review of {shelf} has run out. It runs to {due}."
       },
@@ -62,6 +65,7 @@
         "description": "What is in the offline copy of Mindicraft, how old it can get, and how to save, renew, keep and remove it.",
         "lede": "You can keep the whole book in this browser and read it with no connection. This page says what the copy holds and how old it is.",
         "script": "Saving needs script, and script is off here. The plain text below works without it.",
+        "off": "Saving the book in the browser is switched off for now. If you had saved a copy, it is removed when you open a page here with a connection, together with the program that opened it. To keep the book, take the plain text.",
         "in_title": "What is in it",
         "in": [
           "All {guides} guides on {shelves} shelves, in English, whole, with their warnings.",
@@ -78,22 +82,24 @@
         "after": "After its date a part can still be read in the copy, with a notice at its top. Check official sources when you can.",
         "how_title": "When you are reading the copy",
         "how": [
-          "While there is a connection you get the live page, even with a copy saved.",
-          "When the site does not answer within a few seconds, you get the saved page. A line at its top says so and gives the date of the edition.",
+          "The live page is tried first. If it comes in time you get it, even with a copy saved.",
+          "If it has not come whole within a few seconds, or the site answers with an error, you get the saved page. A line at its top says so and gives the date of the edition.",
+          "A saved page with a review date, such as Wildfire help, then asks for the live one again. If that comes and is not the same, a notice at the top says so.",
           "A page that is not in the copy says so, and leads to what is."
         ],
         "renew_title": "Renewing and removing",
-        "renew": "The first page and this page tell you when a newer edition is out. Nothing changes until you press, and the old copy stays until the new one is whole. Removing deletes the copy at once. With the last copy goes the small program that opens it.",
+        "renew": "The first page and this page tell you when a newer edition is out. Your copy does not change until you press, and it stays until the new one is whole. Removing deletes the copy at once. With the last copy goes the small program that opens it. If saving ever has to be switched off, the site removes saved copies too, when you next open a page with a connection.",
         "keep_title": "Make sure it is there when you need it",
         "keep": [
           "Try it now: turn on airplane mode and open the book.",
           "Put this page on your home screen, so that you can find it without a search. Open it from there once while you are online. If it then says that no copy is saved, save it again from there.",
-          "On an iPhone or iPad, open the book now and then. Safari clears what a site saved [after seven days of use without a visit to it](https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/).",
+          "On an iPhone or iPad, open the book now and then and tap something in it. Safari clears what a site saved [after seven days of use in which you did nothing on that site](https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/).",
           "Do not save it in a private window: it goes when the window closes.",
           "Paper needs no battery. Every guide has a button that prints its card. Print the ones you would want in the drawer."
         ],
         "plain_title": "The book as plain text",
-        "plain": "One file with every guide, whole, for any device and any printer. It can be copied to a memory stick or sent to a neighbour. Fetch it while you are online: it is not part of the saved copy."
+        "plain": "One file with every guide, whole, for any device and any printer. It can be copied to a memory stick or sent to a neighbour. Fetch it while you are online.",
+        "plain_apart": "It is not part of the saved copy."
       },
       "text": {
         "edition": "Edition of {date}. The newest is at {url}",
@@ -109,7 +115,7 @@
       },
       "privacy": {
         "title": "Privacy",
-        "description": "What Mindicraft keeps, where and for how long: nothing from reading, a few choices in your own browser, and notes that are public.",
+        "description": "What Mindicraft keeps, where and for how long: nothing from reading; in your own browser, a few choices and the book if you save it; and notes, which are public.",
         "lede": "No accounts, no tracking, no analytics. This page says what that means, one thing at a time.",
         "choose": "This page in four languages",
         "sections": [
@@ -128,8 +134,11 @@
           },
           {
             "h": "Saving the book",
+            "saving": true,
             "p": [
-              "When you press save, the page fetches the book as one file. While a copy is saved, the first page and [the page about the copy](/en/offline/) also fetch one small file, to see whether a newer edition is out. That request shows the language of the book, and nothing about what you read."
+              "When you press save, the page fetches the whole book from this site as one file, and a few small files with it: the script that does the saving, a file that names the newest edition, and /sw.mjs, the program that opens the copy.",
+              "While a copy is saved, the first page and [the page about the copy](/en/offline/) ask again for the file that names the newest edition, to see whether there is a newer one. Your browser also asks for /sw.mjs again as you open pages, to see whether the program has changed. From these requests the site can tell that a copy is saved in your browser, and in which language, but nothing more about what you read.",
+              "A saved copy does not hide what you read: each page you open is still asked for from the site first, as it is without a copy."
             ]
           },
           {
@@ -190,6 +199,7 @@
         "none": "这个浏览器里还没有副本。",
         "newest": "这就是最新的版本。",
         "newer": "有新版本了，日期是{date}。你不按更新，现有的副本就不会变。",
+        "other": "网站上现在换了另一个版本，日期是{date}。你不按更新，现有的副本就不会变。",
         "renew": "更新副本（约 {size} MB）",
         "unasked": "刚才没能查到有没有新版本。",
         "kept": "原来的副本（{date}的版本）还在，仍然完整。",
@@ -214,6 +224,8 @@
         "edition": "这一页读自你存下的副本，是{date}的版本。",
         "about": "关于这份副本",
         "live": "试试网上的页面",
+        "changed": "网上的页面现在打得开了，内容和这份副本不一样。",
+        "open": "打开网上的页面",
         "past": "这份副本里的“{shelf}”已过审核期限（{due}）。有条件时，请查看官方信息。",
         "unsure": "这台设备的日期比副本的制作日期还早，所以副本没法判断“{shelf}”的审核有没有过期。审核有效到{due}。"
       },
@@ -228,6 +240,7 @@
         "description": "Mindicraft 离线副本里有什么，会不会过时，怎样保存、更新、留住和删除。",
         "lede": "你可以把整本书存在这个浏览器里，没有网络也能读。这一页说明副本里有什么，是哪天的版本。",
         "script": "保存副本要用到脚本，而这里的脚本是关着的。下面的纯文本不需要脚本。",
+        "off": "把书存进浏览器的功能暂时关掉了。如果你以前存过副本，联网打开本站任何一页时，副本和打开它的程序都会一起删掉。想留一份书，请下载纯文本。",
         "in_title": "里面有什么",
         "in": [
           "{shelves} 个书架上的全部 {guides} 篇指南，中文，完整，连同注意事项。",
@@ -244,22 +257,24 @@
         "after": "过了日期，副本里的这一部分仍然能读，最上面会有提示。有条件时，请查看官方信息。",
         "how_title": "读副本的时候",
         "how": [
-          "只要有网络，就算存了副本，你看到的也是网上的页面。",
-          "网站几秒钟内没有回应，才会打开存下的页面。页面最上面有一行字说明，并写着版本日期。",
+          "总是先试网上的页面。只要及时打开，就算存了副本，你看到的也是网上的。",
+          "几秒钟内没能完整打开，或者网站出错，才会打开存下的页面。页面最上面有一行字说明，并写着版本日期。",
+          "有审核期限的页面，例如山火帮助，打开存下的那一页以后，还会再去取网上的。取到了而且内容不同，最上面会有提示。",
           "副本里没有的页面，会直接告诉你没有，并带你去看有的内容。"
         ],
         "renew_title": "更新和删除",
-        "renew": "有了新版本，首页和这一页会告诉你。你不按，什么都不会变；新副本存完整之前，旧副本一直留着。按删除，副本马上就没了；最后一份删掉时，打开副本用的那一小段程序也一起删掉。",
+        "renew": "有了新版本，首页和这一页会告诉你。你不按，副本就不会变；新副本存完整之前，旧副本一直留着。按删除，副本马上就没了；最后一份删掉时，打开副本用的那一小段程序也一起删掉。万一哪天必须关掉保存功能，你下次联网打开本站页面时，存下的副本也会被删掉。",
         "keep_title": "怎样保证用得上",
         "keep": [
           "现在就试：打开飞行模式，再打开这本书。",
           "把这一页加到手机主屏幕，要用时不必再找。趁有网络，从主屏幕打开一次；如果它说还没有副本，就在那里再存一次。",
-          "用 iPhone 或 iPad 的话，隔几天打开一次这本书。[用了七天 Safari，其间一次都没来过这个网站](https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/)，它就会清掉这个网站存下的内容。",
+          "用 iPhone 或 iPad 的话，隔几天打开一次这本书，在里面点一点。[用了七天 Safari，其间在这个网站上什么都没点过](https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/)，它就会清掉这个网站存下的内容。",
           "不要存在无痕（隐私）窗口里：窗口一关就没了。",
           "纸不用电。每篇指南都有打印卡片的按钮，把想留在抽屉里的先打印出来。"
         ],
         "plain_title": "整本书的纯文本",
-        "plain": "一个文件，装着每一篇完整的指南，什么设备、什么打印机都能用，也可以拷进 U 盘，或者发给邻居。请在有网络时下载，它不在离线副本里。"
+        "plain": "一个文件，装着每一篇完整的指南，什么设备、什么打印机都能用，也可以拷进 U 盘，或者发给邻居。请在有网络时下载。",
+        "plain_apart": "它不在离线副本里。"
       },
       "text": {
         "edition": "{date}的版本。最新版本在 {url}",
@@ -275,7 +290,7 @@
       },
       "privacy": {
         "title": "隐私",
-        "description": "Mindicraft 留下什么、留在哪里、留多久：阅读不留记录，几项选择留在你自己的浏览器里，页边批注是公开的。",
+        "description": "Mindicraft 留下什么、留在哪里、留多久：阅读不留记录；你自己的浏览器里，有几项选择，还有你存下的书；页边批注是公开的。",
         "lede": "没有账号，没有跟踪，没有统计分析。这一页一项一项说清楚这是什么意思。",
         "choose": "本页有四种语言",
         "sections": [
@@ -294,8 +309,11 @@
           },
           {
             "h": "保存这本书",
+            "saving": true,
             "p": [
-              "你按下保存时，页面会把整本书作为一个文件下载。存有副本期间，首页和[关于副本的那一页](/zh/offline/)还会取一个很小的文件，看看有没有新版本。这个请求只看得出是哪种语言的书，看不出你读了什么。"
+              "你按下保存时，页面会从本站把整本书作为一个文件下载，另外再取几个小文件：负责保存的脚本、写着最新版本的文件，还有 /sw.mjs，也就是打开副本用的程序。",
+              "存有副本期间，首页和[关于副本的那一页](/zh/offline/)会再取一次那个写着最新版本的文件，看看有没有新版本。你打开页面时，浏览器也会再取一次 /sw.mjs，看看程序有没有改动。网站从这些请求看得出你的浏览器里存有副本、是哪种语言，但不会因此更清楚你读了什么。",
+              "存了副本，并不会让网站看不到你在读什么：你打开的每一页，还是先向网站要，和没存的时候一样。"
             ]
           },
           {
@@ -356,6 +374,7 @@
         "none": "呢個瀏覽器仲未有副本。",
         "newest": "呢個就係最新嘅版本。",
         "newer": "有新版本喇，日期係{date}。你唔撳更新，而家份副本就唔會變。",
+        "other": "網站而家換咗另一個版本，日期係{date}。你唔撳更新，而家份副本就唔會變。",
         "renew": "更新副本（大約 {size} MB）",
         "unasked": "頭先查唔到有冇新版本。",
         "kept": "之前份副本（{date}嘅版本）仲喺度，仲係完整嘅。",
@@ -380,6 +399,8 @@
         "edition": "呢頁係由你存低嘅副本度攞出嚟嘅，係{date}嘅版本。",
         "about": "關於呢份副本",
         "live": "試吓開網上嗰頁",
+        "changed": "網上嗰頁而家開到喇，內容同呢份副本唔同。",
+        "open": "打開網上嗰頁",
         "past": "呢份副本入面嘅「{shelf}」過咗審核期限（{due}）。可以嘅話，睇返官方資訊。",
         "unsure": "呢部機嘅日期早過份副本整嗰日，所以副本判斷唔到「{shelf}」嘅審核過咗期未。審核有效到{due}。"
       },
@@ -394,6 +415,7 @@
         "description": "Mindicraft 離線副本入面有乜、會唔會過時，同埋點樣存低、更新、留住同刪除。",
         "lede": "你可以將成本書存喺呢個瀏覽器，冇網都睇到。呢頁講副本入面有乜，係邊日嘅版本。",
         "script": "存副本要用腳本，但呢度嘅腳本熄咗。下面嘅純文字唔使腳本都用到。",
+        "off": "將本書存入瀏覽器嘅功能暫時熄咗。如果你以前存過副本，有網嗰陣打開本站任何一頁，份副本同用嚟打開佢嘅程式就會一齊刪走。想留返本書，請下載純文字。",
         "in_title": "入面有乜",
         "in": [
           "{shelves} 個書架上面全部 {guides} 篇指南，廣東話，完整，連埋要小心嘅嘢。",
@@ -410,22 +432,24 @@
         "after": "過咗日子，副本入面嗰部分仲睇到，不過最頂會有提示。可以嘅話，睇返官方資訊。",
         "how_title": "睇緊副本嗰陣",
         "how": [
-          "有網嘅時候，就算存咗副本，你睇到嘅都係網上嗰頁。",
-          "個網站幾秒內冇回應，先會打開存低嗰頁。頁頂有行字講明，仲寫住版本日期。",
+          "一定會試網上嗰頁先。趕得切開到嘅話，就算存咗副本，你睇到嘅都係網上嗰頁。",
+          "幾秒內開唔到完整一頁，或者個網站出錯，先會打開存低嗰頁。頁頂有行字講明，仲寫住版本日期。",
+          "有審核期限嘅頁，例如山火幫助，開咗存低嗰頁之後，仲會再去攞網上嗰頁。攞到而內容唔同嘅話，頁頂會有提示。",
           "副本冇嘅頁，會直接話你知冇，再帶你去睇有嘅嘢。"
         ],
         "renew_title": "更新同刪除",
-        "renew": "有新版本，主頁同呢頁會話你知。你唔撳，乜都唔會變；新副本未存齊之前，舊副本會一直留住。撳刪除，份副本即刻冇咗；刪到最後一份，用嚟打開副本嘅小程式都會一齊刪走。",
+        "renew": "有新版本，主頁同呢頁會話你知。你唔撳，份副本就唔會變；新副本未存齊之前，舊副本會一直留住。撳刪除，份副本即刻冇咗；刪到最後一份，用嚟打開副本嘅小程式都會一齊刪走。萬一有日要熄咗呢個功能，你下次有網打開本站嘅頁，存低嘅副本都會俾網站刪走。",
         "keep_title": "點樣確保用得著",
         "keep": [
           "而家就試：開飛行模式，再打開本書。",
           "將呢頁加落手機主畫面，要用嗰陣唔使再搵。趁有網，由主畫面打開一次；如果佢話仲未有副本，就喺嗰度再存一次。",
-          "用 iPhone 或者 iPad 嘅話，隔幾日就打開吓本書。Safari 會清走網站存低嘅嘢，條件係[用咗 Safari 七日都冇嚟過呢個網站](https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/)。",
+          "用 iPhone 或者 iPad 嘅話，隔幾日就打開吓本書，喺入面撳吓嘢。Safari 會清走網站存低嘅嘢，條件係[用咗 Safari 七日，都冇喺呢個網站撳過嘢](https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/)。",
           "唔好存喺私密視窗：一閂視窗就冇咗。",
           "紙唔使電。每篇指南都有掣印卡，想放喺櫃桶嘅，趁早印定。"
         ],
         "plain_title": "成本書嘅純文字",
-        "plain": "一個檔案，裝晒每一篇完整嘅指南，乜機、乜打印機都用到，亦可以抄入 USB 手指，或者傳俾鄰居。請喺有網嗰陣下載，佢唔喺離線副本入面。"
+        "plain": "一個檔案，裝晒每一篇完整嘅指南，乜機、乜打印機都用到，亦可以抄入 USB 手指，或者傳俾鄰居。請喺有網嗰陣下載。",
+        "plain_apart": "佢唔喺離線副本入面。"
       },
       "text": {
         "edition": "{date}嘅版本。最新版本喺 {url}",
@@ -441,7 +465,7 @@
       },
       "privacy": {
         "title": "私隱",
-        "description": "Mindicraft 留低啲乜、留喺邊、留幾耐：睇書唔留紀錄，幾個選擇留喺你自己嘅瀏覽器，書邊批註係公開嘅。",
+        "description": "Mindicraft 留低啲乜、留喺邊、留幾耐：睇書唔留紀錄；你自己嘅瀏覽器入面，有幾個選擇，仲有你存低嘅書；書邊批註係公開嘅。",
         "lede": "冇帳戶，冇追蹤，冇統計分析。呢頁逐樣講清楚係咩意思。",
         "choose": "呢頁有四種語言",
         "sections": [
@@ -460,8 +484,11 @@
           },
           {
             "h": "將本書存低",
+            "saving": true,
             "p": [
-              "你撳存低嗰陣，頁面會將成本書當一個檔案下載。有副本嘅時候，主頁同[關於副本嗰頁](/yue/offline/)仲會攞一個好細嘅檔案，睇吓有冇新版本。呢個請求只係睇得出係邊種語言嘅書，睇唔出你讀過乜。"
+              "你撳存低嗰陣，頁面會由本站將成本書當一個檔案下載，另外再攞幾個細檔案：負責儲存嘅腳本、寫住最新版本嘅檔案，仲有 /sw.mjs，即係用嚟打開副本嘅程式。",
+              "有副本嘅時候，主頁同[關於副本嗰頁](/yue/offline/)會再攞一次寫住最新版本嗰個檔案，睇吓有冇新版本。你打開頁面嗰陣，瀏覽器亦會再攞一次 /sw.mjs，睇吓個程式有冇改過。網站由呢啲請求睇得出你個瀏覽器存咗副本、係邊種語言，但唔會因為咁而知多啲你睇過乜。",
+              "存咗副本，唔代表網站睇唔到你睇緊乜：你打開嘅每一頁，都仲係會先問網站攞，同冇存過嗰陣一樣。"
             ]
           },
           {
@@ -522,6 +549,7 @@
         "none": "No hay ninguna copia guardada en este navegador.",
         "newest": "Es la edición más reciente.",
         "newer": "Hay una edición más nueva, del {date}. Tu copia sigue igual hasta que la renueves.",
+        "other": "El sitio tiene ahora otra edición, del {date}. Tu copia sigue igual hasta que la renueves.",
         "renew": "Renovar la copia (unos {size} MB)",
         "unasked": "Ahora no se pudo comprobar si hay una edición más nueva.",
         "kept": "Tu copia anterior, edición del {date}, sigue aquí y sigue entera.",
@@ -546,6 +574,8 @@
         "edition": "Leído de tu copia guardada, edición del {date}.",
         "about": "Sobre esta copia",
         "live": "Probar la página en línea",
+        "changed": "Ya se puede llegar a la página en línea, y no es igual que esta copia.",
+        "open": "Abrir la página en línea",
         "past": "{shelf}: la revisión de esta parte de tu copia venció el {due}. Consulta fuentes oficiales cuando puedas.",
         "unsure": "El reloj de este dispositivo marca un día anterior a esta copia, así que la copia no puede saber si la revisión de «{shelf}» ha vencido. Vale hasta el {due}."
       },
@@ -560,6 +590,7 @@
         "description": "Qué contiene la copia de Mindicraft para leer sin conexión, qué partes caducan y cómo guardarla, renovarla, conservarla y borrarla.",
         "lede": "Puedes tener el libro entero en este navegador y leerlo sin conexión. Esta página dice qué contiene la copia y de cuándo es.",
         "script": "Para guardar hace falta JavaScript, y aquí está desactivado. El texto sin formato de más abajo funciona sin él.",
+        "off": "Por ahora no se puede guardar el libro en el navegador. Si habías guardado una copia, se borra cuando abres aquí una página con conexión, junto con el programa que la abría. Para conservar el libro, descarga el texto sin formato.",
         "in_title": "Qué contiene",
         "in": [
           "Las {guides} guías de los {shelves} estantes, en español, enteras, con sus advertencias.",
@@ -576,22 +607,24 @@
         "after": "Pasada su fecha, esa parte se puede seguir leyendo en la copia, con un aviso arriba. Consulta fuentes oficiales cuando puedas.",
         "how_title": "Cuando lees la copia",
         "how": [
-          "Mientras haya conexión verás la página en línea, aunque tengas una copia guardada.",
-          "Si el sitio no responde en unos segundos, verás la página guardada. Una línea arriba lo dice y da la fecha de la edición.",
+          "Primero se prueba la página en línea. Si llega a tiempo, verás esa, aunque tengas una copia guardada.",
+          "Si no llega entera en unos segundos, o el sitio responde con un error, verás la página guardada. Una línea arriba lo dice y da la fecha de la edición.",
+          "Una página guardada con fecha de revisión, como la ayuda para incendios forestales, vuelve entonces a pedir la página en línea. Si llega y no es igual, un aviso arriba lo dice.",
           "Si una página no está en la copia, lo dice y te lleva a lo que sí está."
         ],
         "renew_title": "Renovar y borrar",
-        "renew": "La página de inicio y esta te avisan cuando hay una edición más nueva. No cambia nada hasta que pulses el botón, y la copia vieja se queda hasta que la nueva esté entera. Borrar elimina la copia al momento. Con la última copia se va también el pequeño programa que la abre.",
+        "renew": "La página de inicio y esta te avisan cuando hay una edición más nueva. Tu copia no cambia hasta que pulses el botón, y se queda hasta que la nueva esté entera. Borrar elimina la copia al momento. Con la última copia se va también el pequeño programa que la abre. Si algún día hay que desactivar esta función, el sitio borrará también las copias guardadas, la próxima vez que abras una página con conexión.",
         "keep_title": "Asegúrate de tenerla cuando haga falta",
         "keep": [
           "Pruébala ahora: activa el modo avión y abre el libro.",
           "Pon esta página en la pantalla de inicio para encontrarla sin buscar. Ábrela desde allí una vez mientras tengas conexión. Si entonces dice que no hay ninguna copia, guárdala otra vez desde allí.",
-          "En un iPhone o iPad, abre el libro de vez en cuando. Safari borra lo que guardó un sitio [tras siete días de uso sin visitarlo](https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/).",
+          "En un iPhone o iPad, abre el libro de vez en cuando y toca algo en él. Safari borra lo que guardó un sitio [tras siete días de uso en los que no tocaste nada en ese sitio](https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/).",
           "No la guardes en una ventana privada: se pierde al cerrarla.",
           "El papel no necesita batería. Cada guía tiene un botón que imprime su ficha. Imprime las que querrías tener en el cajón."
         ],
         "plain_title": "El libro como texto sin formato",
-        "plain": "Un solo archivo con todas las guías, enteras, para cualquier aparato y cualquier impresora. Puedes copiarlo a una memoria USB o enviárselo a un vecino. Descárgalo mientras tengas conexión: no forma parte de la copia guardada."
+        "plain": "Un solo archivo con todas las guías, enteras, para cualquier aparato y cualquier impresora. Puedes copiarlo a una memoria USB o enviárselo a un vecino. Descárgalo mientras tengas conexión.",
+        "plain_apart": "No forma parte de la copia guardada."
       },
       "text": {
         "edition": "Edición del {date}. La más reciente está en {url}",
@@ -607,7 +640,7 @@
       },
       "privacy": {
         "title": "Privacidad",
-        "description": "Qué guarda Mindicraft, dónde y por cuánto tiempo: nada por leer, unas pocas opciones en tu propio navegador y notas que son públicas.",
+        "description": "Qué guarda Mindicraft, dónde y por cuánto tiempo: nada por leer; en tu propio navegador, unas pocas opciones y el libro si lo guardas; y las notas, que son públicas.",
         "lede": "Sin cuentas, sin seguimiento, sin analítica. Esta página explica qué significa eso, punto por punto.",
         "choose": "Esta página en cuatro idiomas",
         "sections": [
@@ -626,8 +659,11 @@
           },
           {
             "h": "Guardar el libro",
+            "saving": true,
             "p": [
-              "Cuando pulsas guardar, la página descarga el libro en un solo archivo. Mientras haya una copia guardada, la página de inicio y [la página sobre la copia](/es/offline/) piden además un archivo pequeño, para ver si hay una edición más nueva. Esa petición muestra el idioma del libro y nada de lo que lees."
+              "Cuando pulsas guardar, la página descarga de este sitio el libro entero en un solo archivo, y con él unos pocos archivos pequeños: el código que lo guarda, un archivo que dice cuál es la edición más reciente y /sw.mjs, el programa que abre la copia.",
+              "Mientras haya una copia guardada, la página de inicio y [la página sobre la copia](/es/offline/) vuelven a pedir el archivo que dice cuál es la edición más reciente, por si hay una más nueva. Tu navegador también vuelve a pedir /sw.mjs cuando abres páginas, para ver si el programa ha cambiado. Por esas peticiones el sitio puede saber que en tu navegador hay una copia guardada y en qué idioma, pero nada más sobre lo que lees.",
+              "Tener una copia no oculta lo que lees: cada página que abres se sigue pidiendo primero al sitio, igual que sin copia."
             ]
           },
           {

@@ -86,6 +86,13 @@ class Element {
 
   get textContent() { return this.children.map((child) => (typeof child === 'string' ? child : child.textContent)).join(''); }
   set textContent(text) { this.replaceChildren(...(text === '' ? [] : [String(text)])); }
+  get innerHTML() {
+    const written = (text) => text.replace(/&/gu, '&amp;').replace(/</gu, '&lt;').replace(/>/gu, '&gt;');
+    const names = ({ attributes }) => [...attributes].map(([name, value]) => ` ${name}="${written(value)}"`).join('');
+    return this.children
+      .map((child) => (typeof child === 'string' ? written(child) : `<${child.tag}${names(child)}>${VOID.has(child.tag) ? '' : `${child.innerHTML}</${child.tag}>`}`))
+      .join('');
+  }
   remove() {
     if (this.parent) this.parent.children.splice(this.parent.children.indexOf(this), 1);
     this.parent = null;
@@ -183,9 +190,11 @@ function read(document, html) {
  * browser keeps nothing. day: what the clock of the device says.
  */
 export function standInPage(html, { storage = new Map(), day = null, dark = false, fetch = () => Promise.reject(new TypeError('Failed to fetch')), ...more } = {}) {
-  const document = { activeElement: null };
+  const document = { activeElement: null, hidden: false };
   const root = read(document, html);
   Object.assign(document, {
+    addEventListener: (event, hear) => root.addEventListener(event, hear),
+    fire: (event) => root.fire(event),
     documentElement: root.querySelector('html'),
     body: root.querySelector('body'),
     getElementById: (id) => [...root].find((element) => element.id === id) ?? null,
@@ -212,6 +221,10 @@ export function standInPage(html, { storage = new Map(), day = null, dark = fals
     clearTimeout,
     queueMicrotask,
     URL,
+    AbortController,
+    DOMParser: class {
+      parseFromString(text) { return standInPage(text).document; }
+    },
     localStorage: {
       getItem: storage ? (key) => storage.get(key) ?? null : blocked,
       setItem: storage ? (key, value) => storage.set(key, String(value)) : blocked,

@@ -4,9 +4,10 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 
-import { bookText, copyDoor, dayIn, packCopy, plainText, prepareOfflineWords, privacyPage, reviewedShelves } from '../guide/offline.mjs';
+import { COPY_NAME, bookText, copyDoor, copyPage, dayIn, editionLine, packCopy, plainText, prepareOfflineWords, privacyPage, reviewedShelves } from '../guide/offline.mjs';
 import worker, { MARGIN_KEEPS } from '../guide/xenia-worker.js';
 import { SITE, browser } from './stand-in-browser.mjs';
+import { standInPage } from './stand-in-page.mjs';
 
 const read = (name) => readFileSync(new URL(`../guide/${name}`, import.meta.url), 'utf8');
 const source = JSON.parse(read('offline-words.json'));
@@ -82,13 +83,25 @@ test('a guide in the text has its needs, its state and its code above it', () =>
 // ---------- the copy ----------
 
 test('the edition code follows the words, not the day', () => {
-  const copy = (built) => ({ lang: 'en', built, marks: { edition: `of ${built}` }, shelves: [{ key: 'wildfire', due: '2027-01-27' }] });
-  const pack = (built, page = 'a', due = '2027-01-27') =>
-    packCopy({ files: { '/en/': page, '/en/offline/': `made ${built}` }, copy: { ...copy(built), shelves: [{ key: 'wildfire', due }] }, dated: { '/en/offline/': built } });
+  // The shelf was reviewed on the 28th, and its page gives that day beside the
+  // day of the build. On the 28th itself the two are the same.
+  const pack = (built, page = 'a', due = '2027-01-27', more = {}) =>
+    packCopy({
+      files: { '/en/': page, '/en/offline/': `made ${built}, reviewed 2026-12-28` },
+      copy: { lang: 'en', built, marks: { edition: `of ${built}`, live: 'live', ...more }, shelves: [{ key: 'wildfire', due }] },
+      dated: { '/en/offline/': [`made ${built}`, 'made '] },
+    });
   const first = pack('2026-12-28');
   assert.equal(pack('2027-01-03').manifest.edition, first.manifest.edition);
   assert.notEqual(pack('2026-12-28', 'b').manifest.edition, first.manifest.edition);
   assert.notEqual(pack('2026-12-28', 'a', '2027-02-27').manifest.edition, first.manifest.edition, 'a new review is a new edition');
+  assert.notEqual(pack('2026-12-28', 'a', '2027-01-27', { live: 'the live page' }).manifest.edition, first.manifest.edition, 'and so are other words on the saved pages');
+  assert.throws(() => packCopy({ files: { '/en/': 'one day, and one day' }, copy: { marks: {} }, dated: { '/en/': ['one day', 'one '] } }), /give the day of the build once/u);
+  for (const code of codes) {
+    const day = dayIn(source.languages[code].locale, '2026-12-28');
+    assert.equal(editionLine(source.languages[code], day).split(day).length, 2, code);
+    assert.ok(!editionLine(source.languages[code], '').includes(day), code);
+  }
   assert.equal(first.manifest.bytes, Buffer.byteLength(first.bundle));
   assert.equal(JSON.parse(first.bundle).copy.edition, first.manifest.edition);
 });
@@ -118,9 +131,12 @@ function pageWith({ worker: here = null, caches = {}, all = false } = {}) {
   for (const name of ['save', 'state', 'cannot'])
     parts[name] = { hidden: true, dataset: { trouble: 'no answer' }, listeners: {}, addEventListener(event, hear) { this.listeners[event] = hear; } };
   const box = { dataset: all ? { copyAll: '' } : {}, querySelector: (selector) => parts[selector.match(/data-copy-(\w+)/u)[1]] };
+  const heard = {};
   return {
     parts,
+    back: (persisted) => heard.pageshow?.({ persisted }),
     page: {
+      addEventListener: (event, hear) => { heard[event] = hear; },
       document: { querySelector: () => box },
       navigator: here === null ? {} : { serviceWorker: { getRegistration: async () => here || undefined } },
       caches,
@@ -148,6 +164,26 @@ test('with a copy here, or on the page about it, the page says so by itself', as
     await tick();
     assert.deepEqual(did, ['show']);
   }
+});
+
+test('a page that Back brings up as it was left looks again whether the copy is here', async () => {
+  const shown = async (options, said) => {
+    const did = [];
+    const { page, parts, back } = pageWith(options);
+    copyDoor(page, async () => ({ show: () => did.push('show') }));
+    await tick();
+    did.length = 0;
+    parts.state.hidden = !said;
+    back(false); // the first showing of every page
+    await tick();
+    assert.deepEqual(did, []);
+    back(true);
+    await tick();
+    return did;
+  };
+  assert.deepEqual(await shown({ worker: false }, true), ['show'], 'it said that a copy is saved, and the last one is gone');
+  assert.deepEqual(await shown({ worker: {} }, false), ['show'], 'a copy was saved on the page after it');
+  assert.deepEqual(await shown({ worker: false }, false), [], 'nothing was said and nothing is here');
 });
 
 test('a browser that cannot save says so, and keeps the button away', () => {
@@ -220,9 +256,82 @@ test('without an answer the saved page speaks, and says that it is saved', async
 
 test('an error on the site\'s side opens the copy; a page that was taken away stays away', async () => {
   const status = (code) => async () => new Response('x', { status: code });
-  assert.match((await browser({ copies: one, site: status(522) }).ask('/en/')).text, /home A/u);
-  assert.equal((await browser({ copies: one, site: status(404) }).ask('/en/')).status, 404);
+  // Too many requests, a visitor turned away, a line that was too slow: none of
+  // them says anything about the page.
+  for (const code of [403, 408, 429, 500, 522]) assert.match((await browser({ copies: one, site: status(code) }).ask('/wildfire/')).text, /leave now A/u, String(code));
+  for (const code of [404, 410]) assert.equal((await browser({ copies: one, site: status(code) }).ask('/wildfire/')).status, code);
+  assert.equal((await browser({ copies: one, site: status(429) }).ask('/wildfire/?live')).status, 429, 'asked for by hand, it is shown as it is');
   assert.equal((await browser({ copies: one, site: status(500) }).ask('/remedies/')).status, 500);
+});
+
+test('a slow line never hides a corrected shelf that has a review date', async () => {
+  // Twenty times as fast as life: 3.5 seconds pass in 175 milliseconds.
+  const after = (ms) => new Promise((done) => setTimeout(done, ms / 20));
+  let takes = 3500;
+  const { ask } = browser({
+    copies: one,
+    timers: (work, ms) => setTimeout(work, ms / 20),
+    site: async (address, { signal } = {}) => {
+      await Promise.race([after(takes), new Promise((_, refuse) => signal?.addEventListener('abort', () => refuse(signal.reason)))]);
+      return live('corrected')(address);
+    },
+  });
+  assert.match((await ask('/wildfire/')).text, /corrected/u);
+  takes = 7000;
+  assert.match((await ask('/en/fire/bow-drill/')).text, /drill A/u, 'one guide took too long');
+  takes = 3500;
+  for (let i = 0; i < 2; i += 1) {
+    assert.match((await ask('/en/')).text, /home A/u, 'so the next ones wait less');
+    assert.match((await ask('/wildfire/')).text, /corrected/u, 'but not the shelf with a date');
+    takes = 7000;
+    await ask('/en/');
+    takes = 3500;
+  }
+});
+
+test('the saved page of such a shelf goes on asking, and says when the live one differs', async () => {
+  const words = { changed: 'It <differs>.', open: 'Open it' };
+  const record = { ...copyOf('en', '2026-12-28'), marks: { ...copyOf('en', '2026-12-28').marks, ...words } };
+  const whole = (text) => `<html><head></head><body>\n<main id="main">\n${text}</main></body></html>`;
+  const files = filesOf('A', { '/wildfire/': ['text/html', whole('<h1>Leave now</h1>')], '/en/': ['text/html', whole('home')] });
+  const sent = browser({ copies: { 'en/e/1': { record, files } }, site: down });
+  assert.doesNotMatch((await sent.ask('/en/')).text, /copy-new|<script/u, 'a guide has no such date');
+  const html = (await sent.ask('/wildfire/')).text;
+  assert.equal((await sent.ask('/wildfire')).text, html, 'without its last slash it opens where it is, and does not wait twice');
+  assert.match(html, /<main id="main">\n<div class="copy-new" lang="en" role="status"><p hidden>It &lt;differs&gt;\. <a href="\?live">Open it<\/a><\/p><\/div>/u);
+
+  const open = async (...answers) => {
+    const asked = [];
+    const page = standInPage(html, {
+      caches: { match: async (address, { cacheName }) => (assert.equal(cacheName, 'mindicraft-offline/en/e/1'), new Response(files[address][1])) },
+      fetch: async (address) => {
+        asked.push(address);
+        const answer = answers.shift();
+        if (!answer) throw new TypeError('Failed to fetch');
+        return new Response(...answer);
+      },
+    });
+    page.run();
+    const wait = () => new Promise((done) => setTimeout(done, 5));
+    await wait();
+    const line = page.document.querySelector('.copy-new p');
+    return { asked, says: () => !line.hidden, online: async () => (page.fire('online'), wait()), back: async () => (page.document.fire('visibilitychange'), wait()) };
+  };
+  const same = [whole('<h1>Leave now</h1>').replace('<head>', '<head><link rel="stylesheet" href="/style.css?v=2">')];
+  const corrected = [whole('<h1>CORRECTED Leave now</h1>')];
+  assert.equal((await open()).says(), false, 'no connection: nothing to say');
+  assert.equal((await open(same)).says(), false, 'the same words: nothing to say');
+  assert.equal((await open(corrected)).says(), true);
+  assert.equal((await open([whole('<h1>Leave now</h1><a href="https://example.org/">Roads</a>')])).says(), true, 'one more link counts');
+  assert.equal((await open(['gone', { status: 404 }])).says(), true, 'the site took the page away');
+  assert.equal((await open(['busy', { status: 429 }])).says(), false);
+  const page = await open(null, null, corrected);
+  assert.equal(page.says(), false);
+  await page.online();
+  assert.equal(page.says(), false);
+  await page.back();
+  assert.equal(page.says(), true, 'the reader came back to the page, and the connection was there');
+  assert.deepEqual(page.asked, ['/wildfire/', '/wildfire/', '/wildfire/']);
 });
 
 test('a page that never arrives, or stops half way, gives way to the whole one', async () => {
@@ -284,6 +393,26 @@ test('a copy without its record is never opened', async () => {
   assert.match((await both.ask('/en/')).text, /home A/u);
 });
 
+test('a copy that cannot be read hides neither the site nor the other copies', async () => {
+  const cut = JSON.stringify(copyOf('en', '2026-12-28')).slice(0, 40);
+  const zh = { record: copyOf('zh', '2026-12-28'), files: filesOf('ZH', { '/zh/': page('home ZH') }) };
+  const copies = { 'en/e/1': { record: cut, files: filesOf('A') }, 'zh/e/2': zh };
+  const online = browser({ copies, site: live() });
+  for (const address of ['/wildfire/', '/en/', '/en/offline/', '/zh/']) assert.match((await online.ask(address)).text, /live/u, address);
+  const offline = browser({ copies, site: down });
+  assert.match((await offline.ask('/zh/')).text, /home ZH/u);
+  assert.match((await offline.ask('/wildfire/')).text, /leave now ZH/u);
+
+  // The record is whole, and one page in the copy is not.
+  const damaged = (file, site) => browser({ copies: { 'en/e/1': { record: copyOf('en', '2026-12-28'), files: filesOf('A', { '/en/': file }) } }, site });
+  const fails = () => { throw new Error('UnknownError: the file could not be read'); };
+  const half = () => new Response(new ReadableStream({ start: (stream) => stream.error(new Error('damaged')) }), { headers: { 'content-type': 'text/html' } });
+  for (const file of [fails, half]) assert.match((await damaged(file, live()).ask('/en/')).text, /live/u);
+  assert.match((await damaged(fails, down).ask('/en/')).text, /not here/u, 'offline it is a page the copy does not have');
+  let lost = 1;
+  assert.match((await damaged(half, async (address) => (lost-- > 0 ? null : live()(address))).ask('/en/')).text, /live/u, 'and the site is asked once more');
+});
+
 test('when the browser cannot open its own storage, the site is still there', async () => {
   const { ask } = browser({ copies: one, site: live(), broken: true });
   assert.match((await ask('/en/')).text, /live \/en\//u);
@@ -331,6 +460,36 @@ test('notes, data, downloads and other sites pass by untouched', async () => {
   assert.deepEqual(asked, []);
 });
 
+// ---------- taking it all away ----------
+
+test('the worker that takes the feature away leaves no copy, no worker, and other sites\' caches alone', async () => {
+  const off = browser({ copies: { ...one, 'zh/e/2': { files: filesOf('HALF') } }, site: live(), worker: 'sw-off.mjs' });
+  assert.deepEqual(Object.keys(off.heard).sort(), ['activate', 'install'], 'no page waits for it');
+  await off.start();
+  assert.deepEqual(off.names(), ['someone-else']);
+  assert.deepEqual(off.did, ['took over', 'left']);
+  const stuck = browser({ copies: one, broken: true, worker: 'sw-off.mjs' });
+  await assert.rejects(stuck.start(), /could not be opened/u);
+  assert.deepEqual(stuck.did, ['took over', 'left'], 'it leaves, whatever becomes of the caches');
+  assert.ok(read('sw-off.mjs').includes(`'${COPY_NAME}'`));
+});
+
+test('with saving switched off, the pages say so and offer no box', () => {
+  for (const code of codes) {
+    const words = source.languages[code];
+    const about = { words, code, home: 'Home', box: '<aside data-copy></aside>', date: 'D', counts: {}, shelves: [], season: null };
+    const off = copyPage({ ...about, saving: false });
+    assert.ok(off.includes(words.page.off) && off.includes(`/${code}/mindicraft-${code}.txt`), code);
+    assert.ok(!off.includes('data-copy') && !off.includes(words.page.renew) && !off.includes(words.page.plain_apart), code);
+    const on = copyPage({ ...about, saving: true });
+    assert.ok(on.includes('data-copy') && on.includes(words.page.plain_apart) && !on.includes(words.page.off), code);
+    const keys = Object.keys(words.privacy.keys);
+    const privacy = (saving) => privacyPage({ words, code, home: 'Home', keys, facts: { ...MARGIN_KEEPS, as_of: source.as_of }, saving });
+    assert.ok(privacy(false).includes(words.page.off) && !privacy(false).includes('/sw.mjs'), code);
+    assert.ok(privacy(true).includes('/sw.mjs') && !privacy(true).includes(words.page.off), code);
+  }
+});
+
 // ---------- the headers, and the privacy page ----------
 
 test('the site sends the worker fresh, and keeps the raw files out of search', async () => {
@@ -348,11 +507,22 @@ test('the site sends the worker fresh, and keeps the raw files out of search', a
   for (const path of ['/en/offline/', '/en/privacy/', '/privacy/']) assert.equal((await headers(path)).get('x-robots-tag'), null, path);
 });
 
+test('the words name what the copy asks the site for, and when the saved page comes instead', () => {
+  const names = Object.fromEntries(JSON.parse(read('langs.json')).languages.map(({ code, strings }) => [code, strings.rooms.wildfire.name.toLowerCase()]));
+  for (const code of codes) {
+    const { page, privacy } = source.languages[code];
+    const said = privacy.sections.find(({ saving }) => saving).p.join('\n');
+    assert.ok(said.split('/sw.mjs').length === 3, `${code}: the program is fetched on a press, and asked for again later`);
+    assert.ok(said.includes(`(/${code}/offline/)`), code);
+    assert.ok(page.how.some((line) => line.toLowerCase().includes(names[code])), `${code}: the shelf that goes on asking`);
+  }
+});
+
 test('the privacy page names exactly the keys it is given', () => {
   const words = source.languages.es;
   const keys = Object.keys(words.privacy.keys);
   const facts = { ...MARGIN_KEEPS, as_of: source.as_of };
-  const html = privacyPage({ words, code: 'es', home: 'Inicio', keys, facts });
+  const html = privacyPage({ words, code: 'es', home: 'Inicio', keys, facts, saving: true });
   for (const key of keys) assert.ok(html.includes(`<code>${key}</code>`), key);
   assert.ok(html.includes(dayIn('es', source.as_of)) && html.includes(`${MARGIN_KEEPS.receipt} días`));
   assert.throws(() => privacyPage({ words, code: 'es', home: '', keys: [...keys, 'mindicraft-new'], facts }), /must name exactly/u);

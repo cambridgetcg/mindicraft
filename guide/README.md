@@ -72,6 +72,8 @@ the whole thing — content, builder, and site.
 - `offline-ui.mjs` — saves the book in the browser when the reader presses, and
   renews or removes it.
 - `sw.mjs` — the service worker that opens the saved copy. It writes nothing.
+- `sw-off.mjs` — the worker that takes every saved copy away, and then itself.
+  The build puts it in the place of `sw.mjs` when saving is switched off.
 - `xenia-worker.js` — the thin worker in front of the static files: JSON at a
   page's own address, typed refusals, the season and the review of the
   power-cut page on the day they are read, and the public margin.
@@ -643,10 +645,18 @@ next visit clears it. So a save that is cut off, or runs out of room, leaves the
 earlier copy as it was, and the page says what happened.
 
 **The live page first.** `sw.mjs` asks the site and waits six seconds, then two
-and a half while the line stays dead. A live page must arrive whole; half a list
-of warnings looks like all of them. If the site answers that a page is gone, it
-is gone. Only silence or an error on the site's side opens the copy. A page and
-the files it is drawn with always come from one edition.
+and a half until a page gets through again. A live page must arrive whole; half
+a list of warnings looks like all of them. If the site answers that a page is
+gone, it is gone. Silence opens the copy, and so does any other error, such as
+"too many requests". A page and the files it is drawn with come from one edition.
+
+**A correction is never hidden for long.** A shelf with a review date, Wildfire
+help or the power cut, gets the six seconds every time, whatever the page before
+it did. If its saved page opens all the same, it asks for the live one again: at
+once, when the connection comes back, and when the reader comes back to it. When
+the live one comes and is not the same, a line at the top says so and leads to
+it. The page does not change by itself under someone who is reading. That line
+needs script; the worker adds it to the saved page, and the live page has none.
 
 **Honest dates.** A page read from the copy says so in one line, with its
 edition date. A shelf past its review date says that above it, and the words
@@ -672,19 +682,37 @@ the constants in `xenia-worker.js`. What it says about Cloudflare was seen on
 the live site on the day in `as_of` in `offline-words.json`: read the site's
 answers again before moving that day.
 
-**Taking the worker back.** A reader's browser asks for `/sw.mjs` again on
-visits, and the site sends it `no-cache`. It ends in `.mjs` because the live
+**Taking the worker back.** A reader's browser asks for `/sw.mjs` again as they
+open pages, and the site sends it `no-cache`. It ends in `.mjs` because the live
 site was seen to send `.mjs` files to be checked each time and `.css` to be kept
 for four hours. If a bad one ever ships, do not delete the file: a missing file
-leaves the old worker in place. Publish one that calls `self.skipWaiting()` when
-it installs and `self.registration.unregister()` when it activates.
+leaves the old worker in place.
+
+To mend it, publish a mended `sw.mjs`. The readers keep their copies.
+
+To take the whole feature away, copies and all:
+
+1. In `guide/offline.mjs`, change `export const SAVING = true;` to `false`.
+2. From `guide/`: `npm run verify && npx wrangler pages deploy dist --project-name=mindicraft`.
+   This needs its signed reviews, like every build.
+3. `curl https://mindicraft.com/sw.mjs` should now show `sw-off.mjs`.
+
+The save box is then off the pages, `/{lang}/offline/` and the privacy page say
+that saving is switched off, and the plain text stays. A reader's browser removes
+their copy and the worker after the next page they open with a connection. In
+Chrome a broken worker that let no page through was gone by the second page.
+Leave it so: someone may come back after months. Change it to `true` to bring
+the feature back.
 
 After a change here, try it in a real Chrome. It saves, stops the server, cuts a
-download half way, turns the clock past a review date, and more:
+download half way, slows the line, turns the clock past a review date, and more:
 
 ```sh
 node test/browse-offline.mjs guide/dist 8823 /some/scratch/folder
 ```
+
+A second `dist`, built with `SAVING` at `false`, can follow as a fourth argument.
+Then it also takes the feature away, from a good worker and from a broken one.
 
 ## Doors in the reader's language
 

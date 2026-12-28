@@ -4,6 +4,7 @@
 // goes in and writes the files.
 //
 //   sw.mjs              opens a saved copy (the service worker)
+//   sw-off.mjs          takes every copy away again, in its place
 //   offline-ui.mjs      saves, renews and removes one, in the page
 //   offline-words.json  the words, in every language
 
@@ -12,6 +13,15 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { marked } from 'marked';
+
+// The switch for the saved copy. false takes the whole feature away: the build
+// puts sw-off.mjs at /sw.mjs, which removes every reader's copy and then itself,
+// and leaves the save box off the pages. The steps are in README.md, under
+// "Taking the worker back".
+export const SAVING = true;
+
+// Every saved copy is a cache whose name begins with this.
+export const COPY_NAME = 'mindicraft-offline/';
 
 const esc = (s = '') =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -202,15 +212,19 @@ export const megabytes = (bytes) => Math.ceil((gzipSync(bytes, { level: 6 }).len
 // One language of the book as one file, and the small file that names it. The
 // edition code follows the words: building the same words on another day gives
 // the same code, so nobody is asked to renew for nothing. dated names the files
-// that carry the day of the build, and how they write it.
+// that carry the day of the build: the words that hold it, and the same without
+// the day. The same date can stand beside it for another reason, as when a shelf
+// was reviewed on the day of the build, and that one counts.
 export function packCopy({ files, copy, dated }) {
   const size = Object.values(files).reduce((n, text) => n + Buffer.byteLength(text), 0);
-  const { built, marks, ...lasting } = copy;
-  const timeless = Object.entries(files).map(([address, text]) => [
-    address,
-    dated[address] ? text.replaceAll(dated[address], '') : text,
-  ]);
-  const edition = sha256(JSON.stringify([lasting, timeless])).slice(0, 8);
+  const { built, marks: { edition: day, ...marks }, ...lasting } = copy;
+  const timeless = Object.entries(files).map(([address, text]) => {
+    if (!dated[address]) return [address, text];
+    const [said, without] = dated[address];
+    if (text.split(said).length !== 2) throw new Error(`offline copy: ${address} has to give the day of the build once, as "${said}"`);
+    return [address, text.replace(said, () => without)];
+  });
+  const edition = sha256(JSON.stringify([{ ...lasting, marks }, timeless])).slice(0, 8);
   const bundle = JSON.stringify({
     schema_version: 'mindicraft.offline-copy/1',
     copy: { ...copy, edition, files: Object.keys(files).length, bytes: size },
@@ -238,6 +252,8 @@ export const copyMarks = (words, date) => ({
   edition: fill(words.marks.edition, { date }),
   about: words.marks.about,
   live: words.marks.live,
+  changed: words.marks.changed,
+  open: words.marks.open,
 });
 export const shelfMarks = (words, shelf) => {
   const values = { shelf: shelf.name, due: dayIn(words.locale, shelf.due) };
@@ -266,10 +282,14 @@ export function copyDoor(page, load) {
         state.hidden = false;
       })
   );
-  worker
-    .getRegistration('/')
-    .then((here) => (here || box.dataset.copyAll !== undefined) && load().then((ui) => ui.show()))
-    .catch(() => {});
+  const look = (always) =>
+    worker
+      .getRegistration('/')
+      .then((here) => (here || always) && load().then((ui) => ui.show()))
+      .catch(() => {});
+  look(box.dataset.copyAll !== undefined);
+  // Back can show this page as it was left, with a copy that is gone by now.
+  page.addEventListener('pageshow', ({ persisted }) => persisted && look(!state.hidden));
 }
 
 // The box on the first page and on the page about the copy. Sizes are filled in
@@ -309,10 +329,24 @@ ${
 const listOf = (items) => `<ul>${items.map((item) => `<li>${item}</li>`).join('\n')}</ul>`;
 const crumb = (code, home) => `<p class="crumb"><a href="/${code}/">${esc(home)}</a></p>`;
 
-// /{lang}/offline/: what a copy is, how old it can get, and how to keep it.
-export function copyPage({ words, code, home, box, date, counts, shelves, season }) {
+// The sentence on that page that carries the day of the build.
+export const editionLine = (words, date) => esc(fill(words.page.dates, { date }));
+
+// /{lang}/offline/: what a copy is, how old it can get, and how to keep it. With
+// saving switched off it says so, and keeps the plain text.
+export function copyPage({ words, code, home, box, date, counts, shelves, season, saving = SAVING }) {
   const P = words.page;
   const on = (iso) => dayIn(words.locale, iso);
+  const plain = `<h2 id="plain">${esc(P.plain_title)}</h2>
+<p>${esc([P.plain, ...(saving ? [P.plain_apart] : [])].join(words.gap))}</p>
+<p><a class="book-button" href="/${code}/mindicraft-${code}.txt" download>${esc(fill(words.box.plain, SIZES))}</a></p>
+</article>`;
+  if (!saving)
+    return `${crumb(code, home)}
+<article class="guide copy-page">
+<h1>${esc(P.title)}</h1>
+<p class="lede">${esc(P.off)}</p>
+${plain}`;
   return `${crumb(code, home)}
 <article class="guide copy-page">
 <h1>${esc(P.title)}</h1>
@@ -326,7 +360,7 @@ ${listOf([
 ])}
 <p>${esc(P.out)}</p>
 <h2 id="dates">${esc(P.dates_title)}</h2>
-<p>${esc(fill(P.dates, { date }))}</p>
+<p>${editionLine(words, date)}</p>
 ${listOf([
   ...shelves.map(({ name, reviewed, due }) =>
     esc(fill(P.date_review, { shelf: name, reviewed: on(reviewed), due: on(due) }))
@@ -340,10 +374,7 @@ ${listOf(P.how.map(esc))}
 <p>${esc(P.renew)}</p>
 <h2>${esc(P.keep_title)}</h2>
 ${listOf(P.keep.map((item) => inline(item)))}
-<h2 id="plain">${esc(P.plain_title)}</h2>
-<p>${esc(P.plain)}</p>
-<p><a class="book-button" href="/${code}/mindicraft-${code}.txt" download>${esc(fill(words.box.plain, SIZES))}</a></p>
-</article>`;
+${plain}`;
 }
 
 // What the copy shows for an address it does not have. It lives only in the
@@ -368,7 +399,8 @@ ${listOf([
 
 // /{lang}/privacy/. keys are the names the pages keep in a browser, given by
 // build.mjs; each one needs its sentence, and no sentence stands without a key.
-export function privacyPage({ words, code, home, keys, facts }) {
+// With saving switched off, the page speaks of the copy only to say so.
+export function privacyPage({ words, code, home, keys, facts, saving = SAVING }) {
   const P = words.privacy;
   if (keys.slice().sort().join() !== Object.keys(P.keys).sort().join())
     throw new Error(`offline words: ${code}.privacy.keys must name exactly ${keys.join(', ')}`);
@@ -381,9 +413,10 @@ export function privacyPage({ words, code, home, keys, facts }) {
 ${P.sections
   .map(
     (section) => `<h2>${esc(section.h)}</h2>
-${paragraphs(section.p)}${
+${section.saving && !saving ? `<p>${esc(words.page.off)}</p>` : paragraphs(section.p)}${
       section.keys
         ? `\n<dl class="kept-names">${keys
+            .filter((key) => saving || key !== COPY_NAME)
             .map((key) => `<dt><code>${esc(key)}</code></dt><dd>${inline(P.keys[key])}</dd>`)
             .join('\n')}</dl>\n${paragraphs(section.after)}`
         : ''

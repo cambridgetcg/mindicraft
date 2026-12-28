@@ -1114,10 +1114,12 @@ html[lang="zh"] .lede, html[lang="yue"] .lede { font-style: normal; }
 .privacy-door .root-languages { grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
 .privacy-door .root-languages span:lang(zh), .privacy-door .root-languages span:lang(yue) { word-break: normal; }
 /* one quiet line on every page that came from the copy; a shelf past its review
-   says so above it, and nothing below is hidden or changed */
+   says so above it, and nothing below is hidden or changed. When the live page
+   of such a shelf comes after all and differs, that line stays in sight. */
+.copy-new { position: sticky; top: 0; z-index: 5; }
 .copy-line { margin: 0 0 0.8rem; color: var(--muted); font-size: 0.8rem; line-height: 1.5; }
 .copy-line a { color: inherit; text-decoration: underline; text-underline-offset: 0.15rem; }
-.copy-past {
+.copy-past, .copy-new p {
   margin: 0 0 0.5rem; padding: 0.5rem 0.75rem; color: var(--ink); background: var(--panel);
   border: 2px solid var(--ember); border-radius: var(--corner); font-size: 0.95rem; font-weight: 650; line-height: 1.4;
 }

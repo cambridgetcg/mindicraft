@@ -5,8 +5,10 @@
 // from. A plain script, not a module, so that older phones can run it.
 //
 //   1. The live page comes first, always. The copy answers only when the site
-//      does not, or not within a few seconds, so an old copy never hides a
-//      corrected page while there is a connection.
+//      does not, not whole within a few seconds, or with an error. A shelf with
+//      a review date, such as Wildfire help, gets the longest wait every time,
+//      and its saved page asks again: when the live one comes after all and is
+//      not the same, it says so.
 //   2. A live page arrives whole or not at all. Half a list of warnings looks
 //      like all of them.
 //   3. One page and what it is drawn with come from one edition.
@@ -20,7 +22,9 @@ const MISSING = '/offline/missing/'; // the page for an address that is not in t
 
 // How long to wait for the live page when the copy has it too. After one page
 // that did not come, the next ones wait less, until one gets through again: in
-// a power cut the wifi can look alive for hours with nothing behind it.
+// a power cut the wifi can look alive for hours with nothing behind it. A shelf
+// with a review date gets the whole wait every time: a slow line is not a dead
+// one, and one slow guide must not hide a corrected Wildfire help.
 const WAIT = 6000;
 const WAIT_AGAIN = 2500;
 // A page the copy does not have is worth a longer wait.
@@ -36,20 +40,19 @@ const DOWNLOAD = /^\/[a-z]+\/mindicraft-[a-z]+\.txt$/;
 // Which copy each open window was read from, while this worker is awake.
 const readers = new Map();
 
-const kept = (copy, address) => caches.match(address, { cacheName: copy.name });
+// A file that cannot be read is a file that is not there.
+const kept = (copy, address) => caches.match(address, { cacheName: copy.name }).catch(() => undefined);
 
 // Every whole copy, newest edition first. When the browser cannot open its own
 // storage there is none, and the site is asked as if this worker were not here.
+// One copy that cannot be read does not take the others with it.
 async function copies() {
   const found = [];
-  try {
-    for (const name of await caches.keys()) {
-      if (!name.startsWith(PREFIX)) continue;
-      const record = await caches.match(RECORD, { cacheName: name });
-      if (record) found.push({ ...(await record.json()), name });
-    }
-  } catch {
-    return [];
+  for (const name of await caches.keys().catch(() => [])) {
+    if (!name.startsWith(PREFIX)) continue;
+    const record = await kept({ name }, RECORD);
+    const copy = record && (await record.json().catch(() => null));
+    if (copy) found.push({ ...copy, name });
   }
   const newest = (a, b) =>
     a.built === b.built ? (a.saved_at < b.saved_at ? 1 : -1) : a.built < b.built ? 1 : -1;
@@ -128,13 +131,46 @@ function withSeason(text, copy, today) {
     .replace('<a class="season-pin"', '<a hidden class="season-pin"');
 }
 
+const dated = (copy, place) => copy.shelves.some(({ at }) => place.startsWith(at));
+
+// Written into the saved page of a dated shelf, so it may use only its
+// arguments. The page asks for the live one when it opens, when the browser says
+// the connection is back, and when the reader comes back to it. It changes
+// nothing under a reader's eyes: it shows one line, and only if the two differ.
+function askAgain(page, place, cacheName) {
+  const news = page.document.querySelector('.copy-new p');
+  const words = (html) => new page.DOMParser().parseFromString(html, 'text/html').querySelector('main').innerHTML;
+  let before = null;
+  const ask = async () => {
+    if (before) before.abort();
+    const now = (before = new page.AbortController());
+    try {
+      const live = await page.fetch(place, { headers: { accept: 'text/html' }, cache: 'no-cache', signal: now.signal });
+      const gone = live.status === 404 || live.status === 410;
+      if (!live.ok && !gone) return;
+      const saved = await page.caches.match(place, { cacheName });
+      news.hidden = !gone && words(await live.text()) === words(await saved.text());
+    } catch {
+      // It did not come this time either.
+    }
+  };
+  ask();
+  page.addEventListener('online', ask);
+  page.document.addEventListener('visibilitychange', () => page.document.hidden || ask());
+}
+
 function withNotices(text, type, copy, place, today) {
   const { review, edition } = notices(copy, place, today);
   if (/^text\/plain/.test(type)) return `${review ? `${review}\n` : ''}${edition}\n\n${text}`;
   if (!/^text\/html/.test(type)) return text;
   const lang = ` lang="${escapeHtml(copy.lang)}"`;
+  // A copy saved before these words were written has none of them.
+  const news = !dated(copy, place) || !copy.marks.changed ? '' : `<div class="copy-new"${lang} role="status"><p hidden>${escapeHtml(
+    copy.marks.changed
+  )} <a href="?live">${escapeHtml(copy.marks.open)}</a></p></div>
+<script>(${askAgain})(window, ${[place, copy.name].map((name) => JSON.stringify(name).replace(/</g, '\\u003c')).join(', ')});</script>\n`;
   const lines = `
-${review ? `<p class="copy-past"${lang} role="note">${escapeHtml(review)}</p>\n` : ''}<p class="copy-line"${lang} role="note">${escapeHtml(
+${news}${review ? `<p class="copy-past"${lang} role="note">${escapeHtml(review)}</p>\n` : ''}<p class="copy-line"${lang} role="note">${escapeHtml(
     edition
   )}<span class="copy-doors"> <a href="/${escapeHtml(copy.lang)}/offline/">${escapeHtml(copy.marks.about)}</a> · <a href="?live">${escapeHtml(copy.marks.live)}</a></span></p>`;
   // A function, so that a $ in the words stays a $.
@@ -160,12 +196,16 @@ async function page(event, url) {
   const place = await placeIn(copy, url.pathname);
   // "Try the live page" adds ?live: then it waits as long as the reader does.
   const patient = url.searchParams.has('live');
-  const answer = await live(request, patient ? 0 : place ? wait : WAIT_ELSEWHERE, !!place);
+  const limit = patient ? 0 : !place ? WAIT_ELSEWHERE : dated(copy, place) ? WAIT : wait;
+  const answer = await live(request, limit, !!place);
   wait = answer ? WAIT : WAIT_AGAIN;
   // A redirect has status 0 here, and a page the site took away is a true 404.
-  // Only an error on the site's own side sends the reader to the copy.
-  if (answer && (!place || answer.status < 500)) return answer;
-  if (place && place !== url.pathname) return Response.redirect(place, 302);
+  // Any other error, such as "too many requests", is not the page. Whoever asked
+  // for the live page by hand sees it: it may be a check they can pass.
+  const gone = answer && (answer.status === 404 || answer.status === 410);
+  if (answer && (!place || gone || answer.status < (patient ? 500 : 400))) return answer;
+  // A dated shelf opens where it is asked for: a redirect waits a second time.
+  if (place && place !== url.pathname && !dated(copy, place)) return Response.redirect(place, 302);
   if (event.resultingClientId) readers.set(event.resultingClientId, copy.name);
   return fromCopy(copy, place || MISSING, place ? 200 : 404);
 }
@@ -198,7 +238,8 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (request.method !== 'GET' || url.origin !== self.location.origin) return;
   if (request.mode === 'navigate') {
-    if (!DOWNLOAD.test(url.pathname)) event.respondWith(page(event, url));
+    // Whatever goes wrong with the copy, the site can still be asked.
+    if (!DOWNLOAD.test(url.pathname)) event.respondWith(page(event, url).catch(() => fetch(request)));
   } else if (PARTS.test(url.pathname)) {
     event.respondWith(part(event, url));
   }

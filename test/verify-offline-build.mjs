@@ -1,6 +1,8 @@
 // The book without a connection, checked on the finished files: the saved copy
 // holds the whole book and says how old it is, the plain text leaves nothing
-// out, and the privacy page names what the pages really keep.
+// out, and the privacy page names what the pages really keep. With saving
+// switched off (SAVING in offline.mjs) the copy is gone from every page, and
+// /sw.mjs is the worker that takes it out of the readers' browsers.
 // verify-home-build runs this; browse-offline.mjs tries it in a real browser.
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
@@ -9,7 +11,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
 
-import { dayIn, reviewedShelves, shelfPlace } from '../guide/offline.mjs';
+import { COPY_NAME, SAVING, dayIn, reviewedShelves, shelfPlace } from '../guide/offline.mjs';
 import { MARGIN_KEEPS, MARGIN_TERMS } from '../guide/xenia-worker.js';
 import { browser } from './stand-in-browser.mjs';
 
@@ -23,6 +25,7 @@ const languages = source('langs.json').languages;
 const words = source('offline-words.json').languages;
 const tree = source('tree.json');
 const index = JSON.parse(read('api/index.json'));
+const { built } = JSON.parse(read('api/tree.json')).provenance;
 const esc = (text) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const plain = (html) =>
   html.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&nbsp;/g, '\u00a0').replace(/&amp;/g, '&');
@@ -30,23 +33,34 @@ const squeeze = (text) => text.replace(/\s+/gu, '');
 
 // ---------- only a press saves ----------
 const worker = read('sw.mjs');
-const saver = read('offline-ui.mjs');
-assert.equal(worker, readFileSync(join(GUIDE, 'sw.mjs'), 'utf8'));
-assert.equal(saver, readFileSync(join(GUIDE, 'offline-ui.mjs'), 'utf8'));
-const register = files.filter((path) => /\.(?:html|m?js)$/u.test(path) && /serviceWorker[^;]*\.register\(/u.test(read(path)));
-assert.deepEqual(register, ['offline-ui.mjs'], 'one file registers a worker, and only save() calls it');
-assert.equal(saver.split('opener()').length - 1, 2, 'opener() is written once and called once');
-assert.match(saver, /async function keep\(\) \{[\s\S]*await write\(name, bundle\);\s+await opener\(\);/u);
-assert.match(saver, /register\('\/sw\.mjs', \{ scope: '\/', updateViaCache: 'none' \}\)/u);
-const cached = files.filter((path) => /\.(?:html|m?js)$/u.test(path) && path !== '_worker.js' && /\bcaches\s*\.\s*(?:open|match|keys|delete)\(/u.test(read(path)));
-assert.deepEqual(cached.sort(), ['offline-ui.mjs', 'sw.mjs'], 'cache storage is used in two files');
-const copyName = index.browser_only.saved_copy.cache;
-for (const [name, text] of Object.entries({ 'sw.mjs': worker, 'offline-ui.mjs': saver }))
-  assert.ok(text.includes(`const PREFIX = '${copyName}';`), `${name}: the cache has the name the index gives`);
-assert.equal(index.browser_only.saved_copy.worker, '/sw.mjs');
-assert.ok(read('agents/index.html').includes(`<code>${copyName}</code>`), '/agents/ names the saved copy');
-assert.doesNotMatch(worker, /\.put\(|caches\.open|caches\.delete|setInterval/u, 'the worker opens copies and writes nothing');
-assert.deepEqual([...worker.matchAll(/self\.addEventListener\('(\w+)'/gu)].map(([, event]) => event), ['install', 'activate', 'fetch'], 'it wakes for pages and nothing else');
+const scripts = files.filter((path) => /\.(?:html|m?js)$/u.test(path) && path !== '_worker.js');
+const register = scripts.filter((path) => /serviceWorker[^;]*\.register\(/u.test(read(path)));
+const cached = scripts.filter((path) => /\bcaches\s*\.\s*(?:open|match|keys|delete)\(/u.test(read(path)));
+const wakesFor = [...worker.matchAll(/self\.addEventListener\('(\w+)'/gu)].map(([, event]) => event);
+if (SAVING) {
+  const saver = read('offline-ui.mjs');
+  assert.equal(worker, readFileSync(join(GUIDE, 'sw.mjs'), 'utf8'));
+  assert.equal(saver, readFileSync(join(GUIDE, 'offline-ui.mjs'), 'utf8'));
+  assert.deepEqual(register, ['offline-ui.mjs'], 'one file registers a worker, and only save() calls it');
+  assert.equal(saver.split('opener()').length - 1, 2, 'opener() is written once and called once');
+  assert.match(saver, /async function keep\(\) \{[\s\S]*await write\(name, bundle\);\s+await opener\(\);/u);
+  assert.match(saver, /register\('\/sw\.mjs', \{ scope: '\/', updateViaCache: 'none' \}\)/u);
+  assert.deepEqual(cached.sort(), ['offline-ui.mjs', 'sw.mjs'], 'cache storage is used in two files');
+  for (const [name, text] of Object.entries({ 'sw.mjs': worker, 'offline-ui.mjs': saver }))
+    assert.ok(text.includes(`const PREFIX = '${COPY_NAME}';`), `${name}: the cache has the name the index gives`);
+  assert.deepEqual([index.browser_only.saved_copy.cache, index.browser_only.saved_copy.worker], [COPY_NAME, '/sw.mjs']);
+  assert.ok(read('agents/index.html').includes(`<code>${COPY_NAME}</code>`), '/agents/ names the saved copy');
+  assert.doesNotMatch(worker, /\.put\(|caches\.open|caches\.delete|setInterval/u, 'the worker opens copies and writes nothing');
+  assert.deepEqual(wakesFor, ['install', 'activate', 'fetch'], 'it wakes for pages and nothing else');
+} else {
+  assert.equal(worker, readFileSync(join(GUIDE, 'sw-off.mjs'), 'utf8'), 'the worker that takes the copies away');
+  assert.deepEqual(wakesFor, ['install', 'activate'], 'it answers for no page');
+  assert.deepEqual([register, cached], [[], ['sw.mjs']], 'no page saves a copy or looks for one');
+  assert.deepEqual(files.filter((path) => /^offline(?:\/|-ui|$)/u.test(path)), [], 'and there is no copy to fetch');
+  for (const path of pages) assert.doesNotMatch(read(path), /data-copy|serviceWorker|offline-ui/u, `${path}: the save box is off`);
+  assert.equal(index.browser_only.saved_copy, null);
+  assert.ok(!read('agents/index.html').includes(COPY_NAME));
+}
 
 // Nothing on any page comes from another company's server.
 for (const path of pages) {
@@ -57,15 +71,21 @@ for (const path of pages) {
   assert.doesNotMatch(html, /<(?:iframe|object|embed)\b|fetch\(\s*['"`]https?:/u, path);
 }
 assert.doesNotMatch(read('style.css'), /@import|url\(\s*['"]?(?:https?:)?\/\//u);
-for (const path of ['learning-ui.mjs', 'learning-system.mjs', 'offline-ui.mjs', 'sw.mjs'])
+for (const path of ['learning-ui.mjs', 'learning-system.mjs', 'sw.mjs', ...(SAVING ? ['offline-ui.mjs'] : [])])
   assert.doesNotMatch(read(path), /(?:fetch|import|open|sendBeacon)\(?\s*['"`](?:https?:)?\/\//u, `${path}: asks this site only`);
 
 // ---------- one language at a time ----------
 const due = reviewedShelves(GUIDE);
-const parts = new RegExp(worker.match(/const PARTS =\s+\/(.+)\/;/u)[1], 'u');
-const report = [];
-for (const { code, name, strings } of languages) {
+const shelvesIn = (code) =>
+  due.flatMap((shelf) => {
+    const place = shelfPlace(DIST, code, shelf.key);
+    return place ? [{ ...shelf, ...place }] : [];
+  });
+
+// The saved copy itself. Returns its size.
+async function verifyCopy({ code, name }) {
   const W = words[code];
+  const parts = new RegExp(worker.match(/const PARTS =\s+\/(.+)\/;/u)[1], 'u');
   const manifest = JSON.parse(read(`offline/${code}.json`));
   const bytes = readFileSync(join(DIST, manifest.bundle));
   const bundle = JSON.parse(bytes);
@@ -78,10 +98,7 @@ for (const { code, name, strings } of languages) {
 
   // The whole book: every finished page under /{lang}/, and every reviewed
   // shelf, byte for byte, with the stylesheet and what the pages load.
-  const shelves = due.flatMap((shelf) => {
-    const place = shelfPlace(DIST, code, shelf.key);
-    return place ? [{ ...shelf, ...place }] : [];
-  });
+  const shelves = shelvesIn(code);
   assert.ok(shelves.some(({ key }) => key === 'wildfire'), 'Wildfire help is always there');
   const own = pages.filter((path) => path.startsWith(`${code}/`) && path.endsWith('index.html')).map((path) => `/${path.slice(0, -10)}`);
   assert.ok(own.length >= 136 + tree.domains.length + 4);
@@ -152,17 +169,8 @@ for (const { code, name, strings } of languages) {
   assert.ok(manifest.megabytes >= packed && manifest.megabytes - packed < 0.12, `${code}: ${manifest.megabytes} MB for ${packed}`);
   assert.ok(manifest.megabytes <= 1.2, 'still small enough for a weak line');
   const label = esc(W.box.save.replace('{size}', mb(manifest.megabytes)));
-  const text = read(`${code}/mindicraft-${code}.txt`);
-  const textMb = gzipSync(text, { level: 6 }).length / 1e6;
-  for (const path of [`${code}/index.html`, `${code}/offline/index.html`]) {
-    const html = read(path);
-    assert.ok(html.includes(`<button class="keep-button" type="button" data-copy-save hidden>${label}</button>`), `${path}: the size is on the button, and the button waits for script`);
-    const said = html.match(new RegExp(`download>${esc(W.box.plain).replace(/[()]/gu, '\\$&').replace('{text}', '([\\d.,]+)')}</a>`, 'u'));
-    assert.ok(said && Number(said[1].replace(',', '.')) >= textMb, `${path}: the plain text, with its size`);
-    assert.ok(html.includes(`href="/${code}/mindicraft-${code}.txt" download`), path);
-    assert.doesNotMatch(html, /\{\{|\{(?:size|text|disk|shelf|due|date)\}(?![^<]*<\/script>)/u, `${path}: an unfilled slot`);
-  }
-  assert.match(read(`${code}/index.html`), new RegExp(`<a href="/${code}/offline/">`, 'u'));
+  for (const path of [`${code}/index.html`, `${code}/offline/index.html`])
+    assert.ok(read(path).includes(`<button class="keep-button" type="button" data-copy-save hidden>${label}</button>`), `${path}: the size is on the button, and the button waits for script`);
 
   // Without script the page still explains itself: every word is in the file.
   const about = read(`${code}/offline/index.html`);
@@ -170,13 +178,32 @@ for (const { code, name, strings } of languages) {
   for (const shelf of shelves) assert.ok(about.includes(dayIn(W.locale, shelf.due)) && about.includes(dayIn(W.locale, shelf.reviewed)), `${code}: ${shelf.key} dates`);
   for (const item of W.page.how) assert.ok(about.includes(esc(item)), code);
   assert.ok(about.includes('https://webkit.org/blog/10218/'), 'the seven days are sourced');
+  return manifest.megabytes;
+}
+
+const report = [];
+for (const { code, name, strings } of languages) {
+  const W = words[code];
+  const shelves = shelvesIn(code);
+  const size = SAVING ? await verifyCopy({ code, name }) : null;
+  const text = read(`${code}/mindicraft-${code}.txt`);
+  const textMb = gzipSync(text, { level: 6 }).length / 1e6;
+  if (!SAVING) assert.ok(read(`${code}/offline/index.html`).includes(esc(W.page.off)), `${code}: the page about the copy says that saving is off`);
+  for (const path of [`${code}/offline/index.html`, ...(SAVING ? [`${code}/index.html`] : [])]) {
+    const html = read(path);
+    const said = html.match(new RegExp(`download>${esc(W.box.plain).replace(/[()]/gu, '\\$&').replace('{text}', '([\\d.,]+)')}</a>`, 'u'));
+    assert.ok(said && Number(said[1].replace(',', '.')) >= textMb, `${path}: the plain text, with its size`);
+    assert.ok(html.includes(`href="/${code}/mindicraft-${code}.txt" download`), path);
+    assert.doesNotMatch(html, /\{\{|\{(?:size|text|disk|shelf|due|date)\}(?![^<]*<\/script>)/u, `${path}: an unfilled slot`);
+  }
+  assert.match(read(`${code}/index.html`), new RegExp(`<a href="/${code}/offline/">`, 'u'));
 
   // ---------- the plain text ----------
   // Read the finished pages, and look for every sentence of every guide in the
   // text, in order. This does not use the code that wrote the text.
   assert.ok(!text.startsWith('\ufeff') && !text.includes('\ufffd') && !text.includes('**'), `${code}: clean UTF-8`);
   assert.ok(text.includes(strings.footer), `${code}: the licence`);
-  assert.ok(text.slice(0, 600).includes(dayIn(W.locale, manifest.built)), `${code}: the edition date at the top`);
+  assert.ok(text.slice(0, 600).includes(dayIn(W.locale, built)), `${code}: the edition date at the top`);
   const contents = text.slice(0, text.indexOf('='.repeat(64), text.indexOf(`\n${W.text.contents}\n`) + 80));
   const squeezed = squeeze(text);
   let at = squeezed.indexOf(squeeze(W.text.contents));
@@ -231,14 +258,15 @@ for (const { code, name, strings } of languages) {
   // ---------- the privacy page ----------
   const privacy = read(`${code}/privacy/index.html`);
   const names = [...privacy.matchAll(/<dt><code>([^<]+)<\/code><\/dt><dd>/gu)].map(([, key]) => key);
-  assert.deepEqual(names, [...Object.keys(index.browser_only.keys), copyName], `${code}: every name the pages keep, and no other`);
+  assert.deepEqual(names, [...Object.keys(index.browser_only.keys), ...(SAVING ? [COPY_NAME] : [])], `${code}: every name the pages keep, and no other`);
+  assert.equal(privacy.includes(esc(W.page.off)), !SAVING, code);
   assert.ok(privacy.includes(String(MARGIN_KEEPS.writes)) && privacy.includes(String(MARGIN_KEEPS.rate)) && privacy.includes(String(MARGIN_KEEPS.receipt)));
   assert.ok(privacy.includes(`href="${esc(MARGIN_KEEPS.lost)}"`), `${code}: the way left without the removal command`);
   for (const href of ['https://www.cloudflare.com/privacypolicy/', 'https://developers.cloudflare.com/network-error-logging/', 'https://github.com/cambridgetcg/mindicraft/issues', '/margin'])
     assert.ok(privacy.includes(`href="${href}"`), `${code}: ${href}`);
   assert.doesNotMatch(privacy, /\{\w+\}|mailto:/u, `${code}: an unfilled slot, or an address nobody gave`);
   assert.ok(read('privacy/index.html').includes(`hreflang="${code}" href="/${code}/privacy/"`));
-  report.push(`${code} ${manifest.megabytes} MB, ${sentences} sentences and ${warnings} warnings in the text`);
+  report.push(`${code} ${SAVING ? `${size} MB, ` : ''}${sentences} sentences and ${warnings} warnings in the text`);
 }
 
 // The numbers on the privacy page are the ones the public terms give.
@@ -256,4 +284,4 @@ for (const path of pages) {
   else for (const page of ['offline', 'privacy']) assert.ok(foot.includes(`<a href="/${to}/${page}/">`), `${path}: ${page}`);
 }
 
-console.log(`verified the book without a connection: ${report.join('; ')}; saved only by a press, past-review notices ready for ${due.map(({ key, due: day }) => `${key} (${day})`).join(', ')}`);
+console.log(`verified the book without a connection: ${report.join('; ')}; ${SAVING ? `saved only by a press, past-review notices ready for ${due.map(({ key, due: day }) => `${key} (${day})`).join(', ')}` : 'saving is switched off, and /sw.mjs takes every saved copy away'}`);

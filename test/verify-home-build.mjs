@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { SAVING } from '../guide/offline.mjs';
 import worker, { SEASON_MARKS } from '../guide/xenia-worker.js';
 import './verify-pages-build.mjs';
 import './verify-look-build.mjs';
@@ -108,7 +109,7 @@ if (current) {
       assert.ok(!later.includes(trace), `${path} on ${next}: ${trace} is still there`);
     // Nothing else goes with it: the page without its marked pieces is the rest.
     assert.ok(later.endsWith('</html>') && later.length > (await built).length / 4, `${path}: the page is still whole`);
-    for (const part of path === '/' ? ['class="wildfire-entry"', 'class="root-languages"', 'class="root-how"'] : ['class="wildfire-home-door"', 'class="hero book-hero"', 'data-copy=', 'class="craft-law"', 'id="contents"', 'makeSearch('])
+    for (const part of path === '/' ? ['class="wildfire-entry"', 'class="root-languages"', 'class="root-how"'] : ['class="wildfire-home-door"', 'class="hero book-hero"', ...(SAVING ? ['data-copy='] : []), 'class="craft-law"', 'id="contents"', 'makeSearch('])
       assert.ok(later.includes(part), `${path} keeps ${part}`);
   }
 }
