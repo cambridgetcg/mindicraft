@@ -415,10 +415,10 @@
         {
           "id": "baby-milk",
           "text": {
-            "en": "Baby: breastfeed as usual, or use ready-made formula. For powder, boil fresh water each time, and cool the bottle before you feed.",
-            "zh": "婴儿：照常喂母乳，或用开瓶即喝的液态奶。冲奶粉，每次都用新烧开的水，奶瓶放凉了再喂。",
-            "yue": "BB：照常餵人奶，或者用開樽即飲嘅奶。沖奶粉，每次都用新煲滾嘅水，奶樽攤涼先餵。",
-            "es": "Bebés: sigue dando el pecho o usa leche de fórmula lista para tomar. Si es en polvo, hierve agua nueva cada vez y enfría el biberón antes de dárselo."
+            "en": "Baby: breastfeed as usual, or use ready-made formula. For powder, boil fresh water each time, mix within 30 minutes of boiling, and cool the bottle before you feed.",
+            "zh": "婴儿：照常喂母乳，或用开瓶即喝的液态奶。冲奶粉，每次都用新烧开的水，水开后 30 分钟内冲好，奶瓶放凉了再喂。",
+            "yue": "BB：照常餵人奶，或者用開樽即飲嘅奶。沖奶粉，每次都用新煲滾嘅水，水滾之後 30 分鐘內沖好，奶樽攤涼先餵。",
+            "es": "Bebés: sigue dando el pecho o usa leche de fórmula lista para tomar. Si es en polvo, hierve agua nueva cada vez, prepárala antes de que pasen 30 minutos y enfría el biberón antes de dárselo."
           },
           "source_ids": [
             "uk-be-ready-power-cuts",
@@ -1890,8 +1890,8 @@
       "url": "https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Carbon-Monoxide-Information-Center/Carbon-Monoxide-Questions-and-Answers",
       "page_date": null,
       "page_date_from": "none",
-      "read": "reading-tool",
-      "observed_at": "2026-12-27"
+      "read": "page",
+      "observed_at": "2026-12-28"
     },
     {
       "id": "hong-kong-poisoning-watch",
@@ -2140,8 +2140,8 @@
       "url": "https://www.cdc.gov/food-safety/foods/keep-food-safe-after-emergency.html",
       "page_date": "2025-11-24",
       "page_date_from": "page",
-      "read": "reading-tool",
-      "observed_at": "2026-12-27"
+      "read": "page",
+      "observed_at": "2026-12-28"
     },
     {
       "id": "us-fda-food",
@@ -2160,8 +2160,8 @@
       "url": "https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/hazards-emergencies/power-outages/how-prepare.html",
       "page_date": "2026-03-12",
       "page_date_from": "page",
-      "read": "reading-tool",
-      "observed_at": "2026-12-27"
+      "read": "page",
+      "observed_at": "2026-12-28"
     },
     {
       "id": "mexico-cenapred-outages",
@@ -2200,8 +2200,8 @@
       "url": "https://www.cdc.gov/carbon-monoxide/about/index.html",
       "page_date": "2026-10-26",
       "page_date_from": "page",
-      "read": "reading-tool",
-      "observed_at": "2026-12-27"
+      "read": "page",
+      "observed_at": "2026-12-28"
     },
     {
       "id": "uk-cmo-water",
@@ -2230,8 +2230,8 @@
       "url": "https://www.cdc.gov/water-emergency/about/how-to-create-and-store-an-emergency-water-supply.html",
       "page_date": "2025-06-27",
       "page_date_from": "page",
-      "read": "reading-tool",
-      "observed_at": "2026-12-27"
+      "read": "page",
+      "observed_at": "2026-12-28"
     },
     {
       "id": "taiwan-cdc-water",
@@ -2260,8 +2260,8 @@
       "url": "https://www.cdc.gov/water-emergency/about/index.html",
       "page_date": "2026-12-16",
       "page_date_from": "review-line",
-      "read": "reading-tool",
-      "observed_at": "2026-12-27"
+      "read": "page",
+      "observed_at": "2026-12-28"
     },
     {
       "id": "china-cdc-water",
@@ -2310,8 +2310,8 @@
       "url": "https://www.cdc.gov/natural-disasters/response/what-to-do-protect-yourself-during-a-power-outage.html",
       "page_date": "2026-08-26",
       "page_date_from": "page",
-      "read": "reading-tool",
-      "observed_at": "2026-12-27"
+      "read": "page",
+      "observed_at": "2026-12-28"
     },
     {
       "id": "bc-hydro-during-outage",
@@ -2400,8 +2400,8 @@
       "url": "https://www.cdc.gov/winter-weather/safety/stay-safe-during-after-a-winter-storm-safety.html",
       "page_date": "2026-08-25",
       "page_date_from": "page",
-      "read": "reading-tool",
-      "observed_at": "2026-12-27"
+      "read": "page",
+      "observed_at": "2026-12-28"
     },
     {
       "id": "nhs-leeds-ventilation",

@@ -229,11 +229,11 @@ npm --prefix guide run power-cut:sign
 
 It shows every line that changed since the last signed edition, in four
 languages. It asks whether a clinician, an electrician, a gas engineer and a
-fluent reader of each language have confirmed theirs, and about each page that
-was opened more than 31 days ago or was read through a tool only. Then it asks
-for a name, which is written into the receipt, and for one typed sentence. Any
-other answer stops it, and nothing is written. A script or an agent must not run
-it.
+fluent reader of each language have confirmed theirs. It asks about each page
+that was opened more than 31 days ago, and about the pages behind the three
+boxes until a person has opened them. Then it asks for a name, which is written
+into the receipt, and for one typed sentence. Any other answer stops it, and
+nothing is written. A script or an agent must not run it.
 
 A fresh clone already contains the generated Castle cards. To refresh them at
 home, from the repository root, use the deliberate one-command path:

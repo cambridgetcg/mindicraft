@@ -90,9 +90,14 @@ const partsOf = (changes) => {
   return [...parts].map(([title, lines]) => ({ title, lines }));
 };
 
-/** Pages opened too long ago, and pages that no eye has seen yet, only a tool. */
-export const pagesToOpen = (edition, today) =>
-  edition.sources.filter(({ observed_at: seen, read }) => read === 'reading-tool' || addDays(seen, POWER_CUT_SOURCE_AGE_DAYS) < today);
+/** Pages opened too long ago, and pages that no person has opened yet although a
+    life may hang on them: those behind the boxes, and any that only a tool has read. */
+export const pagesToOpen = (edition, today) => {
+  const top = new Set([...edition.boxes, edition.never_indoors].flatMap(({ source_ids: ids }) => ids));
+  return edition.sources.filter(
+    ({ id, observed_at: seen, read }) => addDays(seen, POWER_CUT_SOURCE_AGE_DAYS) < today || read === 'reading-tool' || (read !== 'person' && top.has(id))
+  );
+};
 
 /** The same file with only its dates and opened pages changed, and the receipt for it. */
 export function signedPowerCut(text, { today, by, opened = [] }) {
@@ -150,13 +155,15 @@ export async function signPowerCut({ text, before, today, ask, say, save }) {
 
   const waiting = pagesToOpen(after, today);
   if (waiting.length) {
-    say(`\n${waiting.length} source pages were last opened more than ${POWER_CUT_SOURCE_AGE_DAYS} days ago, or were read through a tool only. Open each one in a browser and compare it with the lines that rest on it.`);
+    say(
+      `\n${waiting.length} source pages wait for a person: they were last opened more than ${POWER_CUT_SOURCE_AGE_DAYS} days ago, or no person has opened them yet and the boxes at the top rest on them. Open each one in a browser and compare it with the lines under it.`
+    );
   }
   const lines = powerCutLines(after);
   for (const source of waiting) {
     const resting = lines.filter(({ part, pages }) => part !== 'Source pages' && pages.includes(source.url));
     say(
-      `\n${source.title}, ${source.publisher}\n${source.url}\nlast opened ${source.observed_at}${source.read === 'reading-tool' ? ', through a reading tool' : ''}\n${resting
+      `\n${source.title}, ${source.publisher}\n${source.url}\nlast opened ${source.observed_at}${source.read === 'person' ? '' : ', but not by a person'}\n${resting
         .map((line) => `  ${line.id}: ${wordsIn(line, 'en')}`)
         .join('\n')}`
     );

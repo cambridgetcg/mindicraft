@@ -16,11 +16,11 @@ const dayFrom = (date, days) => new Date(Date.parse(`${date}T00:00:00.000Z`) + d
 const write = (value) => `${JSON.stringify(value, null, 2)}\n`;
 
 // Two pages wait for a person here, whatever waits in the committed edition:
-// one opened too long ago, one that only a tool has read.
+// one opened too long ago, and one that only a program has read.
 const edition = JSON.parse(committed);
 edition.sources.forEach((source, i) => {
   source.observed_at = i === 0 ? dayFrom(today, -POWER_CUT_SOURCE_AGE_DAYS - 1) : today;
-  source.read = i === 1 ? 'reading-tool' : 'page';
+  source.read = i === 1 ? 'reading-tool' : 'person';
 });
 const [first, second] = edition.sources;
 const waiting = write(edition);
@@ -64,7 +64,7 @@ test('a person who reads, has the lines confirmed, opens the pages and types the
   assert.match(result.said, /to be confirmed by: a clinician/u);
   assert.doesNotMatch(result.said, /an electrician/u, 'nobody is asked about lines that did not change');
   for (const { url } of [first, second]) assert.ok(result.said.includes(url));
-  assert.match(result.said, /through a reading tool/u);
+  assert.match(result.said, /last opened 2026-12-28, but not by a person/u);
   assert.match(result.said, /which anyone can read/u, 'the reader is told where the name goes');
   assert.match(result.said, /Reviewed by 陳大文$/u);
 
@@ -163,12 +163,15 @@ test('the list of changes misses no kind of change', () => {
   assert.ok(shown.some(({ words, was }) => words === null && was.id === 'great-britain, danger 999'), 'a number that was taken out is shown too');
 });
 
-test('pages wait when they were opened too long ago, or by a tool only', () => {
-  const at = (date, read = 'page') => pagesToOpen({ sources: [{ id: 'x', observed_at: date, read }] }, today).length;
+test('pages wait when they were opened too long ago, or when no person has opened a page behind the boxes', () => {
+  const at = (date, read = 'page', behind = []) =>
+    pagesToOpen({ boxes: [{ source_ids: behind }], never_indoors: { source_ids: [] }, sources: [{ id: 'x', observed_at: date, read }] }, today).length;
   assert.equal(at(dayFrom(today, -POWER_CUT_SOURCE_AGE_DAYS)), 0);
   assert.equal(at(dayFrom(today, -POWER_CUT_SOURCE_AGE_DAYS - 1)), 1);
   assert.equal(at(today, 'reading-tool'), 1);
   assert.equal(at(today, 'person'), 0);
+  assert.equal(at(today, 'page', ['x']), 1);
+  assert.equal(at(today, 'person', ['x']), 0);
 });
 
 test('without a person at a terminal the command refuses and writes nothing', () => {
