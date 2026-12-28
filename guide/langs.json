@@ -470,7 +470,7 @@
         "marginNote": "你嘅批註",
         "theme": {
           "night": "夜讀",
-          "hint": "深色暖光頁面，夜晚或者停電嗰陣睇會舒服啲，只會記喺呢部機。好多手機屏幕咁樣仲慳電。唔行腳本嘅頁面（例如英文嘅 Wildfire help）會跟手機自己嘅設定。"
+          "hint": "深色暖光頁面，夜晚或者停電嗰陣睇會舒服啲，只會記喺呢部機。好多手機屏幕咁樣仲慳電。唔行腳本嘅頁面（例如英文嘅山火幫助）會跟手機自己嘅設定。"
         },
         "hall": {
           "catalogue": "館藏目錄",
@@ -502,7 +502,7 @@
         "marginChoiceRequired": "傳送之前，請分開揀公開同保留。",
         "marginSaveRemoval": "而家請保存呢條私人刪除命令：",
         "marginReceipt": "私人刪除命令",
-        "marginFail": "傳唔出去——再試多次？",
+        "marginFail": "收唔到回覆，所以呢條批註可能已經公開，亦可能未。等一分鐘，睇咗呢篇指南嘅批註先，再決定使唔使傳多次。",
         "evidenceAsserted": "傳統記載——未經手驗證",
         "evidenceTested": "經手驗證咗 ✓",
         "learningSystem": {

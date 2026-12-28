@@ -113,7 +113,7 @@
     "text": {
       "en": "Never use a barbecue, charcoal, a camping stove or a generator indoors, in a garage or in a tent. An open window does not make it safe.",
       "zh": "烧烤炉、木炭、露营炉、发电机，绝对不能在室内、车库或帐篷里用。开着窗也不安全。",
-      "yue": "燒烤爐、炭、露營爐、發電機，絕對唔可以喺室內、車房或者帳篷入面用。開咗窗都唔安全。",
+      "yue": "燒烤爐、炭、露營爐、卡式爐、發電機，絕對唔可以喺室內、車房或者帳篷入面用。開咗窗都唔安全。",
       "es": "Nunca uses una barbacoa o parrilla, carbón, un hornillo de camping ni un generador dentro de casa, en un garaje o en una carpa o tienda de campaña. Abrir una ventana no lo hace seguro."
     },
     "source_ids": [
@@ -189,7 +189,7 @@
           "text": {
             "en": "Look outside. If the neighbours have light, the fault may be in your home: look at your switch box. If a switch will not stay on, leave it off.",
             "zh": "看看窗外。如果邻居家有电，问题可能出在自己家：查看家里的配电箱。哪个开关推上去又跳下来，就别再推。",
-            "yue": "望下窗外。如果隔籬鄰舍有電，問題可能喺自己屋企：睇下屋企個電箱。邊個掣推上去又跳返落嚟，就唔好再推。",
+            "yue": "望下窗外。如果隔籬鄰舍有電，問題可能喺自己屋企：睇下屋企個電箱。邊個掣推上去又跳返落嚟，就由佢閂住，唔好再推。",
             "es": "Mira fuera. Si los vecinos tienen luz, el fallo puede estar en tu casa: revisa el cuadro o caja de interruptores. Si un interruptor vuelve a saltar, déjalo apagado."
           },
           "source_ids": [
@@ -232,7 +232,7 @@
           "text": {
             "en": "Put your phone on low power. Text instead of calling, except in an emergency.",
             "zh": "把手机调到省电模式。除非情况紧急，发短信，不打电话。",
-            "yue": "部電話校去慳電模式。除非有緊急事，發短訊，唔好打電話。",
+            "yue": "部電話校去慳電模式。發短訊，唔好打電話；有緊急事先好打。",
             "es": "Pon el teléfono en ahorro de batería. Manda mensajes en vez de llamar, salvo en una emergencia."
           },
           "source_ids": [
@@ -269,7 +269,7 @@
           "text": {
             "en": "Eat fridge food first, in the first 2 hours if you can. After 4 hours without power, throw away meat, fish, eggs, milk, leftovers and cut fruit.",
             "zh": "先吃冷藏的食物，最好在头 2 小时内吃。停电超过 4 小时，冷藏的肉、鱼、蛋、奶、剩菜和切开的水果都要扔掉。",
-            "yue": "先食雪櫃冷藏嘅嘢，最好喺頭 2 個鐘內食。停電超過 4 個鐘，冷藏嘅肉、魚、蛋、奶、剩餸同切開咗嘅生果都要掉。",
+            "yue": "先食雪櫃冷藏格嘅嘢，最好喺頭 2 個鐘內食。停電超過 4 個鐘，冷藏格嘅肉、魚、蛋、奶、剩餸同切開咗嘅生果都要掉。",
             "es": "Come primero lo del refrigerador, si puedes en las primeras 2 horas. Pasadas 4 horas sin luz, tira la carne, el pescado, los huevos, la leche, las sobras y la fruta cortada."
           },
           "source_ids": [
@@ -326,7 +326,7 @@
           "text": {
             "en": "Cooking on a barbecue, charcoal or a camping stove: outdoors only, away from doors and windows.",
             "zh": "用烧烤炉、木炭或露营炉做饭：只能在户外，远离门窗。",
-            "yue": "用燒烤爐、炭或者露營爐煮嘢食：淨係可以喺戶外，離開門窗遠啲。",
+            "yue": "用燒烤爐、炭、露營爐或者卡式爐煮嘢食：淨係可以喺戶外，離開門窗遠啲。",
             "es": "Si cocinas con barbacoa o parrilla, carbón o un hornillo de camping, hazlo solo al aire libre, lejos de puertas y ventanas."
           },
           "source_ids": [
@@ -417,7 +417,7 @@
           "text": {
             "en": "Baby: breastfeed as usual, or use ready-made formula. For powder, boil fresh water each time, mix within 30 minutes of boiling, and cool the bottle before you feed.",
             "zh": "婴儿：照常喂母乳，或用开瓶即喝的液态婴儿配方奶。冲奶粉，每次都用新烧开的水，水开后 30 分钟内冲好，奶瓶放凉了再喂。",
-            "yue": "BB：照常餵人奶，或者用開樽即飲嘅奶。沖奶粉，每次都用新煲滾嘅水，水滾之後 30 分鐘內沖好，奶樽攤涼先餵。",
+            "yue": "BB：照常餵人奶，或者用開樽即飲嘅嬰兒配方奶。沖奶粉，每次都用新煲滾嘅水，水滾之後 30 分鐘內沖好，奶樽攤涼先餵。",
             "es": "Bebés: sigue dando el pecho o usa leche de fórmula lista para tomar. Si es en polvo, hierve agua nueva cada vez, mezcla el polvo antes de que pasen 30 minutos desde que hirvió y enfría el biberón antes de dárselo."
           },
           "source_ids": [
@@ -485,7 +485,7 @@
           "text": {
             "en": "Do not heat the room with the oven, the hob, charcoal or a camping stove.",
             "zh": "不要用烤箱、炉灶、木炭或露营炉取暖。",
-            "yue": "唔好用焗爐、煮食爐、炭或者露營爐取暖。",
+            "yue": "唔好用焗爐、煮食爐、炭、露營爐或者卡式爐取暖。",
             "es": "No calientes la habitación con el horno, la cocina, carbón ni un hornillo de camping."
           },
           "source_ids": [
@@ -548,7 +548,7 @@
           "text": {
             "en": "While you wait for help: wet clothes off, blankets on, head covered. Keep them awake and talking. A warm drink only if fully awake. No hot bath, no hot water bottle, no rubbing, no alcohol.",
             "zh": "等救援时：脱掉湿衣服，裹上毯子，盖住头。一直跟他说话，别让他睡着。人完全清醒，才给喝温热的饮料。不要泡热水澡，不用热水袋，不要揉搓，不喝酒。",
-            "yue": "等救援嘅時候：除咗啲濕衫，包住毛氈，冚住個頭。一路同佢傾偈，唔好俾佢瞓着。人完全清醒，先好俾佢飲暖嘢。唔好浸熱水浴，唔好用熱水袋，唔好捽，唔好飲酒。",
+            "yue": "等救援嘅時候：除低啲濕衫，包住毛氈，冚住個頭。一路同佢傾偈，唔好俾佢瞓着。人完全清醒，先好俾佢飲暖嘢。唔好浸熱水浴，唔好用熱水袋，唔好幫佢捽身，唔好飲酒。",
             "es": "Mientras llega la ayuda: quítale la ropa mojada, abrígalo con mantas y cúbrele la cabeza. Háblale para que siga despierto. Dale una bebida tibia solo si está del todo despierto. Nada de baño caliente, bolsa de agua caliente, friegas ni alcohol."
           },
           "source_ids": [
@@ -614,7 +614,7 @@
           "text": {
             "en": "Hot, dizzy or sick: move to a cool place, take off extra clothes, drink water, wet the skin and fan it.",
             "zh": "觉得很热、头晕或恶心：到凉快的地方，脱掉多余的衣服，喝水，把皮肤打湿，扇风。",
-            "yue": "覺得好熱、頭暈或者想嘔：去涼爽嘅地方，除咗多餘嘅衫，飲水，整濕啲皮膚，撥扇。",
+            "yue": "覺得好熱、頭暈或者想嘔：去涼爽嘅地方，除低多餘嘅衫，飲水，整濕啲皮膚，撥扇。",
             "es": "Si alguien tiene mucho calor, mareo o náuseas: a un lugar fresco, fuera la ropa que sobre, agua para beber, la piel mojada y aire con un abanico."
           },
           "source_ids": [
@@ -847,7 +847,7 @@
           "text": {
             "en": "A stairlift may still have a battery. Do not start a ride it may not finish.",
             "zh": "楼梯升降椅的电池可能还有电。没把握走完全程，就别坐。",
-            "yue": "樓梯升降椅可能仲有電池用到。驚行唔完成程，就唔好坐。",
+            "yue": "樓梯升降椅可能仲有電池用到。可能行唔完成程嘅話，就唔好坐。",
             "es": "Una silla salvaescaleras puede seguir con batería. No empieces un trayecto que quizá no termine."
           },
           "source_ids": [
@@ -871,7 +871,7 @@
           "text": {
             "en": "Wait 10 to 15 minutes before you switch ordinary appliances back on.",
             "zh": "普通电器先别开，等 10 到 15 分钟。",
-            "yue": "普通電器住先，等 10 至 15 分鐘先好開。",
+            "yue": "普通電器唔好即刻開，等 10 至 15 分鐘先。",
             "es": "Espera de 10 a 15 minutos antes de volver a encender los aparatos corrientes."
           },
           "source_ids": [
@@ -1768,7 +1768,7 @@
     "power": {
       "en": "Power",
       "zh": "停电报修",
-      "yue": "停電報告",
+      "yue": "報告停電",
       "es": "Corte de luz"
     },
     "gas": {
@@ -1834,7 +1834,7 @@
     "reviewed": {
       "en": "A person read and signed this page on {reviewed}. It has to be checked again by {due}. After that date, trust the official pages it links to more than this one.",
       "zh": "有人在{reviewed}读过并签署了本页。最迟要在{due}再检查一次。过了那天，请更相信本页链接的官方网页。",
-      "yue": "有人喺 {reviewed}睇過同簽署咗呢頁。最遲要喺 {due}再檢查一次。過咗嗰日，請信本頁連結嘅官方網頁多啲。",
+      "yue": "有人喺 {reviewed}讀過呢頁，簽咗名。最遲要喺 {due}再檢查一次。過咗嗰日，本頁連去嘅官方網頁，比呢頁更加信得過。",
       "es": "Una persona leyó y firmó esta página el {reviewed}. Hay que revisarla otra vez antes del {due}. Después de esa fecha, fíate más de las páginas oficiales que enlaza que de esta."
     },
     "carry": {
