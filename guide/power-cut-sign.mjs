@@ -53,7 +53,7 @@ export function powerCutLines(edition) {
   for (const field of ['title', 'description']) add('Small words around the page', field, edition[field]);
   for (const [field, words] of Object.entries(edition.words)) add('Small words around the page', field, words);
   for (const field of ['rights', 'correction']) add('Small words around the page', field, edition[field]);
-  for (const source of edition.sources) add('Source pages', source.id, `${source.title}, ${source.publisher} — ${source.url} — page date: ${source.page_date ?? 'none'}`);
+  for (const source of edition.sources) add('Source pages', source.id, `${source.title}, ${source.publisher} — ${source.url} — page date: ${source.page_date ?? 'none'} — last opened ${source.observed_at}, by: ${source.read}`);
   return lines;
 }
 
@@ -70,9 +70,9 @@ export function powerCutChanges(before, after) {
     const was = old.get(key(line));
     old.delete(key(line));
     if (was && JSON.stringify([was.words, was.pages, was.confirm]) === JSON.stringify([line.words, line.pages, line.confirm])) continue;
-    changed.push({ ...line, was });
+    changed.push({ ...line, was, lost: was?.confirm.filter((who) => !line.confirm.includes(who)) ?? [] });
   }
-  for (const was of old.values()) changed.push({ part: was.part, id: was.id, words: null, pages: [], confirm: was.confirm, was });
+  for (const was of old.values()) changed.push({ part: was.part, id: was.id, words: null, pages: [], confirm: was.confirm, was, lost: [] });
   return changed;
 }
 
@@ -87,6 +87,7 @@ const partsOf = (changes) => {
         `  now:${line.words === null ? ' (taken out)' : shown(line)}`,
         ...line.pages.map((page) => `  source: ${page}`),
         ...(line.confirm.length ? [`  to be confirmed by: ${line.confirm.map((who) => PEOPLE[who]).join(', ')}`] : []),
+        ...(line.lost.length ? [`  no longer names: ${line.lost.map((who) => PEOPLE[who]).join(', ')}`] : []),
       ].join('\n')
     );
   }
@@ -156,7 +157,8 @@ export async function signPowerCut({ text, before, today, ask, say, save }) {
 
   // Whoever signs vouches for the people who know. Only changed lines are asked about.
   for (const who of POWER_CUT_CONFIRMERS) {
-    const theirs = changes.filter(({ confirm }) => confirm.includes(who));
+    // A line that no longer names them is still theirs: taking the name out is a change too.
+    const theirs = changes.filter(({ confirm, lost }) => confirm.includes(who) || lost.includes(who));
     if (!theirs.length) continue;
     say(`\n${theirs.length} lines need ${PEOPLE[who]}:\n${theirs.map((line) => `  ${line.part}, ${line.id}: ${line.words ? wordsIn(line, 'en') : '(taken out)'}`).join('\n')}`);
     await mustBeYes(`Has ${PEOPLE[who]} read these lines and confirmed each one? (yes/no) `, who, { ask });
