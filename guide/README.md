@@ -83,7 +83,8 @@ the whole thing — content, builder, and site.
   emoji: one grid, one line, one accent, written into the pages. A new shelf
   needs a drawing here before the build will run. `tree.json` keeps its emoji
   for agents and older clients; `brand/CREDITS.md` names the maker.
-- `dist-folder.mjs` — empties `dist/` before a build and names it after one.
+- `dist-folder.mjs` — empties `dist/` before a build and names it after one, and
+  stops a release from a trial copy.
 - `../index/castle-*.json` — generated map cards for the Castle shelf. They
   contain titles, short descriptions, links, and pinned provenance, never full
   room or word-brick bodies.
@@ -93,16 +94,30 @@ the whole thing — content, builder, and site.
 ```sh
 cd guide
 npm ci               # once — installs pinned `marked` (markdown -> HTML)
-# tests, builds dist/, then checks wildfire + Castle + Frontier + medical shelves;
-# deploys only if all of that passed
-npm run verify && npx wrangler pages deploy dist --project-name=mindicraft
+npm run verify       # tests, builds dist/, then checks every shelf in it
+npm run release      # the same, and deploys only if all of that passed
 ```
 
+Release from `main`, with the signed receipts committed. The name after
+`--branch=` in the `release` script must be the production branch shown in the
+settings of the Pages project. `main` is expected there, but nobody has checked
+it yet: look before the first release, and correct this line. (Cloudflare may not
+show that setting for a project that is only uploaded to. Then look which branch
+stands beside the last production deployment.) Any other branch goes to a preview
+address: wrangler still says that the deployment is complete, and the live site
+does not change. So look at the live site afterwards.
+
+Release only from a clean checkout of this repository, never from a preview
+folder: previews carry pretend signatures and pass every check. `release` stops
+when a review receipt says `LOCAL PREVIEW`, or is not as it was committed.
+`verify` does not ask, so a preview can still be checked.
+
 `verify` and `build` take the last `dist/` away first, and a new one gets that
-name only when it is whole. So a build that stops, for a review that ran out or
-for any other reason, leaves nothing to deploy, and a page that left the book
-does not stay in it. `dist-folder.mjs` deletes only those two folders, and stops
-if one is a link or holds something else.
+name only when it is whole. When a check after the build fails, `verify` takes it
+away again. So a build that stops or fails, for a review that ran out or for any
+other reason, leaves nothing to deploy, and a page that left the book does not
+stay in it. `dist-folder.mjs` deletes only those two folders, and stops if one is
+a link or holds something else.
 
 `verify` also proves the learning contract, patterns view, and cognition map: all four
 languages receive the same controls, every guide remains ordinary readable
@@ -120,6 +135,19 @@ season's date check, the print button, the margin box and the Castle map. A
 script that does not parse, or that misspells a name, stops the verify. The
 stand-in knows only what the pages use today. When a script asks it something
 new, it stops and says what is missing: add that there.
+
+### If a release is bad
+
+1. In the Cloudflare dashboard open the `mindicraft` Pages project, then
+   **Deployments**. In the menu beside the last good production deployment choose
+   **Rollback to this deployment**. The live pages are right again.
+2. Open https://mindicraft.com/sw.mjs. If it is a 404, that release is older than
+   the saved copy. Readers who saved the bad book still have it, and read it
+   whenever their connection fails. Do not leave it so: the same day, release a
+   mended edition, or one with `SAVING` at `false` (see *Taking the worker back*).
+3. A mended edition does not change a saved copy until its reader presses renew.
+   If a saved line could hurt someone, release with `SAVING` at `false`: that
+   removes the copies.
 
 ## How the pieces connect
 
@@ -710,8 +738,8 @@ To mend it, publish a mended `sw.mjs`. The readers keep their copies.
 To take the whole feature away, copies and all:
 
 1. In `guide/offline.mjs`, change `export const SAVING = true;` to `false`.
-2. From `guide/`: `npm run verify && npx wrangler pages deploy dist --project-name=mindicraft`.
-   This needs its signed reviews, like every build.
+2. From `guide/`: `npm run release` (see *Build and deploy*). This needs its signed
+   reviews, like every build.
 3. `curl https://mindicraft.com/sw.mjs` should now show `sw-off.mjs`.
 
 The save box is then off the pages, `/{lang}/offline/` and the privacy page say

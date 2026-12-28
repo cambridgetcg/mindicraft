@@ -4,7 +4,7 @@
 //
 // Run once:  npm install   (or: bun install)   — brings in `marked` (markdown -> HTML)
 // Build:     node build.mjs
-// Deploy:    npx wrangler pages deploy dist --project-name=mindicraft
+// Release:   npm run release   — README.md, "Build and deploy"
 //
 // The map of everything is tree.json (domains -> guides, with prerequisites).
 // UI words for every language live in langs.json. Adding a language = one new

@@ -1,10 +1,12 @@
 import assert from 'node:assert/strict';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import test from 'node:test';
+import { fileURLToPath } from 'node:url';
 
-import { DIST, UNFINISHED, clearDist, finishDist, startDist } from '../guide/dist-folder.mjs';
+import { DIST, UNFINISHED, assertMayRelease, clearDist, finishDist, startDist } from '../guide/dist-folder.mjs';
 
 // A folder like guide/, with a build in it and something beside it to lose.
 const inRoot = (work) => {
@@ -85,4 +87,60 @@ test('npm takes the last build away before the tests can stop a verify', () => {
   const build = readFileSync(new URL('../guide/build.mjs', import.meta.url), 'utf8');
   assert.ok(build.indexOf('startDist(ROOT)') < build.indexOf('readFileSync(join('), 'and the build itself, before it reads or checks anything');
   assert.ok(build.indexOf('finishDist(ROOT)') > build.lastIndexOf('join(DIST'), 'the name comes after the last file');
+});
+
+test('a check that fails after the build leaves nothing to deploy, and the command still fails', () => {
+  const { scripts } = JSON.parse(readFileSync(new URL('../guide/package.json', import.meta.url), 'utf8'));
+  for (const name of ['verify', 'castle:sync']) {
+    const [, end] = scripts[name].match(/( \|\| .*)$/u) ?? [];
+    assert.ok(end && scripts[name].split('||').length === 2, name);
+    // The end of the script itself, behind a check that fails and one that passes.
+    for (const [check, status, folders] of [['false', 1, ['dist-folder.mjs']], ['true', 0, [DIST, 'dist-folder.mjs']]])
+      inRoot(({ root, write, left }) => {
+        write('dist/en/index.html');
+        cpSync(fileURLToPath(new URL('../guide/dist-folder.mjs', import.meta.url)), join(root, 'dist-folder.mjs'));
+        const run = spawnSync('sh', ['-c', `true && ${check}${end}`], { cwd: root });
+        assert.equal(run.status, status, `${name} after ${check}`);
+        assert.deepEqual(left().filter((entry) => entry.startsWith('dist')), folders, `${name} after ${check}`);
+      });
+  }
+});
+
+test('a release starts only from committed receipts that no trial build has written', () => {
+  const { scripts } = JSON.parse(readFileSync(new URL('../guide/package.json', import.meta.url), 'utf8'));
+  assert.match(scripts.release, /^node dist-folder\.mjs release && npm run verify && npx wrangler pages deploy dist --project-name=mindicraft --branch=main$/u);
+  assert.doesNotMatch(scripts.verify, /release/u, 'a trial build can still be verified');
+  const REFUSED = /Not released: .* Release from a clean checkout of the repository, with the signed receipts committed\.$/u;
+  inRoot(({ root, write }) => {
+    const git = (...args) => execFileSync('git', ['-C', root, '-c', 'user.name=t', '-c', 'user.email=t@example.invalid', '-c', 'commit.gpgsign=false', ...args], { stdio: 'pipe' });
+    const refuses = (reason) => {
+      assert.throws(() => assertMayRelease(root), REFUSED);
+      assert.throws(() => assertMayRelease(root), reason);
+    };
+    write('wildfire-review.json', '{"reviewed_at":"2026-12-28"}');
+    write('power-cut-review.json', '{"reviewed_by":"A Person"}');
+    refuses(/are not committed to git, so it may be a trial copy/u);
+    git('init', '-q');
+    refuses(/are not committed to git/u);
+    git('add', '.');
+    refuses(/are not committed to git/u);
+    git('commit', '-qm', 'signed');
+    assert.doesNotThrow(() => assertMayRelease(root));
+    write('something-else.md', 'other work in the same folder is no reason to stop');
+    assert.doesNotThrow(() => assertMayRelease(root));
+    write('wildfire-review.json', '{"reviewed_at":"2026-12-29"}');
+    refuses(/not as it was committed: wildfire-review\.json\. /u);
+    write('power-cut-review.json', '{"reviewed_by":"LOCAL PREVIEW - NOT A REVIEW"}');
+    refuses(/power-cut-review\.json says LOCAL PREVIEW\. This is a trial copy, and no person has signed it/u);
+    git('commit', '-qam', 'pretend');
+    refuses(/LOCAL PREVIEW/u);
+
+    // As npm calls it: one clear sentence, and exit 1.
+    cpSync(fileURLToPath(new URL('../guide/dist-folder.mjs', import.meta.url)), join(root, 'dist-folder.mjs'));
+    const run = spawnSync(process.execPath, [join(root, 'dist-folder.mjs'), 'release'], { encoding: 'utf8' });
+    assert.equal(run.status, 1);
+    assert.match(run.stderr.trimEnd(), REFUSED);
+    assert.ok(run.stderr.startsWith('Not released: power-cut-review.json'));
+    assert.doesNotMatch(run.stderr, /\n\s+at /u, 'and no stack of code');
+  });
 });

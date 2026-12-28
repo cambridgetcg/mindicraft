@@ -5,10 +5,14 @@
 // and it is called dist/ only when it is whole. A build that stops anywhere, by
 // a review that ran out or by Ctrl-C, leaves nothing to deploy.
 //
-//   node dist-folder.mjs     takes the last build away; npm runs it before
-//                            `build`, and before the tests of `verify`
+//   node dist-folder.mjs           takes the last build away; npm runs it before
+//                                  `build`, before the tests of `verify`, and
+//                                  after a check that failed
+//   node dist-folder.mjs release   says whether this copy of the book may be
+//                                  released; `npm run release` asks it first
 
-import { existsSync, lstatSync, mkdirSync, readdirSync, realpathSync, renameSync, rmSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, realpathSync, renameSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -52,5 +56,35 @@ export function finishDist(root) {
   return path;
 }
 
-if (process.argv[1] && existsSync(process.argv[1]) && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url))
-  clearDist(dirname(fileURLToPath(import.meta.url)));
+// A trial build carries pretend signatures, and passes every check. A receipt that
+// names its signer says LOCAL PREVIEW there; the wildfire receipt has no such place,
+// so every receipt also has to stand in git as it was committed.
+export function assertMayRelease(root) {
+  const refuse = (why) => {
+    throw new Error(`Not released: ${why}. Release from a clean checkout of the repository, with the signed receipts committed.`);
+  };
+  const receipts = readdirSync(root).filter((name) => name.endsWith('-review.json')).sort();
+  for (const name of receipts)
+    if (readFileSync(join(root, name), 'utf8').includes('LOCAL PREVIEW'))
+      refuse(`${name} says LOCAL PREVIEW. This is a trial copy, and no person has signed it`);
+  const git = (...args) => execFileSync('git', ['-C', root, ...args, '--', ...receipts], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+  let changed;
+  try {
+    git('ls-files', '--error-unmatch');
+    changed = git('diff', '--name-only', '--relative', 'HEAD').trim().split('\n').filter(Boolean);
+  } catch {
+    refuse('the review receipts in this folder are not committed to git, so it may be a trial copy');
+  }
+  if (changed.length) refuse(`not as it was committed: ${changed.join(', ')}`);
+}
+
+if (process.argv[1] && existsSync(process.argv[1]) && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const here = dirname(fileURLToPath(import.meta.url));
+  try {
+    if (process.argv[2] === 'release') assertMayRelease(here);
+    else clearDist(here);
+  } catch (error) {
+    console.error(error.message);
+    process.exitCode = 1;
+  }
+}
