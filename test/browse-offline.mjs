@@ -1,0 +1,425 @@
+// The saved copy in a real browser. Run by hand, not by the build: it needs
+// Chrome. It serves the finished site through the site's own worker, saves the
+// book, takes the connection away in every way listed below, and says what a
+// reader saw.
+//
+//   node test/browse-offline.mjs [dist] [port] [scratch folder]
+//
+// CHROME names the browser if it is not in the usual place on a Mac.
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import http from 'node:http';
+import { tmpdir } from 'node:os';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { gzipSync } from 'node:zlib';
+
+import { packCopy } from '../guide/offline.mjs';
+import worker from '../guide/xenia-worker.js';
+
+const REPO = dirname(dirname(fileURLToPath(import.meta.url)));
+const DIST = resolve(process.argv[2] ?? join(REPO, 'guide', 'dist'));
+const PORT = Number(process.argv[3] ?? 8823);
+const SCRATCH = process.argv[4] ? resolve(process.argv[4]) : tmpdir();
+const SITE = `http://127.0.0.1:${PORT}`;
+const CHROME = process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+const read = (path) => readFileSync(join(DIST, path), 'utf8');
+const pause = (ms) => new Promise((done) => setTimeout(done, ms));
+const words = JSON.parse(readFileSync(join(REPO, 'guide', 'offline-words.json'), 'utf8')).languages;
+
+// ---------- the site, and everything that can go wrong with it ----------
+
+const TYPES = { html: 'text/html', css: 'text/css', mjs: 'application/javascript', json: 'application/json', txt: 'text/plain; charset=utf-8' };
+const changed = new Map(); // address -> words that differ from the files: a new edition
+const trouble = { delay: 0, stall: '', cut: '', status: 0 };
+let asked = [];
+const ASSETS = {
+  async fetch(request) {
+    const { pathname } = new URL(request.url);
+    const text = changed.get(pathname);
+    const path = join(DIST, pathname.endsWith('/') ? `${pathname}index.html` : pathname);
+    if (text === undefined && !existsSync(path)) return new Response(read('404.html'), { status: 404, headers: { 'content-type': 'text/html' } });
+    const type = TYPES[(pathname.endsWith('/') ? 'html' : pathname.split('.').at(-1))] ?? 'application/octet-stream';
+    return new Response(text ?? readFileSync(path), { headers: { 'content-type': type, 'cache-control': 'public, max-age=0, must-revalidate' } });
+  },
+};
+const sockets = new Set();
+const server = http.createServer(async (request, response) => {
+  const { pathname } = new URL(request.url, SITE);
+  asked.push(pathname);
+  if (trouble.delay) await pause(trouble.delay);
+  if (trouble.status) return response.writeHead(trouble.status).end('the site is unwell');
+  const answer = await worker.fetch(new Request(SITE + request.url, { headers: request.headers }), { ASSETS }, {});
+  const body = gzipSync(Buffer.from(await answer.arrayBuffer()));
+  response.writeHead(answer.status, { ...Object.fromEntries(answer.headers), 'content-encoding': 'gzip', 'content-length': body.length });
+  if (trouble.cut && pathname.startsWith(trouble.cut)) {
+    response.write(body.subarray(0, body.length >> 1));
+    return setTimeout(() => response.destroy(), 300);
+  }
+  if (trouble.stall && pathname.startsWith(trouble.stall)) return response.write(body.subarray(0, body.length >> 1));
+  return response.end(body);
+});
+server.on('connection', (socket) => {
+  sockets.add(socket);
+  socket.on('close', () => sockets.delete(socket));
+});
+const siteUp = () => new Promise((done) => server.listen(PORT, '127.0.0.1', done));
+const siteDown = () =>
+  new Promise((done) => {
+    server.close(done);
+    for (const socket of sockets) socket.destroy();
+  });
+
+// ---------- the browser, over the DevTools protocol ----------
+
+mkdirSync(SCRATCH, { recursive: true });
+const profile = mkdtempSync(join(SCRATCH, 'browse-offline-'));
+const chrome = spawn(CHROME, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--no-first-run', '--window-size=390,844', 'about:blank'], { stdio: 'ignore' });
+const portFile = join(profile, 'DevToolsActivePort');
+while (!existsSync(portFile) || !readFileSync(portFile, 'utf8').includes('\n')) await pause(50);
+const [debugPort, browserPath] = readFileSync(portFile, 'utf8').trim().split('\n');
+const wire = new WebSocket(`ws://127.0.0.1:${debugPort}${browserPath}`);
+await new Promise((done) => wire.addEventListener('open', done, { once: true }));
+let calls = 0;
+const waiting = new Map();
+const heard = [];
+const send = (method, params = {}, sessionId) =>
+  new Promise((done, refuse) => {
+    waiting.set(++calls, { done, refuse, method });
+    wire.send(JSON.stringify({ id: calls, method, params, sessionId }));
+  });
+const targets = new Map(); // session -> what it is
+const conditions = { offline: false, clock: null };
+const applyTo = async (sessionId, type) => {
+  if (type !== 'page' && type !== 'service_worker') return;
+  await send('Network.enable', {}, sessionId);
+  await send('Network.emulateNetworkConditions', { offline: conditions.offline, latency: 0, downloadThroughput: -1, uploadThroughput: -1 }, sessionId);
+  if (type === 'service_worker')
+    await send('Runtime.evaluate', { expression: `{ const Real = self.RealDate ??= Date; self.Date = ${conditions.clock ? `class extends Real { constructor(...a) { super(...(a.length ? a : ['${conditions.clock}T12:00:00Z'])); } }` : 'Real'}; }` }, sessionId);
+};
+wire.addEventListener('message', ({ data }) => {
+  const message = JSON.parse(data);
+  if (message.id) {
+    const { done, refuse, method } = waiting.get(message.id);
+    waiting.delete(message.id);
+    return message.error ? refuse(new Error(`${method}: ${message.error.message}`)) : done(message.result);
+  }
+  if (message.method === 'Target.attachedToTarget') {
+    const { sessionId, targetInfo } = message.params;
+    targets.set(sessionId, targetInfo.type);
+    applyTo(sessionId, targetInfo.type).catch(() => {}).finally(() => send('Runtime.runIfWaitingForDebugger', {}, sessionId).catch(() => {}));
+  } else if (message.method === 'Target.detachedFromTarget') targets.delete(message.params.sessionId);
+  else heard.push(message);
+});
+await send('Target.setAutoAttach', { autoAttach: true, waitForDebuggerOnStart: true, flatten: true });
+const setConditions = async (next) => {
+  Object.assign(conditions, next);
+  for (const [sessionId, type] of [...targets]) await applyTo(sessionId, type).catch(() => {});
+};
+const offline = async () => (await setConditions({ offline: true }), siteDown());
+const online = async () => (await siteUp(), setConditions({ offline: false }));
+
+async function open() {
+  const { targetId } = await send('Target.createTarget', { url: 'about:blank' });
+  let session;
+  while (!session) {
+    await pause(20);
+    const { targetInfos } = await send('Target.getTargets');
+    if (!targetInfos.find((info) => info.targetId === targetId)?.attached) continue;
+    session = [...targets].filter(([, type]) => type === 'page').at(-1)?.[0];
+  }
+  await send('Page.enable', {}, session);
+  await send('Runtime.enable', {}, session);
+  const run = async (expression) => {
+    const { result, exceptionDetails } = await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true, userGesture: true }, session);
+    if (exceptionDetails) throw new Error(exceptionDetails.exception?.description ?? exceptionDetails.text);
+    return result.value;
+  };
+  const loaded = async (go) => {
+    const from = heard.length;
+    const start = performance.now();
+    await go();
+    while (!heard.slice(from).some(({ method, sessionId }) => method === 'Page.loadEventFired' && sessionId === session)) {
+      assert.ok(performance.now() - start < 45_000, 'the page never came');
+      await pause(20);
+    }
+    return Math.round(performance.now() - start);
+  };
+  const goto = (address) => loaded(() => send('Page.navigate', { url: SITE + address }, session));
+  const until = async (expression, limit = 30_000) => {
+    const start = performance.now();
+    for (;;) {
+      const value = await run(expression).catch(() => false);
+      if (value) return value;
+      if (performance.now() - start > limit)
+        assert.fail(`never true: ${expression}\n  the page says: ${await run(`document.querySelector('[data-copy-state]')?.textContent`).catch(() => '')}`);
+      await pause(50);
+    }
+  };
+  const press = (selector) => run(`document.querySelector(${JSON.stringify(selector)}).click()`);
+  const shot = async (name) =>
+    writeFileSync(join(SCRATCH, `${name}.png`), Buffer.from((await send('Page.captureScreenshot', {}, session)).data, 'base64'));
+  return { session, run, goto, loaded, until, press, shot, close: () => send('Target.closeTarget', { targetId }) };
+}
+
+const LINE = `(document.querySelector('.copy-line')?.textContent ?? '')`;
+const STATE = `(document.querySelector('[data-copy-state]')?.textContent ?? '')`;
+const kept = (tab) => tab.run(`caches.keys()`);
+const workers = (tab) => tab.run(`navigator.serviceWorker.getRegistrations().then((all) => all.length)`);
+const told = (what) => console.log(`  ${what}`);
+const step = (name) => console.log(name);
+
+try {
+  await siteUp();
+  const manifest = JSON.parse(read('offline/en.json'));
+  const dueWildfire = JSON.parse(read('api/wildfire/index.json')).edition.next_review_due;
+  const E = words.en.ui;
+
+  step('reading without pressing');
+  let tab = await open();
+  await tab.goto('/en/');
+  await tab.goto('/en/fire/bow-drill/');
+  await tab.goto('/en/');
+  assert.deepEqual([await kept(tab), await workers(tab)], [[], 0]);
+  assert.ok(!asked.some((path) => /^\/(?:offline|sw\.mjs)/u.test(path)), 'nothing of the copy was asked for');
+  told(await tab.run(`document.querySelector('[data-copy-save]').textContent`));
+
+  step('a save cut off half way, with nothing saved before');
+  trouble.cut = manifest.bundle;
+  await tab.press('[data-copy-save]');
+  await tab.until(`${STATE}.includes('stopped before')`);
+  told(await tab.run(STATE));
+  assert.deepEqual([await kept(tab), await workers(tab)], [[], 0], 'nothing is left behind');
+  trouble.cut = '';
+
+  step('too little room');
+  await send('Storage.overrideQuotaForOrigin', { origin: SITE, quotaSize: 2_000_000 }, tab.session);
+  await tab.press('[data-copy-save]');
+  await tab.until(`${STATE}.includes('free space')`);
+  told(await tab.run(STATE));
+  assert.deepEqual([await kept(tab), await workers(tab)], [[], 0]);
+  await send('Storage.overrideQuotaForOrigin', { origin: SITE }, tab.session);
+
+  step('stopping it by hand');
+  trouble.stall = manifest.bundle;
+  await tab.press('[data-copy-save]');
+  await tab.until(`document.querySelector('[data-copy-save]').textContent === ${JSON.stringify(E.stop)} && document.querySelector('progress').value > 0`);
+  await pause(700);
+  await tab.press('[data-copy-save]');
+  await tab.until(`${STATE} === ${JSON.stringify(E.trouble.stopped)}`);
+  told(await tab.run(STATE));
+  trouble.stall = '';
+
+  step('saving');
+  asked = [];
+  const start = performance.now();
+  await tab.press('[data-copy-save]');
+  await tab.until(`${STATE}.startsWith('Done')`);
+  told(`${await tab.run(STATE)} (${Math.round(performance.now() - start)} ms, asked for ${[...new Set(asked)].join(' ')})`);
+  assert.equal((await kept(tab)).length, 1);
+  assert.equal(await workers(tab), 1);
+  const use = await tab.run(`navigator.storage.estimate().then(({ usageDetails, usage }) => usageDetails?.caches ?? usage)`);
+  told(`takes ${(use / 1e6).toFixed(1)} MB in this browser`);
+
+  step('online with a copy: the live page, corrected or not');
+  asked = [];
+  changed.set('/wildfire/', read('wildfire/index.html').replace('<h1 id="wildfire-now-title">', '<h1 id="wildfire-now-title">CORRECTED '));
+  await tab.goto('/wildfire/');
+  assert.match(await tab.run(`document.querySelector('h1').textContent`), /^CORRECTED/u);
+  assert.equal(await tab.run(LINE), '');
+  assert.ok(asked.includes('/wildfire/'), 'the site itself was asked');
+  changed.clear();
+
+  step('no connection: the server is stopped and the network is off');
+  await offline();
+  told(`home in ${await tab.goto('/en/')} ms: ${await tab.run(LINE)}`);
+  assert.match(await tab.run(LINE), /^Read from your saved copy, edition of /u);
+  assert.ok(await tab.run(`getComputedStyle(document.querySelector('.keep-book')).borderLeftWidth === '4px'`), 'drawn with its stylesheet');
+  await tab.run(`{ const q = document.getElementById('q'); q.value = 'toilet'; q.dispatchEvent(new Event('input')); }`);
+  const found = await tab.run(`[...document.querySelectorAll('.toc [data-search]:not([hidden])')].map((a) => a.getAttribute('href')).join(' ')`);
+  assert.match(found, /latrine/u);
+  told(`search for "toilet" found ${found}`);
+  await tab.shot('offline-home');
+  told(`guide in ${await tab.goto('/en/water-and-wild-food/boil-water/')} ms: ${await tab.run(`document.querySelector('h1').textContent`)}`);
+  assert.ok(await tab.run(`document.querySelectorAll('.card-watch li').length > 0`), 'its warnings are there');
+  await tab.loaded(() => tab.press('.box.needs a'));
+  told(`a guide it links to: ${await tab.run(`location.pathname + ' ' + document.querySelector('h1').textContent`)}`);
+  assert.match(await tab.run(LINE), /saved copy/u);
+  await tab.goto('/wildfire/');
+  assert.match(await tab.run(`document.querySelector('h1').textContent`), /Leave now/u);
+  assert.equal(await tab.run(`document.querySelectorAll('.copy-past').length`), 0, 'in date: no notice');
+  assert.ok(await tab.run(`document.styleSheets.length === 1 && getComputedStyle(document.querySelector('.wildfire-now')).borderTopStyle !== ''`));
+  await tab.shot('offline-wildfire');
+  told(`Wildfire help: ${await tab.run(LINE)}`);
+  for (const [address, lands] of [['/', '/en/'], ['/en', '/en/'], ['/en/index.html', '/en/'], ['/privacy/', '/en/privacy/'], ['/en/fire/bow-drill', '/en/fire/bow-drill/']]) {
+    await tab.goto(address);
+    assert.equal(await tab.run('location.pathname'), lands, address);
+  }
+  for (const address of ['/en/no/such-page/', '/remedies/', '/margin', '/zh/']) {
+    await tab.goto(address);
+    assert.equal(await tab.run(`document.querySelector('h1').textContent`), words.en.missing.title, address);
+    assert.ok(await tab.run(`document.querySelectorAll('main nav a').length >= 17`), 'it leads to the shelves');
+  }
+  await tab.shot('offline-missing');
+  told(`/en/no/such-page/, /remedies/, /margin and /zh/: "${words.en.missing.title}"`);
+  await tab.goto('/en/offline/');
+  await tab.until(`document.querySelectorAll('[data-copy-list] li').length === 1 && ${STATE}.includes('could not be checked')`);
+  told(`the page about the copy: ${await tab.run(`document.querySelector('[data-copy-list]').innerText.replace(/\\n+/g, ' ')`)} ${await tab.run(STATE)}`);
+  await tab.shot('offline-page');
+  await tab.goto('/en/system/');
+  await tab.until(`document.querySelector('.system-button')`, 5000);
+  told('the learning System opens too');
+
+  step(`the clock past the review date (${dueWildfire})`);
+  const later = new Date(Date.parse(dueWildfire) + 864e5).toISOString().slice(0, 10);
+  await setConditions({ clock: dueWildfire });
+  await tab.goto('/wildfire/');
+  assert.equal(await tab.run(`document.querySelectorAll('.copy-past').length`), 0, 'its last day still counts');
+  await setConditions({ clock: later });
+  await tab.goto('/wildfire/');
+  told(`on ${later}: ${await tab.run(`document.querySelector('.copy-past').textContent`)}`);
+  assert.ok(await tab.run(`document.querySelector('.copy-past').getBoundingClientRect().height > 20 && document.querySelector('h1').textContent.includes('Leave now') && document.querySelectorAll('.wildfire-path li').length > 10`), 'the words stay');
+  assert.equal(await tab.run(`document.querySelector('#main').innerText.replace(document.querySelector('.copy-past').innerText, '').includes(document.querySelector('.copy-line').innerText)`), true);
+  await tab.shot('offline-wildfire-past');
+  await tab.goto('/wildfire/quick.txt');
+  assert.match(await tab.run(`document.body.innerText`), /^Wildfire help in this copy is past its review date/u);
+  await tab.goto('/en/fire/bow-drill/');
+  assert.equal(await tab.run(`document.querySelectorAll('.copy-past').length`), 0, 'a guide has no such date');
+  await setConditions({ clock: '2020-01-01' });
+  await tab.goto('/wildfire/');
+  told(`a clock that is wrong: ${await tab.run(`document.querySelector('.copy-past').textContent`)}`);
+  await setConditions({ clock: null });
+  await online();
+
+  step('a line that is dead slow, half dead, or a site that is unwell');
+  await tab.goto('/en/');
+  assert.equal(await tab.run(LINE), '', 'the live page is back');
+  trouble.delay = 15_000;
+  const slow = await tab.goto('/en/fire/bow-drill/');
+  assert.match(await tab.run(LINE), /saved copy/u);
+  const again = await tab.goto('/en/fire/cook-on-fire/');
+  told(`no answer for 15 s: the copy after ${slow} ms, the next page after ${again} ms`);
+  assert.ok(slow > 5500 && slow < 8000 && again < 4500);
+  trouble.delay = 5000;
+  const patient = await tab.goto('/en/fire/cook-on-fire/?live');
+  assert.equal(await tab.run(LINE), '');
+  told(`"Try the live page" waited ${patient} ms and got it`);
+  trouble.delay = 0;
+  trouble.stall = '/en/fire/bow-drill/';
+  const half = await tab.goto('/en/fire/bow-drill/');
+  assert.match(await tab.run(LINE), /saved copy/u);
+  assert.ok(await tab.run(`!!document.querySelector('.card-edition') && !!document.querySelector('.foot')`), 'never half a page');
+  told(`a page that stops half way: the whole one from the copy after ${half} ms`);
+  trouble.stall = '';
+  trouble.status = 503;
+  await tab.goto('/en/fire/bow-drill/');
+  assert.match(await tab.run(LINE), /saved copy/u);
+  trouble.status = 0;
+  await tab.goto('/en/no/such-page/');
+  assert.equal(await tab.run(`document.querySelector('h1').textContent`), 'That page is not in the book.', 'a live 404 is a live 404');
+
+  step('a new edition while the old one is saved');
+  const bundle = JSON.parse(read(manifest.bundle));
+  const MARK = 'SECOND EDITION';
+  const files = Object.fromEntries(Object.entries(bundle.files).map(([address, text]) => [address, text.replace(/(<h1[^>]*>)/u, `$1${MARK} `)]));
+  const { edition, files: count, bytes, ...copy } = bundle.copy;
+  const second = packCopy({ files, copy: { ...copy, built: later, marks: { ...copy.marks, edition: `Read from your saved copy, edition of ${later}.` } }, dated: {} });
+  for (const [address, text] of Object.entries(files)) if (!address.includes('?')) changed.set(address, text);
+  changed.set('/offline/en.json', JSON.stringify(second.manifest));
+  changed.set(second.manifest.bundle, second.bundle);
+  await tab.goto('/en/');
+  await tab.until(`${STATE}.includes('newer edition')`);
+  told(await tab.run(`${STATE} + ' [' + document.querySelector('[data-copy-save]').textContent + ']'`));
+  assert.ok((await tab.run(`document.querySelector('h1').textContent`)).startsWith(MARK), 'online, the new words at once');
+  await tab.shot('newer-edition');
+  await offline();
+  for (const address of ['/en/', '/en/fire/bow-drill/', '/wildfire/']) {
+    await tab.goto(address);
+    assert.ok(!(await tab.run(`document.documentElement.textContent`)).includes(MARK), `${address}: the old copy is all old`);
+  }
+  await online();
+
+  step('a renewal cut off half way');
+  await tab.goto('/en/');
+  await tab.until(`${STATE}.includes('newer edition')`);
+  const before = await kept(tab);
+  trouble.cut = second.manifest.bundle;
+  await tab.press('[data-copy-save]');
+  await tab.until(`${STATE}.includes('stopped before')`);
+  told(await tab.run(STATE));
+  assert.deepEqual(await kept(tab), before, 'the old copy is as it was');
+  trouble.cut = '';
+
+  step('a window closed while the new copy was being written');
+  await tab.run(`caches.open('mindicraft-offline/en/00000000/1').then((half) => half.put('/en/', new Response('half a book')))`);
+  await offline();
+  await tab.goto('/en/');
+  assert.ok(!(await tab.run(`document.body.textContent`)).includes('half a book'));
+  await online();
+  await tab.goto('/en/');
+  await tab.until(`caches.keys().then((all) => all.length === 1)`);
+  told('the unfinished one is never opened, and the next visit clears it');
+
+  step('renewing');
+  await tab.until(`${STATE}.includes('newer edition')`);
+  await tab.press('[data-copy-save]');
+  await tab.until(`${STATE}.startsWith('Done')`);
+  const after = await kept(tab);
+  assert.equal(after.length, 1);
+  assert.ok(after[0].includes(second.manifest.edition) && after[0] !== before[0]);
+  await offline();
+  for (const address of ['/en/', '/en/fire/bow-drill/', '/wildfire/']) {
+    await tab.goto(address);
+    assert.ok((await tab.run(`document.querySelector('h1').textContent`)).startsWith(MARK), `${address}: all new`);
+    assert.match(await tab.run(LINE), new RegExp(later, 'u'));
+  }
+  told(await tab.run(LINE));
+  await online();
+
+  step('two languages, then taking them away');
+  changed.clear();
+  await tab.goto('/zh/offline/');
+  await tab.until(`!document.querySelector('[data-copy-save]').hidden`);
+  await tab.press('[data-copy-save]');
+  await tab.until(`${STATE}.startsWith('存好了')`);
+  await tab.until(`document.querySelectorAll('[data-copy-list] li').length === 2`);
+  told(await tab.run(`document.querySelector('[data-copy-list]').innerText.replace(/\\n+/g, ' ')`));
+  await tab.shot('two-languages');
+  const removeRow = async (i) => {
+    const from = heard.length;
+    tab.run(`document.querySelectorAll('[data-copy-list] button')[${i}].click()`);
+    while (!heard.slice(from).some(({ method }) => method === 'Page.javascriptDialogOpening')) await pause(20);
+    const { message } = heard.slice(from).find(({ method }) => method === 'Page.javascriptDialogOpening').params;
+    await send('Page.handleJavaScriptDialog', { accept: true }, tab.session);
+    return message;
+  };
+  told(`asked first: ${await removeRow(0)}`);
+  await tab.until(`document.querySelectorAll('[data-copy-list] li').length === 1`);
+  assert.equal(await workers(tab), 1, 'the other language still needs its opener');
+  await removeRow(0);
+  await tab.until(`document.querySelectorAll('[data-copy-list] li').length === 0`);
+  told(await tab.run(STATE));
+  assert.deepEqual([await kept(tab), await workers(tab)], [[], 0], 'the caches and the worker are gone');
+  await tab.goto('/en/fire/bow-drill/');
+  assert.equal(await tab.run('navigator.serviceWorker.controller'), null);
+
+  step('a browser that cannot save, and one without script');
+  const { identifier } = await send('Page.addScriptToEvaluateOnNewDocument', { source: `Object.defineProperty(Navigator.prototype, 'serviceWorker', { value: undefined })` }, tab.session);
+  await tab.goto('/en/');
+  assert.ok(await tab.run(`document.querySelector('[data-copy-save]').hidden && !document.querySelector('[data-copy-cannot]').hidden`));
+  told(await tab.run(`document.querySelector('[data-copy-cannot]').textContent`));
+  await send('Page.removeScriptToEvaluateOnNewDocument', { identifier }, tab.session);
+  await send('Emulation.setScriptExecutionDisabled', { value: true }, tab.session);
+  await tab.goto('/en/offline/');
+  await tab.shot('no-script');
+  await send('Emulation.setScriptExecutionDisabled', { value: false }, tab.session);
+  await tab.close();
+  console.log('every step above passed');
+} finally {
+  chrome.kill();
+  for (const socket of sockets) socket.destroy();
+  server.close();
+  await pause(500);
+  rmSync(profile, { recursive: true, force: true });
+}

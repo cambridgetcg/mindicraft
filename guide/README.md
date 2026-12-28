@@ -64,6 +64,12 @@ the whole thing — content, builder, and site.
   It sends no learner state anywhere.
 - `card-data.mjs` — the field card as data: which heading holds what you need,
   the steps, the warnings and the rest, with the shelf mark and edition code.
+- `offline.mjs` + `offline-words.json` — the pages, the plain text and the
+  bundle for reading without a connection, and all their words in four
+  languages, the privacy page included.
+- `offline-ui.mjs` — saves the book in the browser when the reader presses, and
+  renews or removes it.
+- `sw.mjs` — the service worker that opens the saved copy. It writes nothing.
 - `xenia-worker.js` — the thin worker in front of the static files: JSON at a
   page's own address, typed refusals, the season on the day it is read, and
   the public margin.
@@ -116,8 +122,9 @@ The build also derives `robots.txt` and `sitemap.xml` from the finished human
 HTML pages. New chapters and shelves therefore join public discovery without a
 second route list. `robots.txt` closes nothing: the same file would turn away
 the agents that `/agents/` invites into `/api/` and `/margin`. The worker sends
-`x-robots-tag: noindex` on those two instead, so search engines list the pages
-and not the raw data behind them.
+`x-robots-tag: noindex` on those two instead, and on the files behind the saved
+copy and the plain text, so search engines list the pages and not the raw data
+behind them.
 
 ## The AI cognition map
 
@@ -472,7 +479,8 @@ browser: `mindicraft-theme` for night reading, and
 `mindicraft.learning-state/1` and `mindicraft.learning-mode/1` for the learning
 System. `test/verify-agents-build.mjs` reads the finished pages and stops on a
 key that is not named, so a new one has to be added to `BROWSER_KEYS` in
-`build.mjs`.
+`build.mjs`. The saved copy is named beside them, in `BROWSER_COPY`. The privacy
+page has to explain every one of these names, or the build stops.
 
 XENIA Surface 0.1 is one candidate profile. It covers the manifest, how eight
 declared doors answer an `Accept` header, and how one wrong address is refused.
@@ -540,6 +548,73 @@ re-check every place and source in all four languages, and then move `as_of`
 and `check_by` on. Never move only the dates. The tests in
 `test/season.test.mjs` check the rules, not the edition, so renewing the words
 and dates should leave them passing unchanged.
+
+## The book without a connection
+
+Each home page has a button, "Save this book for offline", with its size on it.
+Nothing is fetched, stored or registered before the reader presses it. The copy
+is one whole language: the home page, every shelf and guide, the search, the
+learning System, the privacy page, Wildfire help in English, and
+`/{lang}/offline/`, the page about the copy. That page lists what is saved, its
+edition and size, when each review ends, and has the buttons to renew and
+remove.
+
+**One file.** The build packs each language into
+`/offline/{lang}-{edition}.json`, about 0.6 to 0.7 MB compressed. The same
+files compressed one by one came to 1.1 to 1.25 MB when this was measured in
+December 2026, because small files compress badly alone, and more than 160
+requests are as many chances to fail on a weak line.
+In the browser it takes about 4 MB. `/offline/{lang}.json` names the newest
+edition, with its length and SHA-256.
+
+**All or nothing.** `offline-ui.mjs` checks the digest, writes a new cache named
+`mindicraft-offline/{lang}/{edition}/{time}`, and writes its record last. Only
+then does the older copy go. A cache without a record is never opened, and the
+next visit clears it. So a save that is cut off, or runs out of room, leaves the
+earlier copy as it was, and the page says what happened.
+
+**The live page first.** `sw.mjs` asks the site and waits six seconds, then two
+and a half while the line stays dead. A live page must arrive whole; half a list
+of warnings looks like all of them. If the site answers that a page is gone, it
+is gone. Only silence or an error on the site's side opens the copy. A page and
+the files it is drawn with always come from one edition.
+
+**Honest dates.** A page read from the copy says so in one line, with its
+edition date. A shelf past its review date says that above it, and the words
+below stay. The date is the last good day: the notice starts the day after. An
+address that is not in the copy gets a page that says so and leads to what is.
+
+**A reviewed shelf joins by its receipt.** The build looks for
+`{shelf}-review.json` with `reviewed_at` and `next_review_due`, and for a
+finished page at `/{lang}/{shelf}/` or `/{shelf}/`. With both, the shelf is in
+the copy, with its dates and its notice. If it has a `quick.txt`, that goes into
+the plain text whole. A new page under `/{lang}/` that is neither a guide nor a
+dated shelf stops `verify-offline-build.mjs`, so somebody decides how it ages.
+This step runs after every other page is written; keep it there.
+
+**The plain text.** `/{lang}/mindicraft-{lang}.txt` is every guide, whole, in
+shelf order, with the contents, the edition date and the licence, and Wildfire
+help in its own words with its review date. A kind of markdown that
+`offline.mjs` has no rule for stops the build instead of dropping a line.
+
+**The privacy page** describes this code and nothing more. Its numbers come from
+the constants in `xenia-worker.js`. What it says about Cloudflare was seen on
+the live site on the day in `as_of` in `offline-words.json`: read the site's
+answers again before moving that day.
+
+**Taking the worker back.** A reader's browser asks for `/sw.mjs` again on
+visits, and the site sends it `no-cache`. It ends in `.mjs` because the live
+site was seen to send `.mjs` files to be checked each time and `.css` to be kept
+for four hours. If a bad one ever ships, do not delete the file: a missing file
+leaves the old worker in place. Publish one that calls `self.skipWaiting()` when
+it installs and `self.registration.unregister()` when it activates.
+
+After a change here, try it in a real Chrome. It saves, stops the server, cuts a
+download half way, turns the clock past a review date, and more:
+
+```sh
+node test/browse-offline.mjs guide/dist 8823 /some/scratch/folder
+```
 
 ## Doors in the reader's language
 
@@ -616,7 +691,9 @@ prints in paper colours.
 1. Add an entry to `langs.json` (copy the `es` block, translate the strings).
 2. Translate files into `content/<code>/...` (same names, translate `title`,
    `summary`, `time` and the body; keep `slug`-style fields and `needs` as-is).
-3. Build. Done.
+3. Add the language to `offline-words.json`, every sentence. The build names
+   the ones that are missing.
+4. Build. Done.
 
 ## Write a guide
 

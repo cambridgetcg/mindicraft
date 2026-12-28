@@ -27,12 +27,30 @@ printed card can be checked against the page later.
 Paper is the first offline copy. Before the power goes, print the cards you
 would want in the drawer.
 
-## Stage 1: save the book for offline
+## Stage 1: save the book for offline (built, waiting for a build that can ship)
+
+Everything below is built, and described in `README.md` under "The book
+without a connection". It was tried in Chrome on a Mac, with the server stopped
+and with the clock turned forward.
+
+What is left:
+
+- Try it on a real iPhone, a real Android phone, and in Safari and Firefox. No
+  one has. On an iPhone, look at what is left after a week without a visit, and
+  whether a copy saved in Safari opens from the home screen.
+- After the first deploy, check that `/sw.mjs` comes as JavaScript with
+  `cache-control: no-cache`, and `/offline/en.json` with `no-cache` too.
+- A reader of each language should read the new words, the privacy page first.
+- The privacy page has no private address to write to, only public GitHub
+  issues. A person has to choose one.
+- The other rooms (remedies, Frontier, Castle and the rest) are not in the copy.
+
+What it set out to do:
 
 - **An explicit choice.** "Save this book for offline" is a tap the reader
   makes, never a silent download. One language of the book is about
-  1–1.2 MB compressed (about 2.7 MB on disk); the API files are not needed
-  for reading and stay online.
+  0.6–0.7 MB compressed as one file (about 4 MB in the browser); the API
+  files are not needed for reading and stay online.
 - **The whole book, not single pages.** Warnings live on the pages a guide
   links to as well as on the guide: boiling water over coals points to
   "Cook food over fire", and that is where the carbon monoxide warning is.
@@ -47,9 +65,8 @@ would want in the drawer.
   content stays visible.
 - **A plain-text download** of the whole book, for any device and any
   printer.
-- **A privacy page.** `mindicraft.com/privacy` does not exist yet. The
-  offline book needs one, and it should say plainly: no accounts, no
-  tracking.
+- **A privacy page**, at `/privacy/` and in each language. It says plainly: no
+  accounts, no tracking.
 
 ## Stage 2: when the power goes out at home
 
