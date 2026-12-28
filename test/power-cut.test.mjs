@@ -195,30 +195,58 @@ test('the data carries the signed edition whole, with its sources and digest', (
 
 test('an edit that takes the safety out of a line is refused', () => {
   const step = (copy, section, id) => copy.sections.find((entry) => entry.id === section).steps.find((entry) => entry.id === id);
+  const below = (copy, box, id) => copy.boxes.find((entry) => entry.id === box).more.find((entry) => entry.id === id);
+  // Moves one step of a part to stand right after another.
+  const after = (copy, section, id, other) => {
+    const { steps } = copy.sections.find((entry) => entry.id === section);
+    const [moved] = steps.splice(steps.findIndex((entry) => entry.id === id), 1);
+    steps.splice(steps.findIndex((entry) => entry.id === other) + 1, 0, moved);
+  };
   for (const [name, change, reason] of [
     ['go back in', (copy) => (copy.boxes[0].now.en = copy.boxes[0].now.en.replace(/Do not go back in.*/u, 'Go back in when you feel better.')), /must say: Do not go back in/u],
     ['the machine box first', (copy) => copy.boxes.reverse(), /boxes must stay in this order/u],
     ['a window is enough', (copy) => (copy.never_indoors.text.es = 'Nunca uses una barbacoa dentro de casa con la ventana cerrada.'), /never_indoors\.es must say/u],
     ['two metres', (copy) => (copy.boxes[3].now.zh = copy.boxes[3].now.zh.replace('10', '2')), /same numbers|must say/u],
-    ['out of the car', (copy) => (copy.boxes[3].more[1].text.en = 'Touching your car: get out and walk away.'), /boxes\.cable\.car\.en must say: stay in the car/u],
+    ['out of the car', (copy) => (below(copy, 'cable', 'car').text.en = 'Touching your car: get out and walk away.'), /boxes\.cable\.car\.en must say: stay in the car/u],
     ['a switch in the gas', (copy) => (copy.boxes[1].now.es = 'Apaga la luz y salgan todos.'), /boxes\.gas\.now\.es must say/u],
     ['the smell of gas left out', (copy) => copy.boxes.splice(1, 1), /boxes must stay in this order: ill, gas, machine, cable/u],
     ['the signs after the door', (copy) => copy.boxes[0].more.reverse(), /boxes\.ill\.more must stay in this order/u],
     ['another time in translation', (copy) => (step(copy, 'first-hours', 'fridge-food').text.yue = step(copy, 'first-hours', 'fridge-food').text.yue.replace('4', '8')), /same numbers as the English/u],
     ['bleach', (copy) => (step(copy, 'first-hours', 'boil-water').text.en += ' Or add bleach.'), /leaves out on purpose/u],
     ['food on the balcony', (copy) => (step(copy, 'first-hours', 'keep-shut').text.en += ' In winter, keep food outdoors.'), /leaves out on purpose/u],
-    ['stop a medicine', (copy) => (step(copy, 'medicine', 'fridge-medicine').text.en = 'Fridge medicine: throw it away after a night.'), /must not tell anyone to stop or throw away/u],
-    ['stop a medicine, in Spanish', (copy) => (step(copy, 'medicine', 'fridge-medicine').text.es = 'Medicinas de nevera: tíralas si se calientan. Desecha el resto.'), /must not tell anyone to stop or throw away/u],
+    ['stop a medicine', (copy) => (step(copy, 'medicine', 'fridge-medicine').text.en += ' Throw it away after a night.'), /must not tell anyone to stop or throw away/u],
+    ['stop a medicine, in Spanish', (copy) => (step(copy, 'medicine', 'fridge-medicine').text.es += ' Si se calientan, tíralas.'), /must not tell anyone to stop or throw away/u],
     ['a dose is skipped', (copy) => (step(copy, 'medicine', 'ask-pharmacist').text.zh = '先别吃，打电话问药剂师。'), /must say/u],
     ['live information', (copy) => (copy.boundary.en = 'Your power will be back soon.'), /boundary\.en must say/u],
     ['a link that rings another number', (copy) => (copy.places[0].numbers[0].call = 'tel:900'), /must ring the number that is shown/u],
     ['a place without an emergency number', (copy) => (copy.places[2].numbers = copy.places[2].numbers.filter(({ use }) => use !== 'danger')), /no number for danger to life/u],
+    ['staying with someone who cannot be moved', (copy) => (below(copy, 'ill', 'cannot-move').text.en = 'Someone you cannot move: open the windows and stay with them.'), /boxes\.ill\.cannot-move\.en must say/u],
+    ['waiting at home in the cold', (copy) => (below(copy, 'ill', 'cold-outside').text.yue = '出面好凍？返屋企等。'), /boxes\.ill\.cold-outside\.yue must say/u],
+    ['a big line at ten metres', (copy) => (below(copy, 'cable', 'tower').text.es = 'Si es una línea de una torre: 30 pies como mínimo, y 100 mejor.'), /boxes\.cable\.tower\.es must say/u],
+    ['cold first, fumes later', (copy) => after(copy, 'cold', 'fumes-first', 'too-cold-wait'), /sections\.cold\.steps must stay in this order/u],
+    ['heat first, fumes later', (copy) => after(copy, 'heat', 'fumes-first', 'heatstroke-wait'), /sections\.heat\.steps must stay in this order/u],
+    ['fumes that wait indoors', (copy) => (step(copy, 'cold', 'fumes-first').text.zh = '先当作一氧化碳中毒：打开窗，再打急救电话。'), /sections\.cold\.fumes-first\.zh must say/u],
+    ['a cold person kept where a fire has been on', (copy) => (step(copy, 'cold', 'too-cold').text.en = step(copy, 'cold', 'too-cold').text.en.replace(/ But if .*/u, '')), /sections\.cold\.too-cold\.en must say/u],
+    ['a covered face', (copy) => (step(copy, 'cold', 'too-cold-wait').text.yue = step(copy, 'cold', 'too-cold-wait').text.yue.replace('塊面要露出嚟', '冚住塊面')), /must say: 塊面要露出嚟/u],
+    ['a cot beside the fire', (copy) => (step(copy, 'cold', 'baby-sleep').text.es = step(copy, 'cold', 'baby-sleep').text.es.replace('ni la cuna al lado de', 'y pon la cuna al lado de')), /must say: ni la cuna al lado/u],
+    ['only water is forbidden', (copy) => (step(copy, 'heat', 'heatstroke-wait').text.zh = step(copy, 'heat', 'heatstroke-wait').text.zh.replace('什么都不要喂他喝', '不要喂水')), /must say: 什么都不要喂他喝/u],
+    ['a generator brought in from the rain', (copy) => (step(copy, 'first-hours', 'generator').text.en = step(copy, 'first-hours', 'generator').text.en.replace(', but still outdoors', '')), /must say: still outdoors/u],
+    ['frozen insulin is used', (copy) => (step(copy, 'medicine', 'fridge-medicine').text.en = 'Insulin that has frozen: let it thaw, then use it.'), /sections\.medicine\.fridge-medicine\.en must say/u],
+    ['nobody to ring for insulin', (copy) => (step(copy, 'medicine', 'ask-pharmacist').text.es = step(copy, 'medicine', 'ask-pharmacist').text.es.replace(/ Si no tienes insulina.*/u, '')), /must say: nadie contesta, llama a emergencias/u],
+    ['dialysis can wait', (copy) => (step(copy, 'medicine', 'dialysis').text.zh = '做透析的人：等来电再说。'), /sections\.medicine\.dialysis\.zh must say/u],
+    ['a fire to go back to', (copy) => (step(copy, 'power-back', 'fire').text.zh = '冒烟或起火：所有人出去，不要回头，打火警电话。'), /sections\.power-back\.fire\.zh must say/u],
+    ['the notice sends a reader away from the boxes', (copy) => (copy.words.past.en = 'The review of this page ran out on {due}. Go by the official pages it links to.'), /words\.past\.en must say: In danger, follow the boxes/u],
     ['a missing language', (copy) => delete copy.say[0].text.yue, /is missing yue/u],
     ['a line without a source', (copy) => (step(copy, 'cold', 'layers').source_ids = []), /must name its sources/u],
     ['a source that is not there', (copy) => step(copy, 'cold', 'layers').source_ids.push('hearsay'), /missing source hearsay/u],
     ['a source nobody cites', (copy) => copy.sources.push({ ...copy.sources[0], id: 'spare' }), /never cited/u],
     ['a plain http page', (copy) => (copy.sources[0].url = copy.sources[0].url.replace('https:', 'http:')), /clean https address/u],
     ['a tracking code', (copy) => (copy.sources[0].url += '?utm_source=x'), /tracking code/u],
+    ['a terminal code in an address', (copy) => (copy.sources[0].url += '\u001b[2J'), /sources\[0\]\.url contains markup or control text/u],
+    ['a new line in an address', (copy) => (copy.sources[0].url += '\n'), /sources\[0\]\.url must be/u],
+    ['more than a date', (copy) => (copy.sources[0].page_date = `${copy.sources[0].page_date}\u001b[2J signed`), /page_date must be a year, a month or a day/u],
+    ['a local name with a hidden character', (copy) => (copy.sources[1].publisher_local.zh += '\u202e'), /publisher_local\.zh contains markup or control text/u],
+    ['a local name in one script only', (copy) => delete copy.sources[1].publisher_local.yue, /publisher_local is missing yue/u],
     ['markup', (copy) => (copy.title.en = '<b>Power cut</b>'), /markup/u],
     ['a step left out', (copy) => copy.sections[1].steps.splice(5, 1), /must stay in this order/u],
   ]) {
@@ -226,6 +254,42 @@ test('an edit that takes the safety out of a line is refused', () => {
     change(copy);
     assert.throws(() => checkPowerCut(copy), reason, name);
   }
+});
+
+test('no order of reading keeps someone poisoned indoors', () => {
+  // Whichever line of these parts a reader starts at, fumes send them out.
+  const parts = Object.fromEntries(edition.sections.map(({ id, steps }) => [id, steps]));
+  const OUT = {
+    en: /everyone outside|not in a home that may have fumes|no generator, engine or fire nearby/u,
+    zh: /所有人(?:马上到屋外|先到屋外)|不要在家里等|没有发电机、发动机或明火/u,
+    yue: /所有人(?:即刻)?出去屋外|唔好喺屋企等|冇發電機、引擎或者火/u,
+    es: /todos al aire libre|salgan todos primero|no en una casa donde pueda haber monóxido|ningún generador, motor ni fuego/u,
+  };
+  for (const [part, lines] of [['cold', ['fumes-first', 'too-cold', 'too-cold-wait']], ['heat', ['fumes-first', 'too-hot', 'heatstroke-wait']]]) {
+    const order = parts[part].map(({ id }) => id);
+    for (const line of lines) {
+      assert.ok(order.indexOf('fumes-first') <= order.indexOf(line), `${part}: fumes before ${line}`);
+      for (const code of POWER_CUT_LANGUAGES) assert.match(parts[part].find(({ id }) => id === line).text[code], OUT[code], `${part}, ${line}, ${code}`);
+    }
+    // Both people are asked: the one who knows the illness and the one who knows the gas.
+    assert.deepEqual(parts[part].find(({ id }) => id === 'fumes-first').confirm_by, ['clinician', 'gas-engineer'], part);
+  }
+});
+
+test('an office is named in Chinese on the Chinese pages, and in English on the others', () => {
+  const named = edition.sources.filter(({ publisher_local: local }) => local);
+  assert.ok(named.length > 20);
+  for (const { id, publisher, publisher_local: local } of named)
+    for (const code of POWER_CUT_LANGUAGES) {
+      const { body, text } = open.pages[code];
+      const line = body.match(new RegExp(`<li id="source-${id}">.*</li>`, 'u'))[0];
+      const name = local[code] ?? publisher;
+      assert.ok(line.includes(`<span>${escaped(name)} · `) && text.includes(`${name} · `), `${code}: ${id}`);
+    }
+  const calls = (code) => open.pages[code].body.match(/<li id="place-mainland-china">[\s\S]*?<\/li>/u)[0];
+  assert.match(calls('zh'), /120 <a href="[^"]+">应急管理部<\/a>/u);
+  assert.match(calls('yue'), /95598 <a href="[^"]+">中國南方電網<\/a>/u);
+  assert.match(calls('es'), /120 <a lang="en" href="[^"]+">Ministry of Emergency Management \(China\)<\/a>/u);
 });
 
 // ---------- on the day it is read ----------
