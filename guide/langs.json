@@ -280,7 +280,7 @@
         "marginNote": "你的批注",
         "theme": {
           "night": "夜读",
-          "hint": "深色暖光页面，适合夜里或停电时阅读，只记在这台设备上。在不少手机屏幕上也更省电。不运行脚本的页面（例如英文的 Wildfire help）会跟随手机自己的设置。"
+          "hint": "深色暖光页面，适合夜里或停电时阅读，只记在这台设备上。在不少手机屏幕上也更省电。不运行脚本的页面（例如英文的山火帮助）会跟随手机自己的设置。"
         },
         "hall": {
           "catalogue": "馆藏目录",
@@ -312,7 +312,7 @@
         "marginChoiceRequired": "发送前，请分别选择公开和保留。",
         "marginSaveRemoval": "请现在保存这条私密删除命令：",
         "marginReceipt": "私密删除命令",
-        "marginFail": "没发出去——再试一次？",
+        "marginFail": "没有收到回应，所以这条批注可能已经公开，也可能没有。请等一分钟，看看这篇指南下面的批注，再决定要不要重发。",
         "evidenceAsserted": "传统记载——尚未经手验证",
         "evidenceTested": "已经手验证 ✓",
         "learningSystem": {
