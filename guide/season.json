@@ -831,7 +831,7 @@
             "wet"
           ],
           "ahead": "En Paraguay, el Foro Hidroclimático Nacional espera hasta febrero más lluvia de la habitual en amplias zonas, y el río Paraguay puede seguir por encima de su nivel medio. En Argentina, también hasta febrero, el SMN ve más probable que llueva más de lo normal en el Litoral, Formosa y Chaco, entre otras zonas.",
-          "so_far": "En Nochebuena el río Paraguay llegó en Asunción a 9,03 metros y superó el récord de 1983. El país ha declarado el desastre climático: hay al menos 20 muertos y más de 200 000 personas afectadas.",
+          "so_far": "En Nochebuena el río Paraguay superó en Asunción su récord de 1983, y el 27 de diciembre ya estaba en 9,17 metros. El Gobierno ha declarado la catástrofe climática: hay al menos 28 muertos y más de 45 000 familias afectadas.",
           "sources": [
             {
               "name": "La Nación (Paraguay), 22 dic.",
@@ -842,8 +842,8 @@
               "url": "https://www.rosario3.com/informaciongeneral/el-smn-anticipa-un-verano-mas-lluvioso-y-con-temperaturas-moderadas-en-el-centro-del-pais-por-el-avance-de-el-nino-20261201-0065.html"
             },
             {
-              "name": "AP, 25 dic.",
-              "url": "https://www.local10.com/espanol/2026/12/25/el-rio-paraguay-rebasa-su-marca-historica-de-crecidas-y-agrava-inundaciones-en-asuncion/"
+              "name": "Infobae, 27 dic.",
+              "url": "https://www.infobae.com/america/america-latina/2026/12/27/la-crecida-del-rio-paraguay-sigue-fuera-de-control-supero-su-maximo-historico-y-preven-que-llegue-a-970-metros-en-asuncion/"
             }
           ],
           "guides": [
@@ -902,7 +902,7 @@
             "warm",
             "wet"
           ],
-          "ahead": "La AEMET da más de un 70 % de probabilidad a que el periodo de enero a marzo esté entre el 20 % más cálido registrado, aunque puede haber días de mucho frío, sobre todo en enero. Ve más probable que llueva más de lo normal en la vertiente atlántica y en Canarias, y algo menos en Baleares. Según su portavoz, es probable que El Niño explique una parte de esa lluvia.",
+          "ahead": "La AEMET da más de un 70 % de probabilidad a que el periodo de enero a marzo esté entre el 20 % más cálido registrado, aunque puede haber días de mucho frío, sobre todo en enero. Ve más probable que llueva más de lo normal en la vertiente atlántica y en Canarias, y menos de lo normal en Baleares. Según su portavoz, es probable que El Niño explique una parte de esa lluvia.",
           "so_far": "El otoño fue el más cálido desde, al menos, 1869. También fue seco: cayó el 85 % de la lluvia normal.",
           "sources": [
             {
@@ -926,7 +926,7 @@
       "print_title": "Imprime estas fichas antes de necesitarlas",
       "print_lede": "El papel sigue sirviendo cuando faltan la luz e internet. Cada guía tiene un botón «Imprimir esta ficha».",
       "co_lead": "¿Apagón en casa?",
-      "co_text": "Usa la barbacoa o parrilla, el hornillo o estufa de camping y el generador solo al aire libre, a no menos de 6 metros de puertas y ventanas. Nunca los uses dentro de casa, en una carpa o tienda de campaña ni en un garaje; no dejes un vehículo encendido en un garaje, y no calientes la casa con la cocina o el horno de gas. Desprenden monóxido de carbono, que no se ve ni se huele. Si alguien tiene dolor de cabeza, mareo o náuseas que mejoran al salir, puede ser una intoxicación: saca a todos al aire libre, que nadie vuelva a entrar, y busca atención médica.",
+      "co_text": "Usa la barbacoa o parrilla, el hornillo o estufa de camping y el generador solo al aire libre, a no menos de 6 metros de puertas y ventanas. Nunca los uses dentro de casa, en una carpa o tienda de campaña ni en un garaje; no quemes carbón dentro de casa para calentarte, no dejes un vehículo encendido en un garaje, y no calientes la casa con la cocina o el horno de gas. Desprenden monóxido de carbono, que no se ve ni se huele. Si alguien tiene dolor de cabeza, mareo o náuseas que mejoran al salir, puede ser una intoxicación: saca a todos al aire libre, que nadie vuelva a entrar, y busca atención médica.",
       "source_line": "Pronóstico de El Niño: {outlook}, {published}; próxima actualización: {next_update}. Cada lugar cita sus propias fuentes. Mindicraft no conoce las condiciones en tiempo real. Este aviso se retira después del {check_by} salvo que se revise con un pronóstico más reciente.",
       "stale": "Este pronóstico debía revisarse antes del {check_by} y puede estar desactualizado. Consulta el pronóstico más reciente de tu servicio meteorológico antes de guiarte por él."
     }
