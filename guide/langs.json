@@ -122,7 +122,7 @@
         "marginChoiceRequired": "Choose publication and retention separately before sending.",
         "marginSaveRemoval": "Save this private removal command now:",
         "marginReceipt": "Private removal command",
-        "marginFail": "The note didn't go through — try again?",
+        "marginFail": "No answer came back, so the note may or may not be public. Wait a minute and look at this guide's notes before you send it again.",
         "evidenceAsserted": "tradition — not yet hand-tested",
         "evidenceTested": "hand-tested ✓",
         "learningSystem": {

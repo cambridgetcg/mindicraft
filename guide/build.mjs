@@ -1040,6 +1040,7 @@ ${opens.length ? `<div class="box opens"><strong>${esc(S.unlocks)}${labelSep(lan
 </div>
 <button id="msend">${esc(S.marginSend)}</button>
 <p id="mmsg" class="hint" aria-live="polite"></p>
+<p id="mlook" class="hint" hidden><a href="/margin/${guide.slug}" target="_blank">/margin/${guide.slug}</a></p>
 <textarea id="mreceipt" class="marginreceipt" rows="4" readonly hidden aria-label="${esc(S.marginReceipt)}"></textarea>
 </details>
 <script>
@@ -1049,6 +1050,7 @@ ${opens.length ? `<div class="box opens"><strong>${esc(S.unlocks)}${labelSep(lan
   var MARGIN_CHOICE = ${JSON.stringify(S.marginChoiceRequired)};
   var MARGIN_SAVE = ${JSON.stringify(S.marginSaveRemoval)};
   var send = document.getElementById('msend');
+  var look = document.getElementById('mlook');
   document.querySelector('.marginbox').hidden = false; // without script it could not send
   send.addEventListener('click', function () {
     var note = document.getElementById('mnote').value.trim();
@@ -1063,6 +1065,7 @@ ${opens.length ? `<div class="box opens"><strong>${esc(S.unlocks)}${labelSep(lan
     }
     receipt.hidden = true;
     receipt.value = '';
+    look.hidden = true;
     send.disabled = true;
     fetch('/margin/${guide.slug}', {
       method: 'POST',
@@ -1083,6 +1086,8 @@ ${opens.length ? `<div class="box opens"><strong>${esc(S.unlocks)}${labelSep(lan
       return r.json().then(function (body) {
         if (!r.ok) {
           msg.textContent = body && body.detail ? body.detail : MARGIN_FAIL;
+          // The note may be public all the same: show where to look first.
+          look.hidden = !!body && !!body.detail && body.code !== 'margin_write_unknown';
           return;
         }
         msg.textContent = MARGIN_OK + ' ' + MARGIN_SAVE;
@@ -1095,7 +1100,10 @@ ${opens.length ? `<div class="box opens"><strong>${esc(S.unlocks)}${labelSep(lan
         document.getElementById('mretain').checked = false;
         document.getElementById('mfold').checked = false;
       });
-    }).catch(function () { msg.textContent = MARGIN_FAIL; })
+    }).catch(function () {
+      msg.textContent = MARGIN_FAIL;
+      look.hidden = false;
+    })
       .finally(function () { send.disabled = false; });
   });
 })();

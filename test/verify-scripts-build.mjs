@@ -166,15 +166,29 @@ for (const { code, strings } of languages) {
   assert.match(part('mreceipt').value, new RegExp(`^curl --request DELETE --header 'Authorization: Bearer [^']+' '${SITE}/margin/bow-drill/${entry.id}'$`, 'u'), `${code}: the way to take it back`);
   assert.deepEqual([part('mreceipt').hidden, part('mnote').value, part('mpublish').checked], [false, '', false]);
   assert.match(await send('x'.repeat(2001)), /No note was stored/u, `${code}: a refusal is passed on`);
-  assert.equal(part('mreceipt').hidden, true);
+  assert.deepEqual([part('mreceipt').hidden, part('mlook').hidden], [true, true]);
   // The note lands and the answer is lost, or comes from something on the way.
   for (const lost of [() => { throw new TypeError('Failed to fetch'); }, () => new Response('<h1>Bad gateway</h1>', { status: 502 })]) {
     trouble = lost;
     const before = notes().length;
     assert.equal(await send('A note whose answer is lost.'), strings.marginFail, code);
     assert.equal(notes().length, before + 1);
+    assert.equal(part('mlook').hidden, false, `${code}: and where to look before sending it twice`);
+    assert.equal(part('mlook').querySelector('a').href, '/margin/bow-drill');
     assert.equal(part('mnote').value, 'A note whose answer is lost.', `${code}: the words are still there`);
   }
+  // The store itself fails while it writes: the site's own words, and the way to look.
+  trouble = null;
+  const { put } = env.MARGINS;
+  env.MARGINS.put = async (key, value) => {
+    await put(key, value);
+    if (key.startsWith('margin:')) throw new Error('lost after the write');
+  };
+  assert.match(await send('A note the store lost sight of.'), /before you send it again/u, code);
+  assert.equal(part('mlook').hidden, false);
+  env.MARGINS.put = put;
+  await send('One more.');
+  assert.deepEqual([part('mlook').hidden, part('mreceipt').hidden], [true, false], `${code}: a note that arrived needs no looking`);
 }
 
 // ---------- the search over the Castle's map ----------
