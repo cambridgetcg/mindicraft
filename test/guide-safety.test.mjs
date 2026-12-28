@@ -118,3 +118,14 @@ test('any one sign is enough to take a burn to a doctor', () => {
   for (const language of languages)
     assert.match(front(language, 'staying-well/when-to-get-help', 'steps'), any[language.code], language.code);
 });
+
+test('the tight band goes 5 to 7 cm from the wound, on the side nearer the body, never on a joint', () => {
+  const band = {
+    en: /5 to 7 centimeters above the wound, on the side nearer the body, and never over a joint/,
+    zh: /伤口靠近身体的那一边，离伤口 5 到 7 厘米，绝不能缠在关节上/,
+    yue: /離傷口 5 至 7 厘米、近身體嗰邊，千祈唔好紮喺關節上面/,
+    es: /de 5 a 7 centímetros más arriba de la herida, del lado del cuerpo, y nunca sobre una articulación/,
+  };
+  for (const language of languages)
+    assert.match(front(language, 'staying-well/treat-cuts', 'steps'), band[language.code], language.code);
+});
