@@ -36,10 +36,10 @@ Ninguno de los dos relojes necesita más herramienta que tus ojos, un lugar fijo
 ## Cuidado
 
 - **Días que faltan en la cuenta.** Una sola muesca olvidada corre en silencio todas las fechas. Amarra la muesca a un hábito diario, y deja que una segunda persona lleve una cuenta gemela como comprobación.
-- **Observar desde "más o menos el mismo lugar".** Un paso al costado corre la salida del sol contra tus referencias por días enteros. Coloca una piedra y párate siempre tocándola.
-- **Confiarle el año a la luna.** Tres años contando solo lunas dejan la siembra un mes entero fuera de lugar. Las paradas del sol son el ancla; la luna solo rellena lo de en medio.
+- **No observes desde "más o menos el mismo lugar".** Un paso al costado corre la salida del sol contra tus referencias por días enteros. Coloca una piedra y párate siempre tocándola.
+- **No le confíes el año a la luna.** Tres años contando solo lunas dejan la siembra un mes entero fuera de lugar. Las paradas del sol son el ancla; la luna solo rellena lo de en medio.
 - **Mañanas nubladas durante la parada.** No pasa nada — el sol se mueve tan poco en esos días que unos cuantos perdidos apenas importan. Toma el punto medio de lo que sí alcanzaste a ver.
-- **Mirar el sol fijamente.** Nunca mires directo el sol ya salido; daña los ojos para siempre. Observa solo el primer instante en que el borde rompe el horizonte, o juzga la posición por el resplandor y por tus marcadores.
+- **Nunca mires el sol fijamente.** Mirar directo el sol ya salido daña los ojos para siempre. Observa solo el primer instante en que el borde rompe el horizonte, o juzga la posición por el resplandor y por tus marcadores.
 - **El orgullo del calendario por encima del ojo de campo.** Si la cuenta dice siembra pero la tierra está congelada, gana la tierra. El calendario predice; las señales de la estación deciden.
 
 ## Cómo funciona

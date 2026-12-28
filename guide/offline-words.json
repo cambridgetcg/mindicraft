@@ -505,15 +505,15 @@
       "gap": " ",
       "foot": { "offline": "Copia guardada", "privacy": "Privacidad" },
       "box": {
-        "title": "Ten este libro a mano cuando falle la conexión",
-        "text": "Con un toque guardas en este navegador el libro entero en español: todas las guías, el buscador y la ayuda para incendios forestales, que está en inglés. Nada se guarda hasta que lo pulsas.",
+        "title": "Ten este libro a mano para cuando falle la conexión",
+        "text": "Con un toque guardas en este navegador el libro entero en español: todas las guías, el buscador y la ayuda para incendios forestales, que está en inglés. No se guarda nada hasta que pulses el botón.",
         "save": "Guardar este libro para leerlo sin conexión (unos {size} MB)",
         "about": "Qué es una copia guardada",
         "plain": "El libro entero como texto sin formato (unos {text} MB)",
         "cannot": "Este navegador no puede guardar el libro aquí. Algunas ventanas privadas y navegadores antiguos no lo permiten. Aun así puedes descargar el texto o imprimir las fichas que quieras."
       },
       "ui": {
-        "stop": "Parar",
+        "stop": "Detener",
         "meter": "Cuánto se ha descargado",
         "fetching": "Descargando el libro. No cierres esta página.",
         "writing": "Guardándolo. No cierres esta página.",
@@ -536,9 +536,9 @@
         "trouble": {
           "offline": "mindicraft.com no respondió, así que no se guardó nada.",
           "cut": "La descarga se cortó antes de tener el libro entero, así que no se guardó nada de ella.",
-          "stopped": "Parado. No se guardó nada.",
+          "stopped": "Se detuvo. No se guardó nada.",
           "room": "No hay espacio libre suficiente para el libro, que necesita unos {disk} MB. No se guardó nada. Libera espacio y vuelve a intentarlo.",
-          "blocked": "Este navegador no permitió guardar el libro. Pasa en ventanas privadas y donde los sitios no pueden conservar datos.",
+          "blocked": "Este navegador no permitió guardar el libro. Eso pasa en ventanas privadas y donde los sitios no pueden conservar datos.",
           "busy": "Otra ventana está guardando el libro ahora."
         }
       },
@@ -552,27 +552,27 @@
       "missing": {
         "title": "Esta página no está en tu copia guardada",
         "text": "La página en línea no llegó: no hay conexión o es muy lenta. Esto es lo que tienes aquí.",
-        "home": "Primera página",
+        "home": "Página de inicio",
         "again": "Probar otra vez la página en línea"
       },
       "page": {
         "title": "La copia guardada de este libro",
         "description": "Qué contiene la copia de Mindicraft para leer sin conexión, qué partes caducan y cómo guardarla, renovarla, conservarla y borrarla.",
         "lede": "Puedes tener el libro entero en este navegador y leerlo sin conexión. Esta página dice qué contiene la copia y de cuándo es.",
-        "script": "Para guardar hace falta script, y aquí está desactivado. El texto sin formato de más abajo funciona sin él.",
+        "script": "Para guardar hace falta JavaScript, y aquí está desactivado. El texto sin formato de más abajo funciona sin él.",
         "in_title": "Qué contiene",
         "in": [
           "Las {guides} guías de los {shelves} estantes, en español, enteras, con sus advertencias.",
-          "El buscador de la primera página y el Sistema de aprendizaje.",
+          "El buscador de la página de inicio y el Sistema de aprendizaje.",
           "Esta página y la página de privacidad."
         ],
         "shelf_in": "{shelf}, en inglés.",
         "shelf_own": "{shelf}.",
-        "out": "No contiene las otras salas, las notas que los lectores dejan en el margen ni los otros idiomas. Cada idioma se guarda desde su propia primera página.",
+        "out": "No contiene las otras salas, las notas que los lectores dejan en el margen ni los otros idiomas. Cada idioma se guarda desde su propia página de inicio.",
         "dates_title": "Qué partes tienen fecha",
         "dates": "Esta página pertenece a la edición del {date}. Las guías no caducan; cada una muestra un código de edición que cambia cuando cambian sus palabras. Estas partes sí tienen fecha:",
         "date_review": "{shelf}: revisión del {reviewed}, válida hasta el {due}.",
-        "date_season": "La temporada que viene, en la primera página: el pronóstico vale hasta el {due}.",
+        "date_season": "La temporada que viene, en la página de inicio: el pronóstico vale hasta el {due}.",
         "after": "Pasada su fecha, esa parte se puede seguir leyendo en la copia, con un aviso arriba. Consulta fuentes oficiales cuando puedas.",
         "how_title": "Cuando lees la copia",
         "how": [
@@ -581,7 +581,7 @@
           "Si una página no está en la copia, lo dice y te lleva a lo que sí está."
         ],
         "renew_title": "Renovar y borrar",
-        "renew": "La primera página y esta te avisan cuando hay una edición más nueva. Nada cambia hasta que lo pulsas, y la copia vieja se queda hasta que la nueva está entera. Borrar elimina la copia al momento. Con la última copia se va también el pequeño programa que la abre.",
+        "renew": "La página de inicio y esta te avisan cuando hay una edición más nueva. No cambia nada hasta que pulses el botón, y la copia vieja se queda hasta que la nueva esté entera. Borrar elimina la copia al momento. Con la última copia se va también el pequeño programa que la abre.",
         "keep_title": "Asegúrate de tenerla cuando haga falta",
         "keep": [
           "Pruébala ahora: activa el modo avión y abre el libro.",
@@ -620,14 +620,14 @@
           },
           {
             "h": "Lo que se queda en tu navegador",
-            "p": ["Unas pocas cosas se guardan en tu navegador con estos nombres. Ninguna se nos envía."],
+            "p": ["Unas pocas cosas se guardan en tu navegador con estos nombres. No se nos envía ninguna."],
             "keys": true,
             "after": ["Para quitarlo todo de una vez, borra los datos de este sitio en los ajustes del navegador. Las guías se leen igual sin ello."]
           },
           {
             "h": "Guardar el libro",
             "p": [
-              "Cuando pulsas guardar, la página descarga el libro en un solo archivo. Mientras haya una copia guardada, la primera página y [la página sobre la copia](/es/offline/) piden además un archivo pequeño, para ver si hay una edición más nueva. Esa petición muestra el idioma del libro y nada de lo que lees."
+              "Cuando pulsas guardar, la página descarga el libro en un solo archivo. Mientras haya una copia guardada, la página de inicio y [la página sobre la copia](/es/offline/) piden además un archivo pequeño, para ver si hay una edición más nueva. Esa petición muestra el idioma del libro y nada de lo que lees."
             ]
           },
           {
@@ -636,8 +636,8 @@
               "Debajo de cada guía puedes dejar una nota. La nota es pública en cuanto la envías, para personas y para programas.",
               "Con ella son públicos el nombre que diste, si diste alguno; si tus propias manos han hecho ese oficio; el idioma; la guía; la hora; lo que elegiste sobre la nota; y un número que pertenece a la nota.",
               "Se queda hasta que se integre en la guía, hasta que tú o un guardián la retire, o hasta que el servicio termine. Que pueda integrarse en la guía es otra decisión tuya.",
-              "Al enviar una nota se te muestra una sola vez una orden privada de retirada. Guárdala: quien la tenga puede retirar la nota. El sitio conserva solo una huella de la clave que contiene.",
-              "Si la pierdes, queda [una petición en GitHub]({lost}). Requiere una cuenta de GitHub y todos pueden leerla, así que no pongas nada privado.",
+              "Al enviar una nota se te muestra, una sola vez, un comando privado para retirarla. Guárdalo: quien lo tenga puede retirar la nota. El sitio conserva solo una huella de la clave que contiene.",
+              "Si lo pierdes, solo queda [una petición en GitHub]({lost}). Requiere una cuenta de GitHub y todos pueden leerla, así que no pongas nada privado.",
               "Cuando retiras una nota queda durante {receipt} días un registro breve que no es público: el número de la nota, la guía, una huella de sus palabras, si podía reutilizarse, cuándo se envió y se retiró, y qué condiciones valían. La retirada puede tardar un poco en verse en todas partes. Lo que otros hayan copiado, o lo que ya esté en una guía, no se retira con ella.",
               "Una misma conexión puede enviar como mucho {writes} notas al día. Para contarlas, el sitio crea un código a partir de tu dirección IP, la fecha y una clave secreta. Conserva el código y la cuenta durante {rate} horas después de tu última nota. La dirección en sí no se anota.",
               "Las condiciones completas están en [/margin](/margin), en inglés."
@@ -646,7 +646,7 @@
           {
             "h": "La empresa que aloja el sitio",
             "p": [
-              "Cloudflare sirve Mindicraft. Como cualquier alojamiento, atiende cada petición, así que ve tu dirección IP, la página que pides y lo que tu navegador dice de sí mismo. Qué conserva, y por cuánto tiempo, le toca decirlo a Cloudflare: [su política de privacidad](https://www.cloudflare.com/privacypolicy/) (en inglés).",
+              "Mindicraft llega a ti a través de Cloudflare. Como cualquier alojamiento, Cloudflare atiende cada petición, así que ve tu dirección IP, la página que pides y lo que tu navegador dice de sí mismo. Qué conserva, y por cuánto tiempo, le toca decirlo a Cloudflare: [su política de privacidad](https://www.cloudflare.com/privacypolicy/) (en inglés).",
               "Cloudflare añade además una línea a las respuestas de este sitio que pide a los navegadores que le avisen cuando no se pudo llegar a una página. Algunos lo hacen. Ese aviso nombra la página. [Cloudflare lo explica aquí](https://developers.cloudflare.com/network-error-logging/) (en inglés)."
             ]
           },

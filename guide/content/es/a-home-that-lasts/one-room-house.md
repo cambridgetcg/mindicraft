@@ -36,10 +36,10 @@ Trabaja en orden y no apures las partes lentas. El barro tiene que secar. Los po
 ## Cuidado
 
 - **La madera que toca tierra húmeda se pudre en pocos años.** Pon siempre piedra entre la tierra y la madera, y mantén despejada la zanja de drenaje.
-- **Revocar antes de que la estructura esté rígida** lo agrieta todo. Primero sacude la estructura para probarla; si se mueve, refuérzala con travesaños en diagonal.
-- **El fuego es el gran peligro.** Mantén la paja al menos a un brazo de distancia de cualquier superficie de la chimenea, y nunca dejes un fogón nuevo encendido sin vigilancia.
+- **No revoques antes de que la estructura esté rígida.** Se agrietaría todo. Primero sacude la estructura para probarla; si se mueve, refuérzala con travesaños en diagonal.
+- **El fuego es el gran peligro.** Mantén la paja al menos a un brazo de distancia de cualquier superficie de la chimenea, y nunca dejes un fogón nuevo encendido sin vigilancia. Las brasas también matan, con monóxido de carbono, un gas que no se ve ni se huele: nunca duermas en la casa cerrada con un fuego a medio apagar, y lee las advertencias de la guía del fogón antes de encender el primero.
 - **Un techo con goteras arruina las paredes de barro en una sola temporada de lluvias.** Arregla las goteras el día que las veas, no después.
-- **Construir demasiado grande.** Un cuarto pequeño y seco vale más que uno grande a medio terminar cuando llega el invierno. Siempre puedes ampliar después.
+- **No construyas demasiado grande.** Un cuarto pequeño y seco vale más que uno grande a medio terminar cuando llega el invierno. Siempre puedes ampliar después.
 
 ## Cómo funciona
 

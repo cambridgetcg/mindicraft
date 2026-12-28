@@ -37,7 +37,7 @@ La tierra siempre deja pistas. Manchas de agua en los troncos, musgo en un solo 
 - **El pie de una ladera lo recoge todo**: aire frío, agua de lluvia y humedad que trepa. Sube un tramo por la pendiente.
 - **Un árbol grande y solitario parece buena sombra**, pero suelta ramas, atrae rayos y sus raíces pelean con tus postes. Deja la casa al menos a una altura de árbol de distancia.
 - **Las cárcavas secas no son seguras**: una cárcava está seca hasta que vuelve la tormenta que la excavó. Nunca construyas dentro de una.
-- **No construyas pegado a la fuente de agua.** Tus desechos, la ceniza y el agua de lavar la van a ensuciar. Quédate cuesta arriba y al menos a 50 pasos de donde bebes.
+- **No construyas pegado a la fuente de agua.** Tus desechos, la ceniza y el agua de lavar la van a ensuciar. Pon la casa por encima del nivel de las crecidas y al menos a 50 pasos de donde bebes. La letrina, la ceniza y el agua de lavar van cuesta abajo de esa agua, nunca más arriba.
 - **Los senderos de animales importan.** Un rastro de caza bien marcado que cruza el sitio significa que por ahí caminan animales grandes y van a seguir caminando. Hazte a un lado en vez de discutir con ellos.
 
 ## Cómo funciona

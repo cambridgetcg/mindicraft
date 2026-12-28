@@ -24,7 +24,7 @@ El color del metal es tu termómetro. Apréndelo con poca luz o a la sombra: el 
 
 1. **Arma el fuego.** Enciende carbón sobre la boca del tubo de aire y amontona más encima. Bombea suave hasta que el corazón del montón brille.
 2. **Entierra el hierro** en las brasas encendidas, justo pasado el chorro de aire — al lado del punto más caliente, no en la corriente directa, que se come el metal.
-3. **Bombea parejo y espera.** Los colores van subiendo: rojo apagado (demasiado frío para trabajar bien), rojo cereza, naranja, y luego amarillo brillante — el punto ideal, unos 1,100 °C. Blanco con chispas que chisporrotean significa que el hierro mismo se está quemando: te pasaste.
+3. **Bombea parejo y espera.** Los colores van subiendo: rojo apagado (demasiado frío para trabajar bien), rojo cereza, naranja, y luego amarillo brillante — el punto ideal, unos 1100 °C. Blanco con chispas que chisporrotean significa que el hierro mismo se está quemando: te pasaste.
 4. **Trabaja rápido.** Lleva la pieza al yunque. Tienes más o menos 10–20 segundos de buen calor. Ten claros tus próximos tres golpes antes de sacarla del fuego.
 5. **Apunta cada golpe.** El metal se escurre alejándose de donde cae el martillo.
    - Los golpes planos y de lleno aplanan y ensanchan.
@@ -37,8 +37,8 @@ El color del metal es tu termómetro. Apréndelo con poca luz o a la sombra: el 
 ## Cuidado
 
 - **Todo lo que está cerca de la fragua está caliente hasta que se demuestre lo contrario.** Por debajo de unos 500 °C el hierro ya no brilla nada, pero todavía chamusca la piel al instante. Acerca el dorso de la mano a una pieza antes de siquiera tocarla.
-- **Martillar en frío** agrieta el hierro. Si deja de moverse con facilidad y suena más duro, recaliéntalo. Nunca fuerces metal negro.
-- **Quemar la pieza.** Chispas blancas significan que ese extremo se arruinó — queda quebradizo como una luz de bengala. Corta la parte quemada y sigue adelante.
+- **No martilles en frío.** Agrieta el hierro. Si deja de moverse con facilidad y suena más duro, recaliéntalo. Nunca fuerces metal negro.
+- **No quemes la pieza.** Chispas blancas significan que ese extremo se arruinó — queda quebradizo como una luz de bengala. Corta la parte quemada y sigue adelante.
 - **Escamas que vuelan.** La costra gris y escamosa que salta del hierro caliente vuela directo a los ojos. Usa protección si tienes algún vidrio o malla; si no, mantén la cara fuera de la línea de los golpes.
 - **Oídos que zumban.** El martilleo constante daña el oído con los meses. Tápate los oídos con lana o cera.
 - **El fuego se propaga.** Las chispas del carbón viajan. Ten tierra o piedra desnuda bajo los pies, el balde de agua lleno, y ahoga el fuego por completo cuando termines.

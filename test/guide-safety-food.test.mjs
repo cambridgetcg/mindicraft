@@ -32,7 +32,7 @@ const ON_THE_FRONT = [
     en: [/Never burn charcoal/, /indoors or in a tent/, /carbon monoxide/, /everyone outside/],
     zh: [/绝不要在屋里或帐篷里生炭火/, /一氧化碳/, /所有人马上到外面去/],
     yue: [/千祈唔好喺屋入面或者帳篷入面生炭火/, /一氧化碳/, /全部人出去外面/],
-    es: [/Nunca quemes carbón/, /dentro de casa o de una carpa/, /monóxido de carbono/, /saca a todos afuera/],
+    es: [/Nunca quemes carbón/, /dentro de casa ni en una carpa o tienda de campaña/, /monóxido de carbono/, /saca a todos afuera/],
   }],
   ['no fire inside a debris hut', 'first-night/debris-hut', {
     en: [/No fire, stove, or candle inside/, /carbon monoxide/],
@@ -98,7 +98,8 @@ test('boil-water: the headline alone gives both times, and the carbon monoxide w
   for (const { code } of languages) {
     const { leads, warnings } = card(code, 'water-and-wild-food/boil-water');
     assert.match(leads[3], minutes[code], code);
-    assert.match(leads[3], /2,000.*6,500/, code);
+    // Spanish writes four-digit numbers without a comma, which there can mean a decimal.
+    assert.match(leads[3], code === 'es' ? /2000.*6500/ : /2,000.*6,500/, code);
     assert.match(warnings[0], /carbon monoxide|一氧化碳|monóxido de carbono/, code);
   }
 });

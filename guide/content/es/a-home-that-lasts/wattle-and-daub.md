@@ -35,7 +35,7 @@ La estructura sostiene el techo, pero los espacios entre los postes son solo agu
 - **Una pared con los pies mojados se pudre.** El barro debe empezar a una mano del suelo, sobre un zócalo de piedra o madera (una base baja), o la tierra sube el agua como una mecha y la pared se desploma.
 - **Una pared sin sombrero se disuelve.** El techo debe sobresalir al menos un antebrazo, para que la lluvia gotee lejos de la cara de la pared. "Buen sombrero y buenas botas" es toda la regla de las paredes de barro.
 - **Un tejido demasiado apretado se rompe; uno demasiado flojo suelta el barro.** El panel debe ceder apenas bajo la palma de tu mano.
-- **Saltarte el estiércol o la paja** da una pared que se ve bien durante un mes y luego se desprende en placas. La fibra no es opcional.
+- **No te saltes el estiércol ni la paja.** Sin ellos, la pared se ve bien durante un mes y luego se desprende en placas. La fibra no es opcional.
 
 ## Cómo funciona
 

@@ -35,13 +35,13 @@ Esta es una temporada de visitas cortas y diarias. Diez minutos al día valen m�
 
 ## Cuidado
 
-- **Sembrar demasiado hondo** — el fracaso más común; la plántula se queda sin reservas antes de alcanzar la luz. Ante la duda, más superficial.
-- **Ahogar de puro cariño.** Las plantas amarillentas en suelo mojado se están ahogando, no tienen sed. Las raíces necesitan aire. Primero la prueba del dedo.
-- **No quitar las que sobran** porque arrancar plántulas sanas se siente mal. Una hilera amontonada da hojas y nada de comida. Quítalas igual.
+- **No siembres demasiado hondo** — es el fracaso más común; la plántula se queda sin reservas antes de alcanzar la luz. Ante la duda, más superficial.
+- **No ahogues las plantas de puro cariño.** Las plantas amarillentas en suelo mojado se están ahogando, no tienen sed. Las raíces necesitan aire. Primero la prueba del dedo.
+- **Quita las que sobran,** aunque te dé pena arrancar plántulas sanas. Una hilera amontonada da hojas y nada de comida.
 - **Una helada tardía después de unos días cálidos** mata las plántulas delicadas. Si amenaza helada, cubre las plantas por la tarde con canastas, vasijas u hojas gruesas — y descúbrelas por la mañana.
-- **Regar las hojas al atardecer** deja las plantas mojadas toda la noche, y las hojas mojadas crían moho y pudrición. Por la mañana, y a la raíz.
+- **No riegues las hojas al atardecer.** Las plantas quedan mojadas toda la noche, y las hojas mojadas crían moho y pudrición. Por la mañana, y a la raíz.
 - **El acolchado amontonado contra los tallos** los pudre como una venda mojada. Deja siempre ese dedo de espacio.
-- **Proteger demasiado tarde.** Una sola noche sin cerco puede borrar un mes. Cerca cuando siembres, no después.
+- **No esperes para proteger.** Una sola noche sin cerco puede borrar un mes. Cerca cuando siembres, no después.
 
 ## Cómo funciona
 

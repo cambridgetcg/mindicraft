@@ -35,11 +35,11 @@ Esta guía da por hecho que ya conoces las reglas de seguridad de "Recolecta pla
 
 ## Cuidado
 
-- **Bayas sueltas y brillantes.** La belladona, y las bayas blancas de la hierba de San Cristóbal, han matado a recolectores. Regla práctica: bayas compuestas sí, bayas sueltas solo con identificación segura, bayas blancas o amarillas nunca.
+- **No comas bayas sueltas y brillantes.** La belladona, y las bayas blancas de la hierba de San Cristóbal, han matado a recolectores. Regla práctica: bayas compuestas sí, bayas sueltas solo con identificación segura, bayas blancas o amarillas nunca.
 - **Castaña de Indias vs castaña dulce.** Cada otoño alguien se come una castaña de Indias. Revisa que haya espinas finas y densas y el pequeño penacho en la punta.
-- **Cualquier cosa parecida a la zanahoria cerca del agua.** La cicuta de agua y la cicuta matan en pequeñas cantidades. No recolectes "zanahorias silvestres" ni "chirivías silvestres" hasta que tengas mucha más experiencia.
-- **Bellotas amargas comidas sin remojar.** No son mortales, pero en cantidad te enferman y te impiden absorber el alimento. Remoja hasta que un mordisquito sepa insípido.
-- **Bordes de carretera y terreno fumigado.** Las plantas absorben los metales del escape y el herbicida. Recolecta al menos a 50 pasos de las carreteras transitadas y nunca en terreno que parezca tratado.
+- **No recolectes nada parecido a la zanahoria cerca del agua.** La cicuta de agua y la cicuta matan en pequeñas cantidades. No recolectes "zanahorias silvestres" ni "chirivías silvestres" hasta que tengas mucha más experiencia.
+- **No comas bellotas amargas sin remojar.** No son mortales, pero en cantidad te enferman y te impiden absorber el alimento. Remoja hasta que un mordisquito sepa insípido.
+- **No recolectes en bordes de carretera ni en terreno fumigado.** Las plantas absorben los metales del escape y el herbicida. Recolecta al menos a 50 pasos de las carreteras transitadas y nunca en terreno que parezca tratado.
 
 ## Cómo funciona
 

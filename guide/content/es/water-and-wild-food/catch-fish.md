@@ -30,16 +30,17 @@ Dos herramientas, dos días. Día uno: el anzuelo y la línea de mano. Día dos:
    - Amarra el embudo en la boca de la canasta, apuntando hacia adentro, para que la trampa tenga una entrada fácil y una salida difícil.
 6. **Coloca la trampa en agua que corre.** Ponla en un canal angosto con la boca del embudo mirando río abajo, para que los peces que suben la corriente naden directo hacia adentro. Apila rocas o clava palos a ambos lados — una cerca llamada presa de pesca — para que la trampa sea el único paso. Sujétala con piedras. Deja carnada adentro. En agua quieta, simplemente húndela con carnada cerca de las plantas.
 7. **Revisa la trampa cada mañana y cada tarde.** Saca lo pescado, pon carnada nueva, vuelve a colocarla.
-8. **Cocina cada pez por completo.** Destrípalo (abre el vientre y saca las entrañas), luego ásalo o hiérvelo hasta que la carne esté opaca y se deshaga en láminas. Los peces de agua dulce en especial pueden cargar parásitos — gusanos que solo mueren con una cocción de verdad. Nada de pescado de agua dulce crudo, jamás.
+8. **Come solo peces que sepas nombrar, y cocina cada uno por completo.** Destrípalo (abre el vientre y saca las entrañas), luego ásalo o hiérvelo hasta que la carne esté opaca y se deshaga en láminas. Los peces de agua dulce en especial pueden cargar parásitos — gusanos que solo mueren con una cocción de verdad. Nada de pescado de agua dulce crudo, jamás.
 
 ## Cuidado
 
-- **Jalar demasiado pronto la línea de mano.** Un anzuelo de aguja solo funciona después de que la carnada fue tragada. Los mordisqueos significan espera; un jalón constante significa actúa.
-- **Pescado de agua dulce crudo o a medio cocer.** Los parásitos del pescado crudo pueden vivir en ti durante años. Cocina hasta que se deshaga en láminas; sin excepciones.
+- **No jales demasiado pronto la línea de mano.** Un anzuelo de aguja solo funciona después de que la carnada fue tragada. Los mordisqueos significan espera; un jalón constante significa actúa.
+- **Nunca comas pescado de agua dulce crudo o a medio cocer.** Los parásitos del pescado crudo pueden vivir en ti durante años. Cocina hasta que se deshaga en láminas; sin excepciones.
+- **Algunos peces son venenosos, y cocinarlos no ayuda.** Come solo un pez que sepas nombrar. Nunca comas uno que se infle como una pelota: el pez globo puede cortarte la respiración en pocas horas. En mares cálidos nunca comas barracuda ni morena, y deja los peces grandes de arrecife, porque pueden llevar un veneno que no se ve, no huele ni sabe a nada. Si después de comer pescado sientes un hormigueo en los labios o la lengua, busca atención médica de inmediato.
 - **Espinas y agallas.** Muchos peces tienen espinas defensivas afiladas. Sujeta con firmeza el cuerpo por detrás de la cabeza, y trata cualquier pinchazo como una herida sucia: lávala bien.
-- **Agua profunda o rápida.** Ningún pez vale que te arrastre la corriente, y el agua fría te roba las fuerzas en minutos. Coloca las trampas donde el agua te llegue por debajo de las rodillas.
+- **Aléjate del agua profunda o rápida.** Ningún pez vale que te arrastre la corriente, y el agua fría te roba las fuerzas en minutos. Coloca las trampas donde el agua te llegue por debajo de las rodillas.
 - **Una trampa con huecos.** Los peces escapan por cualquier agujero más ancho que dos dedos. Teje apretado, y cuando una trampa con carnada salga vacía, revisa primero la unión entre el embudo y la canasta.
-- **Abandonar una trampa.** Una trampa abandonada sigue matando para nadie. Llévatela o rómpela y ábrela cuando te vayas.
+- **Nunca abandones una trampa.** Una trampa abandonada sigue matando para nadie. Llévatela o rómpela y ábrela cuando te vayas.
 
 ## Cómo funciona
 

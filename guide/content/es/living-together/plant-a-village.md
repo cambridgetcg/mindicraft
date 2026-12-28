@@ -39,10 +39,10 @@ No la vas a terminar. Una aldea se planta como un árbol: tú haces bien las pri
 ## Cuidado
 
 - **Lugares hermosos que se inundan o se secan.** Un prado junto al río suele ser terreno de crecidas. Pregunta a los más viejos de la zona hasta dónde ha llegado el agua alguna vez; construye por encima de esa línea.
-- **Comerse la semilla.** Guarda la semilla del próximo año aparte, sellada, y que abrirla sea una decisión del consejo, nunca de una sola persona.
+- **No te comas la semilla.** Guarda la semilla del próximo año aparte, sellada, y que abrirla sea una decisión del consejo, nunca de una sola persona.
 - **Un fundador que nunca se hace a un lado.** Si todo pasa por una sola persona, la aldea muere con ella. Pasa las decisiones al consejo desde temprano.
 - **Acuerdos sin escribir.** "Todo el mundo lo sabe" dura una generación, como mucho. Los límites, las partes y las reglas van al libro, con fechas y testigos.
-- **Crecer por crecer.** Cada diez personas nuevas piden más agua, más grano almacenado y más paciencia en el consejo.
+- **No crezcan por crecer.** Cada diez personas nuevas piden más agua, más grano almacenado y más paciencia en el consejo.
 - **Rencillas que se dejan pudrir.** Un agravio sin resolver parte más aldeas que cualquier sequía. Usa el consejo para escuchar las disputas temprano y a la vista de todos.
 
 ## Cómo funciona

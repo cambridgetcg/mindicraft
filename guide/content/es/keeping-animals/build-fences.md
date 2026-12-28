@@ -41,7 +41,7 @@ La buena noticia: una cerca no necesita clavos ni metal. Unos postes bien hundid
 - **Pudrición a ras de suelo.** Los postes se quiebran justo donde el aire toca la tierra. Carboniza el extremo enterrado, usa madera que resista la pudrición y, aun así, cuenta con reemplazar algunos postes cada par de años.
 - **Las cabras.** Se recargan, trepan, se rascan y ponen a prueba la cerca todos los días. Si una cabra puede meter la cabeza por un hueco, el cuerpo la sigue — o se queda atorada y entra en pánico. Mantén los huecos más angostos que la cabeza de una cabra.
 - **Los excavadores.** Los zorros y los perros cavan por debajo de las cercas. Donde los depredadores sean un riesgo, entierra la base de la cerca 20–30 cm, o tiende piedras planas a lo largo de la base por el lado de fuera.
-- **Construir demasiado grande demasiado rápido.** Un corral pequeño y fuerte vale más que una cerca larga y débil. Empieza con un corral que puedas terminar bien en una semana; ya lo ampliarás después.
+- **No construyas demasiado grande demasiado rápido.** Un corral pequeño y fuerte vale más que una cerca larga y débil. Empieza con un corral que puedas terminar bien en una semana; ya lo ampliarás después.
 
 ## Cómo funciona
 

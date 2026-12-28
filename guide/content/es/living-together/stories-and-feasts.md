@@ -31,12 +31,12 @@ Además, esto es lo más barato que vas a construir jamás. No necesita herramie
 
 ## Cuidado
 
-- **Festejar hasta comerse las reservas del invierno.** Nunca dejes que una noche alegre se coma la comida que debe durar hasta la primavera. Fija de antemano la parte de las reservas que le toca a la fiesta — unos pocos días de comida como mucho — y detente ahí.
-- **Alegría para unos, servicio para otros.** Si las mismas personas cocinan, sirven y limpian en cada fiesta, para ellas es día de trabajo, no fiesta. Túrnense las tareas para que a todos les toque tiempo sentados en el círculo.
-- **Dejar gente fuera.** La viuda, el recién llegado, el raro, la familia que nadie visita — la exclusión en las fiestas corta más hondo que la exclusión en el trabajo. Que sea la tarea de alguien ir a buscarlos.
+- **No festejen hasta comerse las reservas del invierno.** Nunca dejes que una noche alegre se coma la comida que debe durar hasta la primavera. Fija de antemano la parte de las reservas que le toca a la fiesta — unos pocos días de comida como mucho — y detente ahí.
+- **Nada de alegría para unos y servicio para otros.** Si las mismas personas cocinan, sirven y limpian en cada fiesta, para ellas es día de trabajo, no fiesta. Túrnense las tareas para que a todos les toque tiempo sentados en el círculo.
+- **No dejen a nadie fuera.** La viuda, el recién llegado, el raro, la familia que nadie visita — la exclusión en las fiestas corta más hondo que la exclusión en el trabajo. Que sea la tarea de alguien ir a buscarlos.
 - **Juegos que se vuelven rencores.** Los deportes bruscos necesitan límites acordados y un árbitro. Detén cualquier juego en cuanto suban los ánimos — un orgullo torcido sana más lento que un tobillo torcido.
 - **La bebida ahogando la noche.** Si fermentan algo, que en las reuniones sea con medida. La mayoría de las peleas, las heridas y los arrepentimientos del día siguiente en las noches de fiesta vienen del vaso, no de la gente.
-- **Cancelar la alegría cada vez que los tiempos se ponen duros.** Los tiempos duros son justo cuando la gente necesita el fuego y la canción. Encoge la fiesta si hace falta — nunca la saltes.
+- **No cancelen la alegría cada vez que los tiempos se ponen duros.** Los tiempos duros son justo cuando la gente necesita el fuego y la canción. Encoge la fiesta si hace falta — nunca la saltes.
 
 ## Cómo funciona
 

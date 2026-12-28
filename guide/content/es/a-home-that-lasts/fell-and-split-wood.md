@@ -21,7 +21,7 @@ Talar es el trabajo más peligroso de todo este dominio. Un árbol que cae es si
 
 ## Pasos
 
-1. **Elige el árbol.** Tronco recto, pocas ramas bajas, sin podredumbre ni hongos a la vista, y la mitad de abajo sin nudos (los nudos son donde crecieron ramas; detienen las rajaduras en seco). Mira hacia arriba: que no haya ramas muertas colgando.
+1. **Elige el árbol.** Tronco recto, pocas ramas bajas, sin podredumbre ni hongos a la vista, y la mitad de abajo sin nudos (los nudos son donde crecieron ramas; detienen las rajaduras en seco). Mira hacia arriba: que no haya ramas muertas colgando, ni cables eléctricos a menos del doble de la altura del árbol.
 2. **Planea la caída antes del primer hachazo.**
    - Elige la dirección hacia la que el árbol se inclina por sí solo, si es segura — pelear contra la inclinación es trabajo de expertos.
    - Despeja DOS rutas de escape, en ángulo hacia atrás y lejos de la línea de caída, y limpia el suelo alrededor del tronco de todo lo que haga tropezar.
@@ -39,10 +39,10 @@ Talar es el trabajo más peligroso de todo este dominio. Un árbol que cae es si
 
 ## Cuidado
 
-- **Nunca tumbes un árbol de más de dos palmos (30 cm) de grosor hasta que hayas puesto muchos pequeños exactamente donde apuntaste.** Los troncos grandes caen más duro, patean más lejos y no perdonan nada. Primero la destreza, después los árboles grandes. Hasta que el árbol esté en el suelo, todos los demás se quedan a dos largos de árbol o más, en cualquier dirección.
-- **Un árbol inclinado que quedó enganchado en las ramas de otro es un asesino.** No lo trepes, no te pares debajo, no cortes el árbol que lo sostiene. Palanquea la base de lado, desde lejos, hasta que se deslice — o déjalo ahí y elige otro árbol.
+- **Nunca tumbes un árbol de más de dos palmos (30 cm) de grosor hasta que hayas puesto muchos pequeños exactamente donde apuntaste.** Los troncos grandes caen más duro, patean más lejos y no perdonan nada. Primero la destreza, después los árboles grandes. Hasta que el árbol esté en el suelo, todos los demás se quedan a una distancia de al menos el doble de la altura del árbol, en cualquier dirección.
+- **Un árbol inclinado que quedó enganchado en las ramas de otro es un asesino.** No lo trepes, no te pares debajo, no cortes el árbol que lo sostiene. Palanquea la base de lado, desde lejos, hasta que se deslice al suelo. Si no baja, déjalo, márcalo y que nadie se acerque a menos del doble de la altura del árbol hasta que esté en el suelo.
 - **La «silla de barbero»**: un tronco que se raja verticalmente hacia arriba mientras cae, pateando la base con violencia. Una buena muesca delantera y la franja de bisagra ayudan a evitarlo — nunca cortes de lado a lado desde un solo frente.
-- **Cortar hacia tus propias piernas y pies** es la herida de todos los días. Corta siempre de modo que un hachazo desviado pase a un lado de ti, y para en cuanto te canses: la mayoría de los cortes ocurren en la última hora, la del cansancio.
+- **Nunca cortes hacia tus propias piernas ni hacia tus pies.** Es la herida de todos los días. Corta siempre de modo que un hachazo desviado pase a un lado de ti, y para en cuanto te canses: la mayoría de los cortes ocurren en la última hora, la del cansancio.
 - **¿Una cuña atascada?** No la muelas a golpes hasta astillarla. Empieza una segunda cuña más adelante en la grieta; la primera se soltará.
 - **La veta torcida** (corteza que sube en espiral por el tronco) se parte en forma de sacacorchos. Revisa las líneas de la corteza antes de invertirle un día a un tronco.
 

@@ -34,9 +34,9 @@ La pudrición la hacen seres vivos — incontables criaturas diminutas, demasiad
 
 - **Una pila apestosa y babosa** significa demasiado húmeda y demasiado verde — se quedó sin aire. Desármala con la horqueta, mézclale mucho material seco y vuelve a armarla.
 - **Una pila que no hace nada** está demasiado seca, tiene demasiado material seco, o es demasiado chica. Riégala, agrégale verde o estiércol, y hazla crecer hasta el metro.
-- **La carne, la grasa, los huesos y la comida cocinada** atraen ratas, moscas y carroñeros. Déjalos fuera.
-- **El estiércol crudo directo sobre los cultivos** puede enfermarte gravemente. El estiércol va **a la pila** y sale solo como compost terminado — y deja que el compost que lleva estiércol termine del todo, meses y no semanas, antes de que toque cualquier cosa que vayas a comer cruda.
-- **Las malezas con semilla y las plantas enfermas** sobreviven a una pila fría y vuelven a aparecerse por tus camas. Solo una pila caliente y volteada las mata; si tu pila trabaja fría, quema o desecha eso aparte.
+- **Nada de carne, grasa, huesos ni comida cocinada.** Atraen ratas, moscas y carroñeros. Déjalos fuera.
+- **Nunca pongas estiércol crudo directo sobre los cultivos.** Puede enfermarte gravemente. El estiércol va **a la pila** y sale solo como compost terminado — y deja que el compost que lleva estiércol termine del todo, meses y no semanas, antes de que toque cualquier cosa que vayas a comer cruda.
+- **No eches malezas con semilla ni plantas enfermas a una pila fría.** Sobreviven, y vuelven a aparecerse por tus camas. Solo una pila caliente y volteada las mata; si tu pila trabaja fría, quema o desecha eso aparte.
 - **Las hojas venenosas o cerosas** (como las de nogal, o las agujas gruesas de los árboles de hoja perenne) se pudren despacio y algunas frenan el crecimiento de las plantas. Que sean una parte pequeña, o déjalas fuera.
 
 ## Cómo funciona

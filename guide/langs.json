@@ -660,7 +660,7 @@
         "marginNote": "Tu nota",
         "theme": {
           "night": "Noche",
-          "hint": "Página oscura y cálida para leer de noche o durante un apagón; se recuerda solo en este dispositivo. En muchas pantallas de móvil también ahorra batería. Las páginas sin scripts, como Wildfire help (en inglés), siguen el ajuste de tu teléfono."
+          "hint": "Página oscura y cálida para leer de noche o durante un apagón; se recuerda solo en este dispositivo. En muchas pantallas de móvil también ahorra batería. Las páginas sin scripts, como la ayuda para incendios forestales (en inglés), siguen el ajuste de tu teléfono."
         },
         "hall": {
           "catalogue": "Catálogo",
@@ -690,9 +690,9 @@
         "marginSend": "dejar la nota",
         "marginThanks": "Recibida. Los guardianes la leerán — gracias.",
         "marginChoiceRequired": "Elige por separado publicación y conservación antes de enviar.",
-        "marginSaveRemoval": "Guarda ahora esta orden privada de retirada:",
-        "marginReceipt": "Orden privada de retirada",
-        "marginFail": "No se envió — ¿intentas de nuevo?",
+        "marginSaveRemoval": "Guarda ahora este comando privado para retirar la nota:",
+        "marginReceipt": "Comando privado para retirar la nota",
+        "marginFail": "No llegó respuesta, así que tu nota puede estar publicada o no. Espera un minuto y mira las notas de esta guía antes de volver a enviarla.",
         "evidenceAsserted": "tradición — aún sin probar a mano",
         "evidenceTested": "probado a mano ✓",
         "learningSystem": {

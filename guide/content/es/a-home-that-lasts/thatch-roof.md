@@ -36,7 +36,7 @@ Un techo de pasto suena frágil, y sin embargo un techo de paja bien puesto mant
 - **El fuego es el único gran enemigo de la paja.** Nunca dejes que una chimenea o un fogón le mande chispas cerca; mantén el conducto de humo bien alto (lee la guía del fogón antes de encender nada bajo techo). Un incendio en un techo de paja no se apaga con un balde.
 - **El material húmedo se pudre dentro del techo.** Si los juncos o la paja se mojaron con la lluvia, sécalos por completo antes de colocarlos. La humedad sellada adentro se convierte en moho y derrumbe.
 - **Una pendiente suave no se salva con paja más gruesa.** Por debajo de unos 45 grados, reconstruye la estructura más empinada o elige otro techo — corteza, tejuelas de madera o tepes.
-- **Escatimar en amarres** es la manera en que lados enteros del techo se despegan en una sola ráfaga. Amarra cada vara de sujeción, a cada palmo.
+- **No escatimes en amarres.** Cuando faltan, lados enteros del techo se despegan en una sola ráfaga. Amarra cada vara de sujeción, a cada palmo.
 - **Los pájaros y los roedores excavan la paja floja** para hacer nidos. Las hileras apretadas no les dan de dónde agarrar; revisa la cumbrera y los aleros cada primavera.
 - **Nunca trabajes en el techo solo.** Una persona en la escalera y otra pasando manojos y sujetándola. Las caídas, no las tormentas, son el verdadero peligro del techador.
 

@@ -38,8 +38,8 @@ Durante casi toda la historia humana, todo el hilo — cada vela de barco, cada 
 - **El huso se cae y el hilo se revienta.** Le pasa a todo el mundo. Solo sobrepón fibra fresca en la punta rota y tuércelas juntas — las uniones quedan invisibles en la tela terminada.
 - **Demasiada torsión** da un hilo tieso como alambre que se enrosca sobre sí mismo. Estira más rápido, o gira menos.
 - **Muy poca torsión** da un hilo blando que se deshace al jalarlo. Gira más antes de estirar.
-- **Apretar el manojo de fibra dentro del puño** bloquea el estirado por completo — las fibras no pueden deslizarse. Sostén el manojo como a un pájaro en reposo: rodeado, nunca apretado.
-- **Dejar que la torsión corra hasta el manojo entero** lo deja trabado y duro. Mantén siempre un pellizco entre la torsión y el manojo.
+- **No aprietes el manojo de fibra dentro del puño.** Eso bloquea el estirado por completo — las fibras no pueden deslizarse. Sostén el manojo como a un pájaro en reposo: rodeado, nunca apretado.
+- **No dejes que la torsión corra hasta el manojo entero.** Lo deja trabado y duro. Mantén siempre un pellizco entre la torsión y el manojo.
 - **No te juzgues por la primera hora.** Las manos aprenden esto por debajo del nivel de las palabras. Diez minutos, muchas veces al día, valen más que una sesión larga y frustrada.
 
 ## Cómo funciona

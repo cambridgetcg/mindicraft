@@ -32,12 +32,12 @@ Estas enfermedades no las puedes curar tú. Las cura el cuerpo. Tu tarea es mant
 4. **Para la fiebre, refresca con suavidad.** Vístela con ropa ligera, deja que corra el aire, y pásale por la cara, el cuello y los brazos un paño mojado en agua fresca (no helada).
    - No la cubras con montones de cobijas para que "sude la fiebre", ni la metas en agua fría — los escalofríos violentos suben el calor del cuerpo, no lo bajan.
 5. **Mantén todo separado y limpio.** Lávate las manos con jabón o ceniza después de cada contacto, sobre todo después de ayudar con la letrina. Su taza, su cuchara y su plato no tocan la boca de nadie más.
-6. **Revísala cada hora.** ¿Está orinando? ¿La orina es clara u oscura? ¿Responde despierta cuando le hablas? Anótalo o guárdalo en la memoria — estás vigilando las señales de peligro de abajo.
+6. **Revísala cada hora, y ve por ayuda si ves alguna de las señales de peligro de abajo.** ¿Está orinando? ¿La orina es clara u oscura? ¿Responde despierta cuando le hablas? Anótalo o guárdalo en la memoria — estás vigilando las señales de peligro de abajo.
 
 ## Cuidado
 
 - **Ve por ayuda médica de verdad ahora mismo si ves cualquiera de estas señales:** sin orinar por ocho horas o más, u orina muy oscura; ojos hundidos, boca seca, llanto sin lágrimas; la piel del dorso de la mano, al pellizcarla, se queda levantada en vez de volver a su lugar; la persona está somnolienta, confundida o cuesta despertarla; sangre en las heces o en el vómito; cuello rígido o sarpullido con fiebre; una convulsión; respiración rápida y trabajosa; cualquier fiebre en un bebé menor de tres meses. Estas señales significan que el cuidado en casa va perdiendo.
-- **Fiebre que dura más de tres días, o cualquier enfermedad que empeora día tras día** — ve por ayuda. La mayoría de los males de estómago simples mejoran en dos o tres días. **Donde hay malaria (paludismo), no esperes tres días.** Allí, cualquier fiebre necesita una prueba de malaria, y tratamiento si lo es, antes de 24 horas. La peor clase puede matar así de rápido.
+- **Fiebre que dura más de tres días, o cualquier enfermedad que empeora día tras día** — ve por ayuda. La mayoría de los males de estómago simples mejoran en dos o tres días. **Donde hay malaria (paludismo), no esperes tres días.** Cualquier fiebre allí, o en alguien que haya estado en un lugar así en el último año, necesita una prueba de malaria, y tratamiento si lo es, antes de 24 horas. La peor clase puede matar así de rápido.
 - **El agua sin sal ni azúcar no basta** cuando la diarrea es fuerte. El agua sola pasa de largo; la mezcla es lo que el cuerpo sí puede retener.
 - **No des medicinas para "cortar" la diarrea** a un niño, ni a nadie con fiebre o con sangre en las heces. Atrapar la enfermedad adentro puede empeorarla mucho.
 - **Quien cuida se enferma después** si no se lava las manos todas y cada una de las veces. Así es como las familias pierden a dos personas en vez de una.

@@ -37,11 +37,11 @@ Haz este reconocimiento con luz de día, antes de comprometerte con un campament
 
 ## Cuidado
 
-- **El lugar plano, arenoso y resguardado dentro de una cañada.** Es cómodo precisamente porque las crecidas lo barrieron. Este error ahoga campistas en los desiertos, donde las tormentas son raras pero violentas. Duerme en el terreno más alto y aburrido.
-- **Refugiarte bajo el árbol más grande durante una tormenta.** El árbol más alto atrae los rayos, y las tormentas son justo el momento en que caen las ramas muertas. Con truenos, prefiere el terreno bajo entre árboles pequeños de altura pareja.
-- **El campamento con "vista perfecta".** Las vistas significan bordes y viento. Toma la foto y luego acampa lejos del borde.
-- **Confiar en un lugar porque lo revisaste ayer.** El viento, la lluvia y los animales reescriben el terreno cada día. Repite la mirada hacia arriba y el círculo cada vez que vuelvas.
-- **Reconocer el terreno al anochecer y con prisa.** Si la luz se está acabando, encoge tus ambiciones: un lugar pequeño y bien revisado vale más que uno grande y adivinado.
+- **No acampes en el lugar plano, arenoso y resguardado dentro de una cañada.** Es cómodo precisamente porque las crecidas lo barrieron. Este error ahoga campistas en los desiertos, donde las tormentas son raras pero violentas. Duerme en el terreno más alto y aburrido.
+- **No te refugies bajo el árbol más grande durante una tormenta.** El árbol más alto atrae los rayos, y las tormentas son justo el momento en que caen las ramas muertas. Con truenos, prefiere el terreno bajo entre árboles pequeños de altura pareja.
+- **No acampes por la "vista perfecta".** Las vistas significan bordes y viento. Toma la foto y luego acampa lejos del borde.
+- **No confíes en un lugar porque lo revisaste ayer.** El viento, la lluvia y los animales reescriben el terreno cada día. Repite la mirada hacia arriba y el círculo cada vez que vuelvas.
+- **No dejes la revisión del terreno para el anochecer, con prisa.** Si la luz se está acabando, encoge tus ambiciones: un lugar pequeño y bien revisado vale más que uno grande y adivinado.
 
 ## Cómo funciona
 

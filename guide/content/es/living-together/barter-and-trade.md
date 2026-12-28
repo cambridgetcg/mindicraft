@@ -35,8 +35,8 @@ Pero el intercambio solo funciona mientras la gente confía en él. Basta una ba
 ## Cuidado
 
 - **Medidas arregladas o gastadas.** Una balanza con un platillo pesado, una canasta "estándar" con doble fondo. Prueba las medidas contra un peso conocido o entre sí antes de intercambiar, y revisa también las tuyas — las herramientas gastadas se desvían sin malicia.
-- **Lo bueno encima, lo malo debajo.** El engaño clásico: manzanas hermosas tapando las golpeadas. Inspecciona siempre desde el fondo del costal, y deja que inspeccionen lo tuyo de la misma manera.
-- **Intercambiar lo que vas a necesitar en invierno.** Lo que sobra en otoño puede ser hambre en febrero. Aparta primero lo que tu casa necesita para el año, y trátalo como intocable.
+- **Cuidado con lo bueno encima y lo malo debajo.** El engaño clásico: manzanas hermosas tapando las golpeadas. Inspecciona siempre desde el fondo del costal, y deja que inspeccionen lo tuyo de la misma manera.
+- **No cambies lo que vas a necesitar en invierno.** Lo que sobra en otoño puede ser hambre en febrero. Aparta primero lo que tu casa necesita para el año, y trátalo como intocable.
 - **Promesas vagas.** "Un día de estos te ayudo" no es un intercambio; es una discusión futura. Si no queda cerrado hoy, tiene que ser exacto: qué, cuánto, de qué calidad y para cuándo.
 - **La presión y las prisas.** Quien dice "decide ahora mismo o no hay trato" casi siempre esconde algo. Irse siempre está permitido; consulta con la almohada cualquier trato grande.
 - **Tratos abusivos con el desesperado.** Exprimirle el triple a un vecino con hambre funciona exactamente una vez, y toda la aldea lo recuerda. Trata con justicia aun cuando no tengas que hacerlo — sobre todo entonces.

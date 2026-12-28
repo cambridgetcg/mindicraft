@@ -37,7 +37,7 @@ El trabajo va así: cocer, machacar, sacar, prensar, secar. Machacar es casi tod
 - La lejía quema la piel y ciega los ojos. Cúbrete, nunca salpiques, y mantén la olla donde los niños y los animales no alcancen. Si te cae en la piel, enjuaga de inmediato con mucha agua simple más o menos una hora, y busca atención médica si la piel se quemó. Si cae en un ojo, enjuaga con suavidad con agua limpia durante al menos **treinta minutos**, sigue enjuagando en el camino a la ayuda y busca atención médica de verdad en cuanto puedas.
 - La pulpa poco machacada da hojas grumosas y débiles que se parten. No hay atajo; machaca hasta que la prueba del frasco se enturbie pareja.
 - La pulpa se asienta rápido. Revuelve antes de cada inmersión, sin excepción, o las primeras hojas saldrán gruesas y las últimas, delgadas como fantasmas.
-- Levantar con titubeos. Pausar o inclinar el molde a medio camino deja ondas y agujeros. Un solo movimiento suave — y una hoja fallida simplemente vuelve a la tina, no se pierde nada.
+- No levantes con titubeos. Pausar o inclinar el molde a medio camino deja ondas y agujeros. Un solo movimiento suave — y una hoja fallida simplemente vuelve a la tina, no se pierde nada.
 - El secado caliente y rápido. El sol o el lado del fuego encrespa y arruga las hojas. Seca despacio, a la sombra, con peso encima si hace falta.
 - La pudrición agria. La pulpa mojada y las pilas prensadas crían moho en un par de días de calor. Termina cada tanda de principio a fin; no la dejes reposar.
 

@@ -26,7 +26,7 @@ Una sola regla cubre todo lo de esta página: **cocínalo bien, siempre.** Estos
 2. **Con la marea baja, recoge mariscos solo donde la oficina de salud o de pesca diga que es seguro.** Si no hay a quién preguntar, déjalos. Los mejillones y las lapas se aferran a las rocas; las almejas y los berberechos se esconden a un dedo de profundidad bajo la arena mojada, donde ves pequeños agujeros de respiración.
    - Toma solo de agua limpia — nunca cerca de pueblos, desagües, puertos ni de agua que huela mal, porque los mariscos concentran todo lo que hay en el agua.
    - Toma solo los que estén vivos: un mejillón o una almeja debe estar cerrado, o cerrarse cuando lo golpeas suavemente. Desecha los que se queden abiertos, estén rajados o huelan raro.
-   - Hierve o cuece al vapor hasta que las conchas se abran de par en par, y luego dos minutos más. Los que se nieguen a abrirse, tíralos.
+   - Hierve hasta que las conchas se abran de par en par, y luego cinco minutos más. O cuécelos al vapor nueve minutos en una olla que ya esté llena de vapor. Los que se nieguen a abrirse, tíralos.
 3. **Atrapa insectos en los meses cálidos.** Son el alimento más ignorado de la tierra — a igual peso, tienen más proteína que la carne de res.
    - **Los saltamontes y los grillos** son más fáciles al amanecer, cuando el frío los vuelve lentos. Barre el pasto con la mano y mételos en una bolsa.
    - **Las larvas** — gusanos blancos y gordos de escarabajo — viven en los troncos podridos. Parte la madera y recógelas.
@@ -36,12 +36,12 @@ Una sola regla cubre todo lo de esta página: **cocínalo bien, siempre.** Estos
 
 ## Cuidado
 
-- **Mariscos crudos o a medio cocer.** Pueden cargar gérmenes que causan días de enfermedad violenta. Bien abiertos y humeando de calor, más dos minutos — todas las veces.
+- **Nunca comas mariscos crudos o a medio cocer.** Pueden cargar gérmenes que causan días de enfermedad violenta. Bien abiertos, y luego cinco minutos más hirviendo — todas las veces.
 - **Un veneno en los mariscos que no se ve ni se nota al probarlos.** Unos seres diminutos del mar (cuando aparecen en masa se habla de "marea roja") producen un veneno que se acumula en los mariscos. **Cocinarlos no lo destruye.** Los mariscos envenenados se ven y saben como siempre, y el agua puede estar clara. La oficina analiza los mariscos y cierra las costas que no son seguras, así que pregunta antes de cada salida. Si el agua está descolorida o con espuma, o hay peces muertos, no comas ninguno. Si después de comer mariscos sientes hormigueo en los labios o la lengua, busca atención médica de inmediato: el veneno puede hacer que una persona deje de respirar.
-- **Caracoles y babosas crudos.** Pueden cargar un parásito que daña el cerebro (el gusano pulmonar de la rata). Nunca los comas crudos, nunca por una apuesta; cocínalos fuerte y por largo rato, y lávate las manos después de tocarlos.
-- **Insectos brillantes, peludos o apestosos.** Los colores de advertencia y la pelusa suelen significar defensas químicas. Apagado, sencillo y abundante: ese es el menú.
+- **Nunca comas caracoles ni babosas crudos.** Pueden cargar un parásito que daña el cerebro (el gusano pulmonar de la rata). Ni siquiera por una apuesta. Cocínalos fuerte y por largo rato, y lávate las manos después de tocarlos.
+- **No comas insectos brillantes, peludos o apestosos.** Los colores de advertencia y la pelusa suelen significar defensas químicas. Apagado, sencillo y abundante: ese es el menú.
 - **Alergias a los insectos.** Si los camarones u otros mariscos te hacen daño, los insectos también podrían — son primos cercanos. Prueba primero un pedacito cocido y espera unas horas.
-- **Vaciar un nido o una roca.** Toma un poco de muchos lugares, nunca todo de uno, o la próxima temporada no habrá nada.
+- **No vacíes un nido ni una roca.** Toma un poco de muchos lugares, nunca todo de uno, o la próxima temporada no habrá nada.
 
 ## Cómo funciona
 

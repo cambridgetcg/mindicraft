@@ -35,10 +35,10 @@ El mar está lleno de ella. Cada cubo de agua de mar tiene más o menos una part
 ## Cuidado
 
 - **Agua sucia da sal sucia.** Nunca uses agua de puertos, de charcas estancadas ni de ningún lugar que huela mal. Todo lo malo que trae el agua se concentra al hervirla.
-- **Quemar la sal al final.** Un fuego fuerte sobre sal casi seca la quema hasta dejarla amarga y parda, y puede rajar la olla. Termina despacio, sobre brasas, removiendo.
+- **No quemes la sal al final.** Un fuego fuerte sobre sal casi seca la quema hasta dejarla amarga y parda, y puede rajar la olla. Termina despacio, sobre brasas, removiendo.
 - **Un regusto amargo en el último líquido.** Las últimas cucharadas de líquido que se niegan a cristalizar guardan las sales amargas del mar. Si tu sal sabe amarga, la próxima vez escurre ese último líquido antes del secado final.
 - **Ollas rajadas.** Las ollas de barro odian los cambios bruscos de calor y odian hervir en seco. Mantén líquido en la olla hasta el mismísimo final, y calienta las ollas con suavidad.
-- **Quedarte sin leña a mitad de camino.** La salmuera a medio hervir puede quedarse esperándote sin problema — no se pierde nada. Pero junta el doble de leña de la que calculas antes de empezar.
+- **No te quedes sin leña a mitad de camino.** La salmuera a medio hervir puede quedarse esperándote sin problema — no se pierde nada. Pero junta el doble de leña de la que calculas antes de empezar.
 
 ## Cómo funciona
 

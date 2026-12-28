@@ -18,7 +18,7 @@ La mantequilla sale de la crema, la capa de grasa que flota hacia arriba. El que
 - **Un paño limpio de tejido fino** — para escurrir el queso. Hiérvelo antes de usarlo.
 - **Una cucharada de yogur vivo** — para agriar la leche hervida del queso. Vivo quiere decir que sus bacterias buenas siguen vivas.
 - **Sal** — da sabor y conserva tanto la mantequilla como el queso.
-- **Agua fría y limpia** — para lavar la mantequilla.
+- **Agua fría, hervida antes y ya enfriada** — para lavar la mantequilla.
 - **Agua hirviendo** — para escaldar antes cada recipiente, frasco y cuchara. Los utensilios sucios convierten la leche en veneno en vez de comida.
 
 ## Pasos
@@ -29,7 +29,7 @@ La mantequilla sale de la crema, la capa de grasa que flota hacia arriba. El que
 4. **Agita.** Tapa bien apretada, frasco a la mitad, y agita con ritmo constante. Primero se vuelve crema batida. Sigue: después de 10 a 30 minutos, de pronto "se corta": aparecen granos amarillos de mantequilla en un líquido blanco y ligero llamado suero de mantequilla. Bébelo o hornea con él.
 5. **Lava la mantequilla.** Escurre el suero, agrega agua fría, y presiona y dobla la mantequilla con una cuchara. Tira el agua turbia y repite hasta que salga clara. El suero que queda dentro hace que la mantequilla se eche a perder rápido.
 6. **Sala y guarda.** Amásale sal — más o menos una cucharadita rasa por un trozo del tamaño de tu puño. Prénsala dentro de una olla, cúbrela y mantenla fresca. Dura semanas.
-7. **Ahora el queso: dale un hervor a la leche, déjala entibiar y agríala con yogur vivo.** Sirve leche entera o descremada. Mézclale la cucharada de yogur, tápala y déjala en un cuarto tibio (20 a 25 °C) durante uno o dos días, hasta que cuaje como una natilla suave y huela limpiamente ácida — como yogur. La leche cruda también se agria sola, sin yogur, pero sus gérmenes se quedan en el queso. Lee el primer Cuidado antes de elegir ese camino, y nunca lo hagas así para alguien embarazada, para un niño pequeño, ni para alguien viejo o ya enfermo.
+7. **Ahora el queso: dale un hervor a la leche, déjala entibiar y agríala con yogur vivo.** Puedes usar leche entera o descremada. Cuando esté como un baño caliente, a unos 43 °C, mézclale la cucharada de yogur. Tápala, envuelve la olla en cobijas y mantenla así de caliente de 4 a 8 horas, hasta que cuaje como una natilla suave y huela limpiamente ácida — como yogur. Un cuarto normal es demasiado frío: ahí los gérmenes del yogur casi no crecen, y otros sí pueden. Si para entonces no cuajó, tírala. La leche cruda también se agria sola, pero no hagas queso así: sus gérmenes se quedan en el queso y pueden enfermar gravemente a cualquiera.
 8. **Caliéntala con suavidad (opcional, pero mejor).** Pon la olla dentro de agua caliente hasta que la cuajada quede tibia al tacto de la mano, unos 40 °C. La cuajada se afirma y la parte acuosa — el suero — se separa con claridad.
 9. **Escurre.** Vierte todo en el paño hervido, ata las esquinas y cuélgalo sobre un recipiente de 6 a 12 horas. El suero gotea hacia afuera; el queso blanco y suave queda en el paño. Dale el suero a los cerdos o a las gallinas. Bébelo tú solo si la leche se hirvió primero.
 10. **Sala el queso** — una pizca pequeña bien mezclada por cada puñado, al gusto. Cómelo en una semana, guardado en un lugar fresco. Sálalo más fuerte y prénsalo bajo un peso durante un día, y dura más.

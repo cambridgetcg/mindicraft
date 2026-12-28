@@ -27,11 +27,11 @@ La vieja regla práctica se llama la regla de los tres, y aunque sus números so
 
 ## Cuidado
 
-- **Perseguir comida el primer día.** Este es el clásico error fatal: horas buscando bayas mientras la ropa sigue mojada y el sol se pone. Di la regla en voz alta — "semanas sin comida, horas sin calor" — y ve primero a construir la pared.
-- **Mojarte para conseguir agua o comida.** Vadear un arroyo frío te empapa, y la ropa mojada cerca del punto de congelación puede bajar tu cuerpo por debajo de los 35 °C — el punto llamado hipotermia, donde el temblor se convierte en confusión. Mantente seco aunque te cueste una ruta más lenta.
-- **Sudar mientras construyes el refugio en el frío.** El sudor es agua sobre tu piel, y lo mojado mata el calor. Trabaja despacio, ábrete las capas de ropa mientras trabajas y ciérralas cuando pares.
-- **Beber agua claramente sucia por pánico el primer día.** Tienes días de margen: úsalos para hervirla o para encontrar una fuente más limpia. (En un verdadero último recurso, a días de cualquier ayuda, la deshidratación mata más rápido — pero casi nadie que lea esto está en ese punto, así que hazla segura.)
-- **Tratar los tres como números exactos.** Son promedios honestos, no promesas. La inmersión en agua fría, una herida, una enfermedad o el calor del desierto encogen todos los números. Cuando las condiciones son duras, actúa como si cada reloj te diera la mitad del tiempo.
+- **No salgas a perseguir comida el primer día.** Este es el clásico error fatal: horas buscando bayas mientras la ropa sigue mojada y el sol se pone. Di la regla en voz alta — "semanas sin comida, horas sin calor" — y ve primero a construir la pared.
+- **No te mojes para conseguir agua o comida.** Vadear un arroyo frío te empapa, y la ropa mojada cerca del punto de congelación puede bajar tu cuerpo por debajo de los 35 °C — el punto llamado hipotermia, donde el temblor se convierte en confusión. Mantente seco aunque te cueste una ruta más lenta.
+- **No sudes mientras construyes el refugio en el frío.** El sudor es agua sobre tu piel, y lo mojado mata el calor. Trabaja despacio, ábrete las capas de ropa mientras trabajas y ciérralas cuando pares.
+- **No bebas agua claramente sucia por pánico el primer día.** Tienes días de margen: úsalos para hervirla o para encontrar una fuente más limpia. (En un verdadero último recurso, a días de cualquier ayuda, la deshidratación mata más rápido — pero casi nadie que lea esto está en ese punto, así que hazla segura.)
+- **No tomes los tres como números exactos.** Son promedios honestos, no promesas. La inmersión en agua fría, una herida, una enfermedad o el calor del desierto encogen todos los números. Cuando las condiciones son duras, actúa como si cada reloj te diera la mitad del tiempo.
 
 ## Cómo funciona
 

@@ -21,11 +21,11 @@ Mantén la calma y habla con calma. Una persona herida imita la voz más tranqui
 
 ## Pasos
 
-1. **Quemaduras: enfría primero, y sigue enfriando.**
+1. **Quemaduras: bajo agua fresca corriente durante 20 minutos completos, nunca hielo.**
    - Vierte o deja correr agua limpia y fresca sobre la quemadura durante 20 minutos completos. Es mucho más de lo que parece natural — tómale el tiempo. El enfriamiento sigue actuando mucho después de que el fuego se fue, porque el calor dentro de la piel sigue quemando.
-   - ¿Te quemó lejía, cal u otro químico? Primero sacude el polvo seco, luego enjuaga con mucha agua más o menos una hora, y busca atención médica.
-   - Usa agua fresca, no hielo ni agua helada — el frío extremo daña aún más la piel quemada.
-   - Quita ya los anillos, pulseras y ropa apretada cerca de la quemadura, antes de que empiece la hinchazón.
+   - ¿Te quemó lejía, cal u otro químico? Cúbrete las manos, quita la ropa que haya tocado y sacude el polvo seco. Luego enjuaga con mucha agua más o menos una hora, y busca atención médica.
+   - Usa agua fresca, no hielo ni agua helada — el frío extremo daña aún más la piel quemada. Enfría solo la quemadura, y mantén abrigado el resto del cuerpo.
+   - Quita ya los anillos, pulseras y ropa apretada cerca de la quemadura, antes de que empiece la hinchazón. Nunca despegues nada que esté pegado a la quemadura.
    - No revientes las ampollas. La piel de la ampolla es la cubierta limpia del propio cuerpo.
    - Después de enfriar, pon una tela limpia, seca y sin pelusa suelta sobre la quemadura, sin apretar. Nada de presionar ni envolver apretado.
    - Nunca pongas mantequilla, aceite, pasta de dientes, lodo ni ceniza en una quemadura. Encierran el calor y añaden gérmenes.
@@ -51,7 +51,7 @@ Mantén la calma y habla con calma. Una persona herida imita la voz más tranqui
 - **Nunca muevas a alguien que pueda haberse lastimado el cuello o la espalda** — tras una caída desde altura o un golpe en la cabeza o la columna — a menos que el fuego, el agua o un derrumbe te obliguen. Moverlo puede dejarlo paralizado. Mantén la cabeza quieta, mantenlo abrigado, y lleva la ayuda hasta él.
 - **Los amarres siempre se sienten bien al principio, y luego la hinchazón los vuelve apretados.** Revisa las tablillas, vendajes y cabestrillos cada hora el primer día. Afloja temprano.
 - **El shock es el asesino silencioso después de las lesiones grandes** — piel pálida, fría y sudorosa, pulso rápido y débil, confusión. Acuesta a la persona, levántale las piernas salvo que sean lo lesionado, mantenla abrigada, y trata el viaje hacia atención de verdad como urgente.
-- **"Aguantar caminando" una fractura o una torcedura fuerte** convierte una lesión de seis semanas en una cojera permanente. Quieto y en reposo sana; usado y sacudido, no.
+- **No "aguantes caminando" una fractura ni una torcedura fuerte.** Eso convierte una lesión de seis semanas en una cojera permanente. Quieto y en reposo sana; usado y sacudido, no.
 
 ## Cómo funciona
 

@@ -43,7 +43,7 @@ Todo el oficio se reduce a tres ideas: uniones que traban madera con madera, tri
 
 - **El día de izado es el día del peligro.** Las vigas sobre las cabezas pueden caer; levanta con las piernas, mantén a todos del mismo lado, acuerden las palabras («arriba — sostén — abajo») antes de levantar, y nunca te pares bajo una viga que aún no tiene clavija.
 - **Los postes enterrados sin tratar se pudren en la línea del suelo en pocos años** — y la casa queda parada sobre tobillos podridos. Carboniza los pies, páralos sobre piedras y dale pendiente a la tierra para que el agua corra lejos de cada poste.
-- **Saltarse las riostras porque «hoy se siente firme».** Los amarres verdes se aflojan y el suelo se asienta. El primer viento fuerte encuentra cada triángulo que falta. Pon riostras en cada esquina, en ambas direcciones.
+- **No te saltes las riostras porque «hoy se siente firme».** Los amarres verdes se aflojan y el suelo se asienta. El primer viento fuerte encuentra cada triángulo que falta. Pon riostras en cada esquina, en ambas direcciones.
 - **Los nudos y grietas de un poste cargan la casa entera.** Pon tu madera más limpia y derecha en los postes y las soleras; usa las piezas nudosas para riostras y tramos cortos.
 - **Una estructura fuera de escuadra pelea contigo para siempre**: nada de lo que sigue encaja. Vuelve a revisar las diagonales después de plantar los postes, y otra vez después de poner las soleras, mientras las cosas todavía se pueden acomodar.
 - **La madera verde encoge al secarse.** Cuenta con que las uniones se aflojen en los primeros meses; recorre la estructura cada luna, reclava las clavijas y vuelve a apretar los amarres.

@@ -30,12 +30,12 @@ Una familia puede levantar una casa. Ninguna familia sola puede cavar un pozo co
 
 ## Cuidado
 
-- **Empezar por el proyecto más grandioso.** Un salón a medio construir desanima; un pozo terminado recluta.
+- **No empiecen por el proyecto más grandioso.** Un salón a medio construir desanima; un pozo terminado recluta.
 - **La podredumbre del que no aporta.** Una casa que se salta los días de trabajo mientras usa el pozo cría diez más. La lista del encargado, leída en consejo, mantiene los aportes honestos. El remedio es reponer los días perdidos, decidido según las reglas acordadas.
 - **Nadie responsable del mantenimiento.** "Trabajo de todos" quiere decir trabajo de nadie. Toda obra común necesita su encargado y su cuota de reparación, para siempre.
 - **Una persona adueñándose en silencio de lo compartido.** Si el pozo queda en el terreno de alguien, o la llave del salón vive en un solo bolsillo, acuerden primero las reglas de acceso en consejo y pónganles testigos.
-- **Saltarse la seguridad de los finales.** Los pozos sin tapa ahogan niños; los puentes sin baranda ahogan adultos; un salón sin dos salidas es una trampa de fuego. Estas son las primeras cosas que hay que construir bien, no las últimas.
-- **Construir más allá de la fuerza de la aldea.** Si la obra se detiene un mes, encójanla en consejo en lugar de abandonarla. Un puente modesto y terminado vale más que uno magnífico y abandonado.
+- **No se salten la seguridad de los finales.** Los pozos sin tapa ahogan niños; los puentes sin baranda ahogan adultos; un salón sin dos salidas es una trampa de fuego. Estas son las primeras cosas que hay que construir bien, no las últimas.
+- **No construyan más allá de la fuerza de la aldea.** Si la obra se detiene un mes, encójanla en consejo en lugar de abandonarla. Un puente modesto y terminado vale más que uno magnífico y abandonado.
 
 ## Cómo funciona
 

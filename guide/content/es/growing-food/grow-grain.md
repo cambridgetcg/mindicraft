@@ -12,7 +12,7 @@ El grano se cultiva distinto que una cama de verduras: lo siembras tupido, todo 
 
 ## Necesitas
 
-- **Grano para semilla** — granos enteros, sin quebrar, de trigo, cebada o maíz que todavía germinen. Haz la prueba primero: 10 semillas en un paño húmedo; si germinan 7, la semilla es buena. Necesitas más o menos 1–2 puñados grandes de trigo o cebada por franja de un paso de ancho, o unos 2–3 kg para una parcela de 10 por 10 pasos. De maíz, mucho menos — una semilla por planta.
+- **Grano para semilla** — granos enteros, sin quebrar, de trigo, cebada o maíz que todavía germinen. La semilla comprada puede venir cubierta de veneno y teñida para avisarte: siémbrala, pero nunca la comas ni se la des a los animales. Haz la prueba primero: 10 semillas en un paño húmedo; si germinan 7, la semilla es buena. Necesitas más o menos 1–2 puñados grandes de trigo o cebada por franja de un paso de ancho, o unos 2–3 kg para una parcela de 10 por 10 pasos. De maíz, mucho menos — una semilla por planta.
 - **Terreno abierto y soleado** — el grano odia la sombra y el suelo encharcado. Una pendiente suave que drene es perfecta.
 - **Una herramienta para cavar** — azadón, pala o un palo bifurcado y fuerte — para romper y aflojar la tierra hasta una mano de profundidad.
 - **Un rastrillo o una rama con hojas** para tapar la semilla después de sembrar.

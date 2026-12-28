@@ -64,6 +64,6 @@ Sigue a una vasija dentro del fuego, umbral por umbral. La arcilla está hecha d
 
 ## Para ir más lejos
 
-- **Una primera prueba segura hoy mismo:** haz tres bolitas de arcilla del tamaño del pulgar — una sola, una con arena, una todavía húmeda — y ponlas al borde de una fogata con un palo de madera verde; luego aléjate bien. Mañana la húmeda seguramente habrá reventado; las otras dan timbre al golpearlas. La guía entera, en miniatura.
+- **Una primera prueba segura hoy mismo:** haz dos bolitas de arcilla del tamaño del pulgar, una sin nada y otra con arena, y déjalas secar hasta que ya no se sientan frescas contra la mejilla. Ponlas al borde de una fogata con un palo de madera verde, y aléjate bien. Mañana golpéalas con suavidad y escucha si dan timbre. Nunca metas una húmeda para ver qué pasa: lanza pedazos calientes. La guía entera, en miniatura.
 - **Haz crecer el hoyo hasta ser un horno.** Unas paredes alrededor del fuego guardan el calor en lugar de derramarlo al cielo — eso es todo lo que es un horno — y empujan más allá del techo de 900 °C del hoyo, hacia vasijas más duras y, con el tiempo, impermeables.
 - **Profundiza en los vecinos:** «Moldea vasijas con pellizcos y rollos» para construir con desgrasante desde el principio, y «Mantén el fuego día y noche» para el arte del fuego en el que esta guía se apoya.

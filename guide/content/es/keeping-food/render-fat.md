@@ -32,7 +32,7 @@ A esto de derretir la grasa se le llama **fundirla**. Y no significa más que es
 
 ## Cuidado
 
-- **La grasa caliente quema peor que el agua hirviendo.** Se pega a la piel y no se quita rápido. Mantén el fuego bajo, mantén a los niños lejos, y nunca dejes que salpique agua en una olla de grasa muy caliente — puede escupir con violencia. El chorrito de agua va solo al principio, con la olla todavía fría.
+- **La grasa caliente quema peor que el agua hirviendo.** Se pega a la piel y no se quita rápido. Mantén el fuego bajo, mantén a los niños lejos, y nunca dejes que salpique agua en una olla de grasa muy caliente — puede escupir con violencia. El chorrito de agua va solo al principio, con la olla todavía fría. Si la grasa se prende, nunca le eches agua: tapa la olla con una tapa o una tabla, y no la destapes hasta que esté fría.
 - **El fuego alto la arruina.** La grasa que humea y se oscurece se quemó. Sabe amarga y se echa a perder más rápido. Si ves humo, retírala del fuego de inmediato.
 - **Los restos de carne y sangre pudren la tanda.** Cualquier resto rojo se pudre dentro de la grasa y vuelve rancia toda la olla — es decir, vieja, agria, con mal olor. Recorta y cuela bien.
 - **El agua que queda dentro trae podredumbre.** Si tu grasa terminada tiene gotitas de líquido atrapadas, recaliéntala con suavidad y deja que toda el agua salga en vapor antes de sellar.
