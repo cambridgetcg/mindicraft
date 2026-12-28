@@ -111,38 +111,55 @@ test('nothing hides outside the main part, in the head, in a class, or in a clos
   refuses('html', '</details>', '');
 });
 
-test('every sentence that stands on the page or in quick.txt today stays there', () => {
-  // Without this a line could be taken out of build.mjs and wildfire-reading.mjs
-  // together, and nobody who signs would hear of it.
+test('every sentence stays on the page and in both texts, in this order', () => {
+  // Without this a step could be taken out, moved, or given to another country in
+  // build.mjs and wildfire-reading.mjs together, and nobody who signs would hear of it.
   const { boundary, care, page_words: page, paths, regions, sources, support_needs: needs } = edition;
-  const both = [
-    ...Object.values(care),
-    ...['live_status', 'authority', 'emergency', 'privacy'].map((key) => boundary[key]),
-    page.limits.lost_person,
-    ...paths.flatMap(({ summary, say, steps }) => [summary, say, ...steps.map(({ text }) => text)]),
-    ...needs.flatMap(({ title, ask }) => [title, ask]),
-    ...regions.flatMap(({ title, scope, emergency, links }) => [
-      title, scope, ...(emergency ? [emergency.display] : []),
-      ...links.flatMap(({ label, purpose }) => [label, purpose]),
-    ]),
-    ...sources.flatMap(({ title, publisher }) => [title, publisher]),
+  const { top_box: top, leave_steps: signs, text_files: text, limits } = page;
+  const [leave] = paths;
+  const greeting = [care.title, care.message, care.next_step];
+  const edges = [boundary.live_status, boundary.authority, boundary.emergency, boundary.privacy];
+  const calls = regions.filter(({ emergency }) => emergency);
+  const pairs = calls.flatMap(({ title, emergency }) => [title, emergency.display]);
+  const danger = [
+    leave.steps[0].text, text.shelter, text.cannot_leave, text.caught_outside, text.call,
+    ...pairs, top.call_elsewhere,
   ];
-  const onPage = [
-    ...both, ...paths.map(({ title }) => title),
-    ...[page.top_box, page.leave_steps].flatMap((group) => Object.values(group)),
-    ...['exception', 'choose_region', 'reopen', 'danger', 'call'].map((key) => page.limits[key]),
+  const path = ({ summary, steps, say }, sign = {}) => [
+    summary, ...steps.flatMap(({ id, text: words }) => [...(sign[id] ? [sign[id]] : []), words]), say,
   ];
-  const onCard = [
-    page.text_files.shelter, page.text_files.cannot_leave, page.text_files.caught_outside,
-    page.text_files.call, page.top_box.call_elsewhere, ...paths[0].steps.map(({ text }) => text),
-    ...regions.flatMap(({ emergency }) => (emergency ? [emergency.display] : [])),
-  ];
-  for (const [name, expected] of [
-    ['html', onPage],
-    ['quick', [...both, ...onCard, page.limits.saved_copy]],
-    ['leaveNow', [...onCard, boundary.authority, page.limits.live]],
-  ]) {
-    for (const line of expected) assert.ok(reading[name].includes(line), `${name}: ${line}`);
+  const asks = needs.flatMap(({ title, ask }) => [title, ask]);
+  const help = (before) => regions.flatMap(({ title, scope, emergency, links }) => [
+    title, scope, ...(emergency ? [...before, emergency.display] : []),
+    ...links.flatMap(({ label, purpose }) => [label, purpose]),
+  ]);
+  const cited = sources.flatMap(({ title, publisher }) => [title, publisher]);
+
+  for (const [name, expected] of Object.entries({
+    html: [
+      top.heading_above, top.heading, leave.steps[0].text, top.shelter_question, top.shelter_answer,
+      top.call, ...calls.flatMap(({ title, emergency }) => [`to ${emergency.call}`, title, emergency.display]),
+      top.call_elsewhere, top.button_leave_now, top.button_cannot_leave, top.button_caught_outside,
+      top.button_official_help, signs.heading_above, leave.title, ...path(leave, signs),
+      ...greeting, ...edges, limits.exception, limits.lost_person,
+      ...paths.slice(1).flatMap((other) => [other.title, ...path(other)]),
+      ...asks, limits.choose_region, limits.reopen, ...help([limits.danger, limits.call]), ...cited,
+    ],
+    quick: [
+      ...danger, ...greeting, ...edges, limits.lost_person, ...paths.flatMap((each) => path(each)),
+      ...asks, limits.saved_copy, ...help([limits.emergency]), ...cited,
+    ],
+    leaveNow: [
+      text.card_title, ...danger, ...leave.steps.slice(1).map(({ text: words }) => words), leave.say,
+      boundary.authority, limits.live, ...calls.flatMap(({ title, scope }) => [title, scope]),
+    ],
+  })) {
+    const pieces = reading[name].map((piece) => piece.mark ?? piece);
+    let at = 0;
+    for (const line of expected) {
+      at = pieces.indexOf(line, at) + 1;
+      assert.ok(at > 0, `${name}, missing or moved: ${line}`);
+    }
   }
 });
 

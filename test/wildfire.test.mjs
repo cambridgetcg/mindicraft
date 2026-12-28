@@ -170,7 +170,7 @@ test('signs that a reader cannot see, or would take for another letter or number
   ]) {
     const changed = copy();
     const step = stepOf(changed, 'leave-now', 'official-route');
-    step.text = step.text.replace('Do not', `Do n${String.fromCodePoint(code)}ot`);
+    step.text = `${step.text.slice(0, 5)}${String.fromCodePoint(code)}${step.text.slice(5)}`;
     const expected = `steps\\[1\\]\\.text holds U\\+${code.toString(16).toUpperCase().padStart(4, '0')}`;
     assert.throws(() => prepare(changed), new RegExp(expected, 'u'), name);
   }
