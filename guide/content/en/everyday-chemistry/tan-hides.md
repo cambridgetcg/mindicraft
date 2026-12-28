@@ -13,7 +13,7 @@ The work is simple but slow, and the skin sets the schedule. Most of the month i
 ## You need
 
 - **A fresh hide** from an animal that was healthy when it was killed, worked as soon as possible after skinning. Never skin an animal found dead or one that died of sickness: anthrax passes to people from hides. If you must wait, cover the flesh side thickly with salt or dry it flat in shade. A warm wet hide left overnight is often already too far gone.
-- **Tannin-rich bark, a lot** — oak is best; chestnut, willow, spruce, acacia, and hemlock also work — hemlock here means the big evergreen *tree*, not the small white-flowered poison-hemlock plant, which is deadly to chew. Chew a sliver: a strong dry, puckering bitterness means tannin. You want roughly as much dry bark by weight as the wet hide weighs — a big basketful, pounded to crumbs, per medium hide.
+- **Tannin-rich bark, a lot** — oak is best; chestnut, willow, spruce, acacia, and hemlock also work — hemlock here means the big evergreen *tree*, not the small white-flowered poison-hemlock plant, which is deadly to chew. Chew a sliver, only from a tree you can name, and spit it out: a strong dry, puckering bitterness means tannin. You want roughly as much dry bark by weight as the wet hide weighs — a big basketful, pounded to crumbs, per medium hide.
 - **A smooth log (the beam)**, thigh-thick, propped at an angle to drape the hide over.
 - **A blunt scraper** — a flat stone edge or split bone, dull enough not to cut. Sharp blades ruin hides.
 - **Wood ash** from a clean fire, to make the soak that loosens hair — a double handful per bucket to start.
