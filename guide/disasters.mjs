@@ -17,8 +17,9 @@ export const HAZARD_ORDER = Object.freeze([
   'heat', 'cold', 'drought', 'without-power-and-water',
 ]);
 // Where official advice differs, each place reads its own authority first
-// (Yu, 28 December 2026). The site never asks where anyone is, so an edition
-// starts with the places that read it, and every row carries its place's name.
+// (Yu, 28 December 2026). The site never asks where anyone is: a reader picks a
+// place, which is an ordinary page of its own, and until then an edition starts
+// with the places that read it. Every row carries its place's name.
 export const HOME_PLACES = Object.freeze({
   en: ['united-kingdom', 'united-states', 'hong-kong', 'canada', 'australia', 'new-zealand', 'india', 'philippines', 'south-africa'],
   zh: ['mainland-china', 'taiwan', 'hong-kong'],
@@ -31,6 +32,11 @@ export function homeFirst(code, items, placeOf) {
   const own = items.filter((item) => home.includes(placeOf(item))).sort((a, b) => home.indexOf(placeOf(a)) - home.indexOf(placeOf(b)));
   return { own, others: items.filter((item) => !home.includes(placeOf(item))) };
 }
+// The places a reader can pick: those with a row of their own somewhere.
+export function placesOf(source) {
+  const spoken = new Set(source.hazards.flatMap(({ by_place }) => by_place.flatMap(({ rows }) => rows.map(({ place }) => place))));
+  return source.regions.filter(({ id }) => spoken.has(id));
+}
 
 const fail = (message) => {
   throw new Error(`disasters: ${message}`);
@@ -40,7 +46,7 @@ const keys = (value, required, optional, label) => {
   for (const key of required) if (!(key in value)) fail(`${label} is missing ${key}`);
   for (const key of Object.keys(value)) if (!required.includes(key) && !optional.includes(key)) fail(`${label} has unknown field ${key}`);
 };
-const text = (value, label, max = 550) => {
+const text = (value, label, max = 620) => {
   if (typeof value !== 'string' || !value.trim() || value !== value.trim()) fail(`${label} must be trimmed text`);
   if (value.length > max) fail(`${label} is ${value.length} characters, over ${max}`);
   if (/<[/!a-z]/iu.test(value)) fail(`${label} must be plain text`);
@@ -94,12 +100,13 @@ export function prepareDisasters(source, { slugs }) {
   const ids = source.hazards.map((hazard) => hazard.id);
   if (JSON.stringify(ids) !== JSON.stringify(HAZARD_ORDER)) fail(`hazards must be, in order, ${HAZARD_ORDER.join(', ')}`);
   const regionIds = new Set(source.regions.map(({ id }) => id));
+  for (const id of ids) if (regionIds.has(id)) fail(`${id} is both a disaster and a place, and they share addresses`);
   let steps = 0;
   let choices = 0;
   for (const hazard of source.hazards) {
     keys(hazard, ['id', 'title', 'first', 'guides', 'by_place', 'differs', ...Object.keys(HELP_PARTS)], [], hazard.id);
-    four(hazard.title, `${hazard.id}.title`, 100);
-    four(hazard.first, `${hazard.id}.first`, 180);
+    four(hazard.title, `${hazard.id}.title`, 130);
+    four(hazard.first, `${hazard.id}.first`, 230);
     for (const [part, bounds] of Object.entries(HELP_PARTS)) {
       list(hazard[part], `${hazard.id}.${part}`, bounds).forEach((item, i) => step(item, `${hazard.id}.${part}[${i}]`));
       steps += hazard[part].length;
@@ -107,7 +114,8 @@ export function prepareDisasters(source, { slugs }) {
     const asked = new Set();
     for (const [i, choice] of list(hazard.by_place, `${hazard.id}.by_place`, [0, 6]).entries()) {
       const label = `${hazard.id}.by_place[${i}]`;
-      keys(choice, ['part', 'step', 'rows', 'elsewhere'], [], label);
+      keys(choice, ['part', 'step', 'about', 'rows', 'elsewhere'], [], label);
+      four(choice.about, `${label}.about`, 130);
       if (!(choice.part in HELP_PARTS) || !hazard[choice.part][choice.step]) fail(`${label} belongs to no step`);
       if (asked.has(`${choice.part} ${choice.step}`)) fail(`${label} is the second choice on one step`);
       asked.add(`${choice.part} ${choice.step}`);
@@ -117,16 +125,16 @@ export function prepareDisasters(source, { slugs }) {
         if (!regionIds.has(row.place) || row.place === 'elsewhere') fail(`${label}.rows[${j}] names an unknown place ${row.place}`);
         if (places.has(row.place)) fail(`${label} names ${row.place} twice`);
         places.add(row.place);
-        four(row.who, `${label}.rows[${j}].who`, 120);
-        four(row.says, `${label}.rows[${j}].says`, 320);
+        four(row.who, `${label}.rows[${j}].who`, 170);
+        four(row.says, `${label}.rows[${j}].says`, 430);
         sources(row.sources, `${label}.rows[${j}].sources`);
       }
       keys(choice.elsewhere, ['says', 'sources'], [], `${label}.elsewhere`);
-      four(choice.elsewhere.says, `${label}.elsewhere.says`, 320);
+      four(choice.elsewhere.says, `${label}.elsewhere.says`, 430);
       sources(choice.elsewhere.sources, `${label}.elsewhere.sources`);
       choices += 1;
     }
-    list(hazard.differs, `${hazard.id}.differs`, [0, 12]).forEach((item, i) => four(item, `${hazard.id}.differs[${i}]`, 600));
+    list(hazard.differs, `${hazard.id}.differs`, [0, 12]).forEach((item, i) => four(item, `${hazard.id}.differs[${i}]`, 960));
     for (const slug of list(hazard.guides, `${hazard.id}.guides`, [0, 6])) if (!slugs.has(slug)) fail(`${hazard.id} names an unknown guide ${slug}`);
   }
 

@@ -49,7 +49,7 @@ test('every language, every hazard, a real number and a near review date are req
 
 test('where official advice differs, a choice sits on one real step and names real places', () => {
   const choice = () => ({
-    part: 'now', step: 0, elsewhere: { says: four('Go up.'), sources },
+    part: 'now', step: 0, about: four('Which way'), elsewhere: { says: four('Go up.'), sources },
     rows: ['hong-kong', 'japan'].map((place) => ({ place, who: four('An office'), says: four('Go.'), sources })),
   });
   const good = edition();

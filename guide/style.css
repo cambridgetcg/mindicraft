@@ -1170,12 +1170,25 @@ html[lang="yue"] .help-body { --text: -apple-system, "Segoe UI", Roboto, "Helvet
 .help-place { margin: 0.6rem 0 0.3rem; padding: 0.1rem 0 0.1rem 0.9rem; border-left: 4px solid var(--dye); }
 .help-place dl { margin: 0; }
 .help-place dl > div { padding: 0.45rem 0; }
-.help-place dl > div + div, .help-place p, .help-place-others { border-top: 1px solid var(--line); }
+.help-place dl > div + div, .help-place dl ~ p { border-top: 1px solid var(--line); }
 .help-place dt { font-weight: 800; }
 .help-place dt small { color: var(--muted); font-weight: 400; }
 .help-place dd { margin: 0.1rem 0 0; }
 .help-place p { margin: 0; padding: 0.45rem 0; }
-.help-place-others { font-size: 0.98rem; }
+.help-page .help-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.35rem 0; padding: 0; }
+.help-page .help-chips li { padding: 0; }
+.help-page .help-chips li::before { content: none; }
+.help-chips a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.3rem 0.8rem; border: 1px solid var(--dye); background: var(--panel); font-weight: 700; text-decoration: none; }
+.help-chips a:hover { color: var(--cloth); background: var(--vat); }
+.help-where { margin: 1rem 0; }
+.help-where > p { margin: 0 0 0.5rem; }
+.help-where summary { width: fit-content; min-height: 2.75rem; display: flex; align-items: center; color: var(--dye); cursor: pointer; text-decoration: underline; }
+.help-place p + p { border-top: 1px solid var(--line); }
+.help-here { margin: 1rem 0; padding: 0.7rem 1.2rem; border: 2px solid var(--dye); background: var(--panel); }
+.help-here > p { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.2rem 1rem; margin: 0; font-size: 1.15rem; }
+.help-here > p a { font-size: 1rem; }
+.help-page .help-here ul { margin: 0.3rem 0 0; }
+.help-every h3 { margin: 1.4rem 0 0.2rem; font-size: 1.1rem; }
 .help-guides { margin: 2rem 0 0; }
 .help-sources ol > li { overflow-wrap: anywhere; }
 .help-page .help-sources > ol > li::before { font-size: 1rem; top: 0.75rem; }

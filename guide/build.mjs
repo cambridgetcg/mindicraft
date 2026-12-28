@@ -35,7 +35,7 @@ import { prepareRemedies } from './remedies.mjs';
 import { prepareSeason, seasonWords } from './season.mjs';
 import { prepareWildfireHelp } from './wildfire.mjs';
 import { prepareSources } from './sources.mjs';
-import { prepareDisasters, readSignature } from './disasters.mjs';
+import { placesOf, prepareDisasters, readSignature } from './disasters.mjs';
 import { disasterPages } from './disasters-pages.mjs';
 import { assertWildfireReview } from './wildfire-review.mjs';
 import { MARGIN_TERMS } from './xenia-worker.js';
@@ -1244,10 +1244,14 @@ if (DISASTERS) {
     esc, fill, page, oneMark, longDate, guideLink: seasonGuide, signature: DISASTERS.signature,
   });
   for (const lang of langs) {
-    write(join(DIST, lang.code, 'disasters', 'index.html'), indexPage(lang));
-    for (const hazard of DISASTERS.source.hazards) {
-      write(join(DIST, lang.code, 'disasters', hazard.id, 'index.html'), hazardPage(lang, hazard));
-      write(join(DIST, lang.code, 'disasters', hazard.id, 'card.txt'), card(lang, hazard));
+    // The page for nobody in particular, then one for each place a reader can pick.
+    for (const place of [null, ...placesOf(DISASTERS.source)]) {
+      const at = (...path) => join(DIST, lang.code, 'disasters', ...path, ...(place ? [place.id] : []));
+      write(join(at(), 'index.html'), indexPage(lang, place));
+      for (const hazard of DISASTERS.source.hazards) {
+        write(join(at(hazard.id), 'index.html'), hazardPage(lang, hazard, place));
+        write(join(at(hazard.id), 'card.txt'), card(lang, hazard, place));
+      }
     }
   }
   writeJson(join(DIST, 'api', 'disasters', 'index.json'), {
@@ -3746,7 +3750,9 @@ const humanHtmlRoutes = (directory = DIST, prefix = '') =>
       return entry.isFile() && entry.name === 'index.html' ? [`${prefix}/`] : [];
     });
 
-const sitemapRoutes = humanHtmlRoutes().sort();
+// A place's copy of a disaster page names the shared page as its canonical one.
+const placeCopy = new RegExp(`/disasters/(?:[a-z-]+/)?(?:${DISASTERS ? placesOf(DISASTERS.source).map(({ id }) => id).join('|') : '$^'})/$`, 'u');
+const sitemapRoutes = humanHtmlRoutes().filter((route) => !placeCopy.test(route)).sort();
 write(
   join(DIST, 'robots.txt'),
   `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /margin\n\nSitemap: https://mindicraft.com/sitemap.xml\n`
