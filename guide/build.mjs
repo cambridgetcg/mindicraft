@@ -27,6 +27,7 @@ import { cardData, editionOf, lineJson } from './card-data.mjs';
 import { prepareCognition } from './cognition.mjs';
 import { countItems, numberSteps, splitFieldCard } from './field-card.mjs';
 import { assertCognitionReview } from './cognition-review.mjs';
+import { emblem } from './emblems.mjs';
 import { buildLantern, prepareFrontiers } from './frontiers.mjs';
 import { prepareHealingArts } from './healing-arts.mjs';
 import { systemDoor } from './learning-door.mjs';
@@ -811,7 +812,7 @@ for (const lang of langs) {
     .map(
       (domain) => `<li><a href="#${domain.key}"><span class="bay-mark">${shelfOf.get(
         domain.key
-      )}</span><span class="bay-name"><span aria-hidden="true">${esc(domain.emoji)}</span> ${esc(
+      )}</span><span class="bay-name">${emblem(domain.key)} ${esc(
         domainTitle(lang, domain)
       )}</span></a></li>`
     )
@@ -822,7 +823,7 @@ for (const lang of langs) {
       (domain) => `<section class="domain" id="${domain.key}">
   <header class="bay-head">
     <span class="bay-mark">${shelfOf.get(domain.key)}</span>
-    <h2><span aria-hidden="true">${esc(domain.emoji)}</span> <a href="/${lang.code}/${domain.key}/">${esc(
+    <h2>${emblem(domain.key)} <a href="/${lang.code}/${domain.key}/">${esc(
         domainTitle(lang, domain)
       )}</a></h2>
     <span class="count">${domain.guides.length} ${esc(S.guides)}</span>
@@ -915,8 +916,10 @@ ${craftLawHtml(S)}
         body: `<p class="crumb"><a href="/${lang.code}/">${esc(S.home)}</a> / <a href="/${lang.code}/#plan">${esc(
           S.hall.plan
         )}</a></p>
+<header class="bay-title">${emblem(domain.key, { plate: true })}
 <p class="bay-kicker">${esc(S.hall.shelf)} ${shelf}</p>
-<h1>${esc(domain.emoji)} ${esc(dTitle)}</h1>
+<h1>${esc(dTitle)}</h1>
+</header>
 <p class="intro">${esc(dIntro)}</p>
 <div class="grid">${domain.guides.map((g, gi) => guideCard(lang, domain, g, gi)).join('\n')}</div>
 <nav class="prevnext bay-nav" aria-label="${esc(S.hall.nearby)}">${shelfLink(
@@ -967,18 +970,18 @@ ${craftLawHtml(S)}
           head: dataLink(`/api/guides/${lang.code}/${domain.key}/${guide.slug}.json`),
           body: `<p class="crumb"><a href="/${lang.code}/">${esc(S.home)}</a> / <a href="/${lang.code}/${
             domain.key
-          }/">${esc(S.hall.shelf)} ${shelf} · ${esc(domain.emoji)} ${esc(dTitle)}</a></p>
+          }/">${esc(S.hall.shelf)} ${shelf} · ${emblem(domain.key)}&nbsp;${esc(dTitle)}</a></p>
 ${own ? '' : `<p class="notice">${esc(S.notYetTranslated)}</p>`}
 <article class="guide">
 <p class="callno">${shelfMark(domain, gi)}</p>
 <h1>${esc(title)}</h1>
 <p class="lede">${esc(meta.summary || guide.summary)}</p>
-<p class="meta">${diffChip(S, guide.difficulty)}<span class="chip">⏳ ${esc(meta.time || guide.time || '')}</span><span class="chip evid-${evidenceOf(guide.slug)}">${esc(evidenceOf(guide.slug) === 'hand-tested' ? S.evidenceTested : S.evidenceAsserted)}</span></p>
+<p class="meta">${diffChip(S, guide.difficulty)}<span class="chip">${emblem('time')} ${esc(meta.time || guide.time || '')}</span><span class="chip evid-${evidenceOf(guide.slug)}">${esc(evidenceOf(guide.slug) === 'hand-tested' ? S.evidenceTested : S.evidenceAsserted)}</span></p>
 ${needs.length ? `<div class="box needs"><strong>${esc(S.youNeedFirst)}${labelSep(lang)}</strong>${needs.join(' · ')}</div>` : ''}
 ${fieldCardHtml(lang, own ? lang : ENGLISH, doc, `${domain.key}/${guide.slug}/`, guide.slug)}
 ${opens.length ? `<div class="box opens"><strong>${esc(S.unlocks)}${labelSep(lang)}</strong>${opens.join(' · ')}</div>` : ''}
 <details class="marginbox" hidden>
-<summary>${esc(S.marginInvite)}</summary>
+<summary>${emblem('margin')} ${esc(S.marginInvite)}</summary>
 <p class="hint">${esc(S.marginHint)}</p>
 <label for="mnote">${esc(S.marginNote)}</label>
 <textarea id="mnote" maxlength="2000" rows="4"></textarea>
@@ -2998,9 +3001,7 @@ const patternNodeHtml = PATTERNS.domains
           : ''
       }`
     )}">
-      <span class="pattern-domain-mark"><b>${shelfOf.get(domain.id)}</b><span aria-hidden="true">${esc(
-      domain.emoji
-    )}</span></span>
+      <span class="pattern-domain-mark"><b>${shelfOf.get(domain.id)}</b>${emblem(domain.id)}</span>
       <strong>${esc(domain.title)}</strong>
       <small>${domain.guides} guides${
       domain.village_path_guides
@@ -3036,9 +3037,7 @@ const patternPlainHtml = PATTERNS.domains
     const incoming = PATTERNS.cross_domain_edges.filter(({ to }) => to === domain.id);
     return `<li class="pattern-plain-domain"><a href="/en/${esc(
       domain.id
-    )}/"><b>${shelfOf.get(domain.id)}</b> <strong>${esc(
-      domain.emoji
-    )} ${esc(domain.title)}</strong></a>
+    )}/"><b>${shelfOf.get(domain.id)}</b> <strong>${emblem(domain.id)} ${esc(domain.title)}</strong></a>
       <span>${domain.guides} guides${
       domain.village_path_guides
         ? ` · ${domain.village_path_guides} in the village reading path`
@@ -3564,7 +3563,7 @@ write(
     path: '',
     head: '<link rel="canonical" href="https://mindicraft.com/remedies/">',
     body: `<article class="guide remedy-page">
-<p class="remedy-kicker">🌿 molecules, memory, and measured truth</p>
+<p class="remedy-kicker">${emblem('remedies')} molecules, memory, and measured truth</p>
 <h1>Roots to remedies</h1>
 <p class="lede">What important medicines came from, what they are trying to achieve,
 and what nature really offers beside them.</p>
@@ -3572,7 +3571,7 @@ and what nature really offers beside them.</p>
 Western herbal medicine, and laboratory pharmacology have each noticed parts of that living
 library. This shelf follows the thread without crowning a winner in advance.</p>
 <aside class="healing-door">
-  <p class="remedy-kicker">📜 history beside the molecules</p>
+  <p class="remedy-kicker">${emblem('healing')} history beside the molecules</p>
   <h2>Healing arts across cultures</h2>
   <p>Follow ${HEALING_ARTS.counts.traditions} source-bound records and living contexts of healing, pharmacy, alchemy,
   material craft, and knowledge authority. The record stays non-operational: no recipe, dose,
@@ -3689,7 +3688,7 @@ write(
     path: '',
     head: '<link rel="canonical" href="https://mindicraft.com/remedies/healing-arts/">',
     body: `<article class="guide healing-page">
-<p class="remedy-kicker">🏺 records, craft, care, and consequences</p>
+<p class="remedy-kicker">${emblem('healing')} records, craft, care, and consequences</p>
 <h1>Healing arts across cultures</h1>
 <p class="lede">${HEALING_ARTS.counts.traditions} source-bound records and living contexts beside Roots to remedies.</p>
 <p>There was no single ancient science called alchemy. Some cultures kept medical texts,
@@ -3845,7 +3844,7 @@ const frontierPage = (trail, { named = false } = {}) =>
     }">
 ${dataLink(named ? `/api/frontier/trails/${trail.id}.json` : '/api/frontier/index.json')}`,
     body: `<article class="guide frontier-page">
-<p class="frontier-kicker">🕯 the map admits where it ends</p>
+<p class="frontier-kicker">${emblem('frontier')} the map admits where it ends</p>
 <h1>${named ? esc(trail.title) : 'Frontier Walk'}</h1>
 <p class="lede">${
       named
@@ -3898,7 +3897,7 @@ write(
     title: 'mindicraft for agents',
     path: '',
     body: `<article class="guide">
-<h1>🤖 mindicraft for agents</h1>
+<h1>${emblem('agents')} mindicraft for agents</h1>
 <p class="lede">The whole guide of human civilisation is also data: ${TOTAL} guides, ${tree.domains.length} domains,
 ${langs.length} languages, one tech tree — JSON, CORS open, no auth, no key, no gate.</p>
 

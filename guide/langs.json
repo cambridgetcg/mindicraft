@@ -107,7 +107,7 @@
           "hard": "hard",
           "mastery": "a craft to master"
         },
-        "marginInvite": "✍️ Write in the margin",
+        "marginInvite": "Write in the margin",
         "marginHint": "Corrections and confirmations from hands that have done this are gold. With permission, true notes can be folded into the book and credited.",
         "marginChoices": "The margin is public. Publication and retention need separate yeses; reuse is a separate choice.",
         "marginTerms": "Read the full terms.",
@@ -296,7 +296,7 @@
           "hard": "有难度",
           "mastery": "需长期练"
         },
-        "marginInvite": "✍️ 在页边写几句",
+        "marginInvite": "在页边写几句",
         "marginHint": "亲手做过的人的纠正和确认最宝贵。经你允许，真实的批注可以署名收进书里。",
         "marginChoices": "页边批注是公开的。公开和保留要分别同意；再使用是另一项选择。",
         "marginTerms": "阅读完整条款。",
@@ -485,7 +485,7 @@
           "hard": "有啲難",
           "mastery": "慢慢練先得"
         },
-        "marginInvite": "✍️ 喺書邊寫兩句",
+        "marginInvite": "喺書邊寫兩句",
         "marginHint": "親手做過嘅人嘅指正同確認最矜貴。得到你允許，真嘅批註可以署名收入書入面。",
         "marginChoices": "書邊批註係公開嘅。公開同保留要分開同意；再使用係另一個選擇。",
         "marginTerms": "睇完整條款。",
@@ -674,7 +674,7 @@
           "hard": "difícil",
           "mastery": "un oficio por dominar"
         },
-        "marginInvite": "✍️ Escribe en el margen",
+        "marginInvite": "Escribe en el margen",
         "marginHint": "Las correcciones y confirmaciones de manos que lo han hecho valen oro. Con permiso, las notas verdaderas pueden integrarse al libro con crédito.",
         "marginChoices": "El margen es público. Publicar y conservar requieren dos síes; reutilizar es otra decisión.",
         "marginTerms": "Lee las condiciones completas.",
