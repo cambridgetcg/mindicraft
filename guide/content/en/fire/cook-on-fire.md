@@ -41,7 +41,7 @@ The second rule: **fire safety does not relax because dinner is involved.** Clea
 - **Undercooked pork, bear, and freshwater fish carry the worst parasites** — creatures that survive light cooking. No benefit of the doubt: cooked hard to the centre — grey meat, solid white flaking fish — every time.
 - **Dripping fat flares into flame.** Fat is fuel; on coals it ignites in a bright whoosh. Expect it, keep your face out of the space above the food, and when a flare starts pull the food sideways off the coals — not up through the flame — until it dies. Fatty meat cooks best at the bed's edge, where drips land on ash.
 - **Smoke is not seasoning for your lungs.** Sit upwind; if the wind shifts, move yourself, not just your head.
-- **Never burn charcoal or coals inside a closed shelter.** Glowing coals make carbon monoxide — a gas with no colour or smell that takes the place of air in your blood. Outside it drifts away; in a tent, hut, or cave it puts you to sleep and you do not wake. Cooking fire lives under open sky, always.
+- **Never burn charcoal or coals inside a closed shelter.** Glowing coals make carbon monoxide — a gas with no colour or smell that takes the place of air in your blood. Outside it drifts away; in a tent, hut, or cave it puts you to sleep and you do not wake. Cooking fire lives under open sky, always. If anyone gets a headache, or turns dizzy or sleepy, move everyone into fresh air at once and get medical help.
 
 ## How it works
 

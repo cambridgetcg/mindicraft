@@ -151,6 +151,8 @@ for (const { code, strings } of languages) {
     part('mpublish').checked = publish;
     part('mretain').checked = retain;
     part('msend').click();
+    // The worker does real cryptography, which takes its own time on a busy machine.
+    for (let i = 0; i < 500 && part('msend').disabled; i += 1) await new Promise((done) => setTimeout(done, 10));
     await settled();
     assert.equal(part('msend').disabled, false, `${code}: the button comes back`);
     return part('mmsg').textContent;

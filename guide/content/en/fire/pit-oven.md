@@ -42,7 +42,7 @@ The idea: stones soak up a fire's heat and hold it for hours — a heat battery.
 - **Too few or too-small stones = a raw centre.** The stones are the oven's whole battery; once the pit is closed there is no way to recharge it or add more, and small stones don't carry enough heat for a long bake. The save comes before you start: heat more stone than you think you need and burn the full one to two hours.
 - **Opening too early wastes everything.** Each peek dumps the stored steam and heat, and the pit can't win them back — the stones only drain, they never recharge. The save: wait longer than feels necessary and use the one-corner test instead of unwrapping the lot.
 - **Big meat undercooked at the bone** can carry parasites. Check the very centre of the thickest piece before anyone eats. If it's pink, reseal and wait — never shrug and serve.
-- **Smoke during the burn** stings lungs and eyes: stand upwind, and never do the burn stage in a shelter or under low cover. And never burn charcoal — or carry glowing embers — into a closed shelter or tent: anything burning without flame gives off carbon monoxide, an invisible, odourless gas that kills sleeping people. Pit ovens live outdoors.
+- **Smoke during the burn** stings lungs and eyes: stand upwind, and never do the burn stage in a shelter or under low cover. And never burn charcoal — or carry glowing embers — into a closed shelter or tent: anything burning without flame gives off carbon monoxide, an invisible, odourless gas that kills sleeping people. Pit ovens live outdoors. If anyone gets a headache, or turns dizzy or sleepy, move everyone into fresh air at once and get medical help.
 
 ## How it works
 

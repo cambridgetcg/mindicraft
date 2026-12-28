@@ -44,7 +44,7 @@ Hold one idea before you start: you are not trying to set the stick on fire. You
 - **String slips instead of spinning the spindle:** tighten the cord or wrap it twice around. Plant-fibre cordage stretches as it warms; retie between attempts and carry a spare.
 - **Spindle keeps flying out:** your wrist isn't truly locked to your shin, or the spindle leans. A loose joint anywhere, and the spindle finds it.
 - **Blisters** end sessions early. Pad your bow hand, stop when skin turns hot and tender, and build up over days. Needing days is normal, not failure.
-- **Fire safety is not optional practice.** Clear the ground before the first stroke, mind the wind, never leave any flame or ember unattended, and kill the fire with drown-stir-drown-feel. Don't ring the pit with stones from a stream or wet ground — trapped water can flash to steam and burst the stone with force. Keep your head out of the smoke; it steals breath and judgement. And burn charcoal in open air only — it gives off carbon monoxide, a gas with no colour or smell that can kill sleeping people in a closed shelter.
+- **Fire safety is not optional practice.** Clear the ground before the first stroke, mind the wind, never leave any flame or ember unattended, and kill the fire with drown-stir-drown-feel. Don't ring the pit with stones from a stream or wet ground — trapped water can flash to steam and burst the stone with force. Keep your head out of the smoke; it steals breath and judgement. And burn charcoal in open air only — it gives off carbon monoxide, a gas with no colour or smell that can kill sleeping people in a closed shelter. If anyone gets a headache, or turns dizzy or sleepy, move everyone into fresh air at once and get medical help.
 
 ## How it works
 

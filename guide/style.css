@@ -942,6 +942,10 @@ html[lang="zh"] .lede, html[lang="yue"] .lede { font-style: normal; }
     border: 1.5px solid #000; border-radius: 0.2em;
   }
   .card-steps > ol > li, .card-watch > ul > li, .card-watch > ol > li { break-inside: avoid; }
+  /* a step with a list inside may break between the lines of that list: kept whole,
+     the long first step of when-to-get-help left half a page empty */
+  .card-steps > ol > li:has(> ul), .card-steps > ol > li:has(> ol) { break-inside: auto; }
+  .card-steps > ol > li > ul > li, .card-steps > ol > li > ol > li { break-inside: avoid; }
   .card-colophon {
     display: block; margin: 0 0 0.6rem; padding-bottom: 0.3rem; break-inside: avoid;
     color: #333; border-bottom: 1px solid #999; font-size: 8.5pt;

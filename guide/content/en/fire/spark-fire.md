@@ -46,7 +46,7 @@ A spark is fiercely hot but so tiny it has almost no heat to give — like one d
 - **Flying sparks land where you don't want them.** Every strike throws burning metal half a metre or more. Strike only over your cleared pit or bare earth — never over dry grass or your tinder pile, never in a spark-carrying wind. You are literally throwing fire.
 - **Skinned knuckles** are the usual first-day injury: the steel hand follows through into the stone. Aim *past* the edge into empty air, thumb behind the edge, not on it.
 - **Wet stones near fire can burst.** A river-soaked stone heated in flames holds trapped water that flashes to steam and cracks the stone apart, throwing hot shards. Ring your pit with dry stones from high ground, never a streambed.
-- **Smoke is not harmless.** A face full stings eyes and lungs; keep the wind at your back and the nest high and away. And a hard rule for later: burning charcoal gives off carbon monoxide, an invisible, smell-less gas that kills in closed spaces. Never burn charcoal inside a shelter, tent, or any unventilated room.
+- **Smoke is not harmless.** A face full stings eyes and lungs; keep the wind at your back and the nest high and away. And a hard rule for later: burning charcoal gives off carbon monoxide, an invisible, smell-less gas that kills in closed spaces. Never burn charcoal inside a shelter, tent, or any unventilated room. If anyone gets a headache, or turns dizzy or sleepy, move everyone into fresh air at once and get medical help.
 - **Frustration is normal** — plan for a day of practice and count small wins: first spark, first catch, first glow, first flame. Use stamp-sized pieces of char; a big sheet teaches nothing a small square doesn't.
 
 ## How it works
