@@ -246,10 +246,10 @@
           }
         },
         "footer": "欢迎复制。拿去、打印、翻译、传下去。",
-        "moreShelves": "其他内容（英文页面）",
+        "moreShelves": "其他内容（多为英文）",
         "rooms": {
           "wildfire": {"name": "山火帮助", "text": "安全撤离，找到官方帮助，再回家、重建。", "open": "打开", "words": "森林火灾 野火 火灾 着火 撤离 疏散 浓烟 紧急"},
-          "powerCut": {"name": "在家停电了怎么办", "text": "先做什么，食物、冷热、药品怎么办，该打什么电话。这一页是中文。", "open": "停电时一步一步怎么做"},
+          "powerCut": {"name": "家里停电了怎么办", "text": "先做什么，食物、冷热、药品怎么办，该打什么电话。这一页是中文。", "open": "停电时一步一步怎么做"},
           "remedies": {"name": "药从哪里来", "text": "{n} 种药物的来历、证据和风险。", "words": "药品 吃药 中药 草药 西药 阿司匹林 青蒿素 青霉素 抗生素 胰岛素 止痛药"},
           "healing": {"name": "各地医术的历史", "text": "不同文化怎样照顾病人。只讲历史，不教治病。", "words": "中医 本草 草药 炼丹 传统医学"},
           "patterns": {"name": "各个书架怎样相连", "text": "一张图看清书架之间谁靠着谁，还有五个关于共同生活的问题。", "words": "地图 总览 关系图"},
@@ -439,7 +439,7 @@
           }
         },
         "footer": "整嚟俾人抄嘅。攞去、印出嚟、翻譯佢、傳落去。",
-        "moreShelves": "其他內容（英文頁）",
+        "moreShelves": "其他內容（多數係英文）",
         "rooms": {
           "wildfire": {"name": "山火幫助", "text": "安全撤離，搵官方幫手，之後返屋企、重建。", "open": "打開", "words": "火災 火燭 着火 疏散 濃煙 緊急"},
           "powerCut": {"name": "屋企停電點算好", "text": "先做乜，食物、凍熱、藥物點處理，打邊個電話。呢頁係廣東話。", "open": "停電嗰陣一步一步點做"},
@@ -632,7 +632,7 @@
           }
         },
         "footer": "Hecho para copiarse. Tómalo, imprímelo, tradúcelo, pásalo.",
-        "moreShelves": "Otras salas (en inglés)",
+        "moreShelves": "Otras salas (la mayoría en inglés)",
         "rooms": {
           "wildfire": {"name": "Ayuda para incendios forestales", "text": "Ponte a salvo, busca ayuda oficial, vuelve y reconstruye.", "open": "Abrir", "words": "fuego incendio bosque evacuación evacuar humo emergencia"},
           "powerCut": {"name": "Apagón en casa", "text": "Qué hacer primero, y luego comida, frío y calor, medicinas y a quién llamar. En español.", "open": "Qué hacer en un apagón, paso a paso"},

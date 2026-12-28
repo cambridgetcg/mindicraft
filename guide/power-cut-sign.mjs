@@ -21,6 +21,8 @@ const PEOPLE = { clinician: 'a clinician', electrician: 'an electrician', 'gas-e
 
 const TOP = 'The boxes at the top';
 
+const namesOf = ({ publisher, publisher_local: local }) => [publisher, ...(local ? [...new Set(Object.values(local))] : [])].join(' / ');
+
 /** The edition as one list: every line, the pages it rests on, and who has to confirm it. */
 export function powerCutLines(edition) {
   const lines = [];
@@ -58,7 +60,7 @@ export function powerCutLines(edition) {
   for (const field of ['title', 'description']) add('Small words around the page', field, edition[field]);
   for (const [field, words] of Object.entries(edition.words)) add('Small words around the page', field, words);
   for (const field of ['rights', 'correction']) add('Small words around the page', field, edition[field]);
-  for (const source of edition.sources) add('Source pages', source.id, `${source.title}, ${source.publisher} — ${source.url} — page date: ${source.page_date ?? 'none'} — last opened ${source.observed_at}, by: ${source.read}`);
+  for (const source of edition.sources) add('Source pages', source.id, `${source.title}, ${namesOf(source)} — ${source.url} — page date: ${source.page_date ?? 'none'} — last opened ${source.observed_at}, by: ${source.read}`);
   return lines;
 }
 
@@ -143,7 +145,7 @@ export function signedPowerCut(text, { today, by, opened = [] }) {
 }
 
 /** The whole conversation. Files, terminal, and day are handed in by the caller. */
-export async function signPowerCut({ text, before, today, ask, say, save }) {
+export async function signPowerCut({ text, before, receiptFrom, today, ask, say, save }) {
   const after = JSON.parse(text);
   // An edition with a fault in it is not worth an hour of anyone's reading.
   try {
@@ -157,6 +159,9 @@ export async function signPowerCut({ text, before, today, ask, say, save }) {
       ? `The last signed edition is from ${before.reviewed_at}. ${changes.length ? 'This is what changed since then.' : 'No words changed since then.'}`
       : 'No signed edition was found in the history, so everything is shown as new.'
   );
+  if (before && receiptFrom) {
+    say(`Only the receipt says that it was signed: ${receiptFrom}\nIf that was not a person who had read it, stop: what changed before it is not shown here.`);
+  }
   say('Someone may read this in the dark, with a person beside them who needs a machine. Stop at any point with Ctrl-C: nothing is written before the end.');
   await readThrough(partsOf(changes), { ask, say });
 

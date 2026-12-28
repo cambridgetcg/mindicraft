@@ -30,13 +30,14 @@ const before = structuredClone(edition);
 before.reviewed_at = '2026-11-28';
 before.sections[1].steps[1].text = Object.fromEntries(POWER_CUT_LANGUAGES.map((code) => [code, `${code}: the line as it was`]));
 
-const reader = async (answers, { from = waiting, last = before } = {}) => {
+const reader = async (answers, { from = waiting, last = before, receiptFrom } = {}) => {
   const said = [];
   const saved = [];
   const queue = [...answers];
   const outcome = await signPowerCut({
     text: from,
     before: last,
+    receiptFrom,
     today,
     ask: async (question) => {
       said.push(question);
@@ -79,6 +80,19 @@ test('a person who reads, has the lines confirmed, opens the pages and types the
     const { read, observed_at: seen } = shelf.edition.sources.find((source) => source.id === id);
     assert.deepEqual([read, seen], ['person', today]);
   }
+});
+
+test('the reader hears who wrote the last receipt', async () => {
+  const receiptFrom = 'commit 0123abc, 2026-12-20, by Some Program, "tidy".';
+  const warned = await reader(['no'], { receiptFrom });
+  assert.ok(warned.said.includes(receiptFrom));
+  assert.match(warned.said, /If that was not a person who had read it, stop/u);
+  // An edition that a program calls signed asks for no confirmers: then this line is all there is.
+  const same = await reader(['no'], { receiptFrom, last: { ...edition, reviewed_at: '2026-12-20' } });
+  assert.match(same.said, /No words changed since then/u);
+  assert.ok(same.said.includes(receiptFrom));
+  // With no earlier edition everything is shown as new, and there is nothing to doubt.
+  assert.ok(!(await reader(['no'], { receiptFrom, last: null })).said.includes(receiptFrom));
 });
 
 test('nothing is written when any answer is missing or different', async () => {
@@ -158,8 +172,9 @@ test('the list of changes misses no kind of change', () => {
   changed.words.numbers.en = 'New small word';
   changed.rights = 'New rights.';
   changed.sources[5].url = 'https://example.org/moved';
+  changed.sources[1].publisher_local.yue = '另一個部門';
   const shown = powerCutChanges(edition, changed);
-  for (const expected of ['machine, say', 'never indoors', 'does not know', 'heading', 'drink', 'save-phone', 'cable', 'great-britain, danger 998', 'northern-ireland, name', 'shown first in English', 'numbers', 'rights', changed.sources[5].id])
+  for (const expected of ['machine, say', 'never indoors', 'does not know', 'heading', 'drink', 'save-phone', 'cable', 'great-britain, danger 998', 'northern-ireland, name', 'shown first in English', 'numbers', 'rights', changed.sources[5].id, changed.sources[1].id])
     assert.ok(shown.some(({ id }) => id === expected), expected);
   assert.ok(shown.some(({ words, was }) => words === null && was.id === 'great-britain, danger 999'), 'a number that was taken out is shown too');
 });

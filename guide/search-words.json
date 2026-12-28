@@ -139,6 +139,6 @@
 "plant-a-village": {"en": "community settlement town", "zh": "社区 村子 定居", "yue": "社區 定居 村莊", "es": "comunidad pueblo asentamiento"}
 },
 "rooms": {
-"powerCut": {"en": "power cut outage blackout electricity electric lights out no power black out brownout generator carbon monoxide freezer fridge", "zh": "停电 断电 没电 跳闸 电力中断 停电了 发电机 一氧化碳 煤气中毒 冰箱 应急", "yue": "停電 冇電 斷電 跳掣 電力中斷 發電機 一氧化碳 煤氣中毒 雪櫃 應急", "es": "apagón corte de luz corte de electricidad se fue la luz sin luz sin electricidad generador monóxido de carbono nevera refrigerador"}
+"powerCut": {"en": "power cut outage blackout electricity electric lights out no power black out brownout generator carbon monoxide freezer fridge", "zh": "停电 突然停电 晚上停电 屋里停电 小区停电 断电 没电 跳闸 电力中断 停电了 发电机 一氧化碳 煤气中毒 冰箱 应急", "yue": "停電 突然停電 夜晚停電 屋邨停電 大廈停電 冇電 斷電 跳掣 電力中斷 發電機 一氧化碳 煤氣中毒 雪櫃 應急", "es": "apagón corte de luz corte de electricidad se fue la luz sin luz sin electricidad generador monóxido de carbono nevera refrigerador"}
 }
 }

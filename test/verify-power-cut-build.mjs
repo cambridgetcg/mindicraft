@@ -44,9 +44,10 @@ if (!shelf.open) {
     assert.doesNotMatch(page, /<script/u, `${code}: no script at all`);
     assert.ok(page.includes(`<link rel="canonical" href="${address}">`), code);
     for (const other of languages) assert.ok(page.includes(`<link rel="alternate" hreflang="${other.code}" href="https://mindicraft.com/${other.code}/power-cut/">`), code);
-    // The first heading, a place the worker fills once the review has run out,
-    // and then straight into the four boxes.
-    assert.ok(page.includes(`</h1>\n${POWER_CUT_MARK}\n<div class="power-cut-boxes">\n<section class="power-cut-box" id="ill"`), code);
+    // The first heading and straight into the four boxes. Under the first one is
+    // a place the worker fills once the review has run out.
+    assert.ok(page.includes('</h1>\n<div class="power-cut-boxes">\n<section class="power-cut-box" id="ill"'), code);
+    assert.ok(page.includes(`</section>\n${POWER_CUT_MARK}\n<section class="power-cut-box" id="gas"`), code);
     assert.equal(page.split(POWER_CUT_MARK).length, 2, `${code}: one notice at most`);
     assert.deepEqual([...page.matchAll(/<section class="power-cut-box" id="([a-z]+)"/gu)].map(([, id]) => id), ['ill', 'gas', 'machine', 'cable'], code);
     assert.ok(every.every((call) => page.includes(`href="${call}"`)), `${code}: every number`);
@@ -56,7 +57,7 @@ if (!shelf.open) {
     const box = home(code).match(/<div class="season-co"[\s\S]*?<\/div>/u)?.[0];
     if (box) assert.ok(box.includes(`<a href="/${code}/power-cut/">${strings.rooms.powerCut.open}`), `${code}: the season's power-cut box leads here`);
     const [, words] = home(code).match(new RegExp(`<a class="room" href="/${code}/power-cut/" hreflang="${code}" data-search="([^"]+)">`, 'u'));
-    for (const word of { en: ['power', 'blackout', 'outage'], zh: ['停电', '没电'], yue: ['停電', '冇電'], es: ['apagon', 'luz'] }[code]) assert.ok(words.includes(word), `${code}: search finds it by ${word}`);
+    for (const word of { en: ['power', 'blackout', 'outage'], zh: ['停电', '没电', '家里停电了', '突然停电'], yue: ['停電', '冇電', '突然停電'], es: ['apagon', 'luz'] }[code]) assert.ok(words.includes(word), `${code}: search finds it by ${word}`);
   }
   assert.ok(read('index.html').includes('<a href="/en/power-cut/">'), 'the cover');
   assert.ok(read('agents', 'index.html').includes('<a href="/api/power-cut/index.json">'), 'the page for agents');

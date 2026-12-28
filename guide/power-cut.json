@@ -4,7 +4,7 @@
   "next_review_due": null,
   "title": {
     "en": "Power cut at home",
-    "zh": "在家停电了怎么办",
+    "zh": "家里停电了怎么办",
     "yue": "屋企停電點算好",
     "es": "Apagón en casa"
   },
@@ -34,8 +34,8 @@
           "id": "signs",
           "text": {
             "en": "Headache, dizzy, sick, weak, confused, several of you ill at once, or someone you cannot wake: it may be carbon monoxide. It comes from anything that burns. You cannot see or smell it.",
-            "zh": "头痛、头晕、恶心、没力气、神志不清，几个人同时不舒服，或者有人叫不醒：可能是一氧化碳中毒。凡是在烧东西，都可能放出这种气体。它看不见，也闻不到。",
-            "yue": "頭痛、頭暈、想嘔、冇力、神志唔清，幾個人一齊唔舒服，或者有人叫唔醒：可能係一氧化碳中毒。凡係燒緊嘢，都可能放出呢種氣體。佢睇唔到，亦聞唔到。",
+            "zh": "头痛、头晕、恶心、没力气、神志不清，几个人同时不舒服，或者有人叫不醒：可能是一氧化碳中毒。只要有东西在烧，就可能放出这种气体。它看不见，也闻不到。",
+            "yue": "頭痛、頭暈、想嘔、冇力、神志唔清，幾個人一齊唔舒服，或者有人叫唔醒：可能係一氧化碳中毒。凡係燒緊嘢，都可能放出呢種氣體，睇唔到，亦聞唔到。",
             "es": "Dolor de cabeza, mareo, náuseas, debilidad, confusión, varias personas mal a la vez o alguien que no despierta: puede ser monóxido de carbono. Sale de todo lo que arde. No se ve ni se huele."
           }
         },
@@ -47,6 +47,24 @@
             "yue": "開門、熄暖爐，順手先好做，唔好因為咁遲咗出去。",
             "es": "Abre una puerta o apaga el calefactor o la estufa solo si eso no te retrasa."
           }
+        },
+        {
+          "id": "cannot-move",
+          "text": {
+            "en": "Someone you cannot move: open doors and windows, turn off what is burning, get out yourself, and tell the emergency number where they are.",
+            "zh": "有人搬不动：打开门窗，关掉正在烧的东西，自己马上出去，打急救电话，说清楚他在屋里什么位置。",
+            "yue": "有人你搬唔郁：打開門窗，熄咗燒緊嘅嘢，自己即刻出去，打緊急電話，講清楚佢喺屋入面邊度。",
+            "es": "Si no puedes mover a alguien: abre puertas y ventanas, apaga lo que esté ardiendo, sal tú y di a emergencias dónde está esa persona."
+          }
+        },
+        {
+          "id": "cold-outside",
+          "text": {
+            "en": "Cold outside? Wait and call from a neighbour’s home, not from yours.",
+            "zh": "外面很冷？去邻居家里等，在那里打电话，不要留在自己家。",
+            "yue": "出面好凍？去鄰居屋企等，喺嗰度打電話，唔好留喺自己屋企。",
+            "es": "¿Hace frío fuera? Espera y llama desde la casa de un vecino, no desde la tuya."
+          }
         }
       ],
       "source_ids": [
@@ -56,7 +74,8 @@
         "canada-power-outages",
         "us-cdc-carbon-monoxide",
         "hong-kong-poisoning-watch",
-        "madrid-112"
+        "madrid-112",
+        "us-wa-carbon-monoxide"
       ],
       "confirm_by": [
         "clinician",
@@ -74,8 +93,8 @@
       "now": {
         "en": "No flame. Do not touch any switch or plug. Get everyone outside, and call from there.",
         "zh": "不要有明火，不要碰任何开关和插头。所有人先到屋外，再在那里打电话。",
-        "yue": "唔好有明火，唔好掂任何開關同插頭。所有人出咗屋外，先喺嗰度打電話。",
-        "es": "Nada de llamas. No toques ningún interruptor ni enchufe. Salgan todos y llama desde fuera."
+        "yue": "唔好有明火，唔好掂任何開關同插頭。所有人出去屋外，去到外面先打電話。",
+        "es": "Nada de fuego. No toques ningún interruptor ni enchufe. Salgan todos y llama desde fuera."
       },
       "more": [
         {
@@ -152,12 +171,21 @@
         "es": "¿Hay un cable eléctrico caído o muy bajo?"
       },
       "now": {
-        "en": "Stay at least 10 metres away, about the length of a bus, and out of any water near it. Keep others away. Treat it as live, even in a power cut.",
-        "zh": "离它至少 10 米，大约一辆公交车的长度，附近有积水也不要踩进去。别让别人靠近。就算停电了，也要当它带电。",
-        "yue": "離開佢最少 10 米，大約一架巴士咁長，附近有積水都唔好踩入去。唔好俾其他人行近。就算停緊電，都要當佢有電。",
-        "es": "Mantente a 10 metros como mínimo, más o menos el largo de un autobús, y no pises el agua que haya cerca. Que nadie se acerque. Trátalo como si tuviera corriente, aunque haya apagón."
+        "en": "Stay at least 10 metres (35 feet) away, about the length of a bus, and out of any water near it. Keep others away. Treat it as live, even in a power cut.",
+        "zh": "离它至少 10 米（35 英尺），大约一辆公交车的长度，附近有积水也不要踩进去。别让别人靠近。就算停电了，也要当它带电。",
+        "yue": "離開佢最少 10 米（35 呎），大約一架巴士咁長，附近有積水都唔好踩入去。唔好俾其他人行近。就算停緊電，都要當佢有電。",
+        "es": "Mantente a 10 metros como mínimo (35 pies), más o menos el largo de un autobús, y no pises el agua que haya cerca. Que nadie se acerque. Trátalo como si tuviera corriente, aunque haya apagón."
       },
       "more": [
+        {
+          "id": "tower",
+          "text": {
+            "en": "A big line from a tall steel tower: at least 30 metres (100 feet).",
+            "zh": "从高大铁塔上掉下来的高压线：至少离它 30 米（100 英尺）。",
+            "yue": "由高大鐵塔跌落嚟嘅高壓線：離開佢最少 30 米（100 呎）。",
+            "es": "Si es una línea de alta tensión, de una torre metálica alta: 30 metros como mínimo (100 pies)."
+          }
+        },
         {
           "id": "hurt",
           "text": {
@@ -171,9 +199,9 @@
           "id": "car",
           "text": {
             "en": "Touching your car with you inside: stay in the car and call the emergency number. Get out only if the car is on fire: jump clear with feet together, never touching car and ground at once, then shuffle away.",
-            "zh": "电线搭在你坐的车上：留在车里，打紧急电话。只有车着火才下车：双脚并拢跳离，身体不要同时碰到车和地面，再脚不离地，小步挪开。",
-            "yue": "電線掂到你坐緊嘅車：留喺車入面，打緊急電話。架車着火先好落車：雙腳合埋跳開，唔好同時掂到車同地下，跟住對腳唔好離地，小步拖開。",
-            "es": "Si toca el coche o auto en el que estás: quédate dentro y llama a emergencias. Sal solo si el coche arde: salta con los pies juntos, sin tocar nunca a la vez el coche y el suelo, y aléjate arrastrando los pies."
+            "zh": "电线搭在你坐的车上：留在车里，打紧急电话。只有车着火才下车：双脚并拢跳离，身体不要同时碰到车和地面；落地后脚不离地，小步挪开。",
+            "yue": "電線掂到你坐緊嘅車：留喺車入面，打緊急電話。架車着火先好落車：雙腳合埋跳開，唔好同時掂到車同地下，跟住雙腳貼住地，細步細步拖住腳行開。",
+            "es": "Si el cable toca el coche (auto, carro) en el que estás: quédate dentro y llama a emergencias. Sal solo si el coche arde: salta con los pies juntos, sin tocar nunca a la vez el coche y el suelo, y aléjate arrastrando los pies."
           }
         },
         {
@@ -222,9 +250,9 @@
   },
   "boundary": {
     "en": "This page has no live information. It does not know when your power will come back, whether a cable is dead, whether your water is safe, or what is open tonight. If the emergency service, your doctor or your power company tells you something else, do what they say.",
-    "zh": "本页没有实时信息。它不知道你家什么时候来电，不知道电线有没有断电，不知道水能不能喝，也不知道今晚哪里开门。急救人员、医生或供电公司说的要是跟本页不一样，照他们说的做。",
+    "zh": "本页没有实时信息。它不知道你家什么时候来电，不知道电线有没有断电，不知道水能不能喝，也不知道今晚哪里开门。救援人员、医生或供电公司说的要是跟本页不一样，照他们说的做。",
     "yue": "呢頁冇即時消息。佢唔知你屋企幾時返電，唔知條電線仲有冇電，唔知啲水飲唔飲得，亦唔知今晚邊度有開。如果救援人員、醫生或者電力公司講嘅唔同，就照佢哋講嘅做。",
-    "es": "Esta página no tiene información en directo. No sabe cuándo volverá la luz, si un cable tiene corriente, si tu agua es segura ni qué lugares están abiertos esta noche. Si los servicios de emergencia, tu médico o la compañía eléctrica te dicen otra cosa, hazles caso."
+    "es": "Esta página no tiene información en tiempo real. No sabe cuándo volverá la luz, si un cable tiene corriente, si tu agua es segura ni qué lugares están abiertos esta noche. Si los servicios de emergencia, tu médico o la compañía eléctrica te dicen otra cosa, hazles caso."
   },
   "sections": [
     {
@@ -273,7 +301,7 @@
             "en": "Leave one lamp switched on. It will show you when the power is back.",
             "zh": "留一盏灯开着。灯一亮，你就知道来电了。",
             "yue": "留返一盞燈開住。盞燈一着，你就知道返電。",
-            "es": "Deja una lámpara encendida. Así sabrás cuándo vuelve la luz."
+            "es": "Deja encendido el interruptor de una sola luz de la casa. Cuando se encienda, sabrás que volvió la electricidad."
           },
           "source_ids": [
             "ni-electricity-networks",
@@ -347,7 +375,7 @@
             "en": "A home phone or an alarm button may be dead without power. Keep a charged mobile by you.",
             "zh": "停电后，家里的座机和求助按钮可能用不了。身边留一部有电的手机。",
             "yue": "停電之後，屋企電話同平安鐘可能用唔到。身邊留部有電嘅手機。",
-            "es": "Sin luz, el teléfono fijo o el botón de teleasistencia pueden no funcionar. Ten a mano un móvil o celular con batería."
+            "es": "Sin luz, el teléfono fijo o el botón de alarma (teleasistencia) pueden no funcionar. Ten a mano un móvil o celular con batería."
           },
           "source_ids": [
             "uk-be-ready-power-cuts",
@@ -470,10 +498,10 @@
         {
           "id": "generator",
           "text": {
-            "en": "A generator stays outdoors, more than 6 metres (20 feet) from any door, window or vent, yours or a neighbour’s, with the exhaust pointing away. Never plug it into a wall socket.",
-            "zh": "发电机只能放在户外，离任何门、窗、通风口都要超过 6 米（20 英尺），邻居家的也算，排气口背向房屋。绝对不要把它插到墙上的插座里。",
-            "yue": "發電機淨係可以放喺戶外，離任何門、窗、通風口都要超過 6 米（20 呎），隔籬屋嘅都計，排氣口背住間屋。絕對唔好將佢插入牆身插座。",
-            "es": "El generador va al aire libre, a más de 6 metros (20 pies) de cualquier puerta, ventana o rejilla de ventilación, tuya o de los vecinos, con el escape hacia el otro lado. Nunca lo conectes a un enchufe de la pared."
+            "en": "A generator stays outdoors, more than 6 metres (20 feet) from any door, window or vent, yours or a neighbour’s, with the exhaust pointing away. Never plug it into a wall socket. Keep it dry, but still outdoors. Let it cool before you add fuel.",
+            "zh": "发电机只能放在户外，离任何门、窗、通风口都要超过 6 米（20 英尺），邻居家的也算，排气口背向房屋。绝对不要把它插到墙上的插座里。别让它淋湿，但还是要放在户外。等它冷却了再加油。",
+            "yue": "發電機淨係可以放喺戶外，離任何門、窗、通風口都要超過 6 米（20 呎），隔籬屋嘅都計，排氣口背住間屋。絕對唔好將佢插入牆身插座。唔好整濕佢，但係一樣要擺喺戶外。等佢涼咗先好加油。",
+            "es": "El generador va al aire libre, a más de 6 metros (20 pies) de cualquier puerta, ventana o rejilla de ventilación, tuya o de los vecinos, con el escape hacia el otro lado. Nunca lo conectes a un enchufe de la pared. Mantenlo seco, pero siempre al aire libre. Déjalo enfriar antes de echarle combustible."
           },
           "source_ids": [
             "us-ready-power-outages",
@@ -628,7 +656,7 @@
             "en": "Do not heat the room with the oven, the hob, charcoal or a camping stove.",
             "zh": "不要用烤箱、炉灶、木炭或露营炉取暖。",
             "yue": "唔好用焗爐、煮食爐、炭、露營爐或者卡式爐取暖。",
-            "es": "No calientes la habitación con el horno, los quemadores de la cocina o estufa, carbón, un anafre ni un hornillo o estufa de camping."
+            "es": "No calientes la habitación con el horno, los quemadores de la cocina o estufa, carbón, un brasero o anafre ni un hornillo o estufa de camping."
           },
           "source_ids": [
             "nhs-carbon-monoxide",
@@ -660,10 +688,10 @@
         {
           "id": "baby-sleep",
           "text": {
-            "en": "A baby sleeps on the back in its own cot, in the same room as you, with face and head uncovered. No pillows and no loose covers: use a baby sleeping bag, or a light blanket tucked in no higher than the shoulders.",
-            "zh": "婴儿要仰着睡在自己的小床里，和你同一个房间，脸和头露在外面。不放枕头和松散的被毯：用婴儿睡袋，或者把薄毯掖紧，不高过肩膀。",
-            "yue": "BB 要仰瞓喺自己張床仔，同你同一間房，塊面同個頭露出嚟。唔好放枕頭同鬆身嘅被：用 BB 睡袋，或者將薄毯攝實，唔好高過膊頭。",
-            "es": "El bebé duerme boca arriba en su propia cuna, en la misma habitación que tú, con la cara y la cabeza descubiertas. Sin almohadas ni mantas sueltas: usa un saco de dormir para bebés o una manta ligera bien remetida, que no pase de los hombros."
+            "en": "A baby sleeps on the back in its own cot, in the same room as you, with face and head uncovered. No pillows and no loose covers: use a baby sleeping bag, or a light blanket tucked in no higher than the shoulders. Never a hot water bottle in the cot, and never the cot next to a heater or fire.",
+            "zh": "婴儿要仰着睡在自己的小床里，和你同一个房间，脸和头露在外面。不放枕头和松散的被毯：用婴儿睡袋，或者把薄毯掖紧，不高过肩膀。小床里绝对不要放热水袋，小床也绝对不要挨着取暖器或炉火。",
+            "yue": "BB 要仰瞓喺自己張床仔，同你同一間房，塊面同個頭露出嚟。唔好放枕頭同寬鬆嘅被鋪：用 BB 睡袋，或者將薄毯攝實，唔好高過膊頭。床仔入面絕對唔好放熱水袋，床仔亦絕對唔好貼近暖爐或者火。",
+            "es": "El bebé duerme boca arriba en su propia cuna, en la misma habitación que tú, con la cara y la cabeza descubiertas. Sin almohadas ni mantas sueltas: usa un saco de dormir para bebés o una manta ligera bien remetida, que no pase de los hombros. Nunca pongas una bolsa de agua caliente en la cuna, ni la cuna al lado de un calefactor, una estufa o un fuego."
           },
           "source_ids": [
             "hong-kong-chp-cold",
@@ -691,47 +719,75 @@
           ]
         },
         {
-          "id": "too-cold",
+          "id": "fumes-first",
           "text": {
-            "en": "Someone cold who is confused, very sleepy, slurring words or breathing slowly; or a baby who is cold to touch, floppy, very quiet or will not feed: call the emergency number now.",
-            "zh": "有人冻得神志不清、昏昏欲睡、说话含糊或呼吸变慢；婴儿摸上去冰凉、全身发软、特别安静或不肯吃奶：马上打急救电话。",
-            "yue": "有人凍到神志唔清、好眼瞓、講嘢含糊或者呼吸變慢；BB 摸落冰凍、成身軟晒、靜得好奇怪或者唔肯食奶：即刻打緊急電話。",
-            "es": "Llama ya a emergencias si alguien con frío está confundido, muy adormilado, habla con dificultad o respira despacio; o si un bebé está frío al tacto, flojo, muy callado o no quiere comer."
+            "en": "Confused, weak, sleepy or sick, and a fire, a generator, a car engine, or a heater, boiler or cooker that burns gas, oil, wood, coal or charcoal has been on in or near the home? Think of fumes first: everyone outside now. Call the emergency number from there or from a neighbour’s home, and do not go back in. Cold and fumes can look the same. Electric heaters and cookers make no fumes.",
+            "zh": "有人神志不清、没力气、犯困或恶心，而屋里或附近烧过火，开过发电机、汽车发动机，或者用过烧燃气、煤油、木柴、煤或木炭的取暖炉、炉灶、热水器？先当作一氧化碳中毒：所有人马上到屋外去。在外面或邻居家打急救电话，不要再进屋。受冻和中毒的样子可能一样。电取暖器和电炉灶不会产生一氧化碳。",
+            "yue": "有人神志唔清、冇力、眼瞓或者想嘔，而屋入面或者附近燒過火，開過發電機、汽車引擎，或者用過燒煤氣、石油氣、火水、柴、煤或者炭嘅暖爐、煮食爐、熱水爐？先當係一氧化碳中毒：所有人即刻出去屋外。喺外面或者鄰居屋企打緊急電話，唔好返入去。凍親同中毒睇落可以一樣。電暖爐同電煮食爐唔會產生一氧化碳。",
+            "es": "¿Alguien está confundido, débil, adormilado o con náuseas, y dentro o cerca de la casa ha estado encendido un fuego, un generador, el motor de un coche o un aparato que quema gas, gasóleo, queroseno, leña o carbón (calefactor, caldera, cocina o estufa)? Piensa primero en el monóxido de carbono: todos al aire libre ya. Llama a emergencias desde fuera o desde la casa de un vecino, y no vuelvan a entrar. El frío y el monóxido pueden causar los mismos síntomas. Un aparato que solo usa electricidad no produce monóxido."
           },
           "source_ids": [
-            "nhs-hypothermia"
+            "nhs-carbon-monoxide",
+            "nhs-hypothermia",
+            "us-maine-cold",
+            "us-cdc-winter-co-alert",
+            "us-cpsc-carbon-monoxide"
           ],
           "confirm_by": [
-            "clinician"
+            "clinician",
+            "gas-engineer"
+          ]
+        },
+        {
+          "id": "too-cold",
+          "text": {
+            "en": "Someone cold who is confused, very sleepy, slurring words or breathing slowly; or a baby who is cold to touch, floppy, very quiet or will not feed: call the emergency number now. But if a fire, an engine, or anything that burns gas, oil, wood, coal or charcoal has been on in or near the home, get everyone outside first and call from there or from a neighbour’s home.",
+            "zh": "有人冻得神志不清、昏昏欲睡、说话含糊或呼吸变慢；婴儿摸上去冰凉、全身发软、特别安静或不肯吃奶：马上打急救电话。但如果屋里或附近烧过火、开过发动机，或者用过任何烧燃气、煤油、木柴、煤或木炭的东西，就让所有人先到屋外，再在外面或邻居家打电话。",
+            "yue": "有人凍到神志唔清、好眼瞓、講嘢含糊或者呼吸變慢；BB 摸落冰凍、成身軟晒、靜得好奇怪或者唔肯食奶：即刻打緊急電話。但係如果屋入面或者附近燒過火、開過引擎，或者用過任何燒煤氣、石油氣、火水、柴、煤或者炭嘅嘢，就要所有人出去屋外先，去到外面或者鄰居屋企再打電話。",
+            "es": "Llama ya a emergencias si alguien con frío está confundido, muy adormilado, habla con dificultad o respira despacio; o si un bebé está frío al tacto, sin fuerza, muy callado o no quiere comer. Pero si dentro o cerca de la casa ha estado encendido un fuego, un motor o cualquier cosa que queme gas, gasóleo, queroseno, leña o carbón, salgan todos primero y llama desde fuera o desde la casa de un vecino."
+          },
+          "source_ids": [
+            "nhs-hypothermia",
+            "nhs-carbon-monoxide"
+          ],
+          "confirm_by": [
+            "clinician",
+            "gas-engineer"
           ]
         },
         {
           "id": "too-cold-wait",
           "text": {
-            "en": "While you wait for help: wet clothes off, blankets on, head covered. Keep them awake and talking. A warm drink only if fully awake. No hot bath, no hot water bottle, no rubbing, no alcohol.",
-            "zh": "等救援时：脱掉湿衣服，裹上毯子，盖住头。一直跟他说话，别让他睡着。人完全清醒，才给喝温热的饮料。不要泡热水澡，不用热水袋，不要揉搓，不喝酒。",
-            "yue": "等救援嘅時候：除低啲濕衫，包住毛氈，冚住個頭。一路同佢傾偈，唔好俾佢瞓着。人完全清醒，先好俾佢飲暖嘢。唔好浸熱水浴，唔好用熱水袋，唔好幫佢捽身，唔好飲酒。",
-            "es": "Mientras llega la ayuda: quítale la ropa mojada, abrígalo con mantas y cúbrele la cabeza. Háblale para que siga despierto. Dale una bebida tibia solo si está del todo despierto. Nada de baño caliente ni bolsa de agua caliente. No le frotes la piel ni le des alcohol."
+            "en": "While you wait for help (not in a home that may have fumes): wet clothes off, blankets on, head covered, face clear. Keep them awake and talking. A warm drink only if fully awake. No hot bath, no hot water bottle, no rubbing, no alcohol.",
+            "zh": "等救援时（家里可能有一氧化碳，就不要在家里等）：脱掉湿衣服，裹上毯子，把头包好，脸要露出来。一直跟他说话，别让他睡着。人完全清醒，才给喝温热的饮料。不要泡热水澡，不用热水袋，不要揉搓，不喝酒。",
+            "yue": "等救援嘅時候（屋企可能有一氧化碳，就唔好喺屋企等）：除低啲濕衫，用毛氈包住佢，個頭要戴帽或者包住，塊面要露出嚟。一路同佢傾偈，唔好俾佢瞓着。人完全清醒，先好俾佢飲暖嘢。唔好浸熱水浴，唔好用熱水袋，唔好幫佢捽身，唔好飲酒。",
+            "es": "Mientras llega la ayuda (no en una casa donde pueda haber monóxido): quítale la ropa mojada, abrígalo con mantas y cúbrele la cabeza, pero no la cara. Háblale para que siga despierto. Dale una bebida tibia solo si está del todo despierto. Nada de baño caliente ni bolsa de agua caliente. No le frotes la piel ni le des alcohol."
           },
           "source_ids": [
-            "nhs-hypothermia"
+            "nhs-hypothermia",
+            "nhs-carbon-monoxide"
           ],
           "confirm_by": [
-            "clinician"
+            "clinician",
+            "gas-engineer"
           ]
         },
         {
           "id": "go-where-power",
           "text": {
-            "en": "If you cannot keep warm, go somewhere that has power: a neighbour, a friend, or a public place that is open.",
-            "zh": "实在暖和不起来，就去有电的地方：邻居家、朋友家，或者开着门的公共场所。",
-            "yue": "點都暖唔返，就去有電嘅地方：鄰居屋企、朋友屋企，或者開緊嘅公共場所。",
-            "es": "Si no consigues entrar en calor, ve a un lugar que tenga luz: la casa de un vecino o un amigo, o un sitio público abierto."
+            "en": "If you cannot keep warm, go somewhere that has power: a neighbour, a friend, or a public place that is open. With a baby, or someone old or ill, go early: they get cold faster.",
+            "zh": "实在暖和不起来，就去有电的地方：邻居家、朋友家，或者开着门的公共场所。带着婴儿、老人或病人，就早点去：他们冷得更快。",
+            "yue": "點都暖唔返，就去有電嘅地方：鄰居屋企、朋友屋企，或者開緊嘅公共場所。帶住 BB、長者或者病人，就早啲去：佢哋凍得快啲。",
+            "es": "Si no consigues entrar en calor, ve a un lugar que tenga luz: la casa de un vecino o un amigo, o un sitio público abierto. Con un bebé o con una persona mayor o enferma, ve pronto: se enfrían antes."
           },
           "source_ids": [
-            "us-ready-power-outages"
+            "us-ready-power-outages",
+            "us-cdc-winter-storm",
+            "uk-be-ready-power-cuts"
           ],
-          "confirm_by": []
+          "confirm_by": [
+            "clinician"
+          ]
         }
       ]
     },
@@ -772,15 +828,33 @@
           "confirm_by": []
         },
         {
-          "id": "too-hot",
+          "id": "fumes-first",
           "text": {
-            "en": "Hot, dizzy or sick: move to a cool place, take off extra clothes, drink water, wet the skin and fan it.",
-            "zh": "觉得很热、头晕或恶心：到凉快的地方，脱掉多余的衣服，喝水，把皮肤打湿，扇风。",
-            "yue": "覺得好熱、頭暈或者想嘔：去涼爽嘅地方，除低多餘嘅衫，飲水，整濕啲皮膚，撥扇。",
-            "es": "Si alguien tiene mucho calor, mareo o náuseas: llévalo a un lugar fresco, quítale la ropa que sobre, dale agua, mójale la piel y abanícalo."
+            "en": "Dizzy, confused, weak or sick, and a generator, engine or barbecue has been on, or anything else is burning, in or near the home? Think of fumes first: everyone outside now. Call the emergency number from there, and do not go back in. Heat and fumes can feel the same.",
+            "zh": "有人头晕、神志不清、没力气或恶心，而屋里或附近开过发电机、发动机、烧烤炉，或者还有别的东西在烧？先当作一氧化碳中毒：所有人马上到屋外去。在外面打急救电话，不要再进屋。中暑和中毒的感觉可能一样。",
+            "yue": "有人頭暈、神志唔清、冇力或者想嘔，而屋入面或者附近開過發電機、引擎、燒烤爐，或者有其他嘢燒緊？先當係一氧化碳中毒：所有人即刻出去屋外。喺外面打緊急電話，唔好返入去。中暑同中毒嘅感覺可以一樣。",
+            "es": "¿Alguien está mareado, confundido, débil o con náuseas, y dentro o cerca de la casa ha estado encendido un generador, un motor o una barbacoa o parrilla, o hay algo ardiendo? Piensa primero en el monóxido de carbono: todos al aire libre ya. Llama a emergencias desde fuera y no vuelvan a entrar. El calor y el monóxido pueden causar los mismos síntomas."
           },
           "source_ids": [
+            "nhs-carbon-monoxide",
             "nhs-heat-exhaustion"
+          ],
+          "confirm_by": [
+            "clinician",
+            "gas-engineer"
+          ]
+        },
+        {
+          "id": "too-hot",
+          "text": {
+            "en": "Hot, dizzy or sick, with no generator or engine nearby and nothing burning: move to a cool place, take off extra clothes, drink water, wet the skin and fan it.",
+            "zh": "觉得很热、头晕或恶心，附近又没有发电机、发动机，也没有东西在烧：到凉快的地方，脱掉多余的衣服，喝水，把皮肤打湿，扇风。",
+            "yue": "覺得好熱、頭暈或者想嘔，附近又冇發電機、引擎，亦冇嘢燒緊：去涼爽嘅地方，除低多餘嘅衫，飲水，整濕啲皮膚，撥扇。",
+            "es": "Si alguien tiene mucho calor, mareo o náuseas, y no hay cerca ningún generador ni motor, ni nada ardiendo: llévalo a un lugar fresco, quítale la ropa que sobre, dale agua, mójale la piel y abanícalo."
+          },
+          "source_ids": [
+            "nhs-heat-exhaustion",
+            "nhs-carbon-monoxide"
           ],
           "confirm_by": [
             "clinician"
@@ -790,8 +864,8 @@
           "id": "heatstroke",
           "text": {
             "en": "Not better after 30 minutes, or at any time confused, burning hot, breathing fast, having a fit or passed out: call the emergency number now.",
-            "zh": "30 分钟后还没好转，或者任何时候神志不清、身体滚烫、呼吸很快、抽搐、昏倒：马上打急救电话。",
-            "yue": "30 分鐘之後仲未好返，或者任何時候神志唔清、成身㷫辣辣、呼吸好快、抽搐、暈低：即刻打緊急電話。",
+            "zh": "30 分钟后还没好转，或者任何时候神志不清、身体滚烫、呼吸很快、抽搐或昏倒：马上打急救电话。",
+            "yue": "30 分鐘之後仲未好返，或者任何時候神志唔清、成身㷫辣辣、呼吸好快、抽搐或者暈低：即刻打緊急電話。",
             "es": "Si no mejora en 30 minutos, o si en cualquier momento está confundido, tiene la piel ardiendo, respira deprisa, convulsiona o se desmaya, llama ya a emergencias."
           },
           "source_ids": [
@@ -804,30 +878,15 @@
         {
           "id": "heatstroke-wait",
           "text": {
-            "en": "While you wait for help: keep wetting the skin and fanning it. Give no drink to someone confused, drowsy or passed out.",
-            "zh": "等救援时：继续打湿皮肤、扇风。人神志不清、昏昏欲睡或昏倒了，不要喂水。",
-            "yue": "等救援嘅時候：繼續整濕皮膚、撥扇。人神志唔清、好眼瞓或者暈咗，唔好餵水。",
-            "es": "Mientras llega la ayuda: sigue mojándole la piel y abanicándolo. No des de beber a alguien confundido, adormilado o desmayado."
+            "en": "While you wait for help (not in a home that may have fumes): keep wetting the skin and fanning it. Give no drink to someone confused, drowsy or passed out.",
+            "zh": "等救援时（家里可能有一氧化碳，就不要在家里等）：继续打湿皮肤、扇风。人神志不清、昏昏欲睡或昏倒了，什么都不要喂他喝。",
+            "yue": "等救援嘅時候（屋企可能有一氧化碳，就唔好喺屋企等）：繼續整濕皮膚、撥扇。人神志唔清、好眼瞓或者暈咗，乜嘢都唔好餵佢飲。",
+            "es": "Mientras llega la ayuda (no en una casa donde pueda haber monóxido): sigue mojándole la piel y abanicándolo. No des de beber a alguien confundido, adormilado o desmayado."
           },
           "source_ids": [
             "nhs-heat-exhaustion",
-            "us-nws-heat"
-          ],
-          "confirm_by": [
-            "clinician"
-          ]
-        },
-        {
-          "id": "fumes-first",
-          "text": {
-            "en": "Is a generator, a barbecue or anything else burning nearby? Think of fumes first: everyone outside. Heat and fumes can feel the same.",
-            "zh": "附近有发电机、烧烤炉或别的东西在烧？先当作一氧化碳中毒：所有人到屋外去。中暑和中毒的感觉可能一样。",
-            "yue": "附近有發電機、燒烤爐或者其他嘢燒緊？先當係一氧化碳中毒：所有人出去屋外。中暑同中毒嘅感覺可以一樣。",
-            "es": "¿Hay cerca un generador, una barbacoa o parrilla, o algo ardiendo? Piensa primero en los gases: todos al aire libre. El calor y los gases pueden sentirse igual."
-          },
-          "source_ids": [
-            "nhs-carbon-monoxide",
-            "nhs-heat-exhaustion"
+            "us-nws-heat",
+            "nhs-carbon-monoxide"
           ],
           "confirm_by": [
             "clinician"
@@ -960,14 +1019,15 @@
         {
           "id": "oxygen",
           "text": {
-            "en": "Oxygen at home: change to the backup cylinder, then ring your oxygen supplier. No flame anywhere near.",
-            "zh": "在家吸氧：换上备用氧气瓶，再打电话给供氧公司。附近不能有任何明火。",
-            "yue": "喺屋企吸氧：轉用後備氧氣樽，再打電話俾氧氣供應商。附近唔可以有任何明火。",
-            "es": "Oxígeno en casa: cambia a la botella o tanque de reserva y llama a tu proveedor de oxígeno. Que no haya fuego ni nada encendido cerca."
+            "en": "Oxygen at home: change to the backup cylinder, then ring your oxygen supplier. No backup, it is running low, or breathing gets worse: call the emergency number now. No flame anywhere near.",
+            "zh": "在家吸氧：换上备用氧气瓶，再打电话给供氧公司。没有备用的、快用完了，或者呼吸更困难了：马上打急救电话。附近不能有任何明火。",
+            "yue": "喺屋企吸氧：轉用後備氧氣樽，再打電話俾氧氣供應商。冇後備、就快用完，或者呼吸辛苦咗：即刻打緊急電話。附近唔可以有任何明火。",
+            "es": "Oxígeno en casa: cambia a la botella o tanque de reserva y llama a tu proveedor de oxígeno. Si no hay reserva, queda poco o cuesta más respirar, llama ya a emergencias. Que no haya fuego ni llamas cerca."
           },
           "source_ids": [
             "nhs-coventry-home-oxygen",
-            "us-fda-medical-devices"
+            "us-fda-medical-devices",
+            "gb-baywater-oxygen"
           ],
           "confirm_by": [
             "clinician"
@@ -990,12 +1050,27 @@
           ]
         },
         {
+          "id": "dialysis",
+          "text": {
+            "en": "Dialysis: if the power goes during treatment, do only what you have been shown. If you may miss a treatment, ring your kidney unit now. Do not wait until it is missed. Nobody answers? Ring another kidney unit or a hospital.",
+            "zh": "做透析的人：透析时停电，只做别人教过你的操作。可能赶不上下一次透析，现在就打电话给透析中心，不要等错过了才打。没人接，就打给别的透析中心或医院。",
+            "yue": "洗腎（透析）嘅人：洗緊嗰陣停電，淨係做人哋教過你嘅操作。可能洗唔到下一次，而家就打電話俾洗腎中心，唔好等到錯過咗先打。冇人聽，就打俾其他洗腎中心或者醫院。",
+            "es": "Diálisis: si se va la luz durante el tratamiento, haz solo lo que te han enseñado. Si es posible que te pierdas una sesión, llama ya a tu centro de diálisis. No esperes a habértela perdido. Si nadie contesta, llama a otro centro de diálisis o a un hospital."
+          },
+          "source_ids": [
+            "us-cms-dialysis"
+          ],
+          "confirm_by": [
+            "clinician"
+          ]
+        },
+        {
           "id": "fridge-medicine",
           "text": {
-            "en": "Fridge medicine: keep it as cool as you can. Never freeze it. Never put it right against ice. If it has frozen, ask a pharmacist before you use it.",
-            "zh": "要冷藏的药：尽量保持低温。不能冷冻，也不要直接贴着冰。如果冻过了，先问药剂师再用。",
-            "yue": "要放雪櫃嘅藥：盡量保持涼凍。唔可以結冰，亦唔好直接貼住冰。如果結過冰，問咗藥劑師先好用。",
-            "es": "Medicinas que van en el refrigerador (la nevera): mantenlas lo más frescas que puedas. Que nunca se congelen ni toquen el hielo. Si se han congelado, pregunta a un farmacéutico antes de usarlas."
+            "en": "Insulin and other fridge medicine: keep it as cool as you can. Never freeze it. Never put it right against ice. Insulin that has frozen may not work: do not use it, and ring a pharmacist or a doctor for more at once. Other medicine that has frozen: ask a pharmacist before you use it.",
+            "zh": "胰岛素和其他要冷藏的药：尽量保持低温。不能冷冻，也不要直接贴着冰。冻过的胰岛素可能失效：不要用，马上打电话给药剂师或医生，再要一份。其他冻过的药：先问药剂师再用。",
+            "yue": "胰島素同其他要放雪櫃嘅藥：盡量保持涼凍。唔可以結冰，亦唔好直接貼住冰。結過冰嘅胰島素可能冇效：唔好用，即刻打電話俾藥劑師或者醫生攞過新嘅。其他結過冰嘅藥：問咗藥劑師先好用。",
+            "es": "Insulina y otras medicinas que van en el refrigerador (la nevera): mantenlas lo más frescas que puedas. Que nunca se congelen ni toquen el hielo. La insulina que se ha congelado puede no funcionar: no la uses y llama enseguida a un farmacéutico o a un médico para conseguir más. Otras medicinas que se hayan congelado: pregunta a un farmacéutico antes de usarlas."
           },
           "source_ids": [
             "us-fda-insulin",
@@ -1008,10 +1083,10 @@
         {
           "id": "ask-pharmacist",
           "text": {
-            "en": "Do not skip a dose, and do not throw medicine away, on a guess. Ring a pharmacist. If none is open, ring your doctor or a health advice line.",
-            "zh": "不要凭猜测就漏服药，也不要凭猜测就把药扔掉。打电话问药剂师。药房关门了，就打给医生或健康咨询热线。",
-            "yue": "唔好靠估就唔食藥，亦唔好靠估就掉咗啲藥。打電話問藥劑師。藥房閂咗，就打俾醫生或者健康諮詢熱線。",
-            "es": "Si tienes dudas, no te saltes una dosis ni tires la medicina. Llama a un farmacéutico. Si no hay ninguno abierto, llama a tu médico o a un teléfono de consulta sanitaria."
+            "en": "Do not skip a dose, and do not throw medicine away, on a guess. Ring a pharmacist. If none is open, ring your doctor or a health advice line. No insulin you can use, and nobody answers: call the emergency number.",
+            "zh": "不要自己猜着少用一次药，也不要自己猜着把药扔掉。打电话问药剂师。药房关门了，就打给医生或健康咨询热线。没有能用的胰岛素，又没人接电话：打急救电话。",
+            "yue": "唔好靠估就唔食藥、唔打針，亦唔好靠估就掉咗啲藥。打電話問藥劑師。藥房閂咗，就打俾醫生或者健康諮詢熱線。冇胰島素用得，又冇人聽電話：打緊急電話。",
+            "es": "No te saltes una dosis ni tires la medicina por una simple suposición. Llama a un farmacéutico. Si no hay ninguno abierto, llama a tu médico o a un teléfono de consulta sanitaria. Si no tienes insulina que puedas usar y nadie contesta, llama a emergencias."
           },
           "source_ids": [
             "us-fda-insulin",
@@ -1062,12 +1137,12 @@
       },
       "steps": [
         {
-          "id": "wait",
+          "id": "warmth-first",
           "text": {
-            "en": "Wait 10 to 15 minutes before you switch ordinary appliances back on.",
-            "zh": "普通电器先别开，等 10 到 15 分钟。",
-            "yue": "普通電器唔好即刻開，等 10 至 15 分鐘先。",
-            "es": "Espera de 10 a 15 minutos antes de volver a encender los aparatos comunes."
+            "en": "When the lights are steady, turn the heating on first, then the fridge and freezer.",
+            "zh": "等灯光稳定、不再闪了，先开取暖设备，再开冰箱和冰柜。",
+            "yue": "等啲燈穩定、唔再閃，就開咗暖氣先，跟住開雪櫃同冰櫃。",
+            "es": "Cuando las luces ya no parpadeen, enciende primero la calefacción y después el refrigerador y el congelador."
           },
           "source_ids": [
             "taipower-safety",
@@ -1079,12 +1154,12 @@
           ]
         },
         {
-          "id": "one-at-a-time",
+          "id": "others-wait",
           "text": {
-            "en": "Then switch on one thing at a time: heating first, then the fridge and freezer.",
-            "zh": "再一样一样地开：先开取暖设备，再开冰箱和冰柜。",
-            "yue": "再逐樣開：先開暖氣，再開雪櫃同冰櫃。",
-            "es": "Luego enciende las cosas de una en una: primero la calefacción, después el refrigerador y el congelador."
+            "en": "Wait 10 to 15 minutes before other ordinary appliances. Then switch them on one at a time. A medical machine that someone needs does not have to wait.",
+            "zh": "其他普通电器等 10 到 15 分钟再开，一样一样地开。有人要用的医疗设备不用等。",
+            "yue": "其他普通電器等 10 至 15 分鐘先好開，逐樣開。有人要用嘅醫療儀器唔使等。",
+            "es": "Para los demás aparatos comunes, espera de 10 a 15 minutos. Luego enciéndelos de uno en uno. Un aparato médico que alguien necesita no tiene que esperar."
           },
           "source_ids": [
             "taipower-safety",
@@ -1092,7 +1167,8 @@
             "mexico-cenapred-outages"
           ],
           "confirm_by": [
-            "electrician"
+            "electrician",
+            "clinician"
           ]
         },
         {
@@ -1115,7 +1191,7 @@
           "id": "fire",
           "text": {
             "en": "Smoke or flames: get everyone out, stay out, and call the emergency number.",
-            "zh": "冒烟或起火：所有人出去，不要回头，打火警电话。",
+            "zh": "冒烟或起火：所有人马上到屋外去，不要再进屋，打火警电话。",
             "yue": "冒煙或者着火：所有人出去，唔好返轉頭，打緊急電話。",
             "es": "Humo o llamas: salgan todos, no vuelvan a entrar y llama a emergencias."
           },
@@ -1161,10 +1237,10 @@
     {
       "id": "monoxide",
       "text": {
-        "en": "“I think it is carbon monoxide. We are outside, at ____. There are ____ of us. One of us is ____.”",
-        "zh": "“我怀疑是一氧化碳中毒。我们在屋外，地址是____。一共____个人。其中一个人____。”",
-        "yue": "「我懷疑係一氧化碳中毒。我哋喺屋外，地址係____。一共____個人。其中一個____。」",
-        "es": "«Creo que es monóxido de carbono. Estamos fuera, en ____. Somos ____ personas. Una de ellas está ____.»"
+        "en": "“I think it is carbon monoxide. We are outside, at ____. There are ____ of us. One of us is ____. Nobody is still inside / someone is still inside, in ____.”",
+        "zh": "“我怀疑是一氧化碳中毒。我们在屋外，地址是____。一共____个人。其中一个人____。屋里没有人了／屋里还有人，在____。”",
+        "yue": "「我懷疑係一氧化碳中毒。我哋喺屋外，地址係____。一共____個人。其中一個____。入面冇人／仲有人喺入面，喺____。」",
+        "es": "«Creo que es monóxido de carbono. Estamos fuera, en ____. Somos ____ personas. Una de ellas está ____. Ya no queda nadie dentro / todavía hay alguien dentro, en ____.»"
       }
     },
     {
@@ -1283,7 +1359,7 @@
             "en": "also if a gas appliance leaks fumes",
             "zh": "燃气用具漏废气也打这个号码",
             "yue": "煤氣用具漏廢氣都打呢個",
-            "es": "también si un aparato de gas suelta gases"
+            "es": "también si sale monóxido de carbono de un aparato de gas"
           },
           "display": "0800 111 999",
           "call": "tel:0800111999",
@@ -1843,7 +1919,7 @@
           "label": {
             "en": "ambulance",
             "zh": "急救",
-            "yue": "救護車",
+            "yue": "救護",
             "es": "ambulancia"
           },
           "display": "120",
@@ -2110,16 +2186,16 @@
       "es": "leída con una herramienta, no en la propia página"
     },
     "reviewed": {
-      "en": "A person read and signed this page on {reviewed}. It has to be checked again by {due}. After that date, trust the official pages it links to more than this one.",
-      "zh": "有人在{reviewed}读过并签署了本页。最迟要在{due}再检查一次。过了那天，请更相信本页链接的官方网页。",
-      "yue": "有人喺 {reviewed}讀過呢頁，簽咗名。最遲要喺 {due}再檢查一次。過咗嗰日，本頁連去嘅官方網頁，比呢頁更加信得過。",
-      "es": "Una persona leyó y firmó esta página el {reviewed}. Hay que revisarla otra vez antes del {due}. Después de esa fecha, fíate más de las páginas oficiales que enlaza que de esta."
+      "en": "A person read and signed this page on {reviewed}. It has to be checked again by {due}. After that date, the first four points on this page still come first in danger. For the rest, go by the official pages it links to.",
+      "zh": "有人在{reviewed}读过并签署了本页。最迟要在{due}再检查一次。过了那天，有危险时仍然先照本页开头那四条说的做；其他的，请以本页链接的官方网页为准。",
+      "yue": "有人喺 {reviewed}讀過呢頁，簽咗名。最遲要喺 {due}再檢查一次。過咗嗰日，有危險時仍然照呢頁開頭嗰四點講嘅做先；其他嘅，請以本頁連去嘅官方網頁為準。",
+      "es": "Una persona leyó y firmó esta página el {reviewed}. Hay que revisarla otra vez antes del {due}. Después de esa fecha, si hay peligro, los cuatro primeros puntos de esta página siguen siendo lo primero. Para lo demás, guíate por las páginas oficiales que enlaza."
     },
     "past": {
-      "en": "The review of this page ran out on {due}. Go by the official pages it links to.",
-      "zh": "本页的审核期到{due}为止，已经过期。请更相信本页链接的官方网页。",
-      "yue": "呢頁嘅檢查期限到 {due}，已經過咗。本頁連去嘅官方網頁更加信得過。",
-      "es": "La revisión de esta página venció el {due}. Fíate más de las páginas oficiales que enlaza."
+      "en": "The review of this page ran out on {due}. In danger, follow the first four points on this page and call. For the rest, go by the official pages it links to.",
+      "zh": "本页的审核期到{due}为止，已经过期。有危险：照本页开头那四条说的做，打紧急电话。其他的，请以本页链接的官方网页为准。",
+      "yue": "呢頁嘅檢查期限到 {due}，已經過咗。有危險：照呢頁開頭嗰四點講嘅做，打緊急電話。其他嘅，請以本頁連去嘅官方網頁為準。",
+      "es": "La revisión de esta página venció el {due}. Si hay peligro, sigue los cuatro primeros puntos de esta página y llama. Para lo demás, guíate por las páginas oficiales que enlaza."
     },
     "carry": {
       "en": "Keep or share it",
@@ -2161,6 +2237,10 @@
       "id": "china-mem-winter-safety",
       "title": "Winter safety press conference",
       "publisher": "Ministry of Emergency Management (China)",
+      "publisher_local": {
+        "zh": "应急管理部",
+        "yue": "應急管理部（中國內地）"
+      },
       "url": "https://www.mem.gov.cn/xw/xwfbh/2025n12y17xwfbh_6744/wzsl_4260/202512/t20251217_588934.shtml",
       "page_date": "2025-12-17",
       "page_date_from": "page",
@@ -2181,6 +2261,10 @@
       "id": "hong-kong-poisoning-watch",
       "title": "Poisoning Watch, volume 10",
       "publisher": "Department of Health (Hong Kong)",
+      "publisher_local": {
+        "zh": "卫生署（香港）",
+        "yue": "衞生署（香港）"
+      },
       "url": "https://www.chp.gov.hk/files/pdf/poisoning_watch_vol_10_eng.pdf",
       "page_date": "2017-12",
       "page_date_from": "page",
@@ -2221,6 +2305,10 @@
       "id": "hualien-life-support",
       "title": "Power loss for users of life-support equipment",
       "publisher": "Hualien County (Taiwan)",
+      "publisher_local": {
+        "zh": "花莲县政府社会处（台湾）",
+        "yue": "花蓮縣政府社會處（台灣）"
+      },
       "url": "https://sa.hl.gov.tw/Upload/202401091651575316381.pdf",
       "page_date": "2024-01-09",
       "page_date_from": "page",
@@ -2271,6 +2359,10 @@
       "id": "wuhan-electrical-safety",
       "title": "Electrical safety",
       "publisher": "Wuhan Emergency Management Bureau (China)",
+      "publisher_local": {
+        "zh": "武汉市应急管理局",
+        "yue": "武漢市應急管理局"
+      },
       "url": "https://yjj.wuhan.gov.cn/yjgl_31/aqsc/202001/t20200105_524610.shtml",
       "page_date": "2020-01-05",
       "page_date_from": "page",
@@ -2281,6 +2373,10 @@
       "id": "taipower-safety",
       "title": "Electrical safety after a typhoon",
       "publisher": "Taipower (Taiwan), Keelung office",
+      "publisher_local": {
+        "zh": "台电基隆区营业处（台湾）",
+        "yue": "台電基隆區營業處（台灣）"
+      },
       "url": "https://service.taipower.com.tw/branch/files/file_pool/1/0Q193378132915694894/%E7%81%BD%E5%AE%B3%E7%94%A8%E9%9B%BB%E5%AE%89%E5%85%A8%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A0%85.pdf",
       "page_date": "2026-07-12",
       "page_date_from": "file",
@@ -2321,6 +2417,10 @@
       "id": "hong-kong-emsd-handbook",
       "title": "Household Electrical Safety Handbook",
       "publisher": "EMSD (Hong Kong)",
+      "publisher_local": {
+        "zh": "机电工程署（香港）",
+        "yue": "機電工程署（香港）"
+      },
       "url": "https://www.emsd.gov.hk/filemanager/en/content_442/A01_Hshld_Elctrcl_Sfty_Hndbk.pdf",
       "page_date": "2024-12-20",
       "page_date_from": "file",
@@ -2351,6 +2451,10 @@
       "id": "hong-kong-cfs-press",
       "title": "Press release",
       "publisher": "Hong Kong Centre for Food Safety",
+      "publisher_local": {
+        "zh": "食物安全中心（香港）",
+        "yue": "食物安全中心（香港）"
+      },
       "url": "https://www.cfs.gov.hk/english/press/20220622_9569.html",
       "page_date": "2022-06-22",
       "page_date_from": "page",
@@ -2391,6 +2495,10 @@
       "id": "hong-kong-cfs-power-cut",
       "title": "Food Safety In Case of Power Cut or Flooding",
       "publisher": "Hong Kong Centre for Food Safety",
+      "publisher_local": {
+        "zh": "食物安全中心（香港）",
+        "yue": "食物安全中心（香港）"
+      },
       "url": "https://www.cfs.gov.hk/english/consumer_zone/other_foodsafety/Food_Safety_In_Case_of_Power_Cut_or_Flooding.html",
       "page_date": "2023-02-02",
       "page_date_from": "page",
@@ -2411,6 +2519,10 @@
       "id": "sanya-food-after-typhoon",
       "title": "Sanya notice after a typhoon",
       "publisher": "Hainan Food Safety Net (China)",
+      "publisher_local": {
+        "zh": "海南食品安全网",
+        "yue": "海南食品安全網"
+      },
       "url": "https://hifsn.cn/cms/index/shows/catid/9/id/23955.html",
       "page_date": "2025-08-29",
       "page_date_from": "page",
@@ -2521,6 +2633,10 @@
       "id": "taiwan-cdc-water",
       "title": "Disaster-area hygiene Q&A",
       "publisher": "Taiwan CDC",
+      "publisher_local": {
+        "zh": "疾病管制署（台湾）",
+        "yue": "疾病管制署（台灣）"
+      },
       "url": "https://www.cdc.gov.tw/Bulletin/Detail/aYJmeSAZ9LQibWJrbuI2mQ?typeid=9",
       "page_date": "2001-09-19",
       "page_date_from": "page",
@@ -2551,6 +2667,10 @@
       "id": "china-cdc-water",
       "title": "Flood hygiene",
       "publisher": "China CDC",
+      "publisher_local": {
+        "zh": "中国疾病预防控制中心",
+        "yue": "中國疾病預防控制中心"
+      },
       "url": "https://www.chinacdc.cn/jkyj/tfggws/jswj1/201205/t20120514_301447.html",
       "page_date": "2012-05",
       "page_date_from": "page",
@@ -2561,6 +2681,10 @@
       "id": "chongqing-cdc-water",
       "title": "After floods",
       "publisher": "Chongqing CDC (China)",
+      "publisher_local": {
+        "zh": "重庆市疾病预防控制中心",
+        "yue": "重慶市疾病預防控制中心"
+      },
       "url": "https://www.cqcdc.org/index.php?a=shows&catid=163&id=3693",
       "page_date": null,
       "page_date_from": "none",
@@ -2571,6 +2695,10 @@
       "id": "xinhua-henan-cdc-water",
       "title": "Water safety after floods",
       "publisher": "Xinhua (China), quoting a Henan CDC expert",
+      "publisher_local": {
+        "zh": "新华网，引述河南省疾控中心专家",
+        "yue": "新華網，引述河南省疾控中心專家"
+      },
       "url": "https://www.news.cn/politics/20260814/bbe3be6575b549ceba08a9ab3deb5f6a/c.html",
       "page_date": "2026-08-14",
       "page_date_from": "page",
@@ -2631,6 +2759,10 @@
       "id": "hong-kong-chp-cold",
       "title": "Be Prepared for Cold Weather",
       "publisher": "Hong Kong Centre for Health Protection",
+      "publisher_local": {
+        "zh": "卫生防护中心（香港）",
+        "yue": "衞生防護中心（香港）"
+      },
       "url": "https://www.chp.gov.hk/en/static/100063.html",
       "page_date": "2026-01-27",
       "page_date_from": "page",
@@ -2741,6 +2873,10 @@
       "id": "hong-kong-emsd-lifts",
       "title": "Safe use of lifts and escalators",
       "publisher": "EMSD (Hong Kong)",
+      "publisher_local": {
+        "zh": "机电工程署（香港）",
+        "yue": "機電工程署（香港）"
+      },
       "url": "https://www.emsd.gov.hk/filemanager/en/content_794/guidelines_for_safe_use_of_lifts_and_escalators_(english_translation).pdf",
       "page_date": "2015-08-11",
       "page_date_from": "file",
@@ -2801,6 +2937,10 @@
       "id": "hong-kong-had-guide",
       "title": "Your Guide to Services, ch. 22",
       "publisher": "Hong Kong Home Affairs Department",
+      "publisher_local": {
+        "zh": "民政事务总署（香港）",
+        "yue": "民政事務總署（香港）"
+      },
       "url": "https://www.had.gov.hk/rru/en/images/pdf/Your_Guide_to_Services_in_HK_English_chapter_22.pdf",
       "page_date": "2026-07-29",
       "page_date_from": "page",
@@ -2811,6 +2951,10 @@
       "id": "hong-kong-emsd-supply-lines",
       "title": "Code of Practice on Working near Electricity Supply Lines",
       "publisher": "EMSD (Hong Kong)",
+      "publisher_local": {
+        "zh": "机电工程署（香港）",
+        "yue": "機電工程署（香港）"
+      },
       "url": "https://www.emsd.gov.hk/filemanager/en/content_443/CoP-WorkingNearElectricitySupplyLines2018.pdf",
       "page_date": "2018",
       "page_date_from": "page",
@@ -2821,6 +2965,10 @@
       "id": "macau-police-hotlines",
       "title": "Hotlines",
       "publisher": "Public Security Police Force (Macau)",
+      "publisher_local": {
+        "zh": "治安警察局（澳门）",
+        "yue": "治安警察局（澳門）"
+      },
       "url": "https://www.fsm.gov.mo/psp/cht/psp_left_4.html",
       "page_date": null,
       "page_date_from": "none",
@@ -2831,6 +2979,10 @@
       "id": "macau-cem",
       "title": "Customer guide",
       "publisher": "CEM (Macau)",
+      "publisher_local": {
+        "zh": "澳门电力股份有限公司",
+        "yue": "澳門電力股份有限公司"
+      },
       "url": "https://www.cem-macau.com/uploads/pdf_education_customerguide_eng_a4906774aa.pdf",
       "page_date": "2022-08-27",
       "page_date_from": "file",
@@ -2841,6 +2993,10 @@
       "id": "china-emergency-broadcasting",
       "title": "Emergency guide: emergency numbers",
       "publisher": "National Emergency Broadcasting (China)",
+      "publisher_local": {
+        "zh": "国家应急广播",
+        "yue": "國家應急廣播"
+      },
       "url": "https://www.cneb.gov.cn/yjzn/",
       "page_date": null,
       "page_date_from": "none",
@@ -2851,6 +3007,10 @@
       "id": "liaoning-carbon-monoxide",
       "title": "Winter heating and CO",
       "publisher": "Liaoning Health Commission (China)",
+      "publisher_local": {
+        "zh": "辽宁省卫生健康委员会",
+        "yue": "遼寧省衛生健康委員會"
+      },
       "url": "https://wsjk.ln.gov.cn/wsjk/jkln/jkzs/2025122221205787208/index.shtml",
       "page_date": "2025-12-22",
       "page_date_from": "address",
@@ -2861,6 +3021,10 @@
       "id": "china-southern-grid",
       "title": "Service pledge",
       "publisher": "China Southern Power Grid",
+      "publisher_local": {
+        "zh": "中国南方电网",
+        "yue": "中國南方電網"
+      },
       "url": "https://www.csg.cn/xxgk/gdfw/fwcn/201811/t20181122_172953.html",
       "page_date": "2018-11-22",
       "page_date_from": "page",
@@ -2871,6 +3035,10 @@
       "id": "china-state-grid-yantai",
       "title": "State Grid ten service pledges",
       "publisher": "Yantai Government",
+      "publisher_local": {
+        "zh": "烟台市人民政府",
+        "yue": "煙台市人民政府"
+      },
       "url": "https://www.yantai.gov.cn/art/2022/9/29/art_70119_3153358.html",
       "page_date": "2022-09-29",
       "page_date_from": "page",
@@ -2931,6 +3099,10 @@
       "id": "hong-kong-towngas",
       "title": "Home page",
       "publisher": "Towngas (Hong Kong)",
+      "publisher_local": {
+        "zh": "香港中华煤气有限公司",
+        "yue": "香港中華煤氣有限公司"
+      },
       "url": "https://www.towngas.com/en",
       "page_date": null,
       "page_date_from": "none",
@@ -3035,6 +3207,56 @@
       "page_date": "2026-10-12",
       "page_date_from": "file",
       "read": "page",
+      "observed_at": "2026-12-28"
+    },
+    {
+      "id": "us-wa-carbon-monoxide",
+      "title": "Carbon Monoxide",
+      "publisher": "Washington State Department of Health (United States)",
+      "url": "https://doh.wa.gov/community-and-environment/contaminants/carbon-monoxide",
+      "page_date": null,
+      "page_date_from": "none",
+      "read": "page",
+      "observed_at": "2026-12-28"
+    },
+    {
+      "id": "us-maine-cold",
+      "title": "Cold-related Illness",
+      "publisher": "Maine CDC (United States)",
+      "url": "https://www3.maine.gov/dhhs/mecdc/healthy-living/health-and-safety/climate-and-health/cold-related-illness",
+      "page_date": null,
+      "page_date_from": "none",
+      "read": "page",
+      "observed_at": "2026-12-28"
+    },
+    {
+      "id": "us-cdc-winter-co-alert",
+      "title": "Alert to doctors: carbon monoxide poisoning after winter storms",
+      "publisher": "US CDC, health alert HAN 00440",
+      "url": "https://archive.cdc.gov/emergency_cdc_gov/han/2021/han00440.asp",
+      "page_date": "2021-02-17",
+      "page_date_from": "page",
+      "read": "page",
+      "observed_at": "2026-12-28"
+    },
+    {
+      "id": "gb-baywater-oxygen",
+      "title": "A Guide to the Home Oxygen Service, for adults",
+      "publisher": "Baywater Healthcare (Great Britain)",
+      "url": "https://www.baywater.co.uk/app/uploads/Adult-o2-main-guide-NOV25-v8.pdf",
+      "page_date": "2025-11",
+      "page_date_from": "page",
+      "read": "page-lines-joined",
+      "observed_at": "2026-12-28"
+    },
+    {
+      "id": "us-cms-dialysis",
+      "title": "Preparing for Emergencies: A Guide for People on Dialysis",
+      "publisher": "Centers for Medicare & Medicaid Services (United States)",
+      "url": "https://esrd.ipro.org/wp-content/uploads/2023/03/CMSPreparingforEmergencies_508-compliant-_updated-3.2023.pdf",
+      "page_date": "2023-03",
+      "page_date_from": "page",
+      "read": "page-lines-joined",
       "observed_at": "2026-12-28"
     }
   ],

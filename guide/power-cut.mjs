@@ -25,6 +25,10 @@ const MAX_REVIEW_WINDOW_DAYS = 62;
 const DAY_MS = 86_400_000;
 const SAFE_ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/u;
 const DATE = /^\d{4}-\d{2}-\d{2}$/u;
+const PAGE_DATE = /^\d{4}(?:-\d{2}(?:-\d{2})?)?$/u;
+const LOCAL_NAMES = ['zh', 'yue'];
+// The longest line. Spanish needs more letters for the same orders.
+const LONGEST = { en: 420, zh: 420, yue: 420, es: 520 };
 
 const fail = (message) => {
   throw new Error(message);
@@ -36,21 +40,27 @@ const fail = (message) => {
 
 // The four boxes and the parts stay in this order, and so do their lines.
 const BOXES = {
-  ill: ['signs', 'door'],
+  ill: ['signs', 'door', 'cannot-move', 'cold-outside'],
   gas: ['who', 'air'],
   machine: ['say'],
-  cable: ['hurt', 'car', 'who'],
+  cable: ['tower', 'hurt', 'car', 'who'],
 };
 // "Never use a barbecue …" is printed after this line of the first box.
 const NEVER_AFTER = 'signs';
+// From the day after the review ran out a notice stands after this box, not above
+// it: getting out, and what never to use indoors, stay on the first screen of a
+// small phone.
+const NOTICE_AFTER = 'ill';
+// Cold, heat and fumes look alike: in both parts the line about fumes comes
+// before every line that would keep an ill person indoors.
 const PARTS = {
   'first-minutes': ['hot-things-off', 'unplug', 'one-lamp', 'neighbours-light', 'switch-box', 'write-time', 'tell-company', 'home-phone', 'phone-low-power'],
   'first-hours': ['keep-shut', 'fridge-food', 'freezer-food', 'never-taste', 'cook-outdoors', 'generator', 'fill-bottles', 'boil-water', 'light', 'baby-milk', 'alone', 'check-neighbours'],
-  cold: ['one-room', 'layers', 'no-burning', 'indoor-fire', 'baby-sleep', 'baby-sofa', 'too-cold', 'too-cold-wait', 'go-where-power'],
-  heat: ['coolest-room', 'drink', 'too-hot', 'heatstroke', 'heatstroke-wait', 'fumes-first', 'go-where-cool'],
+  cold: ['one-room', 'layers', 'no-burning', 'indoor-fire', 'baby-sleep', 'baby-sofa', 'fumes-first', 'too-cold', 'too-cold-wait', 'go-where-power'],
+  heat: ['coolest-room', 'drink', 'fumes-first', 'too-hot', 'heatstroke', 'heatstroke-wait', 'go-where-cool'],
   'phone-car': ['save-phone', 'no-signal', 'news', 'car-charge', 'car-air', 'car-snow'],
-  medicine: ['oxygen', 'other-machine', 'fridge-medicine', 'ask-pharmacist', 'lift', 'stairlift'],
-  'power-back': ['wait', 'one-at-a-time', 'burning-smell', 'fire', 'machine-settings', 'food-check'],
+  medicine: ['oxygen', 'other-machine', 'dialysis', 'fridge-medicine', 'ask-pharmacist', 'lift', 'stairlift'],
+  'power-back': ['warmth-first', 'others-wait', 'burning-smell', 'fire', 'machine-settings', 'food-check'],
 };
 const SAY = ['monoxide', 'gas', 'machine', 'cable'];
 const PLACES = [
@@ -82,11 +92,23 @@ const MUST_SAY = {
     yue: ['有人叫唔醒', '一氧化碳'],
     es: ['alguien que no despierta', 'monóxido de carbono'],
   },
+  'boxes.ill.cannot-move': {
+    en: ['open doors and windows', 'get out yourself', 'tell the emergency number where they are'],
+    zh: ['打开门窗', '自己马上出去', '打急救电话', '在屋里什么位置'],
+    yue: ['打開門窗', '自己即刻出去', '打緊急電話', '喺屋入面邊度'],
+    es: ['abre puertas y ventanas', 'sal tú', 'di a emergencias dónde está'],
+  },
+  'boxes.ill.cold-outside': {
+    en: ['neighbour’s home', 'not from yours'],
+    zh: ['邻居家', '不要留在自己家'],
+    yue: ['鄰居屋企', '唔好留喺自己屋企'],
+    es: ['la casa de un vecino', 'no desde la tuya'],
+  },
   'boxes.gas.now': {
     en: ['No flame', 'Do not touch any switch', 'Get everyone outside', 'call from there'],
     zh: ['不要有明火', '不要碰任何开关', '所有人先到屋外', '再在那里打电话'],
-    yue: ['唔好有明火', '唔好掂任何開關', '所有人出咗屋外', '先喺嗰度打電話'],
-    es: ['Nada de llamas', 'No toques ningún interruptor', 'Salgan todos', 'llama desde fuera'],
+    yue: ['唔好有明火', '唔好掂任何開關', '所有人出去屋外', '去到外面先打電話'],
+    es: ['Nada de fuego', 'No toques ningún interruptor', 'Salgan todos', 'llama desde fuera'],
   },
   'boxes.machine.now': {
     en: ['backup now', 'emergency number at once', 'No backup, or it fails: call now'],
@@ -95,10 +117,16 @@ const MUST_SAY = {
     es: ['respaldo ahora', 'Llama a emergencias enseguida', 'llama ya'],
   },
   'boxes.cable.now': {
-    en: ['at least 10 metres', 'as live'],
-    zh: ['至少 10 米', '当它带电'],
-    yue: ['最少 10 米', '當佢有電'],
-    es: ['10 metros como mínimo', 'como si tuviera corriente'],
+    en: ['at least 10 metres (35 feet)', 'as live'],
+    zh: ['至少 10 米（35 英尺）', '当它带电'],
+    yue: ['最少 10 米（35 呎）', '當佢有電'],
+    es: ['10 metros como mínimo (35 pies)', 'como si tuviera corriente'],
+  },
+  'boxes.cable.tower': {
+    en: ['at least 30 metres (100 feet)'],
+    zh: ['至少离它 30 米（100 英尺）'],
+    yue: ['離開佢最少 30 米（100 呎）'],
+    es: ['30 metros como mínimo (100 pies)'],
   },
   'boxes.cable.hurt': {
     en: ['do not touch them or go near'],
@@ -118,10 +146,61 @@ const MUST_SAY = {
     yue: ['絕對唔可以', '開咗窗都唔安全'],
     es: ['Nunca uses', 'Abrir una ventana no lo hace seguro'],
   },
-  boundary: { en: ['no live information'], zh: ['没有实时信息'], yue: ['冇即時消息'], es: ['no tiene información en directo'] },
+  boundary: { en: ['no live information'], zh: ['没有实时信息'], yue: ['冇即時消息'], es: ['no tiene información en tiempo real'] },
   'sections.cold.no-burning': { en: ['Do not heat'], zh: ['不要用'], yue: ['唔好用'], es: ['No calientes'] },
   'sections.cold.indoor-fire': { en: ['working chimney'], zh: ['烟囱通畅'], yue: ['煙囪通暢'], es: ['chimenea con buen tiro'] },
+  'sections.cold.baby-sleep': {
+    en: ['Never a hot water bottle in the cot', 'never the cot next to a heater or fire'],
+    zh: ['绝对不要放热水袋', '绝对不要挨着取暖器或炉火'],
+    yue: ['絕對唔好放熱水袋', '絕對唔好貼近暖爐或者火'],
+    es: ['Nunca pongas una bolsa de agua caliente en la cuna', 'ni la cuna al lado de un calefactor'],
+  },
   'sections.cold.baby-sofa': { en: ['Never fall asleep'], zh: ['绝对不要'], yue: ['絕對唔好'], es: ['Nunca te quedes dormido'] },
+  // An ill person near anything that burns goes out before anything else is done.
+  // The fuels are named, and an electric heater is not one: someone badly chilled
+  // in an all-electric home must not be sent out into the cold.
+  'sections.cold.fumes-first': {
+    en: ['a fire, a generator, a car engine', 'heater, boiler or cooker that burns gas, oil, wood, coal or charcoal', 'fumes first', 'everyone outside now', 'Call the emergency number from there or from a neighbour’s home', 'do not go back in', 'Electric heaters and cookers make no fumes'],
+    zh: ['烧过火，开过发电机、汽车发动机', '烧燃气、煤油、木柴、煤或木炭的取暖炉、炉灶、热水器', '先当作一氧化碳中毒', '所有人马上到屋外去', '在外面或邻居家打急救电话', '不要再进屋', '电取暖器和电炉灶不会产生一氧化碳'],
+    yue: ['燒過火，開過發電機、汽車引擎', '燒煤氣、石油氣、火水、柴、煤或者炭嘅暖爐、煮食爐、熱水爐', '先當係一氧化碳中毒', '所有人即刻出去屋外', '喺外面或者鄰居屋企打緊急電話', '唔好返入去', '電暖爐同電煮食爐唔會產生一氧化碳'],
+    es: ['un fuego, un generador, el motor de un coche', 'un aparato que quema gas, gasóleo, queroseno, leña o carbón (calefactor, caldera, cocina o estufa)', 'primero en el monóxido de carbono', 'todos al aire libre ya', 'Llama a emergencias desde fuera o desde la casa de un vecino', 'no vuelvan a entrar', 'solo usa electricidad no produce monóxido'],
+  },
+  'sections.cold.too-cold': {
+    en: ['call the emergency number now', 'anything that burns gas, oil, wood, coal or charcoal', 'get everyone outside first and call from there or from a neighbour’s home'],
+    zh: ['马上打急救电话', '任何烧燃气、煤油、木柴、煤或木炭的东西', '所有人先到屋外，再在外面或邻居家打电话'],
+    yue: ['即刻打緊急電話', '任何燒煤氣、石油氣、火水、柴、煤或者炭嘅嘢', '所有人出去屋外先，去到外面或者鄰居屋企再打電話'],
+    es: ['Llama ya a emergencias', 'cualquier cosa que queme gas, gasóleo, queroseno, leña o carbón', 'salgan todos primero y llama desde fuera o desde la casa de un vecino'],
+  },
+  'sections.cold.too-cold-wait': {
+    en: ['not in a home that may have fumes', 'face clear', 'only if fully awake'],
+    zh: ['可能有一氧化碳，就不要在家里等', '脸要露出来', '人完全清醒，才'],
+    yue: ['可能有一氧化碳，就唔好喺屋企等', '塊面要露出嚟', '人完全清醒，先好'],
+    es: ['no en una casa donde pueda haber monóxido', 'pero no la cara', 'solo si está del todo despierto'],
+  },
+  'sections.heat.fumes-first': {
+    en: ['generator, engine or barbecue', 'anything else is burning', 'fumes first', 'everyone outside now', 'Call the emergency number from there', 'do not go back in'],
+    zh: ['发电机、发动机、烧烤炉', '别的东西在烧', '先当作一氧化碳中毒', '所有人马上到屋外去', '打急救电话', '不要再进屋'],
+    yue: ['發電機、引擎、燒烤爐', '其他嘢燒緊', '先當係一氧化碳中毒', '所有人即刻出去屋外', '打緊急電話', '唔好返入去'],
+    es: ['un generador, un motor o una barbacoa', 'algo ardiendo', 'primero en el monóxido de carbono', 'todos al aire libre ya', 'Llama a emergencias desde fuera', 'no vuelvan a entrar'],
+  },
+  'sections.heat.too-hot': {
+    en: ['no generator or engine nearby and nothing burning'],
+    zh: ['附近又没有发电机、发动机，也没有东西在烧'],
+    yue: ['附近又冇發電機、引擎，亦冇嘢燒緊'],
+    es: ['no hay cerca ningún generador ni motor, ni nada ardiendo'],
+  },
+  'sections.heat.heatstroke-wait': {
+    en: ['not in a home that may have fumes', 'Give no drink'],
+    zh: ['可能有一氧化碳，就不要在家里等', '什么都不要喂他喝'],
+    yue: ['可能有一氧化碳，就唔好喺屋企等', '乜嘢都唔好餵佢飲'],
+    es: ['no en una casa donde pueda haber monóxido', 'No des de beber'],
+  },
+  'sections.first-hours.generator': {
+    en: ['stays outdoors', 'more than 6 metres (20 feet)', 'Never plug it into a wall socket', 'still outdoors', 'cool before you add fuel'],
+    zh: ['只能放在户外', '超过 6 米（20 英尺）', '绝对不要把它插到墙上的插座里', '还是要放在户外', '冷却了再加油'],
+    yue: ['淨係可以放喺戶外', '超過 6 米（20 呎）', '絕對唔好將佢插入牆身插座', '一樣要擺喺戶外', '涼咗先好加油'],
+    es: ['va al aire libre', 'más de 6 metros (20 pies)', 'Nunca lo conectes a un enchufe de la pared', 'siempre al aire libre', 'enfriar antes de echarle combustible'],
+  },
   'sections.first-hours.baby-milk': { en: ['formula'], zh: ['婴儿配方奶'], yue: ['嬰兒配方奶'], es: ['fórmula'] },
   'sections.phone-car.car-air': { en: ['Never sleep'], zh: ['绝对不要开着发动机睡觉'], yue: ['絕對唔好開住引擎瞓覺'], es: ['Nunca duermas'] },
   'sections.phone-car.car-charge': {
@@ -130,11 +209,45 @@ const MUST_SAY = {
     yue: ['絕對唔好喺車房入面開，開咗車房門都唔得'],
     es: ['Nunca en un garaje, ni con la puerta abierta'],
   },
+  'sections.medicine.oxygen': {
+    en: ['backup cylinder', 'breathing gets worse: call the emergency number now', 'No flame'],
+    zh: ['换上备用氧气瓶', '呼吸更困难了：马上打急救电话', '不能有任何明火'],
+    yue: ['轉用後備氧氣樽', '呼吸辛苦咗：即刻打緊急電話', '唔可以有任何明火'],
+    es: ['reserva', 'cuesta más respirar, llama ya a emergencias', 'Que no haya fuego'],
+  },
+  'sections.medicine.dialysis': {
+    en: ['only what you have been shown', 'ring your kidney unit now', 'Do not wait until it is missed'],
+    zh: ['只做别人教过你的操作', '现在就打电话给透析中心', '不要等错过了才打'],
+    yue: ['淨係做人哋教過你嘅操作', '而家就打電話俾洗腎中心', '唔好等到錯過咗先打'],
+    es: ['haz solo lo que te han enseñado', 'llama ya a tu centro de diálisis', 'No esperes'],
+  },
+  'sections.medicine.fridge-medicine': {
+    en: ['Never freeze it', 'Insulin that has frozen may not work: do not use it', 'for more at once'],
+    zh: ['不能冷冻', '冻过的胰岛素可能失效：不要用', '马上打电话给药剂师或医生'],
+    yue: ['唔可以結冰', '結過冰嘅胰島素可能冇效：唔好用', '即刻打電話俾藥劑師或者醫生'],
+    es: ['Que nunca se congelen', 'La insulina que se ha congelado puede no funcionar: no la uses', 'llama enseguida a un farmacéutico'],
+  },
   'sections.medicine.ask-pharmacist': {
-    en: ['Do not skip a dose', 'do not throw medicine away', 'pharmacist'],
-    zh: ['不要凭猜测就漏服药', '不要凭猜测就把药扔掉', '药剂师'],
-    yue: ['唔好靠估就唔食藥', '唔好靠估就掉咗啲藥', '藥劑師'],
-    es: ['no te saltes una dosis ni tires la medicina', 'farmacéutico'],
+    en: ['Do not skip a dose', 'do not throw medicine away', 'pharmacist', 'nobody answers: call the emergency number'],
+    zh: ['不要自己猜着少用一次药', '不要自己猜着把药扔掉', '药剂师', '又没人接电话：打急救电话'],
+    yue: ['唔好靠估就唔食藥、唔打針', '唔好靠估就掉咗啲藥', '藥劑師', '又冇人聽電話：打緊急電話'],
+    es: ['No te saltes una dosis ni tires la medicina', 'farmacéutico', 'nadie contesta, llama a emergencias'],
+  },
+  // Only ordinary appliances wait: nobody may read that an oxygen machine does.
+  'sections.power-back.others-wait': { en: ['ordinary appliances'], zh: ['普通电器'], yue: ['普通電器'], es: ['aparatos comunes'] },
+  'sections.power-back.fire': {
+    en: ['everyone out, stay out'],
+    zh: ['所有人马上到屋外去，不要再进屋'],
+    yue: ['所有人出去，唔好返轉頭'],
+    es: ['salgan todos, no vuelvan a entrar'],
+  },
+  // Once the review has run out, the four boxes still come first in danger. The
+  // plain text has no boxes, so they are called the first four points.
+  'words.past': {
+    en: ['In danger, follow the first four points on this page and call', 'official pages'],
+    zh: ['有危险：照本页开头那四条说的做，打紧急电话', '官方网页'],
+    yue: ['有危險：照呢頁開頭嗰四點講嘅做，打緊急電話', '官方網頁'],
+    es: ['Si hay peligro, sigue los cuatro primeros puntos de esta página y llama', 'páginas oficiales'],
   },
 };
 // Left out on purpose: bleach doses differ by country and bottle, food outdoors
@@ -150,9 +263,9 @@ const NEVER_SAY = {
 // stopping, and it says not to.
 const STOP_WORDS = {
   en: /throw|discard|skip|stop (?:taking|using)/iu,
-  zh: /扔|丢|停药|漏服/u,
-  yue: /掉|停藥|唔食藥/u,
-  es: /tir[ae]|desech|saltes|dej[ae]s? de (?:tomar|usar)/iu,
+  zh: /扔|丢|停药|漏服|少用/u,
+  yue: /掉|停藥|唔食藥|唔打針/u,
+  es: /t[ií]r[ae]|desech|saltes|dej[ae]s? de (?:tomar|usar)/iu,
 };
 
 // ---------- checks ----------
@@ -182,7 +295,7 @@ const numbersIn = (text) => (text.match(/\d+/gu) ?? []).sort().join(' ');
 const everyLanguage = (value, label, max) => {
   keys(value, POWER_CUT_LANGUAGES, label);
   for (const code of POWER_CUT_LANGUAGES) {
-    plain(value[code], `${label}.${code}`, max);
+    plain(value[code], `${label}.${code}`, max ?? LONGEST[code]);
     if (NEVER_SAY[code].test(value[code])) fail(`${label}.${code} says something this page leaves out on purpose`);
     if (numbersIn(value[code]) !== numbersIn(value.en)) fail(`${label}.${code} does not carry the same numbers as the English`);
     for (const words of MUST_SAY[label]?.[code] ?? []) if (!value[code].includes(words)) fail(`${label}.${code} must say: ${words}`);
@@ -190,10 +303,19 @@ const everyLanguage = (value, label, max) => {
 };
 
 function checkSource(source, label) {
-  keys(source, ['id', 'title', 'publisher', 'url', 'page_date', 'page_date_from', 'read', 'observed_at'], label);
+  // An office may also be named as it names itself, for the pages in Chinese.
+  const local = Object.hasOwn(source, 'publisher_local');
+  keys(source, ['id', 'title', 'publisher', ...(local ? ['publisher_local'] : []), 'url', 'page_date', 'page_date_from', 'read', 'observed_at'], label);
   if (!SAFE_ID.test(source.id)) fail(`${label}.id must be a plain slug`);
   plain(source.title, `${label}.title`, 160);
   plain(source.publisher, `${label}.publisher`, 140);
+  if (local) {
+    keys(source.publisher_local, LOCAL_NAMES, `${label}.publisher_local`);
+    for (const code of LOCAL_NAMES) plain(source.publisher_local[code], `${label}.publisher_local.${code}`, 60);
+  }
+  // Whoever signs sees these two as they stand, so they carry nothing hidden.
+  plain(source.url, `${label}.url`, 400);
+  if (source.page_date !== null && !PAGE_DATE.test(source.page_date)) fail(`${label}.page_date must be a year, a month or a day`);
   let url;
   try {
     url = new URL(source.url);
@@ -366,10 +488,11 @@ const gasFor = (edition, first) =>
     .flatMap((place) => [place, ...(place.id === 'great-britain' ? edition.places.filter(({ id }) => id === 'northern-ireland') : [])])
     .filter(({ numbers }) => numbers.some(({ use }) => use === 'gas'));
 const colon = (code) => (code === 'zh' || code === 'yue' ? '：' : ': ');
+const publisherIn = (code, { publisher, publisher_local: local }) => local?.[code] ?? publisher;
 const sourceLine = (edition, code, source) => {
   const W = edition.words;
   return [
-    source.publisher,
+    publisherIn(code, source),
     source.page_date === null ? W.no_page_date[code] : fill(W.page_date[code], { date: dateIn(code, source.page_date) }),
     fill(W.opened[code], { date: dateIn(code, source.observed_at) }),
     ...(source.read === 'reading-tool' ? [W.by_tool[code]] : []),
@@ -383,7 +506,7 @@ function pageBody(edition, code) {
   const refs = (ids) =>
     ids
       .map((id) => byId.get(id))
-      .map(({ url, title, publisher, number }) => `<a href="${esc(url)}" aria-label="${esc(`${number}: ${publisher}, ${title}`)}">[${number}]</a>`)
+      .map((source) => `<a href="${esc(source.url)}" aria-label="${esc(`${source.number}: ${publisherIn(code, source)}, ${source.title}`)}">[${source.number}]</a>`)
       .join(' ');
   const from = (rows) =>
     `<details class="power-cut-from"><summary>${esc(W.sources_here)}</summary><ul>${rows
@@ -409,7 +532,9 @@ function pageBody(edition, code) {
     Object.values(Object.groupBy(numbers.filter(({ call }) => call), (number) => number.source_ids.join()))
       .map((group) => {
         const [one, ...others] = group[0].source_ids;
-        return `<span>${group.map(({ display }) => esc(display)).join(', ')} <a lang="en" href="${esc(byId.get(one).url)}">${esc(byId.get(one).publisher)}</a>${
+        const page = byId.get(one);
+        const named = publisherIn(code, page);
+        return `<span>${group.map(({ display }) => esc(display)).join(', ')} <a${named === page.publisher ? ' lang="en"' : ''} href="${esc(page.url)}">${esc(named)}</a>${
           others.length ? ` ${refs(others)}` : ''
         }</span>`;
       })
@@ -433,7 +558,6 @@ function pageBody(edition, code) {
 
   return `<article class="power-cut">
 <h1>${t(edition.title)}</h1>
-${POWER_CUT_MARK}
 <div class="power-cut-boxes">
 ${edition.boxes
   .map(
@@ -441,7 +565,7 @@ ${edition.boxes
 <h2 id="${box.id}-title">${t(box.title)}</h2>
 <p><strong>${t(box.now)}</strong> <a class="power-cut-ring" href="#call-title">${esc(W.call)}</a></p>
 ${box.more.flatMap(({ id, text }) => [`<p>${t(text)}</p>`, ...(id === NEVER_AFTER ? [never] : [])]).join('\n')}
-</section>`
+</section>${box.id === NOTICE_AFTER ? `\n${POWER_CUT_MARK}` : ''}`
   )
   .join('\n')}
 </div>
@@ -592,7 +716,8 @@ export function openPowerCut({ read, today }) {
       api: {
         schema_version: 'mindicraft.power-cut-api/1',
         // The worker reads this on the day the page is opened. After the last day
-        // it puts these words at the top of the page and of the plain text.
+        // it puts these words under the first box of the page, and at the top of
+        // the plain text.
         review: {
           reviewed_at: edition.reviewed_at,
           next_review_due: edition.next_review_due,

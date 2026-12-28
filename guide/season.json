@@ -276,7 +276,7 @@
       "title": "超强厄尔尼诺接近峰值",
       "lede": "太平洋的暖水已经向东铺开，还在改变世界各地的雨水和气温：有的地方洪涝，有的地方干旱。预报机构认为，它会在未来几个月里减弱，但影响会拖得更久。下面按地方列出官方的展望，以及已经发生的事。展望说的是可能性大小，不是一定会发生；眼前几天的天气，请看当地气象部门的预报。",
       "diagram": {
-        "title": "厄尔尼诺怎样搬动雨水",
+        "title": "厄尔尼诺怎样改变各地的降雨",
         "desc": "热带太平洋示意图。温暖的表层海水向东扩散到美洲一侧，雨云也跟着东移到太平洋中东部海面，印尼一带变得更干，澳大利亚东部也常常偏干。",
         "west": "印尼 · 澳大利亚",
         "east": "美洲",
@@ -354,7 +354,7 @@
             "warm"
           ],
           "ahead": "水灾和缺水要同时防。东盟气象中心预计，到2月底，东盟南部仍是雨季，婆罗洲西部雨水偏多。马来西亚气象局则预计，玻璃市、吉打、槟城、霹雳大部分地区和沙巴，1月的雨量会比平均少两到四成，2月少四到六成，热浪、烟霾和缺水的风险随之增加。砂拉越北部和纳闽1月也偏干。",
-          "so_far": "12月下旬东海岸下豪雨，彭亨等四个州发生水灾，有居民疏散。另一方面，截至12月15日，受监测的58座水坝中，已有8座处于戒备水平，3座处于警报水平。",
+          "so_far": "12月下旬东海岸下了暴雨，彭亨等四个州发生水灾，有居民疏散。另一方面，截至12月15日，受监测的58座水坝中，已有8座处于戒备水平，3座处于警报水平。",
           "sources": [
             {
               "name": "《东方日报》，12月21日",
@@ -499,8 +499,8 @@
       ],
       "print_title": "在需要之前，先把这些卡打印出来",
       "print_lede": "停电、断网的时候，纸还能用。每篇指南都有“打印这张卡”按钮。",
-      "co_lead": "在家停电？",
-      "co_text": "烧烤炉、卡式炉、露营炉和发电机只能在户外使用，并离门窗至少 6 米。不要在室内、帐篷里或车库里使用，也不要在屋里用炭火取暖或做饭；不要在车库里让汽车一直发动着，也不要用燃气灶或烤箱取暖。它们会产生一氧化碳，看不见，也闻不到。如果头痛、头晕、恶心，到户外后有所好转，可能是一氧化碳中毒（俗称煤气中毒）：让所有人马上到室外呼吸新鲜空气，先别回去，并尽快就医。",
+      "co_lead": "家里停电了？",
+      "co_text": "烧烤炉、卡式炉、露营炉和发电机只能在户外使用，并离门窗至少 6 米。不要在室内、帐篷里或车库里使用，也不要在屋里用炭火取暖或做饭；不要在车库里让汽车一直发动着，也不要用燃气灶或烤箱取暖。它们会产生一氧化碳，看不见，也闻不到。如果头痛、头晕或恶心，到户外后有所好转，可能是一氧化碳中毒（俗称煤气中毒）：让所有人马上到室外呼吸新鲜空气，不要再进屋，并马上就医。",
       "source_line": "厄尔尼诺预测来源：{outlook}，{published}；下次更新：{next_update}。各地的来源写在各条里。Mindicraft 不掌握实时情况。除非对照较新的预测重新核对，本栏会在{check_by}之后撤下。",
       "stale": "这则预测应在{check_by}之前重新核对，可能已经过时。依据它行动之前，请先查看当地气象部门的最新预报。"
     },
@@ -719,7 +719,7 @@
       "print_title": "未用得著之前，先印好呢幾張卡",
       "print_lede": "停電、冇網嘅時候，紙仲用得。每篇指南都有「印呢張卡」掣。",
       "co_lead": "屋企停電？",
-      "co_text": "燒烤爐、露營爐、卡式爐同發電機只可以喺戶外用，仲要離門窗最少 6 米。唔好喺室內、帳篷入面或者車房用，唔好喺屋入面用炭爐取暖或者煮嘢食，唔好喺車房度開住汽車引擎，亦唔好用煤氣爐、石油氣爐或者焗爐嚟取暖。佢哋會產生一氧化碳，睇唔到，亦聞唔到。如果頭痛、頭暈、想嘔，一出到戶外就好返啲，可能係一氧化碳中毒：即刻帶所有人出去透氣，唔好返入去，盡快求醫。",
+      "co_text": "燒烤爐、露營爐、卡式爐同發電機只可以喺戶外用，仲要離門窗最少 6 米。唔好喺室內、帳篷入面或者車房用，唔好喺屋入面用炭爐取暖或者煮嘢食，唔好喺車房度開住汽車引擎，亦唔好用煤氣爐、石油氣爐或者焗爐嚟取暖。佢哋會產生一氧化碳，睇唔到，亦聞唔到。如果頭痛、頭暈或者想嘔，一出到戶外就好返啲，可能係一氧化碳中毒：即刻帶所有人出去透氣，唔好返入去，盡快求醫。",
       "source_line": "厄爾尼諾預測來源：{outlook}，{published}；下次更新：{next_update}。每個地方嘅來源都寫喺嗰條入面。Mindicraft 唔知道實時情況。除非對照較新嘅預測再核對，呢欄會喺{check_by}之後撤走。",
       "stale": "呢個預測應該喺{check_by}之前再核對，可能已經過時。信佢之前，請先睇吓當地天文台或者氣象部門嘅最新預報。"
     },
@@ -945,7 +945,7 @@
       "print_title": "Imprime estas fichas antes de necesitarlas",
       "print_lede": "El papel sigue sirviendo cuando faltan la luz e internet. Cada guía tiene un botón «Imprimir esta ficha».",
       "co_lead": "¿Apagón en casa?",
-      "co_text": "Usa la barbacoa o parrilla, el hornillo o estufa de camping y el generador solo al aire libre, a no menos de 6 metros de puertas y ventanas. Nunca los uses dentro de casa, en una carpa o tienda de campaña ni en un garaje; nunca quemes carbón ni enciendas un brasero dentro de casa, no dejes un vehículo encendido en un garaje, y no calientes la casa con la cocina o el horno de gas. Desprenden monóxido de carbono, que no se ve ni se huele. Si alguien tiene dolor de cabeza, mareo o náuseas que mejoran al salir, puede ser una intoxicación: saca a todos al aire libre, que nadie vuelva a entrar, y busca atención médica.",
+      "co_text": "Usa la barbacoa o parrilla, el hornillo o estufa de camping y el generador solo al aire libre, a no menos de 6 metros (20 pies) de puertas y ventanas. Nunca los uses dentro de casa, en una carpa o tienda de campaña ni en un garaje; nunca quemes carbón ni enciendas un brasero dentro de casa, no dejes un vehículo encendido en un garaje, y no calientes la casa con el horno ni con los quemadores de la cocina o estufa. Desprenden monóxido de carbono, que no se ve ni se huele. Si alguien tiene dolor de cabeza, mareo o náuseas que mejoran al salir, puede ser una intoxicación: saca a todos al aire libre, que nadie vuelva a entrar, y busca atención médica.",
       "source_line": "Pronóstico de El Niño: {outlook}, {published}; próxima actualización: {next_update}. Cada lugar cita sus propias fuentes. Mindicraft no conoce las condiciones en tiempo real. Este aviso se retira después del {check_by} salvo que se revise con un pronóstico más reciente.",
       "stale": "Este pronóstico debía revisarse antes del {check_by} y puede estar desactualizado. Consulta el pronóstico más reciente de tu servicio meteorológico antes de guiarte por él."
     }
