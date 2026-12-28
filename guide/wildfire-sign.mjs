@@ -4,8 +4,10 @@
 //
 // It shows what changed since the last signed edition, asks about each page that
 // has not been opened lately, and writes the dates and the exact-byte receipt.
-// It writes nothing unless a person at a terminal types the last sentence.
-// It takes no options, so that no script or agent can answer for the reader.
+// It writes nothing unless the last sentence is typed at a terminal, and it takes no
+// options. That stops a pipe. It does not stop a program that opens a terminal of its
+// own, so it is no proof that a person read anything. Only a person may sign, and
+// whoever merges the receipt checks who signed.
 
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -14,7 +16,11 @@ import { dirname, join } from 'node:path';
 import { createInterface } from 'node:readline/promises';
 import { fileURLToPath } from 'node:url';
 
-import { WILDFIRE_SOURCE_AGE_DAYS, prepareWildfireHelp } from './wildfire.mjs';
+import {
+  WILDFIRE_SOURCE_AGE_DAYS,
+  fillWildfireWords,
+  prepareWildfireHelp,
+} from './wildfire.mjs';
 import { WILDFIRE_REVIEW, assertWildfireReview } from './wildfire-review.mjs';
 
 export const CONFIRMATION = 'I have read this edition and it is safe to publish';
@@ -28,7 +34,38 @@ const digest = (bytes) => `sha256:${createHash('sha256').update(bytes).digest('h
 const addDays = (date, days) =>
   new Date(Date.parse(`${date}T00:00:00.000Z`) + days * DAY).toISOString().slice(0, 10);
 
-/** Every sentence, link, and source page that differs between two editions. */
+// The page's own words, group by group, in the order a reader meets them.
+const PAGE_WORDS = {
+  top_box: 'The box at the top of the page',
+  leave_steps: 'Bold signs in the leave-now steps',
+  text_files: 'The first lines of leave-now.txt and quick.txt',
+  limits: 'Notes on live conditions, and the labels of the call links',
+  get_found_page: 'The warning at the top of "Help rescuers find you", in four languages',
+  tool_links: 'Links for programs that read the JSON',
+  labels: 'Headings, labels, and file notes',
+  card_links: 'The one link per region in leave-now.txt',
+};
+
+/** One group as name and words, with the numbers and dates a reader sees. */
+function pageWords(edition, group) {
+  const words = edition?.page_words;
+  if (!words) return null;
+  const byRegion = (id, sourceId) => {
+    const region = edition.regions.find((entry) => entry.id === id);
+    const link = region?.links.find((entry) => entry.source_id === sourceId);
+    const url = edition.sources.find((entry) => entry.id === sourceId)?.url;
+    const note = words.card_notes.includes(id) ? 'with its note' : 'without its note';
+    return `${link?.label ?? sourceId}, ${note} — ${url}`;
+  };
+  return Object.fromEntries(
+    Object.entries(words[group]).map(([key, value]) => [
+      key.replaceAll(/[-_]/gu, ' '),
+      group === 'card_links' ? byRegion(key, value) : fillWildfireWords(edition, value),
+    ])
+  );
+}
+
+/** Every sentence, link, source page, and order that differs between two editions. */
 export function wildfireChanges(before, after) {
   const parts = [];
   const section = (title) => {
@@ -60,6 +97,33 @@ export function wildfireChanges(before, after) {
     }
   };
 
+  // The entries that both editions hold, when they stand in another order now.
+  const order = (show, name, old, now, key, label) => {
+    const inBoth = (list, other) =>
+      (list ?? []).filter((entry) => other?.some((twin) => twin[key] === entry[key]));
+    const was = inBoth(old, now);
+    const is = inBoth(now, old);
+    if (was.every((entry, index) => entry[key] === is[index][key])) return;
+    const numbered = (list) =>
+      list.map((entry, index) => `${index + 1}. ${entry[label]}`).join('  ');
+    show(name, numbered(was), numbered(is));
+  };
+
+  for (const [group, title] of Object.entries(PAGE_WORDS)) {
+    const old = pageWords(before, group);
+    const now = pageWords(after, group);
+    if (!old) {
+      // All new: a plain list reads better than "before: nothing" on every line.
+      const lines = [Object.entries(now).map((line) => line.join(': ')).join('\n')];
+      parts.push({ title: `${title}, listed for the first time`, lines });
+      continue;
+    }
+    const show = section(title);
+    for (const key of new Set([...Object.keys(now), ...Object.keys(old)])) {
+      show(key, old[key], now[key]);
+    }
+  }
+
   for (const id of ids(after.paths, before?.paths)) {
     const old = byId(before?.paths, id);
     const now = byId(after.paths, id);
@@ -75,6 +139,7 @@ export function wildfireChanges(before, after) {
         'text'
       );
     }
+    order(show, 'order of the steps', old?.steps, now?.steps, 'id', 'id');
     show('words to say', old?.say, now?.say);
   }
 
@@ -85,14 +150,18 @@ export function wildfireChanges(before, after) {
     needs(`${id}, title`, old?.title, now?.title);
     compare(needs, id, old, now, 'ask');
   }
+  order(needs, 'order of the requests', before?.support_needs, after.support_needs, 'id', 'title');
 
   for (const id of ids(after.regions, before?.regions)) {
     const old = byId(before?.regions, id);
     const now = byId(after.regions, id);
     const show = section(`Official help: ${now?.title ?? old.title}`);
+    show('name', old?.title, now?.title);
     show('introduction', old?.scope, now?.scope);
     show('emergency number', old?.emergency?.display, now?.emergency?.display);
     show('number the link calls', old?.emergency?.call, now?.emergency?.call);
+    const numberPage = (edition, region) => byId(edition?.sources, region?.emergency?.source_id)?.url;
+    show('page the number comes from', numberPage(before, old), numberPage(after, now));
     const linkText = (edition, link) =>
       link && `${link.label} — ${link.purpose} — ${byId(edition.sources, link.source_id)?.url}`;
     const links = (region) => region?.links ?? [];
@@ -102,9 +171,13 @@ export function wildfireChanges(before, after) {
       const find = (region) => links(region).find((link) => link.source_id === sourceId);
       show(`link ${sourceId}`, linkText(before, find(old)), linkText(after, find(now)));
     }
+    order(show, 'order of the links', old?.links, now?.links, 'source_id', 'label');
   }
 
   const rest = section('Everything else');
+  for (const list of ['paths', 'regions']) {
+    order(rest, `order of the ${list}`, before?.[list], after[list], 'id', 'title');
+  }
   for (const field of ['title', 'description', 'correction']) {
     rest(field, before?.[field], after[field]);
   }
@@ -119,10 +192,13 @@ export function wildfireChanges(before, after) {
   }
 
   const pages = section('Source pages');
-  const page = (source) => source && `${source.title}, ${source.publisher} — ${source.url}`;
+  const page = (source) =>
+    source &&
+    `${source.title}, ${source.publisher} — ${source.url} (${source.kind}, ${source.region})`;
   for (const id of ids(after.sources, before?.sources)) {
     pages(id, page(byId(before?.sources, id)), page(byId(after.sources, id)));
   }
+  order(pages, 'order, and so the numbers in brackets', before?.sources, after.sources, 'id', 'id');
   return parts.filter(({ lines }) => lines.length > 0);
 }
 
@@ -186,6 +262,11 @@ export async function signWildfire({ text, before, today, ask, say, save }) {
         }`
       : 'The last signed edition was not found in the history, so everything is shown as new.'
   );
+  if (before && !before.page_words) {
+    say(
+      'The signed file now also holds the short words of the page itself: headings, buttons, first lines. They are listed here once in full. Many were on the page before, but no signature covered them.'
+    );
+  }
   say('Someone may read this with a fire nearby. Stop at any point with Ctrl-C: nothing is written before the end.');
   for (const [index, { title, lines }] of changes.entries()) {
     say(`\n== ${title} (${index + 1} of ${changes.length})\n\n${lines.join('\n\n')}`);
@@ -196,7 +277,9 @@ export async function signWildfire({ text, before, today, ask, say, save }) {
   const waiting = pagesToOpen(after, today);
   if (waiting.length) {
     say(
-      `\n${waiting.length} source pages were last opened more than ${WILDFIRE_SOURCE_AGE_DAYS} days ago. Open each one in a browser and compare it with the guide.`
+      `\n${waiting.length} source pages were last opened more than ${WILDFIRE_SOURCE_AGE_DAYS} days ago. Open each one in a browser and compare it with the guide. The other ${
+        after.sources.length - waiting.length
+      } have a later date in the file, and you are not asked about them: open any that you doubt.`
     );
   }
   for (const source of waiting) {
