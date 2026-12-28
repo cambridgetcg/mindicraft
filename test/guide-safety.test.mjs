@@ -177,3 +177,68 @@ test('the tight band goes 5 to 7 cm from the wound, on the side nearer the body,
   for (const language of languages)
     assert.match(front(language, 'staying-well/treat-cuts', 'steps'), band[language.code], language.code);
 });
+
+test('the tight band is for a limb that still pours however hard you press, and then at once, not after ten minutes', () => {
+  const when = {
+    en: /only for an arm or leg that still pours blood however hard you press\. Then put it on at once, and do not wait out the ten minutes of step 3/,
+    zh: /只有胳膊或腿，而且怎么用力压，血还是往外涌，才用这一招。到了这一步就马上绑，别等第 3 步那十分钟/,
+    yue: /淨係隻手或者隻腳點大力撳都仲湧血，先好用呢招。到咗呢步就即刻紮，唔好等第 3 步嗰十分鐘/,
+    es: /solo para un brazo o una pierna que sigue soltando sangre a chorros por más fuerte que presiones\. Entonces pónsela de inmediato, sin esperar los diez minutos del paso 3/,
+  };
+  const time = { en: /Note the time, don't loosen it/, zh: /记下时间，不要松开/, yue: /記低幾點開始紮，唔好鬆開/, es: /Anota la hora, no lo aflojes/ };
+  // Blood that pours is a danger sign by itself, wherever the ten minutes are named.
+  const pours = { en: /pours or spurts/, zh: /血往外涌或往外喷/, yue: /啲血湧出嚟或者噴出嚟/, es: /brota o sale a chorros/ };
+  const there = {
+    en: /An arm or leg that still pours blood however hard you press needs a tight band at once/,
+    zh: /胳膊或腿上的伤，怎么用力压，血还是往外涌，就马上用布条绑紧/,
+    yue: /如果傷咗手或者腳，點大力撳都仲湧血，就即刻用布條紮實/,
+    es: /Un brazo o una pierna que sigue soltando sangre a chorros por más fuerte que presiones necesita de inmediato una tira bien apretada/,
+  };
+  const ten = { en: /ten full minutes/, zh: /整整十分钟/, yue: /足足十分鐘/, es: /diez minutos completos/ };
+  for (const language of languages) {
+    const { code } = language;
+    const steps = front(language, 'staying-well/treat-cuts', 'steps').split(/^(?=\d\. )/m);
+    const [second, third] = ['2. ', '3. '].map((number) => steps.find((step) => step.startsWith(number)));
+    assert.match(second, when[code], `${code}: under the step about blood that pours`);
+    assert.match(second, time[code], code);
+    assert.doesNotMatch(third, time[code], `${code}: not under the ten minutes`);
+    const signs = front(language, 'staying-well/when-to-get-help', 'steps').split('\n').find((line) => ten[code].test(line));
+    const warning = front(language, 'staying-well/treat-cuts', 'watch').split('\n').find((line) => ten[code].test(line));
+    assert.match(signs, there[code], `${code}: when-to-get-help`);
+    for (const line of [signs, warning]) assert.ok(line.search(pours[code]) >= 0 && line.search(pours[code]) < line.search(ten[code]), `${code}: pouring blood is named before the ten minutes`);
+  }
+});
+
+// Held face down with the head low, five blows, five pushes on the chest, and
+// never the belly. Both thumbs is what the Resuscitation Council UK and the
+// European Resuscitation Council say in their 2025 guidelines, the heel of one
+// hand what the American Heart Association says. All three left two fingers.
+test('a choking baby is held head low, and gets five blows and five pushes on the chest, never the belly', () => {
+  const baby = {
+    en: [/Choking, a baby under one year, cannot cry or cough/, /face down along your forearm/, /head lower than the body and held in your hand/, /five firm blows between the shoulder blades/, /face up on your lap/, /five times in the middle of the chest/, /both thumbs, your hands around the chest, or with the heel of one hand/, /five and five, until it clears/, /Never press a baby's belly/],
+    zh: [/不满一岁的婴儿噎住了，哭不出声，也咳不出来/, /脸朝下趴在你的小臂上/, /头要比身子低，用手把头托稳/, /两块肩胛骨中间拍五下/, /脸朝上放在你腿上/, /胸口正中又快又有力地按五下/, /两手环抱他的胸，用两个大拇指按；或者用一只手的掌根按/, /轮流做，直到东西出来/, /绝不能压婴儿的肚子/],
+    yue: [/一歲以下嘅BB哽親，喊唔出聲又咳唔出/, /面向下放喺你前臂上面/, /個頭要低過個身，用手托實個頭/, /兩塊肩胛骨中間拍五下/, /面向上放喺你大髀上面/, /心口正中又快又夠力咁㩒五下/, /兩隻手圍住佢個胸，用兩隻手指公㩒；或者用一隻手嘅掌根㩒/, /輪住做，做到嗰嚿嘢出返嚟為止/, /千祈唔好㩒BB個肚/],
+    es: [/Se atraganta un bebé de menos de un año, y no puede llorar ni toser/, /boca abajo a lo largo de tu antebrazo/, /la cabeza más baja que el cuerpo y sostenida con tu mano/, /Cinco golpes firmes entre los omóplatos/, /boca arriba sobre tus piernas/, /cinco empujones secos en el centro del pecho/, /los dos pulgares, rodeándole el pecho con las manos, o con el talón de una mano/, /cinco y cinco, hasta que salga/, /Nunca le aprietes la barriga a un bebé/],
+  };
+  const older = { en: /Choking, over one year old.*five sharp pulls in and up above the navel/, zh: /一岁以上的人噎住了.*肚脐上方往里、往上猛拉五下/, yue: /一歲以上嘅人哽親.*肚臍上面大力向入向上抽五下/, es: /alguien de más de un año.*cinco tirones fuertes hacia adentro y hacia arriba, por encima del ombligo/ };
+  const limp = {
+    en: [/goes limp while choking/, /Push a baby's chest as above, with both thumbs or the heel of one hand/, /two small breaths after every thirty pushes/],
+    zh: [/噎着噎着，人软了下去/, /婴儿的胸口照上面说的按，用两个大拇指或者一只手的掌根/, /每按三十下，就轻轻吹两口气/],
+    yue: [/哽哽下，成個人軟晒/, /BB個心口就照上面講嘅㩒，用兩隻手指公或者一隻手嘅掌根/, /每㩒三十下，就輕輕吹兩啖氣/],
+    es: [/se queda flojo mientras se atraganta/, /A un bebé, empújale el pecho como arriba, con los dos pulgares o el talón de una mano/, /cada treinta empujones, dos soplos suaves/],
+  };
+  const fingers = { en: /two fingers/, zh: /两根手指/, yue: /兩隻手指(?!公)/, es: /dos dedos/ };
+  for (const language of languages) {
+    const { code } = language;
+    const lines = front(language, 'staying-well/when-to-get-help', 'steps').split('\n');
+    const line = lines.find((text) => baby[code][0].test(text));
+    assert.ok(line, `${code}: a line of its own for a baby`);
+    const places = baby[code].map((words) => line.search(words));
+    assert.ok(places.every((place) => place >= 0), `${code}: a part is missing (${places})`);
+    assert.deepEqual(places, [...places].sort((a, b) => a - b), `${code}: in the order they are done`);
+    assert.ok(lines.some((text) => older[code].test(text)), `${code}: over one year old`);
+    const next = lines.find((text) => limp[code][0].test(text));
+    for (const words of limp[code]) assert.match(next ?? '', words, code);
+    assert.doesNotMatch(lines.join('\n'), fingers[code], `${code}: two fingers do not press deep enough`);
+  }
+});
