@@ -195,9 +195,12 @@ and word-brick. It does **not** read the Castle's live working tree or derive
 previews from room or word bodies.
 
 ```sh
-npm --prefix guide run verify       # tests + build + shelf verification
-npm --prefix guide run castle:sync  # deliberately refresh, then verify
+npm --prefix guide run verify
+npm --prefix guide run castle:sync
 ```
+
+`verify` runs the tests, the build and the check of every shelf. `castle:sync`
+deliberately refreshes the cards, then verifies.
 
 `castle:sync` never prunes. If a source entry disappears, inspect the dry run
 and use `node castle-to-mindicraft.mjs --write --prune` explicitly only after
@@ -316,6 +319,9 @@ living, governed knowledge—not lost material available for extraction.
 git clone https://github.com/cambridgetcg/mindicraft.git
 cd mindicraft
 
+# Install the one dependency
+npm ci --prefix guide   # once
+
 # Verify the Guide, its pattern map, wildfire help, Castle shelf, Frontier Walk, remedies, and healing history
 npm --prefix guide run verify
 
@@ -337,9 +343,9 @@ Canonical static API:
 ```text
 GET /api/index.json                         — every canonical endpoint
 GET /api/search/{lang}.json                 — every guide in one language, the lightest way to find one
-GET /api/guides/{lang}/{domain}/{slug}.json — one guide, its card, and links to the warnings before it
+GET /api/guides/{lang}/{domain}/{slug}.json — one guide, its card, and links to the warnings one step back
 GET /{lang}/{domain}/{slug}/ + Accept: application/json — the same guide at its human address
-GET /api/path/{lang}/{slug}.json            — the way to a guide from zero, named in that language
+GET /api/path/{lang}/{slug}.json            — every guide on the way to it from zero, named in that language
 GET /api/season.json                        — current, lapsed or absent, on the day it is read
 GET /api/tree.json                          — the civilisation guide tree
 GET /api/patterns.json                      — the same tree at domain scale, with claim limits

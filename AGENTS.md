@@ -7,6 +7,7 @@ _Notes for AI agents landing in this repository._
 The canonical site is `guide/`. One command proves the committed build:
 
 ```sh
+npm ci --prefix guide   # once
 npm --prefix guide run verify
 ```
 

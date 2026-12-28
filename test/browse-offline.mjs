@@ -323,6 +323,10 @@ try {
   told(`a clock that is wrong: ${await tab.run(`document.querySelector('.copy-past').textContent`)}`);
   await setConditions({ clock: null });
 
+  const Real = globalThis.Date;
+  const siteClock = (day) => {
+    globalThis.Date = day ? class extends Real { constructor(...a) { super(...(a.length ? a : [`${day}T12:00:00Z`])); } } : Real;
+  };
   const checkBy = JSON.parse(read('api/season.json')).check_by;
   const dayAfter = new Date(Date.parse(checkBy) + 864e5).toISOString().slice(0, 10);
   const pinned = `(document.querySelector('.season-pin')?.getBoundingClientRect().height > 0)`;
@@ -345,10 +349,6 @@ try {
     await online();
 
     step('and on the live site, for a browser that kept the page of the day before');
-    const Real = globalThis.Date;
-    const siteClock = (day) => {
-      globalThis.Date = day ? class extends Real { constructor(...a) { super(...(a.length ? a : [`${day}T12:00:00Z`])); } } : Real;
-    };
     try {
       for (const [address, piece] of [['/', '.season-entry'], ['/en/', '.season-pin, #season']]) {
         siteClock(checkBy);
@@ -441,6 +441,24 @@ try {
   await pause(9000);
   assert.deepEqual([asked.filter((path) => path === dated[0]).length, await tab.run(NEWS)], [2, false], 'the live page came, with the same words: nothing to say');
   trouble.slow = {};
+  // Past the date the site and the copy both say so, each in a line of its own.
+  // That is no correction: the reader hears it once, and not "not the same" too.
+  siteClock('2099-01-01');
+  await setConditions({ clock: '2099-01-01' });
+  for (const address of dated) {
+    trouble.slow[address] = 8000;
+    asked = [];
+    await tab.goto(address);
+    await pause(9000);
+    assert.deepEqual([asked.filter((path) => path === address).length, await tab.run(NEWS)], [2, false], address);
+    assert.equal(await tab.run(`document.querySelectorAll('.copy-past, .wildfire-past, .power-cut-past').length`), 1, `${address}: one notice in the copy`);
+    trouble.slow = {};
+    await tab.goto(`${address}?live`);
+    assert.deepEqual([await tab.run(LINE), await tab.run(`document.querySelectorAll('.wildfire-past, .power-cut-past').length`)], ['', 1], `${address}: one on the live page`);
+  }
+  siteClock(null);
+  await setConditions({ clock: null });
+  told('past its review date: one notice in the copy, one on the live page, and no word of a correction');
   await offline();
   await tab.goto(dated[0]);
   corrected(dated[0]);

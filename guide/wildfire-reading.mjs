@@ -316,8 +316,10 @@ const TAGS = new Set(
   'a article aside br code details div footer h1 h2 h3 header li main nav ol p section small span strong summary ul'
     .split(' ')
 );
-// A style can hide what a class names, so no class from elsewhere in the site.
-const CLASSES = /^(?:(?:wildfire-[a-z-]+|urgent|top|top-actions|brand|foot)(?: |$))+$/u;
+// A style can hide what a class names, or print words of its own beside it, so no class
+// from elsewhere in the site: not from the frame, not from the doors on other pages, and
+// not the one that xenia-worker.js puts on its notice after the review date.
+const CLASSES = /^(?:(?:wildfire-(?!entry|home-door|past)[a-z-]+|urgent)(?: |$))+$/u;
 const ENTITIES = { '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"' };
 const decode = (value) =>
   value.replace(

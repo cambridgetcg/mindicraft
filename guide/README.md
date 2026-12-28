@@ -75,15 +75,16 @@ the whole thing — content, builder, and site.
 - `sw-off.mjs` — the worker that takes every saved copy away, and then itself.
   The build puts it in the place of `sw.mjs` when saving is switched off.
 - `xenia-worker.js` — the thin worker in front of the static files: JSON at a
-  page's own address, typed refusals, the season and the review of the
-  power-cut page on the day they are read, and the public margin.
+  page's own address, typed refusals, the season and the reviews of the two
+  emergency shelves on the day they are read, and the public margin.
 - `build.mjs` — turns all of the above into a static site in `dist/`.
 - `style.css` — the one stylesheet.
 - `emblems.mjs` — the drawn emblem of each shelf and of the rooms that had an
   emoji: one grid, one line, one accent, written into the pages. A new shelf
   needs a drawing here before the build will run. `tree.json` keeps its emoji
   for agents and older clients; `brand/CREDITS.md` names the maker.
-- `dist-folder.mjs` — empties `dist/` before a build and names it after one.
+- `dist-folder.mjs` — empties `dist/` before a build and names it after one, and
+  stops a release from a trial copy.
 - `../index/castle-*.json` — generated map cards for the Castle shelf. They
   contain titles, short descriptions, links, and pinned provenance, never full
   room or word-brick bodies.
@@ -92,17 +93,40 @@ the whole thing — content, builder, and site.
 
 ```sh
 cd guide
-npm ci               # once — installs pinned `marked` (markdown -> HTML)
-# tests, builds dist/, then checks wildfire + Castle + Frontier + medical shelves;
-# deploys only if all of that passed
-npm run verify && npx wrangler pages deploy dist --project-name=mindicraft
+npm ci
+npm run verify
 ```
 
+`npm ci` is needed once: it installs the pinned `marked` (markdown -> HTML).
+`npm run verify` runs the tests, builds `dist/`, then checks every shelf in it.
+
+```sh
+npm run release
+```
+
+`npm run release` does the same, and deploys only if all of that passed.
+
+Release from `main`, with the signed receipts committed. The name after
+`--branch=` in the `release` script must be the production branch shown in the
+settings of the Pages project. `main` is expected there, but nobody has checked
+it yet: look before the first release, and correct this line. (Cloudflare may not
+show that setting for a project that is only uploaded to. Then look which branch
+stands beside the last production deployment.) Any other branch goes to a preview
+address: wrangler still says that the deployment is complete, and the live site
+does not change. So look at the live site afterwards.
+
+Release only from a clean checkout of this repository, never from a preview
+folder: previews carry pretend signatures and pass every check. `release` stops
+when a review receipt says `LOCAL PREVIEW` or is not committed, when any change to
+a tracked file is not committed, and when the folder is not on `main`. `verify`
+does not ask, so a preview can still be checked.
+
 `verify` and `build` take the last `dist/` away first, and a new one gets that
-name only when it is whole. So a build that stops, for a review that ran out or
-for any other reason, leaves nothing to deploy, and a page that left the book
-does not stay in it. `dist-folder.mjs` deletes only those two folders, and stops
-if one is a link or holds something else.
+name only when it is whole. When a check after the build fails, `verify` takes it
+away again. So a build that stops or fails, for a review that ran out or for any
+other reason, leaves nothing to deploy, and a page that left the book does not
+stay in it. `dist-folder.mjs` deletes only those two folders, and stops if one is
+a link or holds something else.
 
 `verify` also proves the learning contract, patterns view, and cognition map: all four
 languages receive the same controls, every guide remains ordinary readable
@@ -120,6 +144,19 @@ season's date check, the print button, the margin box and the Castle map. A
 script that does not parse, or that misspells a name, stops the verify. The
 stand-in knows only what the pages use today. When a script asks it something
 new, it stops and says what is missing: add that there.
+
+### If a release is bad
+
+1. In the Cloudflare dashboard open the `mindicraft` Pages project, then
+   **Deployments**. In the menu beside the last good production deployment choose
+   **Rollback to this deployment**. The live pages are right again.
+2. Open https://mindicraft.com/sw.mjs. If it is a 404, that release is older than
+   the saved copy. Readers who saved the bad book still have it, and read it
+   whenever their connection fails. Do not leave it so: the same day, release a
+   mended edition, or one with `SAVING` at `false` (see *Taking the worker back*).
+3. A mended edition does not change a saved copy until its reader presses renew.
+   If a saved line could hurt someone, release with `SAVING` at `false`: that
+   removes the copies.
 
 ## How the pieces connect
 
@@ -229,6 +266,20 @@ check after the build holds the words of the doors to this page.
 The look of the page is not covered. A check stops words and numbers that `style.css`
 would print, but it cannot see a line that a style hides or paints over. So open the
 page, and print it, after every change of style.
+
+### After the review date
+
+A review that ran out stops every build, so nothing new can go out, and the page
+stays on the site. From the day after `next_review_due` (in UTC) the worker puts
+one short notice on it, right after the red box and before the steps, and in both
+texts right after the numbers. The order to leave, the way to shelter and the
+numbers stay where they were: look at 360 x 640 after any change. `review.state`
+in the data turns from `current` to `past_review`. When the worker cannot read the
+date, the page goes out as it was built.
+
+The words are `PAST_REVIEW` in `wildfire-frame.mjs`. They are not signed. They may
+say that the review ran out and that the steps still hold in danger, and nothing
+that would make someone wait.
 
 ### Reviewing a changed edition
 
@@ -517,7 +568,8 @@ Each guide's data carries:
 - `card.edition` — the code on the printed card and at the foot of the page:
   the first eight hex digits of the SHA-256 of `body_markdown`.
 - `needs[].warnings` — the heading, count and address of the warnings in each
-  guide that comes first, because a warning can be written only there.
+  guide one step back, because a warning can be written only there. For the
+  guides before those, `/api/path/{lang}/{slug}.json` lists them all.
 - `provenance.evidence_state` and `evidence_label` — how the guide is known, in
   one word and in the words the page shows. The corpus carries the state for
   every guide, and the client's `teach()` ends a lesson with its source,
@@ -657,6 +709,8 @@ once, when the connection comes back, and when the reader comes back to it. When
 the live one comes and is not the same, a line at the top says so and leads to
 it. The page does not change by itself under someone who is reading. That line
 needs script; the worker adds it to the saved page, and the live page has none.
+For that question the site's worker leaves out its own notice of a review that ran
+out, because the saved page says so itself.
 
 **Honest dates.** A page read from the copy says so in one line, with its
 edition date. A shelf past its review date says that above it, and the words
@@ -693,8 +747,8 @@ To mend it, publish a mended `sw.mjs`. The readers keep their copies.
 To take the whole feature away, copies and all:
 
 1. In `guide/offline.mjs`, change `export const SAVING = true;` to `false`.
-2. From `guide/`: `npm run verify && npx wrangler pages deploy dist --project-name=mindicraft`.
-   This needs its signed reviews, like every build.
+2. From `guide/`: `npm run release` (see *Build and deploy*). This needs its signed
+   reviews, like every build.
 3. `curl https://mindicraft.com/sw.mjs` should now show `sw-off.mjs`.
 
 The save box is then off the pages, `/{lang}/offline/` and the privacy page say

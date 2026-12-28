@@ -2,9 +2,12 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
+import { PAST_REVIEW } from '../guide/wildfire-frame.mjs';
 import worker, {
   FRONTIER_TRAIL_IDS,
   MARGIN_TERMS,
+  WILDFIRE_STEPS,
+  wildfireNow,
 } from '../guide/xenia-worker.js';
 
 const frontierSource = JSON.parse(
@@ -376,93 +379,152 @@ test('the remedies doorway serves HTML by default and its compact JSON when aske
   ]);
 });
 
-test('the wildfire doorway serves HTML by default and its reviewed JSON when asked', async () => {
-  const seen = [];
-  const assets = {
-    fetch: async (request) => {
-      seen.push(request.url);
-      if (request.url.endsWith('/api/wildfire/index.json')) {
-        return Response.json({
-          schema_version: 'mindicraft.wildfire-api/1',
-          edition: {
-            schema_version: 'mindicraft.wildfire-help/1',
-            paths: [{ id: 'leave-now' }, { id: 'return-home' }],
-          },
-        });
-      }
-      return new Response('<h1>Wildfire help</h1>', {
-        headers: { 'content-type': 'text/html' },
-      });
-    },
-  };
+// ---------- wildfire help, on the day it is read ----------
+// A small edition behind the worker, kept as the host keeps files: with an ETag,
+// and a 304 for whoever already has it.
+const LAST_DAY = '2027-01-27';
+const ELSEWHERE = 'Elsewhere: your local emergency number';
+const PAST = PAST_REVIEW.replace('{date}', '27 January 2027');
+const wildfireData = {
+  schema_version: 'mindicraft.wildfire-api/1',
+  review: { reviewed_at: '2026-12-28', next_review_due: LAST_DAY, past: { en: PAST } },
+  edition: { paths: [{ id: 'leave-now' }, { id: 'return-home' }], page_words: { top_box: { call_elsewhere: ELSEWHERE } } },
+};
+const wildfireFiles = {
+  '/api/wildfire/index.json': JSON.stringify(wildfireData),
+  '/wildfire/': `<main id="main"><section class="wildfire-now"><h1>Leave now.</h1><p>Take shelter</p><li>${ELSEWHERE}</li></section>\n\n${WILDFIRE_STEPS}<li>Use the route officials name.</li></section></main>`,
+  '/wildfire/leave-now.txt': `LEAVE NOW\n\n1. Leave.\n\nNew Zealand: 111\n${ELSEWHERE}\n\n2. Use the route officials name.\n`,
+  '/wildfire/quick.txt': `WILDFIRE HELP\n\n1. Leave.\n\n${ELSEWHERE}\n\nThe steps are below.\n`,
+};
+const wildfirePages = Object.keys(wildfireFiles).slice(1);
+const wildfireHost = (files = wildfireFiles, seen = []) => ({
+  fetch: async (request) => {
+    const { pathname } = new URL(request.url);
+    seen.push(pathname);
+    if (!(pathname in files)) return new Response('gone', { status: 404 });
+    const headers = { etag: '"built"', 'cache-control': 'public, max-age=0, must-revalidate', 'last-modified': 'Mon, 28 Dec 2026 00:00:00 GMT' };
+    if (request.headers.get('if-none-match') === '"built"') return new Response(null, { status: 304, headers });
+    return new Response(files[pathname], { headers });
+  },
+});
+const askWildfire = (path, ASSETS = wildfireHost(), headers = {}, method = 'GET') =>
+  worker.fetch(new Request(`https://mindicraft.com${path}`, { method, headers }), { ASSETS }, {});
+const onDay = (t, day) => t.mock.timers.enable({ apis: ['Date'], now: Date.parse(day) });
+const HAS_IT = { 'if-none-match': '"built"', range: 'bytes=0-9' };
 
-  const html = await worker.fetch(
-    new Request('https://mindicraft.com/wildfire/'),
-    { ASSETS: assets },
-    {}
-  );
-  assert.equal(html.status, 200);
-  assert.match(html.headers.get('content-type') ?? '', /^text\/html\b/u);
-  assert.equal(html.headers.get('vary'), 'Accept');
-  assert.match(await html.text(), /Wildfire help/u);
-
-  const json = await worker.fetch(
-    new Request('https://mindicraft.com/wildfire/', {
-      headers: { accept: 'application/json' },
-    }),
-    { ASSETS: assets },
-    {}
-  );
-  assert.equal(json.status, 200);
-  assert.match(json.headers.get('content-type') ?? '', /^application\/json\b/u);
-  assert.equal(json.headers.get('vary'), 'Accept');
-  assert.equal(json.headers.get('access-control-allow-origin'), '*');
-  assert.deepEqual(await json.json(), {
-    schema_version: 'mindicraft.wildfire-api/1',
-    edition: {
-      schema_version: 'mindicraft.wildfire-help/1',
-      paths: [{ id: 'leave-now' }, { id: 'return-home' }],
-    },
-  });
-  assert.deepEqual(seen, [
-    'https://mindicraft.com/wildfire/',
-    'https://mindicraft.com/api/wildfire/index.json',
-  ]);
+test('until its last day wildfire help goes out byte for byte as it was built', async (t) => {
+  onDay(t, `${LAST_DAY}T23:59:59Z`);
+  for (const path of wildfirePages) {
+    const page = await askWildfire(path);
+    assert.equal(await page.text(), wildfireFiles[path], path);
+    assert.deepEqual([page.headers.get('etag'), page.headers.get('cache-control')], ['"built"', 'no-cache'], `${path}: asked for again each time`);
+    assert.equal((await askWildfire(path, undefined, HAS_IT)).status, 304, path);
+  }
+  const page = await askWildfire('/wildfire/');
+  assert.match(page.headers.get('content-type'), /^text\/html\b/u);
+  assert.equal(page.headers.get('vary'), 'Accept');
 });
 
-test('wildfire HEAD negotiates the JSON asset and returns no body', async () => {
-  let assetRequest;
-  const response = await worker.fetch(
-    new Request('https://mindicraft.com/wildfire/', {
-      method: 'HEAD',
-      headers: { accept: 'application/json' },
-    }),
-    {
-      ASSETS: {
-        fetch: async (request) => {
-          assetRequest = request;
-          return new Response('this body must not escape', {
-            headers: {
-              'content-type': 'application/json',
-              etag: '"wildfire"',
-            },
-          });
-        },
-      },
-    },
-    {}
-  );
+test('from the day after, wildfire help says that its review ran out: after the numbers to call, before the steps', async (t) => {
+  onDay(t, '2027-01-28T00:00:00Z');
+  for (const path of wildfirePages) {
+    // A browser that kept yesterday's page is not told to go on using it.
+    const answer = await askWildfire(path, undefined, HAS_IT);
+    const text = await answer.text();
+    assert.equal(answer.status, 200, path);
+    const notice = path === '/wildfire/' ? `<p class="wildfire-past" role="note">${PAST}</p>\n\n` : `${PAST}\n\n`;
+    assert.equal(text.split(PAST).length, 2, `${path}: once`);
+    assert.equal(text.replace(notice, ''), wildfireFiles[path], `${path}: nothing else changed`);
+    assert.ok(text.indexOf(ELSEWHERE) < text.indexOf(PAST), `${path}: leave, take shelter and the numbers come first`);
+    assert.ok(text.indexOf(PAST) < text.search(/Use the route|The steps are below/u), `${path}: "the steps below" are below it`);
+    for (const name of ['etag', 'last-modified', 'content-length']) assert.equal(answer.headers.get(name), null, `${path}: ${name} was the old page's`);
+    assert.equal(answer.headers.get('cache-control'), 'no-cache', path);
+    const head = await askWildfire(path, undefined, {}, 'HEAD');
+    assert.deepEqual([head.status, await head.text(), head.headers.get('etag')], [200, '', null], path);
+  }
+});
 
-  assert.equal(assetRequest.method, 'HEAD');
+test('the words after the review date are these and no others', () => {
+  // Nobody signs them, so a change has to be made here too. They may say that the
+  // review ran out and that the steps still hold in danger. They give no number, and
+  // nothing in them may make someone wait.
   assert.equal(
-    assetRequest.url,
-    'https://mindicraft.com/api/wildfire/index.json'
+    PAST_REVIEW,
+    'The review of this page ran out on {date}. In danger, still act on local orders and on the steps below. For the rest, go by the official sites it links to.'
   );
-  assert.equal(response.status, 200);
-  assert.match(response.headers.get('content-type') ?? '', /^application\/json\b/u);
-  assert.equal(response.headers.get('etag'), '"wildfire"');
-  assert.equal(response.headers.get('vary'), 'Accept');
-  assert.equal(await response.text(), '');
+});
+
+test('the wildfire data says on each read whether its review has run out, and keeps every word', async (t) => {
+  assert.equal(wildfireNow(wildfireData, LAST_DAY).review.state, 'current');
+  onDay(t, '2027-03-01T08:00:00Z');
+  for (const path of ['/api/wildfire/index.json', '/wildfire/']) {
+    const answer = await askWildfire(path, undefined, { accept: 'application/json', ...HAS_IT });
+    assert.deepEqual(
+      [answer.status, ...['content-type', 'etag', 'cache-control', 'vary', 'access-control-allow-origin'].map((name) => answer.headers.get(name))],
+      [200, 'application/json; charset=utf-8', null, 'no-cache', 'Accept', '*'],
+      path
+    );
+    const { review, ...rest } = await answer.json();
+    assert.deepEqual([review.state, review.read_on], ['past_review', '2027-03-01'], path);
+    assert.match(review.means, /ran out on 2027-01-27\. If you repeat it, say so\. In danger, local orders and its leave-now steps still hold\./u);
+    assert.deepEqual({ ...rest, review: wildfireData.review }, wildfireData, path);
+    const head = await askWildfire(path, undefined, { accept: 'application/json' }, 'HEAD');
+    assert.deepEqual([head.status, await head.text(), head.headers.get('content-type')], [200, '', 'application/json; charset=utf-8'], path);
+  }
+});
+
+test('without a date that can be read, wildfire help goes out as it is', async (t) => {
+  onDay(t, '2027-01-28T08:00:00Z');
+  const data = '/api/wildfire/index.json';
+  for (const broken of ['{"cut off', '{}', JSON.stringify({ review: { next_review_due: LAST_DAY, past: {} } })]) {
+    const files = wildfireHost({ ...wildfireFiles, [data]: broken });
+    for (const path of wildfirePages) assert.equal(await (await askWildfire(path, files)).text(), wildfireFiles[path], `${path}: ${broken}`);
+  }
+  for (const broken of ['{"cut off', '{}']) {
+    const answer = await askWildfire(data, wildfireHost({ ...wildfireFiles, [data]: broken }));
+    const { code, detail } = await answer.json();
+    assert.deepEqual([answer.status, code], [503, 'wildfire_unreadable'], broken);
+    assert.match(detail, /follow local orders/u);
+  }
+  // A text that has lost its place for the notice still opens with it.
+  const elsewhere = await askWildfire('/wildfire/quick.txt', wildfireHost({ ...wildfireFiles, '/wildfire/quick.txt': 'Leave.' }));
+  assert.equal(await elsewhere.text(), `${PAST}\n\nLeave.`);
+  // A read that failed is tried again, and one that worked is not repeated.
+  let ok = false;
+  const seen = [];
+  const files = wildfireHost(wildfireFiles, seen);
+  const shaky = { fetch: async (request) => (!ok && request.url.endsWith(data) ? new Response('{}', { status: 500 }) : files.fetch(request)) };
+  assert.equal(await (await askWildfire('/wildfire/', shaky)).text(), wildfireFiles['/wildfire/']);
+  ok = true;
+  for (const path of [...wildfirePages, ...wildfirePages]) assert.ok((await (await askWildfire(path, shaky)).text()).includes(PAST), path);
+  assert.equal(seen.filter((path) => path === data).length, 1);
+});
+
+test('a saved copy that asks whether the words have changed is not told that they have because a date has passed', async (t) => {
+  onDay(t, '2027-01-28T08:00:00Z');
+  // The request that askAgain in sw.mjs makes, as a browser sends it.
+  assert.match(readFileSync(new URL('../guide/sw.mjs', import.meta.url), 'utf8'), /page\.fetch\(place, \{ headers: \{ accept: 'text\/html' \}/u);
+  const asking = { accept: 'text/html', 'sec-fetch-dest': 'empty', 'sec-fetch-mode': 'cors', 'sec-fetch-site': 'same-origin' };
+  assert.equal(await (await askWildfire('/wildfire/', undefined, asking)).text(), wildfireFiles['/wildfire/'], 'the words as built, to compare with the words as saved');
+  // Everyone who reads the answer gets the notice: a reader, one whose saved copy
+  // asks for the live page first, a program, and a page on another site.
+  const reader = 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8';
+  for (const headers of [
+    { accept: reader, 'sec-fetch-dest': 'document', 'sec-fetch-mode': 'navigate', 'sec-fetch-site': 'same-origin' },
+    { ...asking, accept: reader },
+    { accept: 'text/html' },
+    {},
+    { ...asking, 'sec-fetch-site': 'cross-site' },
+  ]) assert.ok((await (await askWildfire('/wildfire/', undefined, headers)).text()).includes(PAST), JSON.stringify(headers));
+});
+
+test('wildfire help is never refused over an Accept header', async (t) => {
+  onDay(t, `${LAST_DAY}T08:00:00Z`);
+  for (const accept of ['image/png', 'text/plain', 'nonsense', '*/*']) {
+    const page = await askWildfire('/wildfire/', undefined, { accept });
+    assert.deepEqual([page.status, page.headers.get('content-type')], [200, 'text/html; charset=utf-8'], accept);
+    assert.equal(await page.text(), wildfireFiles['/wildfire/'], accept);
+  }
 });
 
 test('the power-cut page answers with the page, with its data when asked, and with 404 while it is not signed', async () => {
@@ -1268,6 +1330,21 @@ test('GET /margin conforms to XENIA Surface 0.1 schema_version and Accept negoti
       assert.equal(body.next_actions[0].accept, 'application/json');
     }
   }
+});
+
+test('a guide that does not exist is not answered as a guide without notes', async () => {
+  const { env, store } = marginFixture();
+  const look = (slug, over = {}) => worker.fetch(new Request(`https://mindicraft.com/margin/${slug}`), { ...env, ...over }, {});
+  const wrong = await look('make-soup');
+  assert.equal(wrong.status, 404);
+  const problem = await wrong.json();
+  assert.equal(problem.code, 'unknown_guide');
+  assert.equal(problem.next_actions[0].href, 'https://mindicraft.com/api/tree.json');
+  const real = await (await look('read-this-guide')).json();
+  assert.deepEqual([real.returned, real.complete], [0, true], 'a real one with no notes says so');
+  // A guide that has left the book keeps the notes it was given.
+  store.set('margin:old-guide:1', JSON.stringify({ note: 'still here' }));
+  assert.equal((await (await look('old-guide')).json()).returned, 1);
 });
 
 test('GET /margin/{slug} returns schema_version and 406 for unacceptable Accept', async () => {

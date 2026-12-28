@@ -172,6 +172,11 @@ async function verifyCopy({ code, name }) {
   for (const path of [`${code}/index.html`, `${code}/offline/index.html`])
     assert.ok(read(path).includes(`<button class="keep-button" type="button" data-copy-save hidden>${label}</button>`), `${path}: the size is on the button, and the button waits for script`);
 
+  // The box says what the press saves, Power cut at home too when it is there.
+  const powerCut = languages.find((language) => language.code === code).strings.rooms.powerCut.name;
+  const pitch = shelves.some(({ key }) => key === 'power-cut') ? W.box.text_power_cut.replace('{powerCut}', powerCut) : W.box.text;
+  assert.ok(read(`${code}/index.html`).includes(esc(pitch)), `${code}: the box names what is saved`);
+
   // Without script the page still explains itself: every word is in the file.
   const about = read(`${code}/offline/index.html`);
   assert.ok(about.includes(`<noscript><p class="keep-state">${esc(W.page.script)}</p></noscript>`));
@@ -188,7 +193,10 @@ for (const { code, name, strings } of languages) {
   const size = SAVING ? await verifyCopy({ code, name }) : null;
   const text = read(`${code}/mindicraft-${code}.txt`);
   const textMb = gzipSync(text, { level: 6 }).length / 1e6;
-  if (!SAVING) assert.ok(read(`${code}/offline/index.html`).includes(esc(W.page.off)), `${code}: the page about the copy says that saving is off`);
+  const page = read(`${code}/offline/index.html`);
+  if (!SAVING) assert.ok(page.includes(esc(W.page.off)), `${code}: the page about the copy says that saving is off`);
+  // Search engines and shared links show this line, so it promises no more.
+  assert.equal(page.match(/<meta name="description" content="([^"]*)"/u)[1], esc(SAVING ? W.page.description : W.page.off), code);
   for (const path of [`${code}/offline/index.html`, ...(SAVING ? [`${code}/index.html`] : [])]) {
     const html = read(path);
     const said = html.match(new RegExp(`download>${esc(W.box.plain).replace(/[()]/gu, '\\$&').replace('{text}', '([\\d.,]+)')}</a>`, 'u'));

@@ -147,7 +147,23 @@ const first = {
 for (const [name, text] of Object.entries(first)) assert.ok(flat(text).includes(reviewed), `${name}: wildfire review dates`);
 assert.equal(index.wildfire_review.reviewed_at, wildfire.reviewed_at);
 assert.equal(index.wildfire_review.next_review_due, wildfire.next_review_due);
-assert.match(index.wildfire_review.after_that_date, /past its review/u);
+assert.match(index.wildfire_review.after_that_date, /past its review.* In danger, local orders and its leave-now steps still hold\.$/u);
+
+// The way to teach safely says how far each link reaches: needs is one step back.
+const door = first['agents/index.html'];
+for (const [name, text] of Object.entries({ door, 'agent.txt': first['agent.txt'], 'llms.txt': first['llms.txt'], index: index.endpoints.guide }))
+  assert.match(flat(text), /warnings one step back/u, name);
+assert.ok(flat(door).includes('<code>/api/path/{lang}/{slug}.json</code> lists every earlier guide; the warnings of each are at <code>#watch</code> on its page.'));
+assert.ok(door.includes('href="/api/path/en/plant-a-village.json"'));
+// What it shows can be run without saying something false in public.
+const [, sample] = door.match(/<code>([^]*?mindicraft\.margin\([^]*?)<\/code>/u);
+for (const field of ['hands', 'publish', 'retain', 'fold']) assert.match(sample, new RegExp(`^ *${field}: false`, 'mu'), field);
+assert.match(flat(door), /No note is owed\..* Ask that person first, because a note is public at once\./u);
+assert.doesNotMatch(Object.values(first).join(), /must also receive|等價交換/u, 'no visitor owes the book anything');
+// The JSON holds labels with empty places; the page for agents says what they are.
+const template = JSON.stringify(json('api/wildfire/index.json').edition.page_words);
+assert.match(template, /\{take-shelter\}/u);
+assert.match(door, /<code>edition\.page_words<\/code> are labels for the page/u);
 
 for (const [name, text] of Object.entries({ ...first, 'api/index.json': read('api/index.json'), 'mindicraft.mjs': read('mindicraft.mjs') })) {
   assert.doesNotMatch(text, /field-tested/iu, `${name}: nobody here has field-tested the guides`);
@@ -226,6 +242,9 @@ for (const { code } of languages) {
 }
 const now = await (await visit(`${SITE}/api/season.json`)).json();
 const today = new Date().toISOString().slice(0, 10);
+const fire = await (await visit(`${SITE}/wildfire/`, { headers: { accept: 'application/json' } })).json();
+assert.deepEqual([fire.review.state, fire.review.read_on], ['current', today], 'as /agents/ says');
+assert.deepEqual(fire.edition, wildfire);
 assert.equal(now.state, today <= season.check_by ? 'current' : 'lapsed');
 if (now.state === 'lapsed') assert.equal(now.panel, null);
 
@@ -248,6 +267,14 @@ try {
   for (const said of ['V·1', 'v.1', 'V 1'])
     assert.deepEqual((await client.search(said, { lang: 'yue' })).map(({ slug }) => slug), [guides.find(({ shelf_mark }) => shelf_mark === 'V·1').slug], said);
   assert.ok((await client.search('water')).length > 1);
+  // The same forgiving search as on the home pages.
+  for (const [words, slug, lang] of [
+    ['safe water', 'boil-water', 'en'], ['make water safe', 'boil-water', 'en'], ['how to make soap', 'make-soap', 'en'],
+    ['點樣煲滾水', 'boil-water', 'yue'], ['hervir agua', 'boil-water', 'es'], ['jabon', 'make-soap', 'es'],
+  ]) assert.ok((await client.search(words, { lang })).some((found) => found.slug === slug), `${words} finds ${slug}`);
+  assert.equal((await client.search('')).length, guides.length, 'nothing asked for: the whole list');
+  assert.match(flat(door), /an empty answer, or one that does not fit, does not mean there is no such guide/u);
+  assert.deepEqual(await client.search('zzzz'), []);
   assert.equal((await client.path('boil-water', { lang: 'yue' })).lang, 'yue');
   assert.equal((await client.path('boil-water')).steps.at(-1).slug, 'boil-water');
   await assert.rejects(client.guide('no-such-guide'), /no such guide: no-such-guide/u);

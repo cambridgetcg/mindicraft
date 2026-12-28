@@ -2,9 +2,12 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { mock } from 'node:test';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 import { prepareWildfireHelp } from '../guide/wildfire.mjs';
+import { dayIn } from '../guide/offline.mjs';
+import { PAST_REVIEW } from '../guide/wildfire-frame.mjs';
 import { assertWildfireReading } from '../guide/wildfire-reading.mjs';
 
 const REPO = dirname(dirname(fileURLToPath(import.meta.url)));
@@ -30,8 +33,44 @@ const digest = `sha256:${createHash('sha256').update(sourceBytes).digest('hex')}
 assert.equal(api.schema_version, 'mindicraft.wildfire-api/1');
 assert.deepEqual(
   Object.keys(api).sort(),
-  ['schema_version', 'edition', 'counts', 'links', 'provenance'].sort()
+  ['schema_version', 'review', 'edition', 'counts', 'links', 'provenance'].sort()
 );
+// The worker reads this on the day the page is opened. It needs the date, the words
+// that go with it, and the places where they go.
+assert.deepEqual(api.review, {
+  reviewed_at: source.reviewed_at,
+  next_review_due: source.next_review_due,
+  past: { en: PAST_REVIEW.replace('{date}', dayIn('en-GB', source.next_review_due)) },
+});
+assert.ok(!html.includes('wildfire-past'), 'and nothing on the page before that date');
+// No build comes after that date, and nobody would see a mistake before a reader does.
+// So the day after it is tried here, on the finished files, through the finished worker:
+// the notice stands after the numbers to call and before the steps, and nothing else
+// has changed.
+{
+  const { default: worker } = await import(pathToFileURL(join(DIST, '_worker.js')));
+  const past = api.review.past.en;
+  const elsewhere = source.page_words.top_box.call_elsewhere;
+  const pages = {
+    '/wildfire/': [html, '<section class="wildfire-path wildfire-path-urgent" id="leave-now">', `<p class="wildfire-past" role="note">${past}</p>\n\n`],
+    '/wildfire/leave-now.txt': [leaveNow, `2. ${source.paths[0].steps[1].text}`, `${past}\n\n`],
+    '/wildfire/quick.txt': [quick, 'The steps are under ', `${past}\n\n`],
+  };
+  const ASSETS = {
+    fetch: async ({ url }) => {
+      const { pathname } = new URL(url);
+      return new Response(pathname === '/api/wildfire/index.json' ? JSON.stringify(api) : pages[pathname][0]);
+    },
+  };
+  mock.timers.enable({ apis: ['Date'], now: Date.parse(source.next_review_due) + 864e5 });
+  for (const [path, [built, steps, notice]] of Object.entries(pages)) {
+    const at = built.indexOf(steps);
+    assert.ok(built.indexOf(elsewhere) > 0 && built.indexOf(elsewhere) < at, `${path}: the numbers to call come before the steps`);
+    const answer = await worker.fetch(new Request(`https://mindicraft.com${path}`), { ASSETS }, {});
+    assert.equal(await answer.text(), built.slice(0, at) + notice + built.slice(at), `${path}: the day after its last day`);
+  }
+  mock.timers.reset();
+}
 assert.deepEqual(api.edition, source);
 assert.deepEqual(api.provenance, {
   source: 'guide/wildfire.json',
@@ -286,6 +325,13 @@ for (const name of ['top', 'foot', 'wildfire-choices', 'wildfire-now-actions']) 
   const places = html.match(new RegExp(`class="(?:[^"]* )?${name}(?: [^"]*)?"`, 'gu'));
   assert.equal(places?.length, 1, `one place for the class ${name}`);
 }
+// And each holds only what paper can do without: buttons that jump down the page, and
+// the list of paths. A number to call or a step inside one would be missing on paper.
+assert.match(html, /<div class="wildfire-now-actions">(?:\s*<a (?:class="wildfire-primary-action" )?href="#[a-z-]+">[^<]*<\/a>)+\s*<\/div>/u);
+assert.match(
+  html,
+  /<nav class="wildfire-choices"[^>]*>\s*<h2>[^<]*<\/h2>\s*<div>(?:\s*<a (?:class="urgent" )?href="#[a-z-]+">\s*<strong>[^<]*<\/strong><span>[^<]*<\/span>\s*<\/a>)+\s*<\/div>\s*<\/nav>/u
+);
 assert.match(style, /min-height: 3\.1rem/u);
 // A style sheet can print words and numbers too: in any quoted string, with escaped
 // letters, from a variable, a picture, a font, or a second sheet. Only the door on the
