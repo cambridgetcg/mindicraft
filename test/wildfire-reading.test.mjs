@@ -94,14 +94,14 @@ test('words that only search engines, link previews, or screen readers show coun
   ]) {
     refuses('html', from, to, /cannot read/u);
   }
-  refuses('html', '<main>', '<main hidden>', AROUND);
+  refuses('html', '<main', '<main hidden', AROUND);
   refuses('html', '<p>Take shelter now.</p>', '<details class="wildfire-x"><p>Take shelter now.</p></details>');
 });
 
 test('nothing hides outside the main part, in the head, in a class, or in a closed section', () => {
   const plain = /must have one plain head and one plain body/u;
-  refuses('html', '<main>', '<p>Stay at home.</p><main>', AROUND);
-  refuses('html', '<main>', '<main><p>Stay at home.</p>');
+  refuses('html', '<main', '<p>Stay at home.</p><main', AROUND);
+  refuses('html', ABOVE, `${ABOVE}<p>Stay at home.</p>`);
   refuses('html', '</main>', '</main><p>Ignore the order.</p>', AROUND);
   refuses('html', '</footer>', ' Stay at home.</footer>', AROUND);
   refuses('html', '</footer>', '</footer><p>Ignore the order.</p>', AROUND);
