@@ -33,7 +33,7 @@
         "en": "It may be carbon monoxide. You cannot see or smell it. Open a door or turn a heater off only if that does not slow you down.",
         "zh": "可能是一氧化碳中毒。这种气体看不见，也闻不到。开门、关取暖器，只有顺手才做，别因此耽误出去。",
         "yue": "可能係一氧化碳中毒。呢種氣體睇唔到，亦聞唔到。開門、熄暖爐，順手先好做，唔好因為咁遲咗出去。",
-        "es": "Puede ser monóxido de carbono, que no se ve ni se huele. Abre una puerta o apaga la estufa solo si eso no te retrasa."
+        "es": "Puede ser monóxido de carbono, que no se ve ni se huele. Abre una puerta o apaga el calefactor o la estufa solo si eso no te retrasa."
       },
       "source_ids": [
         "nhs-carbon-monoxide",
@@ -114,7 +114,7 @@
       "en": "Never use a barbecue, charcoal, a camping stove or a generator indoors, in a garage or in a tent. An open window does not make it safe.",
       "zh": "烧烤炉、木炭、露营炉、发电机，绝对不能在室内、车库或帐篷里用。开着窗也不安全。",
       "yue": "燒烤爐、炭、露營爐、發電機，絕對唔可以喺室內、車房或者帳篷入面用。開咗窗都唔安全。",
-      "es": "Nunca uses una barbacoa o parrilla, carbón, un hornillo de camping ni un generador dentro de casa, en un garaje o en una carpa o tienda de campaña. Abrir una ventana no lo hace seguro."
+      "es": "Nunca uses una barbacoa o parrilla, carbón, un hornillo o estufa de camping ni un generador dentro de casa, en un garaje o en una carpa o tienda de campaña. Abrir una ventana no lo hace seguro."
     },
     "source_ids": [
       "nhs-carbon-monoxide",
@@ -190,7 +190,7 @@
             "en": "Look outside. If the neighbours have light, the fault may be in your home: look at your switch box. If a switch will not stay on, leave it off.",
             "zh": "看看窗外。如果邻居家有电，问题可能出在自己家：查看家里的配电箱。哪个开关推上去又跳下来，就别再推。",
             "yue": "望下窗外。如果隔籬鄰舍有電，問題可能喺自己屋企：睇下屋企個電箱。邊個掣推上去又跳返落嚟，就唔好再推。",
-            "es": "Mira fuera. Si los vecinos tienen luz, el fallo puede estar en tu casa: revisa el cuadro o caja de interruptores. Si un interruptor vuelve a saltar, déjalo apagado."
+            "es": "Mira fuera. Si los vecinos tienen luz, el fallo puede estar en tu casa: revisa el cuadro o caja de interruptores. Si un interruptor no se queda encendido, déjalo apagado."
           },
           "source_ids": [
             "victoria-power-outages"
@@ -327,7 +327,7 @@
             "en": "Cooking on a barbecue, charcoal or a camping stove: outdoors only, away from doors and windows.",
             "zh": "用烧烤炉、木炭或露营炉做饭：只能在户外，远离门窗。",
             "yue": "用燒烤爐、炭或者露營爐煮嘢食：淨係可以喺戶外，離開門窗遠啲。",
-            "es": "Si cocinas con barbacoa o parrilla, carbón o un hornillo de camping, hazlo solo al aire libre, lejos de puertas y ventanas."
+            "es": "Si cocinas con barbacoa o parrilla, carbón o un hornillo o estufa de camping, hazlo solo al aire libre, lejos de puertas y ventanas."
           },
           "source_ids": [
             "nhs-carbon-monoxide",
@@ -458,7 +458,7 @@
             "en": "Everyone in one room. Close the curtains. Block the gap under the door only if nothing is burning in the room.",
             "zh": "大家待在同一个房间，拉上窗帘。屋里没有任何东西在烧，才可以把门缝堵上。",
             "yue": "大家留喺同一間房，拉埋窗簾。間房入面冇嘢燒緊，先可以塞住門罅。",
-            "es": "Todos en la misma habitación. Cierra las cortinas. Tapa la rendija de la puerta solo si no hay nada ardiendo en la habitación."
+            "es": "Todos en la misma habitación. Cierra las cortinas. Tapa la rendija de debajo de la puerta solo si no hay nada ardiendo en la habitación."
           },
           "source_ids": [
             "uk-cmo-warm-or-cool"
@@ -486,7 +486,7 @@
             "en": "Do not heat the room with the oven, the hob, charcoal or a camping stove.",
             "zh": "不要用烤箱、炉灶、木炭或露营炉取暖。",
             "yue": "唔好用焗爐、煮食爐、炭或者露營爐取暖。",
-            "es": "No calientes la habitación con el horno, la cocina, carbón ni un hornillo de camping."
+            "es": "No calientes la habitación con el horno, los quemadores de la cocina, carbón ni un hornillo o estufa de camping."
           },
           "source_ids": [
             "nhs-carbon-monoxide",
@@ -503,7 +503,7 @@
             "en": "A fireplace, or a heater made for indoors: let fresh air in, stay with it, and make sure it is out before you sleep.",
             "zh": "用壁炉或室内专用的炉子：保持通风，旁边一直有人，睡觉前确认火已经完全熄灭。",
             "yue": "用壁爐或者室內專用嘅火爐：保持通風，一直有人睇住，瞓覺前確定啲火已經完全熄滅。",
-            "es": "Con una chimenea o una estufa hecha para interiores: que entre aire fresco, no la dejes sola y comprueba que está apagada antes de dormir."
+            "es": "Con una chimenea, o una estufa o calefactor para interiores: que entre aire fresco, no dejes el fuego solo y comprueba que está apagado antes de dormir."
           },
           "source_ids": [
             "uk-cmo-warm-or-cool",
@@ -549,7 +549,7 @@
             "en": "While you wait for help: wet clothes off, blankets on, head covered. Keep them awake and talking. A warm drink only if fully awake. No hot bath, no hot water bottle, no rubbing, no alcohol.",
             "zh": "等救援时：脱掉湿衣服，裹上毯子，盖住头。一直跟他说话，别让他睡着。人完全清醒，才给喝温热的饮料。不要泡热水澡，不用热水袋，不要揉搓，不喝酒。",
             "yue": "等救援嘅時候：除咗啲濕衫，包住毛氈，冚住個頭。一路同佢傾偈，唔好俾佢瞓着。人完全清醒，先好俾佢飲暖嘢。唔好浸熱水浴，唔好用熱水袋，唔好捽，唔好飲酒。",
-            "es": "Mientras llega la ayuda: quítale la ropa mojada, abrígalo con mantas y cúbrele la cabeza. Háblale para que siga despierto. Dale una bebida tibia solo si está del todo despierto. Nada de baño caliente, bolsa de agua caliente, friegas ni alcohol."
+            "es": "Mientras llega la ayuda: quítale la ropa mojada, abrígalo con mantas y cúbrele la cabeza. Háblale para que siga despierto. Dale una bebida tibia solo si está del todo despierto. Nada de baño caliente ni bolsa de agua caliente. No le frotes la piel ni le des alcohol."
           },
           "source_ids": [
             "nhs-hypothermia"
@@ -588,7 +588,7 @@
             "en": "Stay and sleep in the coolest room. By day, shade the sunny side. Open windows only when it is cooler outside than in.",
             "zh": "待在最凉快的房间，晚上也睡在那里。白天给向阳的一面遮光。外面比屋里凉快，才开窗。",
             "yue": "留喺最涼爽嘅房，夜晚都喺嗰度瞓。日頭遮住向太陽嗰邊。出面涼過屋入面，先好開窗。",
-            "es": "Quédate en la habitación más fresca y duerme ahí. De día, tapa el sol en las ventanas donde dé. Abre las ventanas solo cuando fuera haga más fresco que dentro."
+            "es": "Quédate en la habitación más fresca y duerme ahí. De día, cubre las ventanas donde dé el sol. Abre las ventanas solo cuando fuera haga más fresco que dentro."
           },
           "source_ids": [
             "uk-cmo-warm-or-cool"
@@ -615,7 +615,7 @@
             "en": "Hot, dizzy or sick: move to a cool place, take off extra clothes, drink water, wet the skin and fan it.",
             "zh": "觉得很热、头晕或恶心：到凉快的地方，脱掉多余的衣服，喝水，把皮肤打湿，扇风。",
             "yue": "覺得好熱、頭暈或者想嘔：去涼爽嘅地方，除咗多餘嘅衫，飲水，整濕啲皮膚，撥扇。",
-            "es": "Si alguien tiene mucho calor, mareo o náuseas: a un lugar fresco, fuera la ropa que sobre, agua para beber, la piel mojada y aire con un abanico."
+            "es": "Si alguien tiene mucho calor, mareo o náuseas: llévalo a un lugar fresco, quítale la ropa que sobre, dale agua, mójale la piel y abanícalo."
           },
           "source_ids": [
             "nhs-heat-exhaustion"
@@ -645,7 +645,7 @@
             "en": "Is a generator, a barbecue or anything else burning nearby? Think of fumes first: everyone outside. Heat and fumes can feel the same.",
             "zh": "附近有发电机、烧烤炉或别的东西在烧？先当作一氧化碳中毒：所有人到屋外去。中暑和中毒的感觉可能一样。",
             "yue": "附近有發電機、燒烤爐或者其他嘢燒緊？先當係一氧化碳中毒：所有人出去屋外。中暑同中毒嘅感覺可以一樣。",
-            "es": "¿Hay cerca un generador, una barbacoa o algo ardiendo? Piensa primero en los gases: todos al aire libre. El calor y los gases pueden sentirse igual."
+            "es": "¿Hay cerca un generador, una barbacoa o parrilla, o algo ardiendo? Piensa primero en los gases: todos al aire libre. El calor y los gases pueden sentirse igual."
           },
           "source_ids": [
             "nhs-carbon-monoxide",
@@ -698,7 +698,7 @@
             "en": "No signal? Try the emergency number anyway. It may get through on another network.",
             "zh": "没有信号？照样试着打紧急电话。它可能会接通别家的网络。",
             "yue": "冇訊號？照試打緊急電話。佢可能會用到其他網絡。",
-            "es": "¿Sin señal? Prueba a llamar a emergencias igualmente. La llamada puede entrar por otra red."
+            "es": "¿Sin señal? Llama a emergencias de todos modos. La llamada puede entrar por otra red."
           },
           "source_ids": [
             "uk-be-ready-power-cuts"
@@ -724,7 +724,7 @@
             "en": "A car can charge a phone. Run the engine only outdoors, away from the house. Never in a garage, even with the door open.",
             "zh": "汽车可以给手机充电。发动机只能在户外开，离房屋远一点。绝对不要在车库里开，车库门开着也不行。",
             "yue": "架車可以幫電話叉電。引擎淨係可以喺戶外開，離開間屋遠啲。絕對唔好喺車房入面開，開咗車房門都唔得。",
-            "es": "El coche puede cargar el teléfono. Enciende el motor solo al aire libre, lejos de la casa. Nunca en un garaje, ni con la puerta abierta."
+            "es": "El coche (auto, carro) puede cargar el teléfono. Enciende el motor solo al aire libre, lejos de la casa. Nunca en un garaje, ni con la puerta abierta."
           },
           "source_ids": [
             "us-fema-power-outage",
@@ -768,7 +768,7 @@
             "en": "Oxygen at home: change to the backup cylinder, then ring your oxygen supplier. No flame anywhere near.",
             "zh": "在家吸氧：换上备用氧气瓶，再打电话给供氧公司。附近不能有任何明火。",
             "yue": "喺屋企吸氧：轉用後備氧氣樽，再打電話俾氧氣供應商。附近唔可以有任何明火。",
-            "es": "Oxígeno en casa: cambia a la botella o tanque de reserva y llama a tu proveedor de oxígeno. Ninguna llama cerca."
+            "es": "Oxígeno en casa: cambia a la botella o tanque de reserva y llama a tu proveedor de oxígeno. Que no haya fuego ni nada encendido cerca."
           },
           "source_ids": [
             "nhs-coventry-home-oxygen",
@@ -800,7 +800,7 @@
             "en": "Fridge medicine: keep it as cool as you can. Never freeze it. Never put it right against ice.",
             "zh": "要冷藏的药：尽量保持低温。不能冷冻，也不要直接贴着冰。",
             "yue": "要放雪櫃嘅藥：盡量保持涼凍。唔可以結冰，亦唔好直接貼住冰。",
-            "es": "Medicinas de nevera: mantenlas lo más frescas que puedas. Que nunca se congelen ni toquen el hielo."
+            "es": "Medicinas que van en el refrigerador (la nevera): mantenlas lo más frescas que puedas. Que nunca se congelen ni toquen el hielo."
           },
           "source_ids": [
             "us-fda-insulin",
@@ -872,7 +872,7 @@
             "en": "Wait 10 to 15 minutes before you switch ordinary appliances back on.",
             "zh": "普通电器先别开，等 10 到 15 分钟。",
             "yue": "普通電器住先，等 10 至 15 分鐘先好開。",
-            "es": "Espera de 10 a 15 minutos antes de volver a encender los aparatos corrientes."
+            "es": "Espera de 10 a 15 minutos antes de volver a encender los aparatos comunes."
           },
           "source_ids": [
             "taipower-safety",
