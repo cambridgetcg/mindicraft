@@ -41,6 +41,13 @@ the whole thing — content, builder, and site.
   build until the whole affected safety context is reviewed and re-pinned.
 - `wildfire-sign.mjs` — the command a person runs after reading a changed
   wildfire edition. It shows the changes and writes the receipt.
+- `power-cut.json` + `power-cut.mjs` — a power cut at home, in all four
+  languages: its rules, its page, its plain text and its data. Every line names
+  its sources and who has to confirm it.
+- `power-cut-review.json` + `power-cut-sign.mjs` — who signed which exact bytes,
+  and until when. Without a signature that fits, the book is built without this
+  shelf.
+- `review-sign.mjs` — what the two signing commands share.
 - `season.json` + `season.mjs` — the season ahead: one dated, sourced outlook
   at the top of each home page, with a check date no more than 45 days after
   the official outlook it rests on. After that date the build leaves it out.
@@ -190,6 +197,43 @@ days later. Any other answer stops it, and nothing is written.
 
 This is for a person. A script or an agent must not run it or answer for you, and
 it refuses to run without a terminal. Commit both files together.
+
+## Power cut at home
+
+`/{lang}/power-cut/` is one page in each language, for someone reading by phone
+light in a dark home. Three boxes come first and are never folded: feeling ill
+indoors, someone who needs a machine to stay alive, a cable down. Then the first
+minutes, the first hours, the cold, the heat, the phone and the car, medicine and
+machines, the power coming back, words for the phone, and numbers by place. The
+page has no script. `/{lang}/power-cut/quick.txt` is the plain text and
+`/api/power-cut/index.json` the data.
+
+It does not stop the build. `openPowerCut()` compares `power-cut.json` with
+`power-cut-review.json` on the day of the build. When nobody has signed those
+exact bytes, or the signature has run out, the page, its data, its place in the
+sitemap and every link to it stay out, and the build prints one line that says
+why. A page that is already on the site stays there until the next build, so
+build again on the day after the signature runs out.
+
+`checkPowerCut()` keeps the safety in the words while they are edited: the order,
+the lines that may not be weakened, the same numbers in all four languages, a
+source for every line, and nothing that tells anyone to stop a medicine. Bleach
+doses, food kept outdoors and one country's 28-day insulin rule are left out on
+purpose, because official sources disagree or the bottle decides.
+
+To sign, a person runs this at a terminal, from the repository root:
+
+```sh
+npm --prefix guide run power-cut:sign
+```
+
+It shows every line that changed since the last signed edition, in four
+languages. It asks whether a clinician, an electrician, a gas engineer and a
+fluent reader of each language have confirmed theirs, and about each page that
+was opened more than 31 days ago or was read through a tool only. Then it asks
+for a name, which is written into the receipt, and for one typed sentence. Any
+other answer stops it, and nothing is written. A script or an agent must not run
+it.
 
 A fresh clone already contains the generated Castle cards. To refresh them at
 home, from the repository root, use the deliberate one-command path:
