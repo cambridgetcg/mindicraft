@@ -330,6 +330,11 @@ const greetings = () =>
     )
     .join('\n');
 
+// The Night hint names the pages that do not follow the button: only those that
+// this build has.
+const nightHint = ({ theme, rooms }) =>
+  fill(theme.hint, { pages: POWER_CUT.open ? fill(theme.pagesPowerCut, { powerCut: rooms.powerCut.name }) : theme.pages });
+
 const learningWordsFor = ({ strings }) => ({
   ...strings.learningSystem,
   difficultyWords: strings.difficultyWords,
@@ -396,7 +401,7 @@ function page({
   const themeHead = learning ? `<script>${THEME_HEAD}</script>` : '';
   const themeToggle = learning
     ? `<button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" title="${esc(
-        S.theme.hint
+        nightHint(S)
       )}" hidden><span aria-hidden="true">☾</span> ${esc(S.theme.night)}</button>`
     : '';
   const themeClient = learning ? `<script>${THEME_CLIENT}</script>` : '';
@@ -839,8 +844,12 @@ if (location.hash === '#catalogue') addEventListener('load', () => q.focus({ pre
 // build has a page for is known only at its end; see "the book without a
 // connection" below.
 const REVIEWED = offline.reviewedShelves(ROOT);
+const ROOM_OF = { 'power-cut': 'powerCut' }; // where the receipt and langs.json name a shelf differently
 const reviewedIn = (lang) =>
-  REVIEWED.flatMap((shelf) => (lang.strings.rooms[shelf.key] ? [{ ...shelf, name: lang.strings.rooms[shelf.key].name }] : []));
+  REVIEWED.flatMap((shelf) => {
+    const room = lang.strings.rooms[ROOM_OF[shelf.key] ?? shelf.key];
+    return room && (shelf.key !== 'power-cut' || POWER_CUT.open) ? [{ ...shelf, name: room.name }] : [];
+  });
 // Like the stylesheet, the part that saves the book is addressed by its contents.
 const OFFLINE_UI_BYTES = readFileSync(join(ROOT, 'offline-ui.mjs'));
 const OFFLINE_UI_HREF = `/offline-ui.mjs?v=${createHash('sha256').update(OFFLINE_UI_BYTES).digest('hex').slice(0, 8)}`;
@@ -1034,7 +1043,7 @@ ${opens.length ? `<div class="box opens"><strong>${esc(S.unlocks)}${labelSep(lan
 <label for="mnote">${esc(S.marginNote)}</label>
 <textarea id="mnote" maxlength="2000" rows="4"></textarea>
 <div class="mrow"><input id="mfrom" maxlength="80" placeholder="${esc(S.marginName)}" aria-label="${esc(S.marginName)}"><label><input type="checkbox" id="mhands"> ${esc(S.marginHands)}</label></div>
-<p class="hint">${esc(S.marginChoices)} <a href="/margin">${esc(S.marginTerms)}</a></p>
+<p class="hint">${esc(S.marginChoices)} <a href="/${lang.code}/privacy/#margin">${esc(S.marginTerms)}</a></p>
 <div class="marginchoices">
   <label><input type="checkbox" id="mpublish"> ${esc(S.marginPublish)}</label>
   <label><input type="checkbox" id="mretain"> ${esc(S.marginRetain)}</label>
@@ -4322,7 +4331,7 @@ for (const lang of langs) {
     page({
       lang,
       title: words.page.title,
-      description: words.page.description,
+      description: offline.SAVING ? words.page.description : words.page.off,
       path: 'offline/',
       bodyClass: 'hall-room',
       learning: { kind: 'page' },

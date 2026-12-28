@@ -71,6 +71,12 @@ for (const { code, strings } of languages) {
     ),
     `${code}: every room, in order`
   );
+  // The Night button names the pages it cannot change, Power cut at home among
+  // them only when that page is in the book.
+  const [, hint] = home.match(/<button [^>]*data-theme-toggle[^>]* title="([^"]+)"/u);
+  assert.doesNotMatch(hint, /[{}]/u, code);
+  assert.ok(hint.includes(strings.theme.pages), `${code}: the hint names Wildfire help`);
+  assert.equal(hint.includes(strings.rooms.powerCut.name), powerCut, `${code}: the hint and the power-cut page`);
 
   // Without script the search box could not answer, so it is not there.
   assert.match(home, /<form class="search" role="search" hidden>/u, `${code}: the search waits for its script`);

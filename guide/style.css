@@ -101,7 +101,8 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font: 17px/1.65 "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia,
+  /* 17px as browsers come. In rem, it grows with the reader's own text size. */
+  font: 1.0625rem/1.65 "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia,
     "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", serif;
 }
 html[lang="yue"] body, [lang="yue"] {
@@ -797,7 +798,7 @@ html[lang="zh"] .hero .book-truth, html[lang="yue"] .hero .book-truth { font-sty
 .room:hover strong { color: var(--ember); }
 
 /* guide cards */
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0.7rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 0.7rem; }
 .card {
   display: flex; flex-direction: column; gap: 0.3rem;
   background: color-mix(in srgb, var(--panel) 82%, var(--bg));
@@ -849,6 +850,8 @@ html[lang="zh"] .hero .book-truth, html[lang="yue"] .hero .book-truth { font-sty
 :where(.guide) :is(ol, ul) { padding-left: 1.4rem; }
 :where(.guide) li { margin: 0.35rem 0; }
 .guide img { max-width: 100%; }
+/* a bare web address breaks where it must, so the page stays as wide as the phone */
+.guide a { overflow-wrap: break-word; }
 /* code is read to its end: long lines wrap, on a phone and on paper */
 .guide pre {
   margin: 1rem 0; padding: 0.8rem 1rem; background: var(--panel);
@@ -1115,7 +1118,7 @@ html[lang="zh"] .lede, html[lang="yue"] .lede { font-style: normal; }
 .foot-doors { display: block; margin-top: 0.35rem; }
 .foot-doors a { display: inline-block; padding: 0.35rem 0.2rem; color: inherit; text-decoration: underline; text-underline-offset: 0.2rem; }
 .privacy-door h1 { margin: 1.5rem 0 1rem; }
-.privacy-door .root-languages { grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+.privacy-door .root-languages { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
 .privacy-door .root-languages span:lang(zh), .privacy-door .root-languages span:lang(yue) { word-break: normal; }
 /* one quiet line on every page that came from the copy; a shelf past its review
    says so above it, and nothing below is hidden or changed. When the live page
@@ -1221,7 +1224,7 @@ html[lang="zh"] .lede, html[lang="yue"] .lede { font-style: normal; }
 }
 .system-quest-path li.is-done { color: var(--muted); }
 .system-quest-path li.is-done::before { content: "✓"; color: var(--leaf); border-color: var(--leaf); }
-.system-ready-list, .system-binder-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0.55rem; }
+.system-ready-list, .system-binder-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 0.55rem; }
 .system-ready-list a, .system-binder-list li {
   display: block; padding: 0.65rem 0.75rem; color: var(--ink); background: var(--bg);
   border: 1px solid var(--line); border-radius: var(--corner);
@@ -1471,7 +1474,7 @@ html[data-learning-mode="quiet"] .learning-card-mark { display: none !important;
 .healing-history-boundary { --slip: var(--plum); }
 .healing-history-boundary p, .healing-history-boundary ul { margin: 0.55rem 0; }
 .healing-jump ol {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
   gap: 0.55rem; margin: 1.5rem 0 2rem; padding: 0; list-style: none;
 }
 .healing-jump li { margin: 0; padding: 0.65rem 0.75rem; }
@@ -1486,7 +1489,7 @@ html[data-learning-mode="quiet"] .learning-card-mark { display: none !important;
 .healing-tradition h2 { margin: 0.2rem 0 0.35rem; }
 .healing-scope { color: var(--muted); font-style: italic; }
 .healing-claims {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
   gap: 0.7rem; margin-top: 1rem;
 }
 .healing-claims section { padding: 0.65rem 0.75rem; border: 1px solid var(--line); border-radius: 0.18rem; }
@@ -1568,7 +1571,7 @@ html[data-learning-mode="quiet"] .learning-card-mark { display: none !important;
 .wildfire-now-call { margin-top: 0.75rem; }
 .wildfire-now-call p { margin: 0; }
 .wildfire-now-call ul {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 0.4rem;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); gap: 0.4rem;
   margin: 0.35rem 0 0; padding: 0; list-style: none;
 }
 .wildfire-now-call li { margin: 0; font-size: 0.9rem; line-height: 1.3; }
@@ -1609,7 +1612,7 @@ html[data-learning-mode="quiet"] .learning-card-mark { display: none !important;
 .wildfire-choices { margin: 2rem 0; }
 .wildfire-choices h2 { margin-bottom: 0.65rem; }
 .wildfire-choices > div {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0.65rem;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 0.65rem;
 }
 .wildfire-choices a {
   min-height: 5rem; display: flex; flex-direction: column; justify-content: center; gap: 0.18rem;
@@ -1682,7 +1685,7 @@ html[data-learning-mode="quiet"] .learning-card-mark { display: none !important;
 .wildfire-needs { margin: 2.5rem 0; }
 .wildfire-needs > p, .wildfire-official > p { color: var(--muted); }
 .wildfire-needs > div {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0.65rem;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 0.65rem;
 }
 .wildfire-needs section {
   padding: 0.75rem 0.85rem; border: 1px solid var(--line);
@@ -2074,4 +2077,16 @@ html[data-learning-mode="quiet"] .learning-card-mark { display: none !important;
     --wildfire-calm: #2d6f68;
     --wildfire-gold: #9a681c;
   }
+}
+
+/* A phone whose reader has made the text larger. This rem is the reader's own
+   size: 390px is 24rem as browsers come, and 16rem at 24px. */
+@media (max-width: 19.5rem) {
+  body { overflow-wrap: break-word; }
+  .marginbox .mrow input:not([type="checkbox"]) { min-width: 0; }
+  .root-languages, .power-cut-numbers dl > div { grid-template-columns: minmax(0, 1fr); }
+  .power-cut-numbers dd { grid-column: 1; }
+  .wildfire-home-door, .season-places summary, .power-cut-call li a { flex-wrap: wrap; }
+  .season-lean > span, .remedy-refs a, .marginbox label, .toc-meta { white-space: normal; }
+  .power-cut-call li strong, .power-cut-numbers dd strong { white-space: normal; }
 }

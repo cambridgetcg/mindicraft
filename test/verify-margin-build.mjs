@@ -49,7 +49,13 @@ for (const language of ['en', 'zh', 'yue', 'es']) {
   for (const id of ['mpublish', 'mretain', 'mfold']) {
     assert.match(page, new RegExp(`id="${id}"`));
   }
-  assert.match(page, /href="\/margin"/);
+  // The box leads to the page that explains notes in the reader's own language,
+  // never straight to the terms as raw data; that page leads on to them.
+  assert.ok(page.includes(`href="/${language}/privacy/#margin"`), language);
+  assert.doesNotMatch(page, /href="\/margin"/, language);
+  const privacy = read(join(DIST, language, 'privacy', 'index.html'));
+  const about = privacy.split('<h2 id="margin">')[1]?.split('<h2')[0] ?? '';
+  assert.ok(about.includes('href="/margin"'), `${language}: the full terms are one link further`);
   assert.match(
     page,
     /terms_version: "mindicraft\.margin-terms\/1"/

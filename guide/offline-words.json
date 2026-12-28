@@ -9,6 +9,7 @@
       "box": {
         "title": "Keep this book for when the connection goes",
         "text": "One press saves the whole book in English in this browser: every guide, the search, and Wildfire help. Nothing is saved until you press.",
+        "text_power_cut": "One press saves the whole book in English in this browser: every guide, the search, {powerCut}, and Wildfire help. Nothing is saved until you press.",
         "save": "Save this book for offline (about {size} MB)",
         "about": "What a saved copy is",
         "plain": "The whole book as plain text (about {text} MB)",
@@ -143,6 +144,7 @@
           },
           {
             "h": "Notes in the margin",
+            "id": "margin",
             "p": [
               "Under each guide you can leave a note. A note is public the moment you send it, to people and to programs.",
               "Public with it are the name you gave, if any; whether your own hands have done the craft; the language; the guide; the time; your choices about the note; and a number that belongs to the note.",
@@ -184,6 +186,7 @@
       "box": {
         "title": "断网的时候，也能读这本书",
         "text": "按一下，就把整本中文书存进这个浏览器：所有指南、搜索，还有英文的山火帮助。你不按，就什么都不会存。",
+        "text_power_cut": "按一下，就把整本中文书存进这个浏览器：所有指南、搜索、“{powerCut}”这一页，还有英文的山火帮助。你不按，就什么都不会存。",
         "save": "把这本书存下来离线读（约 {size} MB）",
         "about": "离线副本是什么",
         "plain": "整本书的纯文本（约 {text} MB）",
@@ -318,6 +321,7 @@
           },
           {
             "h": "页边批注",
+            "id": "margin",
             "p": [
               "每篇指南下面都可以留批注。批注一发出就公开，人和程序都看得到。",
               "一起公开的有：你填的名字（可以不填）、你是否亲手做过、语言、哪篇指南、时间、你对这条批注的几项选择，还有批注的编号。",
@@ -359,6 +363,7 @@
       "box": {
         "title": "冇網嗰陣，都睇到呢本書",
         "text": "撳一下，就將成本書嘅廣東話版存入呢個瀏覽器：所有指南、搜尋，仲有英文嘅山火幫助。你唔撳，就乜都唔會存。",
+        "text_power_cut": "撳一下，就將成本書嘅廣東話版存入呢個瀏覽器：所有指南、搜尋、「{powerCut}」嗰頁，仲有英文嘅山火幫助。你唔撳，就乜都唔會存。",
         "save": "將本書存低離線睇（大約 {size} MB）",
         "about": "離線副本係乜",
         "plain": "成本書嘅純文字（大約 {text} MB）",
@@ -418,7 +423,7 @@
         "off": "將本書存入瀏覽器嘅功能暫時熄咗。如果你以前存過副本，有網嗰陣打開本站任何一頁，份副本同用嚟打開佢嘅程式就會一齊刪走。想留返本書，請下載純文字。",
         "in_title": "入面有乜",
         "in": [
-          "{shelves} 個書架上面全部 {guides} 篇指南，廣東話，完整，連埋要小心嘅嘢。",
+          "{shelves} 個書架上面全部 {guides} 篇指南嘅廣東話版，篇篇完整，「小心」嗰部分都齊。",
           "主頁嘅搜尋，同埋學習系統。",
           "呢頁，同埋講私隱嗰頁。"
         ],
@@ -453,7 +458,7 @@
       },
       "text": {
         "edition": "{date}嘅版本。最新版本喺 {url}",
-        "whole": "每篇指南都完整收喺度，連埋要小心嘅嘢。落手之前，睇咗要小心嘅嘢先。如果一篇指南話要先學識另外幾篇，嗰幾篇要小心嘅嘢都一樣要睇。",
+        "whole": "每篇指南都完整收喺度，連埋「小心」嗰部分。落手之前，睇咗「小心」先。如果一篇指南話要先學識另外幾篇，嗰幾篇嘅「小心」都一樣要睇。",
         "known": "啲指南根據傳統記載寫成，讀過核對過，未經手驗證；驗證過嘅，嗰篇會寫明。",
         "marks": "V·1 即係 V 號書架第一篇。",
         "wrap": "每段係一整行，屏幕同打印機可以按自己嘅闊度轉行。",
@@ -493,6 +498,7 @@
           },
           {
             "h": "書邊批註",
+            "id": "margin",
             "p": [
               "每篇指南下面都可以留批註。批註一傳出就公開，人同程式都睇到。",
               "一齊公開嘅有：你填嘅名（可以唔填）、你有冇親手做過、語言、邊篇指南、時間、你對呢條批註嘅幾個選擇，仲有批註嘅編號。",
@@ -534,6 +540,7 @@
       "box": {
         "title": "Ten este libro a mano para cuando falle la conexión",
         "text": "Con un toque guardas en este navegador el libro entero en español: todas las guías, el buscador y la ayuda para incendios forestales, que está en inglés. No se guarda nada hasta que pulses el botón.",
+        "text_power_cut": "Con un toque guardas en este navegador el libro entero en español: todas las guías, el buscador, la página «{powerCut}» y la ayuda para incendios forestales, que está en inglés. No se guarda nada hasta que pulses el botón.",
         "save": "Guardar este libro para leerlo sin conexión (unos {size} MB)",
         "about": "Qué es una copia guardada",
         "plain": "El libro entero como texto sin formato (unos {text} MB)",
@@ -640,7 +647,7 @@
       },
       "privacy": {
         "title": "Privacidad",
-        "description": "Qué guarda Mindicraft, dónde y por cuánto tiempo: nada por leer; en tu propio navegador, unas pocas opciones y el libro si lo guardas; y las notas, que son públicas.",
+        "description": "Qué guarda Mindicraft, dónde y por cuánto tiempo: de lo que lees, nada; en tu propio navegador, unas pocas opciones y el libro si lo guardas; y las notas, que son públicas.",
         "lede": "Sin cuentas, sin seguimiento, sin analítica. Esta página explica qué significa eso, punto por punto.",
         "choose": "Esta página en cuatro idiomas",
         "sections": [
@@ -668,6 +675,7 @@
           },
           {
             "h": "Notas en el margen",
+            "id": "margin",
             "p": [
               "Debajo de cada guía puedes dejar una nota. La nota es pública en cuanto la envías, para personas y para programas.",
               "Con ella son públicos el nombre que diste, si diste alguno; si tus propias manos han hecho ese oficio; el idioma; la guía; la hora; lo que elegiste sobre la nota; y un número que pertenece a la nota.",
@@ -675,7 +683,7 @@
               "Al enviar una nota se te muestra, una sola vez, un comando privado para retirarla. Guárdalo: quien lo tenga puede retirar la nota. El sitio conserva solo una huella de la clave que contiene.",
               "Si lo pierdes, solo queda [una petición en GitHub]({lost}). Requiere una cuenta de GitHub y todos pueden leerla, así que no pongas nada privado.",
               "Cuando retiras una nota queda durante {receipt} días un registro breve que no es público: el número de la nota, la guía, una huella de sus palabras, si podía reutilizarse, cuándo se envió y se retiró, y qué condiciones valían. La retirada puede tardar un poco en verse en todas partes. Lo que otros hayan copiado, o lo que ya esté en una guía, no se retira con ella.",
-              "Una misma conexión puede enviar como mucho {writes} notas al día. Para contarlas, el sitio crea un código a partir de tu dirección IP, la fecha y una clave secreta. Conserva el código y la cuenta durante {rate} horas después de tu última nota. La dirección en sí no se anota.",
+              "Una misma conexión puede enviar como mucho {writes} notas al día. Para contarlas, el sitio crea un código a partir de tu dirección IP, la fecha y una clave secreta. Conserva el código y el número de notas durante {rate} horas después de tu última nota. La dirección en sí no se anota.",
               "Las condiciones completas están en [/margin](/margin), en inglés."
             ]
           },

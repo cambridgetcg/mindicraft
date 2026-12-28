@@ -297,6 +297,9 @@ export function copyDoor(page, load) {
 export const SIZES = { size: '{{copy-mb}}', text: '{{text-mb}}', disk: '{{copy-disk}}' };
 export function copyBox({ words, code, ui, shelves, full = false }) {
   const { box, ui: say, page } = words;
+  // What one press saves. The power-cut page is not in every build.
+  const powerCut = shelves.find(({ key }) => key === 'power-cut');
+  const pitch = powerCut ? fill(box.text_power_cut, { powerCut: powerCut.name }) : box.text;
   const known = {
     locale: words.locale,
     gap: words.gap,
@@ -307,7 +310,7 @@ export function copyBox({ words, code, ui, shelves, full = false }) {
   };
   return `<aside class="keep-book" id="keep" aria-labelledby="keep-title" data-copy="${esc(code)}"${full ? ' data-copy-all' : ''}>
 <h2 id="keep-title">${esc(box.title)}</h2>
-<p data-copy-pitch>${esc(box.text)}</p>
+<p data-copy-pitch>${esc(pitch)}</p>
 <p class="keep-actions"><button class="keep-button" type="button" data-copy-save hidden>${esc(known.save)}</button></p>
 <progress class="keep-meter" data-copy-meter max="1" value="0" aria-label="${esc(say.meter)}" hidden></progress>
 <p class="keep-state" role="status" data-copy-state data-trouble="${esc(say.trouble.offline)}" hidden></p>
@@ -412,7 +415,7 @@ export function privacyPage({ words, code, home, keys, facts, saving = SAVING })
 <p class="lede">${esc(P.lede)}</p>
 ${P.sections
   .map(
-    (section) => `<h2>${esc(section.h)}</h2>
+    (section) => `<h2${section.id ? ` id="${esc(section.id)}"` : ''}>${esc(section.h)}</h2>
 ${section.saving && !saving ? `<p>${esc(words.page.off)}</p>` : paragraphs(section.p)}${
       section.keys
         ? `\n<dl class="kept-names">${keys

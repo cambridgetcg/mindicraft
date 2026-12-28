@@ -90,7 +90,9 @@
         "marginNote": "Your note",
         "theme": {
           "night": "Night",
-          "hint": "A dark, warm page for reading at night or in a power cut, remembered on this device only. On many phone screens it also saves battery. Pages without script, such as Wildfire help, follow your phone's own setting."
+          "hint": "A dark, warm page for reading at night or in a power cut, remembered on this device only. On many phone screens it also saves battery. Pages without script, such as {pages}, follow your phone's own setting.",
+          "pages": "Wildfire help",
+          "pagesPowerCut": "{powerCut} and Wildfire help"
         },
         "hall": {
           "catalogue": "Catalogue",
@@ -111,7 +113,7 @@
         "marginInvite": "Write in the margin",
         "marginHint": "Corrections and confirmations from hands that have done this are gold. With permission, true notes can be folded into the book and credited.",
         "marginChoices": "The margin is public. Publication and retention need separate yeses; reuse is a separate choice.",
-        "marginTerms": "Read the full terms.",
+        "marginTerms": "What happens to a note, and the full terms.",
         "marginName": "your name (optional)",
         "marginHands": "my hands have done this",
         "marginPublish": "publish this note and optional name now",
@@ -281,7 +283,9 @@
         "marginNote": "你的批注",
         "theme": {
           "night": "夜读",
-          "hint": "深色暖光页面，适合夜里或停电时阅读，只记在这台设备上。在不少手机屏幕上也更省电。不运行脚本的页面（例如英文的山火帮助）会跟随手机自己的设置。"
+          "hint": "深色暖光页面，适合夜里或停电时阅读，只记在这台设备上。在不少手机屏幕上也更省电。不运行脚本的页面（例如{pages}）会跟随手机自己的设置。",
+          "pages": "英文的山火帮助",
+          "pagesPowerCut": "“{powerCut}”和英文的山火帮助"
         },
         "hall": {
           "catalogue": "馆藏目录",
@@ -302,7 +306,7 @@
         "marginInvite": "在页边写几句",
         "marginHint": "亲手做过的人的纠正和确认最宝贵。经你允许，真实的批注可以署名收进书里。",
         "marginChoices": "页边批注是公开的。公开和保留要分别同意；再使用是另一项选择。",
-        "marginTerms": "阅读完整条款。",
+        "marginTerms": "批注会怎样处理，以及完整条款。",
         "marginName": "你的名字（可不填）",
         "marginHands": "我亲手做过这件事",
         "marginPublish": "现在公开这条批注和我填写的名字",
@@ -368,8 +372,8 @@
           "undone": "之前的本地状态已恢复。",
           "imported": "本地进度已导入。",
           "importFailed": "这不是有效的 Mindicraft 进度文件。",
-          "saveFailed": "这台浏览器无法保存；进度只会留在当前页面。",
-          "choiceNotKept": "这台浏览器无法保存这个选择；它只在当前页面有效。",
+          "saveFailed": "这个浏览器无法保存；进度只会留在当前页面。",
+          "choiceNotKept": "这个浏览器无法保存这个选择；它只在当前页面有效。",
           "unsavedTabKept": "另一个页面更改了已存进度。当前页面保留了尚未保存的本地副本，没有把它丢掉。",
           "loadFailed": "系统无法读取静态知识树。所有指南仍然开放。",
           "completeChecks": "请先完成三项回想。",
@@ -472,7 +476,9 @@
         "marginNote": "你嘅批註",
         "theme": {
           "night": "夜讀",
-          "hint": "深色暖光頁面，夜晚或者停電嗰陣睇會舒服啲，只會記喺呢部機。好多手機屏幕咁樣仲慳電。唔行腳本嘅頁面（例如英文嘅山火幫助）會跟手機自己嘅設定。"
+          "hint": "深色暖光頁面，夜晚或者停電嗰陣睇會舒服啲，只會記喺呢部機。好多手機屏幕咁樣仲慳電。唔行腳本嘅頁面（例如{pages}）會跟手機自己嘅設定。",
+          "pages": "英文嘅山火幫助",
+          "pagesPowerCut": "「{powerCut}」同英文嘅山火幫助"
         },
         "hall": {
           "catalogue": "館藏目錄",
@@ -493,7 +499,7 @@
         "marginInvite": "喺書邊寫兩句",
         "marginHint": "親手做過嘅人嘅指正同確認最矜貴。得到你允許，真嘅批註可以署名收入書入面。",
         "marginChoices": "書邊批註係公開嘅。公開同保留要分開同意；再使用係另一個選擇。",
-        "marginTerms": "睇完整條款。",
+        "marginTerms": "批註會點處理，同埋完整條款。",
         "marginName": "你個名（可以唔填）",
         "marginHands": "呢件事我親手做過",
         "marginPublish": "而家公開呢條批註同我填嘅名",
@@ -663,7 +669,9 @@
         "marginNote": "Tu nota",
         "theme": {
           "night": "Noche",
-          "hint": "Página oscura y cálida para leer de noche o durante un apagón; se recuerda solo en este dispositivo. En muchas pantallas de móvil también ahorra batería. Las páginas sin scripts, como la ayuda para incendios forestales (en inglés), siguen el ajuste de tu teléfono."
+          "hint": "Página oscura y cálida para leer de noche o durante un apagón; se recuerda solo en este dispositivo. En muchas pantallas de móvil también ahorra batería. Las páginas sin scripts, como {pages}, siguen el ajuste de tu teléfono.",
+          "pages": "la ayuda para incendios forestales (en inglés)",
+          "pagesPowerCut": "«{powerCut}» y la ayuda para incendios forestales (en inglés)"
         },
         "hall": {
           "catalogue": "Catálogo",
@@ -684,7 +692,7 @@
         "marginInvite": "Escribe en el margen",
         "marginHint": "Las correcciones y confirmaciones de manos que lo han hecho valen oro. Con permiso, las notas verdaderas pueden integrarse al libro con crédito.",
         "marginChoices": "El margen es público. Publicar y conservar requieren dos síes; reutilizar es otra decisión.",
-        "marginTerms": "Lee las condiciones completas.",
+        "marginTerms": "Qué pasa con una nota, y las condiciones completas.",
         "marginName": "tu nombre (opcional)",
         "marginHands": "mis manos lo han hecho",
         "marginPublish": "publicar ahora esta nota y el nombre opcional",
