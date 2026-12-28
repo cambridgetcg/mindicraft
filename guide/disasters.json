@@ -7031,6 +7031,18 @@
    "rights_basis": "page of the Hong Kong government, read 28 December 2026",
    "page_url": "https://www.had.gov.hk/tc/public_services/emergency_services/emergency.htm",
    "text_url": "https://www.had.gov.hk/tc/public_services/emergency_services/emergency.htm"
+  },
+  "jma-tsunami-bosai": {
+   "title": "津波から身を守るために",
+   "title_en": "Protecting yourself from tsunamis",
+   "creator": "気象庁",
+   "year": "undated, read 2026",
+   "kind": "guidance",
+   "language": "ja",
+   "rights": "© the publisher; short quotation only",
+   "rights_basis": "official page, opened live on 2026-12-28",
+   "page_url": "https://www.jma.go.jp/jma/kishou/know/jishin/tsunami_bosai/index.html",
+   "text_url": "https://www.jma.go.jp/jma/kishou/know/jishin/tsunami_bosai/index.html"
   }
  },
  "hazards": [
@@ -7542,11 +7554,6 @@
        "work": "indeci-lluvias",
        "at": "Antes: prepararse",
        "quote": "un mensaje de alarma, nos confirma que se producirá una inundación y debes evacuar al instante"
-      },
-      {
-       "work": "hko-rainstorm",
-       "at": "Guide to the rainstorm signals: Black",
-       "quote": "Stay indoors or take shelter in a safe place until the heavy rain has passed."
       },
       {
        "work": "cma-warning-signals",
@@ -12241,8 +12248,8 @@
      "sources": [
       {
        "work": "hko-landslip",
-       "at": "[precautions to take]",
-       "quote": "When the Landslip Warning is in force, you should cancel non-essential appointments, stay at home or in a safe shelter. Pedestrians should avoid walking or standing close to steep slopes and retaining walls."
+       "at": "注意事項 二",
+       "quote": "當山泥傾瀉警告生效時，市民應取消不必要的約會，留在家中或其他安全地方。"
       },
       {
        "work": "ready-landslides",
@@ -15655,7 +15662,7 @@
      },
      "sources": [
       {
-       "work": "jma-tsunami",
+       "work": "jma-tsunami-bosai",
        "at": "津波を知る",
        "quote": "津波は 「引き」から始まるとは限りません 。“潮が引いたら逃げればよい” というのは大きな間違いです。"
       }
@@ -15690,7 +15697,7 @@
      },
      "sources": [
       {
-       "work": "jma-tsunami",
+       "work": "jma-tsunami-bosai",
        "at": "津波を知る",
        "quote": "津波の力は非常に強く、高さ 20～30cm程度の津波であっても 速い流れに巻き込まれてしまうおそれがあります。"
       }
@@ -15844,7 +15851,7 @@
        "quote": "Stay away from coastal areas, tidal estuaries, rivers and streams for at least 24 hours after any tsunami or tsunami warning. Even small waves can create dangerous currents."
       },
       {
-       "work": "jma-tsunami",
+       "work": "jma-tsunami-bosai",
        "at": "津波を知る",
        "quote": "広い範囲の沿岸に津波が到達し、津波が 半日や１日以上継続 することもあります。"
       },

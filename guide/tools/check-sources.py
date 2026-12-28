@@ -31,9 +31,10 @@ def fetch(url):
     if not code.exists() or code.read_text() != "200":
         time.sleep(1)
         run = subprocess.run(
-            ["curl", "-sSL", "--compressed", "-m", "90", "-A", AGENT, "-o", str(key), "-w", "%{http_code}", "--", url],
+            ["curl", "-sSL", "--compressed", "-m", "240", "-A", AGENT, "-o", str(key), "-w", "%{http_code}", "--", url],
             capture_output=True, text=True)
-        code.write_text(run.stdout.strip() or "000")
+        # A page cut off half way still says 200; it must be fetched again, not searched.
+        code.write_text(run.stdout.strip() or "000" if run.returncode == 0 else "000")
     return code.read_text(), key
 
 
