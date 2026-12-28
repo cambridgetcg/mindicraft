@@ -43,7 +43,7 @@ Lee esto antes de copiarla. El humo fresco nunca se calienta lo suficiente para 
 3. Mantén el humo todo el día. Apaga cualquier llama con un chorrito de agua o ahogándola con más madera verde. Deja descansar el fuego durante la noche si hace falta, y ahúma de nuevo todo el segundo día.
 4. La prueba, y sé duro con ella: la comida está lista cuando está firme, dorada y — la parte que importa — **seca hasta el centro**, de modo que una pieza se dobla rígida o se quiebra en vez de plegarse blanda. Abre de un tirón la pieza más gruesa y mírala. Tiene que estar densa y seca de lado a lado, no húmeda, blanda ni cruda y deshecha por dentro. Una pieza que sigue húmeda por dentro no es provisión, se vea como se vea por fuera: cómela hoy mismo, bien cocida, o vuelve a colgarla y ahúmala más tiempo.
 5. Deja enfriar la comida por completo, y luego guárdala colgada o en un recipiente seco, en un lugar fresco, seco, aireado y sombreado. A la despensa solo van las piezas que fueron saladas y que salieron duras y secas. Revísala cada pocos días. Si una pieza se pone blanda o húmeda, tírala.
-6. **Hiérvela antes de comerla.** Diez minutos a pleno hervor, y un minuto más por cada 300 metros (1,000 pies) que vivas sobre el nivel del mar. Hervir puede destruir el veneno del botulismo. La caza, cocínala hasta que se deshaga.
+6. **Hiérvela antes de comerla.** Diez minutos a pleno hervor, y un minuto más por cada 300 metros (1000 pies) que vivas sobre el nivel del mar. Hervir puede destruir el veneno del botulismo. La caza, cocínala hasta que se deshaga.
 
 ## Cuidado
 

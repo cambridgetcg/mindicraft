@@ -54,12 +54,13 @@
         },
         "sources": {
           "title": "Where this comes from",
+          "plateThen": "This is how it was done then. Follow the guide, not the picture.",
           "lede": "Each quotation was found at its address on {date}. That shows the words are there, not that they are right. Your own hands still have the last word.",
           "relation": {
             "supports": "Agrees.",
             "history": "How it was done.",
             "deeper": "Goes further.",
-            "differs": "Disagrees."
+            "differs": "Differs."
           },
           "recordedFrom": "Knowledge recorded from: {people}",
           "noteTitle": "Not from a source: a model's own knowledge",
@@ -91,6 +92,7 @@
           "before": "Before it comes",
           "after": "Afterwards",
           "differs": "Where official advice differs",
+          "otherwise": "Anywhere else:",
           "inBook": "In this book:",
           "sources": "Who says so",
           "checked": "Each quotation was found on the official page on {date}.",
@@ -259,6 +261,7 @@
         },
         "sources": {
           "title": "这些内容从哪里来",
+          "plateThen": "图里是当时的做法。请照指南做，别照图做。",
           "lede": "每一句引文都在 {date} 于原址核对过。这只说明原文确实这么写，不说明它一定对。最后还是由你的手说了算。",
           "relation": {
             "supports": "说法一致。",
@@ -296,6 +299,7 @@
           "before": "平时的准备",
           "after": "过去以后",
           "differs": "各地官方说法不同之处",
+          "otherwise": "其他地方：",
           "inBook": "书里相关的指南：",
           "sources": "这些话是谁说的",
           "checked": "每一句引文都在 {date} 于官方页面核对过。",
@@ -464,6 +468,7 @@
         },
         "sources": {
           "title": "呢啲嘢由邊度嚟",
+          "plateThen": "幅圖係當年嘅做法。要跟指南做，唔好跟幅圖做。",
           "lede": "每句引文都喺 {date} 去返原址對過。咁只係證明原文真係咁寫，唔代表一定啱。最後都係你對手話事。",
           "relation": {
             "supports": "講法一樣。",
@@ -501,6 +506,7 @@
           "before": "平時點準備",
           "after": "過咗之後",
           "differs": "各地官方講法唔同嘅地方",
+          "otherwise": "其他地方：",
           "inBook": "書入面有關嘅指南：",
           "sources": "呢啲係邊個講",
           "checked": "每句引文都喺 {date} 去官方網頁對過。",
@@ -669,6 +675,7 @@
         },
         "sources": {
           "title": "De dónde sale esto",
+          "plateThen": "Así se hacía entonces. Sigue la guía, no la imagen.",
           "lede": "Cada cita se encontró en su dirección el {date}. Eso prueba que las palabras están ahí, no que sean ciertas. La última palabra la tienen tus manos.",
           "relation": {
             "supports": "Coincide.",
@@ -706,6 +713,7 @@
           "before": "Antes de que llegue",
           "after": "Después",
           "differs": "Donde los consejos oficiales no coinciden",
+          "otherwise": "En cualquier otro lugar:",
           "inBook": "En este libro:",
           "sources": "Quién lo dice",
           "checked": "Cada cita se encontró en la página oficial el {date}.",

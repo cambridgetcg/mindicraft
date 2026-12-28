@@ -22,16 +22,18 @@ All are cut down to the characters the site uses by `brand/cut-fonts.py`, from t
 
 | Family | File | Licence | Source | SHA-256 |
 |---|---|---|---|---|
-| Stardos Stencil Bold, Vernon Adams. Its name is reserved, so the cut copy is named "Mindicraft Cut" | `guide/fonts/mindicraft-cut.woff2` | OFL 1.1 | `ofl/stardosstencil` | `d88652d1fcbeb411cfda80fe5659fda4f8ff1387c02a5ef23fbef4616c0c1448` |
-| Alegreya Sans, Juan Pablo del Peral (Huerta Tipográfica) | `guide/fonts/alegreya-sans.woff2` | OFL 1.1 | `ofl/alegreyasans` | `a158bfff08a496978b45242d07106e4fe25fce6546979503bea96346c6b141ac` |
-| Alegreya Sans Italic | `guide/fonts/alegreya-sans-italic.woff2` | OFL 1.1 | `ofl/alegreyasans` | `1fe5cc589cc36e5eecf09a6c4d8bff45e081f3579111947a05e45e2d9d78b7a1` |
-| Alegreya Sans Bold | `guide/fonts/alegreya-sans-bold.woff2` | OFL 1.1 | `ofl/alegreyasans` | `0fcfd798ad07432a2c6533e25b0933379eee7d348d2f7929045dcb2b080ff6e4` |
-| Noto Serif SC, weight 900 | `guide/fonts/noto-serif-sc-black.woff2` | OFL 1.1 | `ofl/notoserifsc` | `0d76bf973ffdea1dcdce45cf7b28cf7c26efde41b2d9d96cfe586af6400e9f00` |
-| Noto Serif TC, weight 900 | `guide/fonts/noto-serif-tc-black.woff2` | OFL 1.1 | `ofl/notoseriftc` | `aa5f6c9d14c87b9bc10e5d08a90ec8ba9cb9f585cb5471abd332af82032f6f57` |
-| Noto Serif SC, weight 900, the two language names on the cover | `guide/fonts/noto-serif-doors.woff2` | OFL 1.1 | `ofl/notoserifsc` | `7e43e20a991fb1e6b1b43981b16f079810282bae8d93e05e82006ec5719e5cae` |
+| Stardos Stencil Bold, Vernon Adams. Its name is reserved, so the cut copy is named "Mindicraft Cut" | `guide/fonts/mindicraft-cut.woff2` | OFL 1.1 | `ofl/stardosstencil` | `8570d57e5d1253a857fd655b1057be2d86a536d2fdb7f93f3986f8b526011b03` |
+| Alegreya Sans, Juan Pablo del Peral (Huerta Tipográfica) | `guide/fonts/alegreya-sans.woff2` | OFL 1.1 | `ofl/alegreyasans` | `15009d6cc69316bb51cb8e21949ff024fefac91954fe20765b7b414425815de2` |
+| Alegreya Sans Italic | `guide/fonts/alegreya-sans-italic.woff2` | OFL 1.1 | `ofl/alegreyasans` | `b23d21c1297e5c0afb883091e2be16137a30da5a13f963a2745e8460fa03db2a` |
+| Alegreya Sans Bold | `guide/fonts/alegreya-sans-bold.woff2` | OFL 1.1 | `ofl/alegreyasans` | `55927da9cc1ea9ba152a6593952b9af8825b32299f62926cfe38f8431dcc8259` |
+| Noto Serif SC, weight 900, headings in simplified Chinese | `guide/fonts/song-zh-*.woff2`: one shared, one for each shelf | OFL 1.1 | `ofl/notoserifsc` | run `shasum -a 256 guide/fonts/song-zh-*.woff2`; they change whenever a heading does |
+| Noto Serif TC, weight 900, headings in traditional Chinese | `guide/fonts/song-yue-*.woff2`: the same | OFL 1.1 | `ofl/notoseriftc` | run `shasum -a 256 guide/fonts/song-yue-*.woff2` |
+| Noto Serif SC, weight 900, the two language names on the cover | `guide/fonts/noto-serif-doors.woff2` | OFL 1.1 | `ofl/notoserifsc` | `351d90813a56411d8433ee37c3305ebfa5ac040fe988fbeee38c0ecae8f1bece` |
 
 ## Images and other material
 
 | Item | Maker | Licence | Source |
 |---|---|---|---|
+| the 93 pictures in `guide/plates/` | named one by one, with maker, year and licence, under each picture and in `guide/sources.json` | public domain, or open licences named there | the page each came from is linked under it |
+| the quotations in `guide/sources.json` and `guide/disasters.json` | their authors | each work's `rights` line says; most are short quotations from works that keep their rights | linked beside each quotation |
 | the repository | its `LICENSE` names the copyright holders | MIT (`LICENSE`) | this repository |

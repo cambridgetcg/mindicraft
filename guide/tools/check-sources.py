@@ -9,6 +9,7 @@ words are where the book says they are. It cannot show that they are true.
 Pages are kept in guide/tools/.cache (not committed); delete it to fetch anew.
 """
 import difflib
+import gzip
 import hashlib
 import html
 import json
@@ -38,6 +39,8 @@ def fetch(url):
 
 def words_of(path):
     raw = path.read_bytes()
+    if raw[:2] == b"\x1f\x8b":  # some archived copies arrive packed, with no header to say so
+        raw = gzip.decompress(raw)
     if raw[:5] == b"%PDF-":
         return subprocess.run(["pdftotext", "-q", str(path), "-"], capture_output=True).stdout.decode("utf-8", "replace")
     text = raw.decode("utf-8", "replace")

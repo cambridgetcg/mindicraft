@@ -33,7 +33,7 @@
    "date_locale": "en-GB",
    "kicker": "The season ahead · Nov 2026 – Mar 2027",
    "title": "An exceptionally strong El Niño is near its peak",
-   "lede": "The Pacific's warm water spread east months ago, and the warmest stretch on record is now shaping rain and heat around the world. NOAA gives better than an 81% chance it stays strong or stronger through March 2027. Here is what has already happened, and what the official forecasts say is likely next.",
+   "lede": "The Pacific's warm water spread east months ago and is now shaping rain and heat around the world. WMO and the Hong Kong Observatory call this the strongest El Niño since 1950; Australia's bureau, using another measure, still puts 1982–83 ahead. NOAA gives better than an 81% chance it stays strong or stronger through March 2027. Here is what has already happened, and what the official forecasts say is likely next.",
    "diagram": {
     "title": "How El Niño moves the rain",
     "desc": "A sketch of the tropical Pacific. Warm surface water has spread east toward the Americas. The rain clouds follow it out over the central and eastern Pacific, leaving Indonesia, and often eastern Australia, drier.",
@@ -85,7 +85,7 @@
     },
     {
      "place": "Peru's coast",
-     "tends": "ENFEN keeps its coastal El Niño alert. To March 2027 it expects far more rain than normal on the coast, with new records above all in the north; rivers from Tumbes to Lambayeque very high, and from January also in Lima and Ica; and record heat on the coast. It expects a weaker event in April and May, ending in July or August.",
+     "tends": "ENFEN keeps its coastal El Niño alert. To March 2027 it expects far more rain than normal on the coast, with new records above all in the north; rivers from Tumbes to Lambayeque very high, and from January also in Lima and Ica; and record heat on the coast. It expects the event to ease in April and May but still be strong, and to end in July or August.",
      "sources": [
       {
        "name": "ENFEN, 14 December 2026",
@@ -214,7 +214,7 @@
    "date_locale": "zh-CN",
    "kicker": "未来一季 · 2026年11月至2027年3月",
    "title": "异常强烈的厄尔尼诺正接近顶峰",
-   "lede": "太平洋的暖水数月前已经向东扩散，如今已知最强的温暖区域正在影响世界各地的降雨和温度。NOAA预计有超过81%的机会在2027年3月之前保持强劲甚至更强。下面是已经发生的情况，以及官方预测接下来可能发生的情况。",
+   "lede": "太平洋的暖水几个月前就已经向东扩散，如今正在影响世界各地的降雨和气温。世界气象组织和香港天文台称，这是1950年以来最强的厄尔尼诺；澳洲气象局用另一种指标衡量，仍把1982至1983年那次排在前面。美国国家海洋和大气管理局（NOAA）预计，它直到2027年3月都保持强劲或更强的可能性超过81%。下面是已经发生的情况，以及官方预测接下来可能出现的情况。",
    "diagram": {
     "title": "厄尔尼诺怎样搬动雨水",
     "desc": "热带太平洋示意图。温暖的表层海水向东扩散到美洲一侧，雨云也跟着东移到太平洋中东部海面，印尼一带变得更干，澳大利亚东部也常常偏干。",
@@ -230,7 +230,7 @@
    "places": [
     {
      "place": "华南沿海（含香港、澳门）",
-     "tends": "厄尔尼诺出现的冬春季节，通常比平时多雨。香港天文台预计2026年12月至2027年2月的降雨和气温会在正常到偏高之间，寒冷天气约6至14天。天文台对2027年1至3月的预测将在约1月1日公布。",
+     "tends": "厄尔尼诺出现的冬春季节，通常比平时多雨。香港天文台预计，2026年12月至2027年2月香港气温正常至偏高、雨量正常至偏多，寒冷天气（气温12度或以下）约6至14天。天文台约在1月1日公布对2027年1至3月的预测，请以那一份为准。",
      "sources": [
       {
        "name": "香港天文台冬季预测",
@@ -248,7 +248,7 @@
     },
     {
      "place": "中国内地其他地区",
-     "tends": "国家气候中心预计今冬偏暖，寒潮略多于常年，南方降雨明显偏多，短时可能出现雨雪冰冻天气。对2027年夏季，预计长江流域降雨偏多，部分地区有洪涝，部分地区有干旱。",
+     "tends": "国家气候中心预计，今冬气温总体偏高，但冷暖起伏大，寒潮略多于常年；南方降水明显偏多，需防范阶段性的低温雨雪冰冻。2027年夏季，预计长江流域降水偏多，各区域旱涝分化明显。",
      "sources": [
       {
        "name": "中国气象局，2026年12月13日",
@@ -266,7 +266,7 @@
     },
     {
      "place": "印尼、马来西亚、新加坡一带",
-     "tends": "预计12月至次年2月西部赤道附近多雨，菲律宾和本地东南部偏少。世界气象组织警告，低雨量和高温到3月可能加剧干旱和缺水。菲律宾预计影响会延续到2027年上半年。",
+     "tends": "预计12月至次年2月西部赤道附近多雨，菲律宾和中南半岛东南部偏少。世界气象组织警告，低雨量和高温到3月可能加剧干旱和缺水。菲律宾预计影响会持续整个2027年上半年。",
      "sources": [
       {
        "name": "东盟专业气象中心",
@@ -306,7 +306,7 @@
     },
     {
      "place": "澳大利亚",
-     "tends": "2027年1至3月，北部大部分地区、部分中部地区和部分东部地区很可能偏干，几乎各地气温都很可能高于平均。仍可能出现大雨。澳洲气象局表示，强厄尔尼诺不一定意味着对澳洲的影响也强烈，要以该局的长期预报为准。",
+     "tends": "2027年1至3月，北部大部分地区、部分中部地区和部分东部地区可能偏干，几乎各地气温都很可能高于平均。仍可能出现大雨。澳洲气象局表示，强厄尔尼诺不一定意味着对澳洲的影响也强烈，要以该局的长期预报为准。",
      "sources": [
       {
        "name": "澳洲气象局，2026年12月24日",
@@ -324,7 +324,7 @@
     },
     {
      "place": "英国",
-     "tends": "厄尔尼诺只是影响英国冬天的众多因素之一。英国气象局预计2027年1至3月出现寒冷天气的机会大约是正常的两倍，雪和冰比平时更可能出现，整体偏干，但仍可能有多雨和风暴天气。",
+     "tends": "厄尔尼诺只是影响英国冬天的众多因素之一。英国气象局预计，2027年1至3月整段时间偏冷的可能性大约是平常的两倍，雪和冰比平时更可能出现，整体更可能偏干，但仍可能有多雨和风暴天气。",
      "sources": [
       {
        "name": "英国气象局，2026年12月21日",
@@ -351,8 +351,8 @@
   "yue": {
    "date_locale": "zh-HK",
    "kicker": "嚟緊呢一季 · 2026年11月至2027年3月",
-   "title": "勁過以往嘅厄爾尼諾已經差唔多去到頂點",
-   "lede": "太平洋啲暖水幾個月之前已經開始向東擴散，家陣係有記錄以嚟最暖嘅一段，影響緊全世界嘅雨量同氣溫。NOAA估計有超過八成一嘅機會，到2027年3月都仲會維持咁強，甚至更加強。下面係已經發生咗嘅，同埋官方預測接住落嚟嘅情況。",
+   "title": "超強厄爾尼諾就快到頂峰",
+   "lede": "太平洋啲暖水幾個月之前已經向東擴散，家陣影響緊全世界嘅雨量同氣溫。世界氣象組織同香港天文台都話，今次係1950年以嚟最強嘅厄爾尼諾；澳洲氣象局用另一種量度方法，就仍然將1982至83年嗰次排喺前面。美國NOAA估計有超過81%嘅機會，到2027年3月佢都仲會係「強」或者更強嘅級別。下面係已經發生咗嘅事，同埋官方預測話接住落嚟好可能會點。",
    "diagram": {
     "title": "厄爾尼諾點樣令啲雨搬位",
     "desc": "熱帶太平洋示意圖。暖嘅表層海水向東擴散到美洲嗰邊，雨雲跟住移去太平洋中部同東部嘅海面，印尼一帶就會乾啲，澳洲東部亦經常偏乾。",
@@ -368,7 +368,7 @@
    "places": [
     {
      "place": "香港同廣東沿岸",
-     "tends": "厄爾尼諾出現嘅冬春季節，通常比平時多雨。香港天文台預計2026年12月至2027年2月嘅雨量同氣溫會喺正常到偏高之間，凍日大約6至14日。天文台對2027年1至3月嘅預測會喺大約1月1日公布。",
+     "tends": "厄爾尼諾出現嘅冬春季節，通常比平時多雨。香港天文台預計2026年12月至2027年2月雨量正常至偏多，氣溫正常至偏高；寒冷天氣（12度或以下）大約有6至14日，正常至偏少。天文台大約喺1月1日公布對2027年1至3月嘅預測，要以嗰份為準。",
      "sources": [
       {
        "name": "香港天文台冬季預測",
@@ -403,7 +403,7 @@
     },
     {
      "place": "印尼、馬來西亞、新加坡一帶",
-     "tends": "預計12月至2月嗰陣，近赤道嘅西部地區多雨，菲律賓同本地東南部就少雨。世界氣象組織警告，低雨量加高溫去到3月，可能會令乾旱同缺水嚴重啲。菲律賓估計影響會拖到2027年上半年。",
+     "tends": "區內嘅季度預測話，12月至2月，近赤道嘅西部地區雨水多過平時，菲律賓同東南亞大陸嘅東南部就少過平時。世界氣象組織警告，到3月為止雨水少加上天氣熱，可能會令乾旱同缺水更加嚴重。菲律賓估計，影響可能會維持成個2027年上半年。",
      "sources": [
       {
        "name": "東盟專業氣象中心",
@@ -425,7 +425,7 @@
     },
     {
      "place": "英國",
-     "tends": "厄爾尼諾淨係影響英國冬天嘅其中一個因素。英國氣象局預計2027年1至3月凍嘅日子機會大約係平時兩倍，落雪同結冰嘅機會都高咗，成體偏乾，但都仲可以有大雨同風暴。",
+     "tends": "厄爾尼諾淨係影響英國冬天嘅其中一個因素。英國氣象局預計，2027年1至3月天氣偏凍嘅機會大約係平時兩倍，落雪同結冰嘅機會都高過平時，成體偏乾，但都仲可以有大雨同風暴。",
      "sources": [
       {
        "name": "英國氣象局，2026年12月21日",
@@ -461,7 +461,7 @@
     },
     {
      "place": "澳洲",
-     "tends": "2027年1至3月，北部大部分地區、部分中部同東部好大機會偏乾，幾乎成個國家都好大機會熱過平時。間唔中都會落大雨。澳洲氣象局話，強厄爾尼諾唔一定代表對澳洲影響都好大，要以佢哋嘅長期預報為準。",
+     "tends": "2027年1至3月，北部大部分地區、中部部分地方同東部部分地方，雨水有較大機會少過平時；幾乎成個國家都好大機會熱過平時。不過都仲可能會落大雨。澳洲氣象局話，強厄爾尼諾唔一定代表對澳洲影響都好大，要以佢哋嘅長期預報為準。",
      "sources": [
       {
        "name": "澳洲氣象局，2026年12月24日",
@@ -489,7 +489,7 @@
    "date_locale": "es",
    "kicker": "La temporada que viene · nov. 2026 – mar. 2027",
    "title": "Un El Niño excepcionalmente fuerte está cerca de su punto máximo",
-   "lede": "El agua cálida del Pacífico se extendió hacia el este hace meses, y el tramo más cálido registrado está cambiando ahora la lluvia y el calor en todo el mundo. La NOAA da más del 81% de probabilidad de que siga fuerte o se fortalezca más hasta marzo de 2027. Esto es lo que ya pasó y lo que dicen los pronósticos oficiales que puede venir.",
+   "lede": "El agua cálida del Pacífico se extendió hacia el este hace meses y ahora está alterando la lluvia y el calor en todo el mundo. La Organización Meteorológica Mundial (OMM) y el Observatorio de Hong Kong dicen que este es el episodio de El Niño más fuerte desde 1950; la Oficina de Meteorología de Australia, con otra medida, todavía pone por delante el de 1982-83. La NOAA da más del 81% de probabilidad de que siga siendo fuerte o muy fuerte hasta marzo de 2027. Esto es lo que ya pasó y lo que, según los pronósticos oficiales, es probable que venga.",
    "diagram": {
     "title": "Cómo mueve El Niño la lluvia",
     "desc": "Esquema del Pacífico tropical. El agua cálida de la superficie se ha extendido hacia el este, hacia América. Las nubes de lluvia la siguen sobre el Pacífico central y oriental, e Indonesia y, a menudo, el este de Australia quedan más secos.",
@@ -504,8 +504,8 @@
    "go": "Ten en papel:",
    "places": [
     {
-     "place": "Costa norte y centro del Perú",
-     "tends": "ENFEN mantiene la alerta de El Niño costero. Hasta marzo de 2027 espera lluvias muy por encima de lo normal en la costa, con nuevos récords sobre todo en el norte; ríos desde Tumbes hasta Lambayeque muy crecidos, y desde enero también en Lima e Ica; y calor récord en la costa. Espera un evento más débil en abril y mayo, que termine en julio o agosto.",
+     "place": "Costa del Perú",
+     "tends": "ENFEN mantiene la alerta de El Niño costero. Hasta marzo de 2027 espera lluvias muy por encima de lo normal en la costa, con nuevos récords sobre todo en el norte; ríos muy crecidos desde Tumbes hasta Lambayeque, y desde enero también en Lima e Ica; y calor récord en la costa. Espera que el evento baje a una intensidad fuerte en abril y mayo, y que termine entre julio y agosto.",
      "sources": [
       {
        "name": "ENFEN, 14 de diciembre de 2026",
@@ -520,7 +520,7 @@
     },
     {
      "place": "Sierra centro y sur del Perú",
-     "tends": "ENFEN espera lluvias normales o por debajo de lo normal en la sierra sur, incluido el lago Titicaca, aunque puede haber tramos lluviosos cortos. Se espera que los ríos hacia el Titicaca corran muy por debajo de lo normal. El 15 de diciembre el Perú declaró emergencia por escasez de agua en distritos de 19 departamentos, hasta el 12 de febrero de 2027.",
+     "tends": "ENFEN espera lluvias normales o por debajo de lo normal en la sierra sur, incluida la zona del lago Titicaca, aunque puede haber episodios lluviosos cortos, y ríos con un caudal muy por debajo de lo normal en la vertiente del Titicaca. El 15 de diciembre entró en vigor en el Perú un estado de emergencia por peligro inminente de falta de agua en distritos de 19 departamentos, hasta el 12 de febrero de 2027.",
      "sources": [
       {
        "name": "ENFEN, 14 de diciembre de 2026",
@@ -556,7 +556,7 @@
     },
     {
      "place": "Estados Unidos",
-     "tends": "Para enero a marzo de 2027, la NOAA dice que es muy probable que haya más lluvia y nieve de lo normal desde California hasta el suroeste, en la costa este del Golfo y en la mayor parte de la costa Atlántica. Las Rocosas del norte y los Grandes Lagos tienden a estar más secos, y el norte, más cálido.",
+     "tends": "Para enero a marzo de 2027, la NOAA dice que es muy probable que haya más lluvia y nieve de lo normal desde California hasta el suroeste, en el este de la costa del golfo de México y en la mayor parte de la costa atlántica. El pronóstico se inclina por un tiempo más seco en las Rocosas del norte y los Grandes Lagos, y más cálido en todo el norte.",
      "sources": [
       {
        "name": "Centro de Predicción Climática de la NOAA, 17 de diciembre de 2026",
@@ -574,7 +574,7 @@
     },
     {
      "place": "España",
-     "tends": "AEMET da más de un 70% de probabilidad de que enero a marzo de 2027 esté entre los cinco períodos más cálidos registrados, aunque todavía pueden llegar rachas muy frías, sobre todo en enero. Es probable más lluvia de lo normal en la fachada atlántica y en Canarias, y menos en Baleares.",
+     "tends": "AEMET da más de un 70% de probabilidad de que enero a marzo de 2027 quede entre el 20% de los trimestres de enero a marzo más cálidos registrados, aunque todavía pueden llegar rachas muy frías, sobre todo en enero. Es probable más lluvia de lo normal en la vertiente atlántica y en Canarias, y menos en Baleares.",
      "sources": [
       {
        "name": "AEMET, predicción estacional",
@@ -591,7 +591,7 @@
     },
     {
      "place": "Ecuador",
-     "tends": "Entre el 29 de agosto y el 23 de diciembre de 2026, lluvias e inundaciones afectaron a 357.798 personas y causaron 89 muertes. El 13 de diciembre Ecuador declaró emergencia nacional por 90 días. Las provincias costeras de Los Ríos, Guayas, Manabí y Esmeraldas son las más golpeadas. Si te dicen que salgas, sal al momento, y nunca cruces ríos ni calles inundadas.",
+     "tends": "Entre el 29 de agosto y el 23 de diciembre de 2026, las lluvias, las inundaciones y los deslizamientos impactaron a 357 798 personas y causaron 89 muertes. El 13 de diciembre Ecuador declaró la emergencia nacional por 90 días. Las provincias más golpeadas son cuatro de la región Costa: Los Ríos, Guayas, Manabí y Esmeraldas. Si te dicen que salgas, sal al momento, y nunca cruces ríos ni calles inundadas.",
      "sources": [
       {
        "name": "Secretaría Nacional de Gestión de Riesgos, Ecuador, 23 de diciembre de 2026",

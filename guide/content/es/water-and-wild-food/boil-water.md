@@ -25,7 +25,7 @@ La buena noticia: todos los gérmenes de enfermedad que viven en el agua mueren 
 2. **Pon el recipiente al fuego**, apoyado sobre piedras o colgado encima de las llamas. Llénalo a no más de tres cuartos para que no se derrame al hervir.
 3. **Espera el hervor a borbotones.** Es decir, burbujas grandes subiendo rápido por toda la superficie, con tanta fuerza que ni revolviendo se calman. Burbujitas en el fondo o un temblor suave *no* bastan — espera el hervor completo.
 4. **Mantén el hervor a borbotones durante un minuto entero.** Cuéntalo en voz alta o míralo sin distraerte.
-   - En la montaña — por encima de unos 1,000 metros (3,300 pies) — hierve tres minutos en vez de uno. Allá arriba el agua hierve a menor temperatura, así que dale más tiempo al calor.
+   - En la montaña — por encima de unos 1000 metros (3300 pies) — hierve tres minutos en vez de uno. Allá arriba el agua hierve a menor temperatura, así que dale más tiempo al calor.
 5. **¿No tienes olla? Usa piedras calientes.** Calienta varias piedras secas del tamaño de un puño en el fuego durante una media hora, luego levántalas con tus pinzas de palos verdes y bájalas de una en una dentro del recipiente con agua. Sigue agregando piedras calientes hasta que el agua alcance y mantenga un hervor a borbotones durante un minuto. Silba, escupe y suelta vapor — mantén la cara lejos.
 6. **Tapa el agua y deja que se enfríe** sola. No le agregues agua fría sin tratar para "apurarla" — eso deshace todo el trabajo.
 7. **Guárdala tapada y sirve vertiendo, sin meter nada adentro.** Meter una taza sucia o la mano en agua hervida vuelve a envenenar todo el lote.

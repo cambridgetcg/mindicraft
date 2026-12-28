@@ -550,12 +550,18 @@ const tocRow = (lang, domain, guide, gi) => {
 const longDate = (code, iso) =>
   new Intl.DateTimeFormat({ en: 'en-GB', zh: 'zh-CN', yue: 'zh-HK', es: 'es' }[code], { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`));
 const rightsWords = (W, rights) => W.rights[rights] || rights;
+// Old pictures of work that hurts people: bare hands, bare feet and no eye
+// cover beside molten metal, hot glass or lye, and first aid of another age.
+const PLATE_OF_ITS_TIME = new Set([
+  'smelt-copper', 'melt-glass', 'make-iron-tools', 'harden-and-temper', 'ash-lye',
+  'burns-breaks-sprains', 'stop-sickness-spreading', 'find-shelter-now',
+]);
 function plateHtml(lang, slug) {
   const { plate } = SOURCES.forGuide(slug, lang.code);
   const W = lang.strings.sources;
   return plate
     ? `<figure class="plate"><div><img src="${esc(plate.file)}" width="${plate.width}" height="${plate.height}" alt="${esc(plate.shows)}" loading="lazy"></div>
-<figcaption>${esc(plate.shows)} <a href="${esc(plate.page_url)}" rel="external">${esc(plate.title)}</a>, ${esc(plate.creator)}, ${esc(plate.year)}. ${esc(rightsWords(W, plate.rights))}.</figcaption></figure>\n`
+<figcaption>${esc(plate.shows)} ${PLATE_OF_ITS_TIME.has(slug) ? `<strong>${esc(W.plateThen)}</strong> ` : ''}<a href="${esc(plate.page_url)}" rel="external">${esc(plate.title)}</a>, ${esc(plate.creator)}, ${esc(plate.year)}. ${esc(rightsWords(W, plate.rights))}.</figcaption></figure>\n`
     : '';
 }
 function sourcesHtml(lang, slug) {

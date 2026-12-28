@@ -24,7 +24,7 @@ El color del metal es tu termómetro. Apréndelo al atardecer o bajo un techo co
 
 1. **Arma el fuego.** Enciende carbón sobre la boca del tubo de aire y amontona más encima. Bombea suave hasta que el corazón del montón brille.
 2. **Entierra el hierro** en las brasas encendidas, justo pasado el chorro de aire — al lado del punto más caliente, no en la corriente directa, que se come el metal.
-3. **Bombea parejo y espera.** Los colores van subiendo: rojo apagado (demasiado frío para trabajar bien), rojo cereza, naranja, y luego amarillo brillante — el punto ideal, unos 1,100 °C. Blanco con las primeras chispas es el calor de soldar, el que sirve para plegar el hierro y cerrarlo en una sola pieza: sácalo de inmediato. Una lluvia de chispas que chisporrotean significa que el hierro mismo se está quemando: te pasaste.
+3. **Bombea parejo y espera.** Los colores van subiendo: rojo apagado (demasiado frío para trabajar bien), rojo cereza, naranja, y luego amarillo brillante — el punto ideal, unos 1100 °C. Blanco con las primeras chispas es el calor de soldar, el que sirve para plegar el hierro y cerrarlo en una sola pieza: sácalo de inmediato. Una lluvia de chispas que chisporrotean significa que el hierro mismo se está quemando: te pasaste.
 4. **Trabaja rápido.** Lleva la pieza al yunque. Tienes más o menos 10–20 segundos de buen calor. Ten claros tus próximos tres golpes antes de sacarla del fuego.
 5. **Apunta cada golpe.** El metal se escurre alejándose de donde cae el martillo.
    - Los golpes planos y de lleno aplanan y ensanchan.

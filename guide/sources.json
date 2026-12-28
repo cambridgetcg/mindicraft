@@ -709,28 +709,6 @@
    "page_url": "https://archive.org/details/reportonflaxcult10dodg",
    "text_url": "https://archive.org/download/reportonflaxcult10dodg/reportonflaxcult10dodg_djvu.txt"
   },
-  "medlineplus-cuts-punctures": {
-   "title": "Cuts and puncture wounds (MedlinePlus Medical Encyclopedia)",
-   "creator": "A.D.A.M., published by the US National Library of Medicine",
-   "year": "current page, read December 2026",
-   "kind": "guidance",
-   "language": "en",
-   "rights": "free to read, all rights reserved",
-   "rights_basis": "the page is marked copyright A.D.A.M., a business unit of Ebix; copying needs their consent",
-   "page_url": "https://medlineplus.gov/ency/article/000043.htm",
-   "text_url": "https://medlineplus.gov/ency/article/000043.htm"
-  },
-  "medlineplus-tetanus": {
-   "title": "Tetanus (MedlinePlus Medical Encyclopedia)",
-   "creator": "A.D.A.M., published by the US National Library of Medicine",
-   "year": "current page, read December 2026",
-   "kind": "guidance",
-   "language": "en",
-   "rights": "free to read, all rights reserved",
-   "rights_basis": "the page is marked copyright A.D.A.M., a business unit of Ebix; copying needs their consent",
-   "page_url": "https://medlineplus.gov/ency/article/000615.htm",
-   "text_url": "https://medlineplus.gov/ency/article/000615.htm"
-  },
   "uc-ipm-clothes-moths": {
    "title": "Clothes Moths (Pest Notes 7435)",
    "creator": "University of California Statewide IPM Program",
@@ -4040,28 +4018,6 @@
    "page_url": "https://www.bodleian.ox.ac.uk/about/libraries/our-work/conservation/persian-recipes/black-inks",
    "text_url": "https://www.bodleian.ox.ac.uk/about/libraries/our-work/conservation/persian-recipes/black-inks"
   },
-  "medlineplus-co-together": {
-   "title": "Carbon monoxide poisoning",
-   "creator": "MedlinePlus, US National Library of Medicine (text by A.D.A.M.)",
-   "year": "reviewed 2025",
-   "kind": "guidance",
-   "language": "en",
-   "rights": "free to read, all rights reserved",
-   "rights_basis": "hosted by the US National Library of Medicine; the article is credited to A.D.A.M., Inc.",
-   "page_url": "https://medlineplus.gov/ency/article/002804.htm",
-   "text_url": "https://medlineplus.gov/ency/article/002804.htm"
-  },
-  "medlineplus-lye": {
-   "title": "Sodium hydroxide poisoning",
-   "creator": "MedlinePlus, US National Library of Medicine (text by A.D.A.M.)",
-   "year": "reviewed 2025",
-   "kind": "guidance",
-   "language": "en",
-   "rights": "free to read, all rights reserved",
-   "rights_basis": "hosted by the US National Library of Medicine; the article is credited to A.D.A.M., Inc.",
-   "page_url": "https://medlineplus.gov/ency/article/002487.htm",
-   "text_url": "https://medlineplus.gov/ency/article/002487.htm"
-  },
   "hko-overhead-sun": {
    "title": "When will be the Sun directly overhead again?",
    "creator": "Hong Kong Observatory",
@@ -4240,6 +4196,28 @@
    "rights_basis": "no open licence found in the article",
    "page_url": "https://www.bankofengland.co.uk/quarterly-bulletin/2014/q1/money-in-the-modern-economy-an-introduction",
    "text_url": "https://www.bankofengland.co.uk/-/media/boe/files/quarterly-bulletin/2014/money-in-the-modern-economy-an-introduction.pdf"
+  },
+  "cdc-tetanus-clinical": {
+   "title": "Clinical Guidance for Wound Management to Prevent Tetanus",
+   "creator": "US Centers for Disease Control and Prevention",
+   "year": "2026",
+   "kind": "guidance",
+   "language": "en",
+   "rights": "US government work",
+   "rights_basis": "page of a US federal agency, read from the Internet Archive's copy of 3 December 2026",
+   "page_url": "https://web.archive.org/web/20261203071609/https://www.cdc.gov/tetanus/hcp/clinical-guidance/index.html",
+   "text_url": "https://web.archive.org/web/20261203071609id_/https://www.cdc.gov/tetanus/hcp/clinical-guidance/index.html"
+  },
+  "cdc-carbon-monoxide": {
+   "title": "Carbon Monoxide (CO) Poisoning Basics",
+   "creator": "US Centers for Disease Control and Prevention",
+   "year": "2026 (copy of 2026-12-20)",
+   "kind": "guidance",
+   "language": "en",
+   "rights": "US government work",
+   "rights_basis": "official page https://www.cdc.gov/carbon-monoxide/about/index.html refuses or did not answer scripts today; read in the Internet Archive's copy of 2026-12-20",
+   "page_url": "https://web.archive.org/web/20261220113555/https://www.cdc.gov/carbon-monoxide/about/index.html",
+   "text_url": "https://web.archive.org/web/20261220113555id_/https://www.cdc.gov/carbon-monoxide/about/index.html"
   }
  },
  "guides": {
@@ -4295,7 +4273,7 @@
     "test": {
      "en": "Learn one new knot and count your tries until you can tie it three times running without looking. Leave it alone for a month, then count again. If this is right, you need far fewer tries the second time, even if your hands felt empty at first. If it is wrong, it takes as many tries as before.",
      "zh": "学一个新绳结，数一数试了多少次，才能连着三遍不看就打成。放下一个月，再数一次。要是这话没错，第二次要试的次数会少得多，哪怕一开始手上像是什么都不记得。要是错了，试的次数会和上回一样多。",
-     "yue": "學一個新嘅繩結，數吓要試幾多次，先可以望都唔望就連續三次打得啱。跟住擺低佢一個月，再數多次。如果講得啱，第二次要試嘅次數會少好多，就算一開始覺得對手乜都唔記得。如果唔啱，要試嘅次數就同之前一樣多。",
+     "yue": "學一個新嘅繩結，數吓要試幾多次，先可以望都唔望就連續三次打得啱。跟住擺低佢一個月，再數多次。如果講得啱，第二次要試嘅次數會少好多，就算一開始覺得自己雙手乜都唔記得。如果唔啱，要試嘅次數就同之前一樣多。",
      "es": "Aprende un nudo nuevo y cuenta tus intentos hasta que puedas atarlo tres veces seguidas sin mirar. Déjalo un mes sin tocarlo y vuelve a contar. Si esto es cierto, la segunda vez necesitas muchos menos intentos, aunque al principio sientas las manos vacías. Si no lo es, te lleva tantos intentos como antes."
     },
     "confidence": "high"
@@ -4305,10 +4283,10 @@
    "sources": [
     {
      "work": "icty-protest-fasts",
-     "at": "Annex I, paragraph 1, critical phase (page 5)",
+     "at": "Annex I, paragraph 1 (pages 4 and 5)",
      "relation": "supports",
      "claim": "with water, a healthy adult lives well beyond three weeks without food",
-     "quote": "The fatal outcomes of total fasting were generally documented to occur any time between 55 and 75 days depending on the initial physical constitution and individual adaptation.",
+     "quote": "who continues to drink water, with no other intake of nutrients (total fasting) ... The fatal outcomes of total fasting were generally documented to occur any time between 55 and 75 days depending on the initial physical constitution and individual adaptation.",
      "says": {
       "en": "People who took water but no food were generally recorded as dying after 55 to 75 days, much later than three weeks.",
       "zh": "记录里，有水喝、没东西吃的人，一般在 55 到 75 天之后死亡，比三个星期晚得多。",
@@ -4389,10 +4367,10 @@
     },
     {
      "work": "zaccaro-slow-breathing-2018",
-     "at": "Discussion",
+     "at": "Introduction (aims) and Discussion",
      "relation": "supports",
      "claim": "slow breathing calms the body",
-     "quote": "Slow breathing techniques seem to promote a predominance of the parasympathetic autonomic system with respect to the sympathetic one, mediated by the vagal activity",
+     "quote": "Only studies involving healthy humans ... Slow breathing techniques seem to promote a predominance of the parasympathetic autonomic system with respect to the sympathetic one, mediated by the vagal activity",
      "says": {
       "en": "This review finds that slow breathing seems to shift the body toward its calming nerves. The studies were of healthy people, not people in danger.",
       "zh": "这篇综述发现，慢慢呼吸似乎会让身体偏向负责平静的那套神经。研究的是健康人，不是身处危险的人。",
@@ -4452,10 +4430,10 @@
      "claim": "never camp in a dry channel, and sleep above the debris line",
      "quote": "Never camp in a dry wash. If you must camp near a wash, camp as high as possible and check for indications of past high water, such as stains on rock walls and debris lines.",
      "says": {
-      "en": "The park says never to camp in a dry stream bed, and to look for old flood marks if you must camp near one.",
-      "zh": "公园方面说，绝不要在干河道里扎营；要是非得在它附近扎营，就找找过去洪水留下的痕迹。",
-      "yue": "公園話永遠唔好喺乾溪床度紮營；如果一定要喺附近紮營，就要搵吓舊時洪水留低嘅痕跡。",
-      "es": "El parque dice que nunca acampes en el cauce seco de un arroyo, y que busques marcas viejas de crecidas si tienes que acampar cerca de uno."
+      "en": "The park says never to camp in a dry stream bed; if you must camp near one, camp as high as possible and look for marks of past high water.",
+      "zh": "公园方面说，绝不要在干河道里扎营；要是非得在它附近扎营，就尽量扎在高处，并查看过去洪水高水位留下的痕迹。",
+      "yue": "公園話永遠唔好喺乾涸嘅溪床度紮營；如果一定要喺附近紮營，就要揀盡量高嘅位，同埋搵吓以前洪水浸到幾高嘅痕跡。",
+      "es": "El parque dice que nunca acampes en el cauce seco de un arroyo; si tienes que acampar cerca de uno, acampa lo más alto posible y busca marcas de crecidas pasadas."
      }
     },
     {
@@ -4476,7 +4454,7 @@
      "at": "tree inspection section, printed page 5",
      "relation": "supports",
      "claim": "stay one and a half tree-heights away, further if downhill",
-     "quote": "On level ground, this striking distance is generally one to one and a half times the tree height.",
+     "quote": "On level ground, this striking distance is generally one to one and a half times the tree height. On sloped ground, additional striking distance should ... be added on the downhill side",
      "says": {
       "en": "Foresters count the danger zone of a tree as up to one and a half times its height, and more downhill.",
       "zh": "林务人员把一棵树的危险范围，最远算到树高的一倍半，下坡方向还要更远。",
@@ -4502,17 +4480,17 @@
     "file": "spot-danger.webp",
     "width": 800,
     "height": 534,
-    "title": "The Virgin River in flood, Zion Canyon, March 2019",
-    "creator": "Anne Winters, US National Park Service",
-    "year": "2019",
+    "title": "Tatahatso Wash experiencing a flash flood in 2021, from the page Weather Dangers",
+    "creator": "M. Jenkins, US National Park Service (Grand Canyon National Park)",
+    "year": "2021",
     "rights": "public domain",
-    "rights_basis": "credited on the page as NPS Photo / Anne Winters; the National Park Service's disclaimer page says its own material is generally in the public domain",
-    "page_url": "https://www.nps.gov/zion/planyourvisit/flash-flood.htm",
+    "rights_basis": "credited on the page as NPS Photo/M. Jenkins; the National Park Service's disclaimer page says its own material is generally in the public domain",
+    "page_url": "https://www.nps.gov/grca/planyourvisit/weather-dangers.htm",
     "shows": {
-     "en": "A river bend filled bank to bank with fast brown flood water; the page sets it beside a photograph of the same bend at low water.",
-     "zh": "一处河湾，湍急的褐色洪水从这岸涨满到那岸；原页面把它和同一处河湾水浅时的照片放在一起。",
-     "yue": "一個河灣俾啡色嘅急流洪水浸到滿，由一邊岸去到另一邊岸；嗰個網頁喺佢隔籬擺咗張同一個河灣水淺嗰陣嘅相。",
-     "es": "La curva de un río llena de orilla a orilla de agua de crecida, marrón y rápida; la página la pone junto a una fotografía de la misma curva con el agua baja."
+     "en": "Flash-flood water drops over a ledge into a canyon pool streaked with foam, and plants lie flat along the edge. This is Tatahatso Wash in 2021.",
+     "zh": "山洪从岩坎上直落下来，冲进峡谷里一个漂着泡沫的水潭，水边的植物都倒伏着。这是 2021 年的 Tatahatso Wash 冲沟。",
+     "yue": "山洪由岩石邊瀉落峽谷入面一個浮住泡沫嘅水潭，水邊啲植物冧晒。呢度係 2021 年嘅 Tatahatso Wash 沖溝。",
+     "es": "El agua de una crecida repentina cae por un escalón de roca a una poza de cañón con vetas de espuma, y las plantas de la orilla están tumbadas. Es Tatahatso Wash, en 2021."
     }
    },
    "note": {
@@ -4564,7 +4542,7 @@
      "at": "abstract, Results",
      "relation": "supports",
      "claim": "most people are found within a few days",
-     "quote": "The vast majority of visitors requiring SAR assistance were located within a 24-hour period",
+     "quote": "From 2003 to 2006, there were 12,337 SAR operations involving 15,537 visitors. ... The vast majority of visitors requiring SAR assistance were located within a 24-hour period",
      "says": {
       "en": "In US national parks from 2003 to 2006, most visitors who needed rescue were located within a day. It counts all kinds of rescue, not only lost people.",
       "zh": "2003 到 2006 年，美国国家公园里需要救援的游客，大多数在一天之内就被找到。这里算的是各种救援，不只是迷路的人。",
@@ -4628,10 +4606,10 @@
      "claim": "in thunder no caves or rock hollows; low ground, but out of flood channels",
      "quote": "Go to low-lying areas away from cliff edges, lone trees, poles, or metal objects. Make sure the area is not subject to flash floods. Do not seek shelter in caves or alcoves.",
      "says": {
-      "en": "In thunder the park says to go low but out of flood channels, and not to shelter in caves or rock hollows.",
-      "zh": "打雷时，公园方面说要往低处走，但要避开洪水会经过的沟道，也不要躲进山洞或岩石的凹处。",
-      "yue": "行雷嗰陣，公園話要去低啲嘅地方，但係要避開山洪水道，亦唔好匿入山洞或者石凹。",
-      "es": "Cuando truena, el parque dice que vayas a terreno bajo pero fuera de los cauces de crecida, y que no te refugies en cuevas ni en huecos de la roca."
+      "en": "In thunder the park says to go to low ground away from cliff edges, lone trees, poles and metal objects, but not where a flash flood can come, and not to shelter in caves or rock hollows.",
+      "zh": "打雷时，公园方面说要到低处去，远离悬崖边、孤零零的树、杆子和金属物体，但不要待在山洪可能冲到的地方，也不要躲进山洞或岩石的凹处。",
+      "yue": "行雷嗰陣，公園話要去地勢低嘅地方，遠離崖邊、孤零零嘅樹、柱同金屬物件；但唔好去山洪可能會到嘅地方，亦唔好匿入山洞或者石凹。",
+      "es": "Cuando truena, el parque dice que vayas a terreno bajo, lejos de bordes de acantilados, árboles aislados, postes y objetos metálicos, pero no donde pueda llegar una crecida repentina, y que no te refugies en cuevas ni en huecos de la roca."
      }
     },
     {
@@ -4644,7 +4622,7 @@
       "en": "The handbook warns that a merely cool and wet day can kill people who are not prepared for it.",
       "zh": "手册提醒，哪怕只是又凉又湿的一天，也能要了没有准备的人的命。",
       "yue": "手冊提醒，就算淨係有啲涼又濕嘅一日，都可以攞走冇準備嘅人條命。",
-      "es": "El manual advierte que un día apenas fresco y húmedo puede matar a quien no está preparado para él."
+      "es": "El manual advierte que puede bastar un día fresco y mojado para matar a quien no está preparado para él."
      }
     },
     {
@@ -4652,7 +4630,7 @@
      "at": "Chapter 2, Temperature, on night inversions and the thermal belt, page 29",
      "relation": "supports",
      "claim": "the middle of a slope stays warmer than the valley floor",
-     "quote": "At this level are both the highest minimum temperatures and the least daily temperature variation of any level along the slope.",
+     "quote": "Night inversions are common during clear, calm, settled weather. ... From this level, the temperatures decrease as one goes farther up or down the slope. At this level are both the highest minimum temperatures and the least daily temperature variation of any level along the slope.",
      "says": {
       "en": "On calm nights one band partway up a slope stays warmer than the ground both below and above it.",
       "zh": "无风的夜里，山坡中间有一带，比它下面和上面的地方都暖。",
@@ -4685,10 +4663,10 @@
     "rights_basis": "published 1914 in Shelters, Shacks and Shanties; author died 1941",
     "page_url": "https://www.gutenberg.org/ebooks/28255",
     "shows": {
-     "en": "Pen drawings of a rock overhang used as a night's shelter, one with green boughs leaned against its open side.",
-     "zh": "几幅钢笔画，画的是拿突出的岩石当过夜的住处，其中一处的敞口那边斜靠着青树枝。",
-     "yue": "鋼筆畫，畫住用石簷做一晚嘅避身處，其中一個喺開口嗰邊挨住啲青樹枝。",
-     "es": "Dibujos a pluma de un saliente de roca usado como refugio para la noche, uno de ellos con ramas verdes apoyadas contra el lado abierto."
+     "en": "Pen drawings of a rock overhang used as a night's shelter, one with leafy boughs leaned against its open side.",
+     "zh": "几幅钢笔画，画的是拿突出的岩石当过夜的住处，其中一处的敞口那边斜靠着带叶的树枝。",
+     "yue": "鋼筆畫，畫住用石簷做一晚嘅避身處，其中一個喺開口嗰邊挨住啲有葉嘅樹枝。",
+     "es": "Dibujos a pluma de un saliente de roca usado como refugio para la noche, uno de ellos con ramas con hojas apoyadas contra el lado abierto."
     }
    },
    "note": {
@@ -4816,20 +4794,20 @@
       "en": "Archaeologists found that people were laying grass beds in a South African cave at least 200,000 years ago.",
       "zh": "考古学家发现，至少 20 万年前，就有人在南非的一个山洞里铺草当床。",
       "yue": "考古學家發現，至少 200,000 年前，已經有人喺南非一個山洞入面鋪草床。",
-      "es": "Unos arqueólogos encontraron que la gente ya tendía camas de pasto en una cueva de Sudáfrica hace al menos 200,000 años."
+      "es": "Unos arqueólogos encontraron que la gente ya tendía camas de pasto en una cueva de Sudáfrica hace al menos 200 000 años."
      }
     },
     {
      "work": "kephart-camping-woodcraft",
      "at": "Volume II, Woodcraft, chapter II \"Bivouacs\", page 30",
-     "relation": "supports",
-     "claim": "dead leaves catch fire easily, so no flame near them (he also wants the bed 60 cm deep)",
+     "relation": "differs",
+     "claim": "a bed of dead leaves, at least 30 cm deep under you, with no flame near",
      "quote": "Dead leaves and pine needles are the last choice, as they are inflammable. If you have time, make that bed two feet deep.",
      "says": {
-      "en": "Writing about a bed beside a camp fire, Kephart puts dead leaves last because they catch fire, and wants the bed 60 cm deep.",
-      "zh": "说到营火旁边的床，凯普哈特把枯叶排在最后，因为它容易着火；他还要床有 60 厘米厚。",
-      "yue": "Kephart 寫營火旁邊張床嗰陣，將枯葉排到最尾，因為佢哋會着火；佢仲要張床有 60 cm 深。",
-      "es": "Al escribir sobre una cama junto a una fogata, Kephart pone las hojas muertas en último lugar porque se prenden, y quiere que la cama tenga 60 cm de hondo."
+      "en": "For a bed beside a camp fire Kephart puts dead leaves last, because they catch fire, and wants the bed 60 cm deep; this guide makes its bed of dead leaves, at least 30 cm deep, and allows no flame near it.",
+      "zh": "说到营火旁边的床，凯普哈特把枯叶排在最后，因为它容易着火，他要的床有 60 厘米厚；本指南的床用的就是枯叶，至少 30 厘米厚，旁边不许有明火。",
+      "yue": "Kephart 講營火旁邊張床嗰陣，將枯葉排到最尾，因為佢哋會着火，仲要張床有 60 cm 厚；呢篇指南就用枯葉鋪床，最少 30 cm 厚，而且唔准有火靠近。",
+      "es": "Para una cama junto a una fogata, Kephart pone las hojas muertas en último lugar, porque se prenden, y quiere que la cama tenga 60 cm de hondo; esta guía hace su cama de hojas muertas, de al menos 30 cm de hondo, y no permite ninguna llama cerca."
      }
     }
    ],
@@ -4875,10 +4853,10 @@
      "claim": "boil water for one minute, three minutes at altitude",
      "quote": "Bring water to a rolling boil for at least one minute. At altitudes above 5,000 feet (1,000 meters), boil water for three minutes.",
      "says": {
-      "en": "Boil for one minute, or for three minutes at high altitude.",
-      "zh": "该机构建议煮沸一分钟，高海拔地区煮三分钟。",
-      "yue": "個機構建議滾一分鐘，高海拔就要滾三分鐘。",
-      "es": "La agencia dice que hay que hervir un minuto, o tres minutos a gran altitud."
+      "en": "The agency says to keep water at a rolling boil for at least one minute, or for three minutes above 5,000 feet, which its page gives as 1,000 metres.",
+      "zh": "该机构说，水要滚开至少一分钟；海拔 5,000 英尺以上（它的页面写作 1,000 米）要滚开三分钟。",
+      "yue": "個機構話，水要大滾最少一分鐘；喺 5,000 呎以上（佢個網頁寫係 1,000 米），就要大滾三分鐘。",
+      "es": "La agencia dice que hay que mantener el agua hirviendo a borbotones al menos un minuto, o tres minutos por encima de los 5000 pies, que su página da como 1000 metros."
      }
     },
     {
@@ -4989,10 +4967,10 @@
      "claim": "crouching gives no real protection from lightning",
      "quote": "The National Weather Service (NWS) stopped recommending the crouch in 2008. Why? The crouch simply doesn't provide a significant level of protection.",
      "says": {
-      "en": "The US weather service no longer tells people to crouch, because crouching does not protect them.",
-      "zh": "美国国家气象局不再叫人蹲下，因为蹲下并不能保护人。",
-      "yue": "美國國家氣象局已經唔再叫人踎低，因為踎低保護唔到佢哋。",
-      "es": "El servicio meteorológico de Estados Unidos ya no le dice a la gente que se agache, porque agacharse no la protege."
+      "en": "The US weather service no longer tells people to crouch, because crouching does not give them much protection.",
+      "zh": "美国国家气象局不再叫人蹲下，因为蹲下起不了多大的保护作用。",
+      "yue": "美國國家氣象局已經唔再叫人踎低，因為踎低嘅保護作用唔大。",
+      "es": "El servicio meteorológico de Estados Unidos ya no le dice a la gente que se agache, porque agacharse no la protege mucho."
      }
     },
     {
@@ -5049,7 +5027,7 @@
      "at": "abstract",
      "relation": "supports",
      "claim": "people who cannot see the sun walk in circles, but not steadily to one side",
-     "quote": "though rarely in a systematic direction. These results rule out a general explanation in terms of biomechanical asymmetries or other general biases",
+     "quote": "Under these conditions, participants walked in often surprisingly small circles (diameter < 20 m), though rarely in a systematic direction. These results rule out a general explanation in terms of biomechanical asymmetries or other general biases",
      "says": {
       "en": "People who could not see did walk in circles, but mostly not toward one steady side, so the cause is not a stronger leg or a built-in lean.",
       "zh": "看不见东西的人确实会绕圈子，但大多不是总往同一边偏，所以原因不是哪条腿更有力，也不是天生就往一边偏。",
@@ -5090,10 +5068,10 @@
      "claim": "do not follow a river blindly",
      "quote": "If you are tempted to follow a river or creek, remember that these are often the most dangerous routes in the Olympics.",
      "says": {
-      "en": "The park warns that following water downhill can be the most dangerous way out of its mountains.",
-      "zh": "公园方面提醒，顺着水往下走，可能是走出那片山区最危险的办法。",
-      "yue": "公園提醒，跟住水向下行，可以係走出嗰片山最危險嘅路。",
-      "es": "El parque advierte que seguir el agua cuesta abajo puede ser la forma más peligrosa de salir de sus montañas."
+      "en": "The park warns that the routes along rivers and creeks are often the most dangerous ones in its mountains.",
+      "zh": "公园方面提醒，在那片山区，沿着河流和溪流走的路线常常是最危险的。",
+      "yue": "公園提醒，沿住河同溪行嘅路，好多時都係嗰片山入面最危險嘅路。",
+      "es": "El parque advierte que las rutas a lo largo de ríos y arroyos son a menudo las más peligrosas de sus montañas."
      }
     }
    ],
@@ -5147,10 +5125,10 @@
     },
     {
      "work": "osha-silica",
-     "at": "'What are the hazards'",
+     "at": "Overview",
      "relation": "supports",
      "claim": "stone dust can scar the lungs for good, and that can kill",
-     "quote": "Silicosis, an incurable lung disease that can lead to disability and death",
+     "quote": "cutting or crushing stone result in worker exposures to respirable crystalline silica dust. ... Workers who inhale these very small crystalline silica particles are at increased risk of developing serious silica-related diseases, including: Silicosis, an incurable lung disease that can lead to disability and death",
      "says": {
       "en": "Breathing very fine silica dust from cut or crushed stone can cause silicosis, which cannot be cured and can disable or kill.",
       "zh": "切割或压碎石头会扬起极细的硅尘，吸进去可能得矽肺；这种病治不好，可能让人残疾或丧命。",
@@ -5163,7 +5141,7 @@
      "at": "Introduction, the EPA-PD model",
      "relation": "deeper",
      "claim": "where you hit and at what angle decides the flake",
-     "quote": "flake size (weight) is primarily a function of two important variables: exterior platform angle (EPA) and platform depth (PD)",
+     "quote": "The strongest and most influential model derived from controlled experiments ... states that flake size (weight) is primarily a function of two important variables: exterior platform angle (EPA) and platform depth (PD)",
      "says": {
       "en": "Controlled experiments show the size of a flake depends mostly on the angle of the core's edge and how far in from it you strike.",
       "zh": "对照实验表明，石片的大小主要看石核棱边的角度，以及敲击点离棱边多远。",
@@ -5173,10 +5151,10 @@
     },
     {
      "work": "evans-ancient-stone-implements",
-     "at": "page 25, chapter on the manufacture of stone implements",
+     "at": "pages 22 and 25, chapter on the manufacture of stone implements",
      "relation": "history",
      "claim": "a rounded stone in the hand is enough of a hammer",
-     "quote": "it is extraordinary what precision of blow may be attained with merely a pebble held in the hand as a hammer",
+     "quote": "I have, however, made some experiments upon the subject ... with practice, and by making the blows only from the elbow kept fixed against the body, and not with the whole arm, it is extraordinary what precision of blow may be attained with merely a pebble held in the hand as a hammer",
      "says": {
       "en": "Evans tried it himself and found that, with practice and the elbow held against the body, a hand-held pebble strikes very precisely.",
       "zh": "埃文斯亲自试过，发现只要练熟了，把手肘贴住身体，手里握一颗卵石也能敲得非常准。",
@@ -5238,7 +5216,7 @@
      "at": "page 12, with Figures 2 to 8 on page 13",
      "relation": "history",
      "claim": "a short bone splinter pointed at both ends, tied round a middle groove, works as the easy fish hook",
-     "quote": "small bone rods tapering toward both ends, and sometimes grooved around the middle, to facilitate the fastening of a line",
+     "quote": "there have been found in the cave-debris of Southern France bone implements which are identical in shape with a class still used for catching fishes and birds. I allude to small bone rods tapering toward both ends, and sometimes grooved around the middle, to facilitate the fastening of a line",
      "says": {
       "en": "Bone rods pointed at both ends, some with a middle groove for the line, came out of French caves and match a kind still used for catching fish and birds when he wrote.",
       "zh": "法国的山洞里出土了两头尖的骨棒，有些中间带一圈拴线的槽，和作者写书时人们还在用来捕鱼捕鸟的一种工具对得上。",
@@ -5260,34 +5238,34 @@
      }
     },
     {
-     "work": "medlineplus-cuts-punctures",
-     "at": "'For minor cuts', under First Aid",
+     "work": "nhs-cuts",
+     "at": "Cleaning the wound",
      "relation": "supports",
      "claim": "wash any nick with clean water right away",
-     "quote": "Then, wash the cut thoroughly with mild soap and water. Use direct pressure to stop the bleeding.",
+     "quote": "Clean the wound by rinsing it with bottled or tap water, or by using sterile wipes.",
      "says": {
-      "en": "Wash a minor cut well with mild soap and water, and press on it to stop the bleeding.",
-      "zh": "小口子要用温和的肥皂和水好好洗净，按住它止血。",
-      "yue": "細傷口要用溫和番梘同水洗乾淨，再撳實佢止血。",
-      "es": "Lava bien una cortada pequeña con jabón suave y agua, y presiónala para detener el sangrado."
+      "en": "The NHS says to clean a wound by rinsing it with bottled or tap water, or with sterile wipes.",
+      "zh": "英国国民保健署说，清洗伤口可以用瓶装水或自来水冲，也可以用无菌湿巾擦。",
+      "yue": "英國國民保健署話，清潔傷口可以用樽裝水或者水喉水沖，或者用無菌濕紙巾抹。",
+      "es": "El NHS británico dice que la herida se limpia enjuagándola con agua embotellada o del grifo, o con toallitas estériles."
      }
     }
    ],
    "plate": {
     "file": "bone-tools.webp",
     "width": 731,
-    "height": 439,
-    "title": "Double-pointed bone implements, Figures 2 to 8, page 13 of Prehistoric Fishing in Europe and North America",
+    "height": 481,
+    "title": "Double-pointed bone implements, Figures 3 to 8, page 13 of Prehistoric Fishing in Europe and North America",
     "creator": "Charles Rau, Smithsonian Institution",
     "year": "1884",
     "rights": "public domain",
     "rights_basis": "published 1884; the Internet Archive record says NOT_IN_COPYRIGHT",
     "page_url": "https://archive.org/details/prehistoricfishi00raucrich",
     "shows": {
-     "en": "Seven bone rods sharpened at both ends, drawn at full size; the top one, made by Alaska Native people of Norton Sound, has the groove round its middle where the line is tied.",
-     "zh": "七根两头磨尖的骨棒，按原物大小画出；最上面那根是诺顿湾的阿拉斯加原住民做的，中间有一圈拴线的槽。",
-     "yue": "七支兩頭削尖嘅骨枝，照原本大細畫；最頂嗰支係阿拉斯加諾頓灣嘅原住民整嘅，中間圍住有條坑，釣線就係綁喺嗰度。",
-     "es": "Siete varillas de hueso afiladas en los dos extremos, dibujadas a tamaño real; la de arriba, hecha por indígenas de Norton Sound, en Alaska, tiene alrededor del medio el surco donde se ata la línea."
+     "en": "Six bone rods that taper to a point at both ends, numbered Fig. 3 to 8. They come from La Madeleine in France.",
+     "zh": "六根两头都渐渐变尖的骨棒，编号 Fig. 3 到 8，出自法国的拉马德莱娜（La Madeleine）。",
+     "yue": "六支兩頭都慢慢收尖嘅骨枝，編號 Fig. 3 至 8，出自法國嘅 La Madeleine。",
+     "es": "Seis varillas de hueso que se afinan en punta por los dos extremos, numeradas Fig. 3 a 8. Vienen de La Madeleine, en Francia."
     }
    },
    "note": {
@@ -5313,7 +5291,7 @@
      "at": "chapter I, Cordage",
      "relation": "supports",
      "claim": "the two opposite twists lock the cord so it cannot unravel",
-     "quote": "the natural tendency for each yarn, strand, or rope to untwist serves to bind or hold the whole firmly together",
+     "quote": "to form a rope the strands are twisted in the opposite direction from the yarns of the strands, and to form a cable each rope is twisted opposite from the twist of the strands. In this way the natural tendency for each yarn, strand, or rope to untwist serves to bind or hold the whole firmly together",
      "says": {
       "en": "Because each layer is twisted the opposite way to the one before, the wish to untwist holds the rope together.",
       "zh": "每一层都和上一层反着拧，想退捻的劲反而把整根绳子锁在一起。",
@@ -5326,12 +5304,12 @@
      "at": "Results and Discussion",
      "relation": "history",
      "claim": "people have twisted inner bark one way and wrapped it the other for a very long time",
-     "quote": "3 bundles of fibres with S-twist which were then plied together with a Z-twist to form a 3-ply cord",
+     "quote": "3 bundles of fibres with S-twist which were then plied together with a Z-twist to form a 3-ply cord ... come from the inner bark ... The cord fragment from Abri du Maras is older still, dating to between 41 and 52 ka.",
      "says": {
       "en": "A scrap of cord 41,000 to 52,000 years old is three bundles of bark fibre twisted one way and wrapped together the other way.",
       "zh": "一小段 4.1 万到 5.2 万年前的绳子，是三束树皮纤维各自朝一个方向捻，再朝另一个方向缠在一起的。",
       "yue": "一小截 41,000 至 52,000 年前嘅繩，係三束樹皮纖維，各自向一邊扭，再反方向纏埋一齊。",
-      "es": "Un trozo de cordel de 41,000 a 52,000 años de antigüedad está hecho de tres manojos de fibra de corteza torcidos en un sentido y enrollados juntos en el sentido contrario."
+      "es": "Un trozo de cordel de 41 000 a 52 000 años de antigüedad está hecho de tres manojos de fibra de corteza torcidos en un sentido y enrollados juntos en el sentido contrario."
      }
     },
     {
@@ -5339,7 +5317,7 @@
      "at": "page 1-3, 'Strength'",
      "relation": "supports",
      "claim": "load cord to no more than a quarter of what broke a test piece",
-     "quote": "Always use a FS because the BS of rope becomes reduced after use and exposure to weather conditions.",
+     "quote": "by a minimum standard FS of 4. ... Always use a FS because the BS of rope becomes reduced after use and exposure to weather conditions.",
      "says": {
       "en": "Always allow a factor of safety, because the breaking strength of rope drops with use and weather; the manual's smallest standard factor is four.",
       "zh": "一定要留出安全系数，因为绳子用过、经过风雨，断裂强度就会下降；这本手册里最小的标准系数是四。",
@@ -5388,11 +5366,11 @@
      "at": "Chapter 2, Section C, just before 'Basic Knots'",
      "relation": "supports",
      "claim": "a knot can take away half a rope's strength or a little more",
-     "quote": "They can reduce the breaking strength of a line by as much as 50 to 60 percent.",
+     "quote": "The weakest point in a line is the knot or splice. They can reduce the breaking strength of a line by as much as 50 to 60 percent.",
      "says": {
       "en": "A knot or splice can take away as much as 50 to 60 percent of a line's breaking strength.",
       "zh": "一个绳结或一处插接，能让绳子的断裂强度少掉多达 50% 到 60%。",
-      "yue": "一個繩結或者駁口，可以令條繩嘅斷裂強度少咗多至 50% 至 60%。",
+      "yue": "一個繩結或者駁口，最多可以令條繩嘅斷裂強度少咗 50% 至 60%。",
       "es": "Un nudo o un empalme puede quitar hasta el 50 o 60 por ciento de la resistencia a la rotura de una cuerda."
      }
     },
@@ -5427,7 +5405,7 @@
      "at": "'Strength of Knots'",
      "relation": "history",
      "claim": "a sharp bend is what weakens a knotted rope",
-     "quote": "The shorter the bend in the standing rope the weaker the knot.",
+     "quote": "The shorter the bend in the standing rope the weaker the knot. The approximate strength of several types of knots in percent, of full strength of a rope is given in the table below, as an average of four tests.",
      "says": {
       "en": "In 1921 this was taught from tests: the tighter the rope is bent, the weaker the knot.",
       "zh": "1921 年，有人根据试验这样教：绳子弯得越急，绳结越弱。",
@@ -5480,7 +5458,7 @@
      "says": {
       "en": "A basket woven from freshly cut willow turns wobbly and weak as the willow dries and shrinks.",
       "zh": "用刚割下的柳条编的篮子，等柳条干了、缩了，就会松松晃晃，不结实。",
-      "yue": "用新鮮斬嘅柳枝織嘅籃，柳枝一路乾一路縮，個籃就會變到搖搖擰擰又唔硬淨。",
+      "yue": "用新鮮斬嘅柳枝織嘅籃，柳枝一路乾一路縮，個籃就會變到鬆郁郁又唔硬淨。",
       "es": "Una canasta tejida con sauce recién cortado se vuelve bamboleante y débil a medida que el sauce se seca y encoge."
      }
     },
@@ -5489,7 +5467,7 @@
      "at": "chapter I, text for Figures 2 to 5",
      "relation": "supports",
      "claim": "with an even number of uprights, pass behind two once each round",
-     "quote": "Figure 4 shows the Indian method of weaving with a single weaver and an even number of stakes.",
+     "quote": "Figure 4 shows the Indian method of weaving with a single weaver and an even number of stakes. When the weaver gets around to where it started, it is passed behind two stakes, and the weaving is continued as before, the weaver passing behind the next two stakes on each course.",
      "says": {
       "en": "One weaver can be used on an even number of uprights if it passes behind two of them once each round; Turner credits this to Native American weavers without naming a nation.",
       "zh": "立柱是双数时，也可以只用一根编条，只要每圈有一次从两根立柱后面绕过去；特纳说这是美洲原住民编篮人的办法，但没说是哪个部族。",
@@ -5551,7 +5529,7 @@
      "at": "abstract",
      "relation": "supports",
      "claim": "toasting makes the tip a little harder but easier to break",
-     "quote": "fire treatment slightly increased the hardness of the wood, but flexural and impact tests showed that it reduced the strength and work of fracture by 30% and 36%, respectively",
+     "quote": "coppiced poles of hazel ... fire treatment slightly increased the hardness of the wood, but flexural and impact tests showed that it reduced the strength and work of fracture by 30% and 36%, respectively",
      "says": {
       "en": "In tests on hazel poles, fire-hardening made the wood a little harder but clearly weaker and easier to break.",
       "zh": "在榛木杆上做的试验里，火烤让木头稍微硬了一点，却明显没那么结实，更容易断。",
@@ -5564,12 +5542,12 @@
      "at": "abstract",
      "relation": "history",
      "claim": "people shaped digging sticks with the help of fire",
-     "quote": "They have been partially charred, possibly to lessen the labor of scraping boxwood",
+     "quote": "The site is radiometrically dated to around 171,000 y B.P. ... were over 1 m long, rounded at one end and pointed at the other. They have been partially charred, possibly to lessen the labor of scraping boxwood",
      "says": {
       "en": "Boxwood sticks over a metre long, about 171,000 years old, had been partly charred, perhaps to make the scraping easier.",
       "zh": "一些一米多长、大约 17.1 万年前的黄杨木棍，有一部分被烧焦过，也许是为了刮起来省力。",
       "yue": "一啲大約 171,000 年前、超過一米長嘅黃楊木棍，有部分燒焦過，可能係為咗易啲刮。",
-      "es": "Unos palos de boj de más de un metro de largo, de unos 171,000 años de antigüedad, habían sido carbonizados en parte, quizá para facilitar el raspado."
+      "es": "Unos palos de boj de más de un metro de largo, de unos 171 000 años de antigüedad, habían sido carbonizados en parte, quizá para facilitar el raspado."
      }
     },
     {
@@ -5602,7 +5580,7 @@
    "plate": {
     "file": "carve-wood-tools.webp",
     "width": 800,
-    "height": 234,
+    "height": 533,
     "title": "Digging stick (Figure 2) and bone hoe (Figure 3), page 12 of Agriculture of the Hidatsa Indians",
     "creator": "from the account of Maxi'diwiac (Buffalo Bird Woman), book by Gilbert L. Wilson",
     "year": "1917",
@@ -5678,7 +5656,7 @@
      "at": "page 158, chapter on polished celts, after Figure 97",
      "relation": "history",
      "claim": "the joint is where a stone axe fails",
-     "quote": "even with this precaution, the wedge-like form of the celt must have rendered them very liable to split",
+     "quote": "The socket in all these handles is usually at some little distance from their end, but even with this precaution, the wedge-like form of the celt must have rendered them very liable to split",
      "says": {
       "en": "Evans judged that a wedge-shaped stone head set in a wooden socket was very likely to split its handle.",
       "zh": "埃文斯判断，楔形的石斧头装进木柄的孔里，很可能会把柄撑裂。",
@@ -6048,7 +6026,7 @@
      "work": "hough-fire-making-apparatus",
      "at": "opening pages, on the twirled drill",
      "relation": "supports",
-     "claim": "the ember forms in a heap of hot dust kept together, at around 400 °C",
+     "claim": "the ember forms in a heap of hot dust that is kept together",
      "quote": "In this semi-charred dust the heat is held until it increases to about 450°, or higher. Everything depends on keeping the dust in a heap; it is impossible to make fire without doing this.",
      "says": {
       "en": "The dust must stay in a heap until it reaches about 450 degrees (he gives no unit), or no fire comes.",
@@ -6073,14 +6051,14 @@
     {
      "work": "army-survival-manual-2002",
      "at": "chapter 7, paragraph 7-29, page 7-10",
-     "relation": "supports",
-     "claim": "make spindle and board from woods of matching hardness",
+     "relation": "differs",
+     "claim": "a spindle about 2 cm thick and 20 to 25 cm long, of the same soft wood as the board or somewhat harder",
      "quote": "The drill should be a straight, seasoned hardwood stick about 2 centimeters (3/4 inch) in diameter and 25 centimeters (10 inches) long.",
      "says": {
-      "en": "The Army manual gives the drill about 2 cm wide and 25 cm long.",
-      "zh": "陆军手册给出的硬木钻杆约2厘米粗、25厘米长。",
-      "yue": "陸軍手冊俾出嘅硬木鑽桿大約2厘米粗，25厘米長。",
-      "es": "El manual del ejército da un taladro de madera dura de unos 2 cm de ancho y 25 cm de largo."
+      "en": "The Army manual gives the drill the same size, about 2 cm wide and 25 cm long, but asks for seasoned hardwood; this guide starts with dry, soft wood for both drill and board.",
+      "zh": "陆军手册给的钻杆大小一样，约 2 厘米粗、25 厘米长，但要用风干的硬木；本指南则先用干燥的软木做钻杆和钻板。",
+      "yue": "陸軍手冊嘅鑽桿一樣大細，大約 2 cm 粗、25 cm 長，但要用風乾咗嘅硬木；呢篇指南就由又乾又軟嘅木開始，鑽桿同火板都係。",
+      "es": "El manual del ejército da a la varilla el mismo tamaño, unos 2 cm de ancho y 25 cm de largo, pero pide madera dura ya curada; esta guía empieza con madera blanda y seca tanto para la varilla como para la tabla."
      }
     },
     {
@@ -6269,7 +6247,7 @@
       "en": "Do not use a barbecue or camping stove indoors or in a tent.",
       "zh": "不要在屋里或帐篷里用烧烤炉或露营炉。",
       "yue": "唔好喺室內或者帳篷入面用燒烤爐或者露營爐。",
-      "es": "No uses una parrilla de carbón ni una cocina de campamento bajo techo ni dentro de una tienda de campaña."
+      "es": "No uses una barbacoa o parrilla ni un hornillo o estufa de camping dentro de casa ni dentro de una tienda de campaña o carpa."
      }
     }
    ],
@@ -6296,7 +6274,7 @@
      "at": "'The Earth Oven', page 103",
      "relation": "supports",
      "claim": "wet greens and a soil cover hold steam in and cook the food",
-     "quote": "Quantities of steam arise, but the cover mats are quickly put on, and the whole covered with earth to keep the steam in. The food is thus steam cooked.",
+     "quote": "The New Zealand method employs water which is sprinkled over the hot stones before the food is put on, and over the food after it is placed on the stones. Quantities of steam arise, but the cover mats are quickly put on, and the whole covered with earth to keep the steam in. The food is thus steam cooked.",
      "says": {
       "en": "In the New Zealand method water is sprinkled on the hot stones and the oven is covered with earth, so the food cooks in steam.",
       "zh": "新西兰的做法是往热石头上洒水，再用土把烤炉盖住，食物就在蒸汽里熟。",
@@ -6393,7 +6371,7 @@
      "at": "section 4.2, industrial safety in carbonization",
      "relation": "supports",
      "claim": "the work gives off carbon monoxide, so keep to moving air",
-     "quote": "care must be taken that proper ventilation is provided to allow the carbon monoxide, which is also produced during unloading through spontaneous ignition of the hot charcoal, to be dispersed.",
+     "quote": "when working around the kiln or pit during operation and when the kiln is opened for unloading, care must be taken that proper ventilation is provided to allow the carbon monoxide, which is also produced during unloading through spontaneous ignition of the hot charcoal, to be dispersed.",
      "says": {
       "en": "Carbon monoxide must be able to blow away, during the burn and again when the charcoal is unloaded.",
       "zh": "一氧化碳必须能被风吹散，烧的时候要这样，往外取木炭时也要这样。",
@@ -6404,14 +6382,14 @@
     {
      "work": "fao-charcoal-earth-mounds",
      "at": "section 6.3, Casamance kiln",
-     "relation": "supports",
-     "claim": "thin blue smoke means the wood is done, so seal it",
-     "quote": "Carbonization is at an end when the smoke starts to diminish and turns blue. From this moment it is the charcoal itself which is burning",
+     "relation": "differs",
+     "claim": "seal the pit only when the smoke is thin and nearly clear and the tar smell is gone",
+     "quote": "Carbonization is at an end when the smoke starts to diminish and turns blue. From this moment it is the charcoal itself which is burning, hence the necessity to withdraw the chimney and close the mound hermetically",
      "says": {
-      "en": "When the smoke thins and turns blue the wood is done and the charcoal itself has begun to burn.",
-      "zh": "烟变稀、变蓝时，木头已经焖好，木炭自己开始烧起来了。",
-      "yue": "啲煙變薄又變藍嗰陣，即係啲木已經得，連木炭自己都開始燒。",
-      "es": "Cuando el humo se hace más tenue y se vuelve azul, la madera está lista y el propio carbón ha empezado a arder."
+      "en": "FAO says the wood is done when the smoke thins and turns blue, because from then on the charcoal itself is burning; this guide waits until the smoke is thin and nearly clear, with no smell of tar.",
+      "zh": "联合国粮农组织说，烟变稀、变蓝时，木头就焖好了，因为从这时起，烧的是木炭自己；本指南要等到烟又稀又几乎透明、没有焦油味为止。",
+      "yue": "聯合國糧農組織話，啲煙變薄又變藍，就代表啲木已經得，因為由嗰刻起，燒緊嘅係木炭本身；呢篇指南就要等到啲煙又薄又差唔多清晒、冇焦油味先算。",
+      "es": "La FAO dice que la madera está lista cuando el humo disminuye y se vuelve azul, porque a partir de ahí lo que arde es el propio carbón; esta guía espera hasta que el humo sea tenue y casi transparente, sin olor a alquitrán."
      }
     },
     {
@@ -6432,17 +6410,17 @@
     "file": "make-charcoal.webp",
     "width": 800,
     "height": 453,
-    "title": "Gathering leaves to cover the pit; Covering the pit with leaves and dust",
+    "title": "Covering the pit with leaves and dust",
     "creator": "National Park Service, in Jackson Kemper III, American Charcoal Making",
     "year": "1941",
     "rights": "US government work",
     "rights_basis": "National Park Service booklet, 1941, sold by the Superintendent of Documents",
     "page_url": "https://archive.org/details/americancharcoal41nati",
     "shows": {
-     "en": "Two photographs of colliers at Hopewell, Pennsylvania, covering a rounded stack of wood with leaves and earth before the burn.",
-     "zh": "两张照片，拍的是宾夕法尼亚州霍普韦尔的烧炭工，在点火之前往一座圆圆的木堆上盖叶子和土。",
-     "yue": "兩幅相，影住賓夕法尼亞州 Hopewell 嘅整炭工人，喺開燒之前用樹葉同泥冚住一堆圓拱形嘅木。",
-     "es": "Dos fotografías de carboneros en Hopewell, Pensilvania, que cubren una pila redondeada de madera con hojas y tierra antes de la quema."
+     "en": "A photograph of a large rounded stack of logs in the woods, before the burn. Leaves and dust cover only its foot and part of its left side.",
+     "zh": "一张照片：树林里一座又大又圆的木堆，还没有点火。叶子和灰土只盖住了堆脚和左侧的一部分。",
+     "yue": "一張相：樹林入面一大堆圓拱形嘅木，未開始燒。樹葉同泥灰只係冚咗堆腳同左邊一部分。",
+     "es": "Fotografía de una gran pila redondeada de troncos en el bosque, antes de la quema. Las hojas y el polvo cubren solo el pie y parte del lado izquierdo."
     }
    },
    "note": {
@@ -6466,14 +6444,14 @@
     {
      "work": "cdc-make-water-safe",
      "at": "Section on boiling",
-     "relation": "supports",
-     "claim": "A full minute at a rolling boil, and three minutes above about 2,000 metres.",
+     "relation": "differs",
+     "claim": "A full minute at a rolling boil, and three minutes above about 1,000 metres.",
      "quote": "Bring clear water to a rolling boil for 1 minute (at elevations above 6,500 feet, boil for 3 minutes).",
      "says": {
-      "en": "Boil clear water at a rolling boil for one minute, or three minutes above 6,500 feet.",
-      "zh": "清水要滚开一分钟；海拔 6,500 英尺以上，滚开三分钟。",
-      "yue": "清水要煲到大滾一分鐘，喺 6,500 呎以上就三分鐘。",
-      "es": "Hierve el agua clara a borbotones durante un minuto, o tres minutos por encima de los 6,500 pies, unos 2,000 metros."
+      "en": "The agency gives the same one minute at a rolling boil for clear water, but asks for three minutes only above 6,500 feet, about 2,000 metres; this guide starts that at about 1,000 metres.",
+      "zh": "该机构同样说清水要滚开一分钟，但海拔 6,500 英尺（大约 2,000 米）以上才要滚开三分钟；本指南从大约 1,000 米起就要滚三分钟。",
+      "yue": "個機構對清水嘅要求一樣係大滾一分鐘，但要去到 6,500 呎（大約 2,000 米）以上，先至要滾三分鐘；呢篇指南由大約 1,000 米開始就要三分鐘。",
+      "es": "La agencia da el mismo minuto de hervor a borbotones para el agua clara, pero pide tres minutos solo por encima de los 6500 pies, unos 2000 metros; esta guía ya los pide desde unos 1000 metros."
      }
     },
     {
@@ -6494,12 +6472,12 @@
      "at": "Page 209, Water",
      "relation": "history",
      "claim": "Clear water can still make you ill.",
-     "quote": "I have known several cases of infection from just such a source. It is not true that running water purifies itself.",
+     "quote": "You come, let us say, to a mountain brook ... it is clear as crystal ... Somewhere up that brook there may be a clearing; in that clearing, a house ... in that house, a case of dysentery or typhoid fever. I have known several cases of infection from just such a source. It is not true that running water purifies itself.",
      "says": {
-      "en": "An American camper in 1916 had seen people fall ill from a clear mountain brook with a cabin upstream.",
-      "zh": "1916 年的一位美国露营者，见过有人喝了清澈的山溪水病倒，那条溪的上游有间小屋。",
-      "yue": "1916 年，一個美國露營人見過有人因為一條清澈嘅山溪病倒，上游就有間木屋。",
-      "es": "Un campista de Estados Unidos, en 1916, había visto enfermar a gente por el agua clara de un arroyo de montaña que tenía una cabaña aguas arriba."
+      "en": "An American camper wrote in 1916 that he knew of several infections from a clear mountain brook with a house upstream, and that running water does not purify itself.",
+      "zh": "1916 年，一位美国露营者写道，他知道好几起喝清澈的山溪水染病的事，溪的上游有一户人家；他还说，流动的水并不会自己变干净。",
+      "yue": "1916 年，一個美國露營人寫話，佢知道有好幾個人因為一條清澈嘅山溪染病，而上游就有間屋；佢仲話，流動嘅水唔會自己變乾淨。",
+      "es": "Un campista de Estados Unidos escribió en 1916 que conocía varios casos de infección por el agua clara de un arroyo de montaña con una casa aguas arriba, y que el agua que corre no se purifica sola."
      }
     },
     {
@@ -6578,7 +6556,7 @@
      "at": "Book VIII, chapter VI, section 15",
      "relation": "history",
      "claim": "Letting mud settle out makes water clearer and better tasting.",
-     "quote": "it will become more limpid, and keep its taste without any smell, if the mud has somewhere to settle",
+     "quote": "If such constructions are in two compartments or in three so as to insure clearing by changing from one to another, they will make the water much more wholesome and sweeter to use. For it will become more limpid, and keep its taste without any smell, if the mud has somewhere to settle",
      "says": {
       "en": "Roman cisterns were built in two or three compartments so that mud could settle and the water ran clearer.",
       "zh": "罗马的蓄水池分成两三格，好让泥沙沉下去，水就更清。",
@@ -6592,13 +6570,13 @@
      "en": "The finest sand sets the pace, not the coarsest. This only shows clearly when the water stands well above the sand, not when it barely covers it.",
      "zh": "最细的那一层沙决定了水流的快慢，不是最粗的那层。只有水远远没过沙层，而不是刚好盖住沙子的时候，这一点才看得清楚。",
      "yue": "最幼嗰層沙話事水流有幾快，唔係最粗嗰層。要睇得清楚呢件事，啲水就要高出層沙好多，唔好淨係啱啱浸過佢。",
-     "es": "La arena más fina marca el ritmo, no la más gruesa. Esto solo se nota bien cuando el agua está muy por encima de la arena, no apenas la cubre."
+     "es": "La arena más fina marca el ritmo, no la más gruesa. Esto solo se nota bien cuando el agua está muy por encima de la arena, no cuando apenas la cubre."
     },
     "test": {
      "en": "Keep the water several hand-widths deeper than the sand itself, the whole time you test. Time a cup through the sand, then add as much sand again and time another cup, keeping the water depth the same as before. If this is right, the deeper sand is clearly slower; if the time hardly changes, water is running down the wall and the layers need repacking.",
      "zh": "整个测试过程中，让水面始终比沙层高出好几掌。先计时一杯水从沙里流过去要多久，再加同样多的沙子，水深保持不变，再计时一次。要是这话没错，加厚的沙明显慢一些；要是时间几乎没变，说明水是顺着筒壁溜下来的，要把沙层重新压实。",
-     "yue": "成個測試過程中，令個水面一路都要高過層沙好幾隻手掌。計吓一杯水由啲沙入面流晒出嚟要幾耐，之後加多一樣多嘅沙，水深保持返一樣，再計多一次。如果講得啱，厚咗嘅沙明顯慢啲；如果時間爭唔多，就係啲水沿住邊度捐捐聲溜落嚟，要將啲沙重新壓實。",
-     "es": "Mantén el agua varios palmos por encima de la arena durante toda la prueba. Mide el tiempo que tarda una taza en pasar por la arena, luego añade la misma cantidad de arena y vuelve a medir, dejando la altura del agua igual que antes. Si esto es cierto, la capa más gruesa se nota más lenta; si el tiempo casi no cambia, el agua baja por la pared y hay que volver a compactar las capas."
+     "yue": "成個測試過程中，令個水面一路都要高過層沙好幾隻手掌。計吓一杯水由啲沙入面流晒出嚟要幾耐，之後加多一樣多嘅沙，水深保持返一樣，再計多一次。如果講得啱，厚咗嘅沙明顯慢啲；如果時間爭唔多，即係啲水沿住容器嘅邊溜咗落去，要將一層層重新鋪過。",
+     "es": "Mantén el agua varios anchos de mano por encima de la arena durante toda la prueba. Mide el tiempo que tarda una taza en pasar por la arena, luego añade la misma cantidad de arena y vuelve a medir, dejando la altura del agua igual que antes. Si esto es cierto, la capa más gruesa se nota más lenta; si el tiempo casi no cambia, el agua baja por la pared y hay que volver a compactar las capas."
     },
     "confidence": "medium"
    }
@@ -6683,10 +6661,10 @@
      "claim": "Beginners should skip every wild mushroom.",
      "quote": "Wild-picked mushrooms should be evaluated by a trained mycologist before ingestion. Inexperienced foragers should be strongly discouraged from eating any wild mushrooms.",
      "says": {
-      "en": "People without training should not eat any wild mushroom, and a trained eye should check the rest.",
-      "zh": "没受过训练的人不该吃任何野蘑菇；其余的，也该让受过训练的人看过。",
-      "yue": "冇受過訓練嘅人，唔應該食任何野生菇；其餘嘅，要由受過訓練嘅人睇過。",
-      "es": "La gente sin formación no debería comer ningún hongo silvestre, y un ojo experto debería revisar lo demás."
+      "en": "People without training should not eat any wild mushroom; everyone else should have a trained expert look at theirs before eating them.",
+      "zh": "没受过训练的人不该吃任何野蘑菇；其他人采的，也该先让受过训练的专家看过再吃。",
+      "yue": "冇受過訓練嘅人，唔應該食任何野生菇；其他人採嘅，都要俾受過訓練嘅專家睇過先好食。",
+      "es": "La gente sin formación no debería comer ningún hongo silvestre, y los demás deberían hacer que un experto revise los suyos antes de comerlos."
      }
     },
     {
@@ -6740,10 +6718,10 @@
     "rights_basis": "US Department of Agriculture bulletin of 1898; the archive's record says not in copyright",
     "page_url": "https://archive.org/details/CAT87202204",
     "shows": {
-     "en": "Water hemlock drawn whole, with its umbrella of flowers, divided leaves, hollow stem and cluster of spindle-shaped roots.",
-     "zh": "毒芹的全株图，画出伞一样的花、分裂的叶子、空心的茎，和一簇纺锤形的根。",
-     "yue": "成棵水毒芹嘅圖，畫埋遮形嘅花、分裂嘅葉、空心嘅莖，同埋一束紡錘形嘅根。",
-     "es": "La cicuta de agua dibujada entera, con su sombrilla de flores, sus hojas divididas, su tallo hueco y su racimo de raíces en forma de huso."
+     "en": "Water hemlock, a deadly poisonous plant, drawn in parts: umbrella-like heads of flowers and fruit, toothed leaves, and the lower stem cut open above its spindle-shaped roots. One fruit and a slice of a seed are drawn larger.",
+     "zh": "毒芹是能毒死人的植物，这里分部位画出：伞一样的花序和果序、带锯齿的叶子，还有剖开的茎基部和下面纺锤形的根。另外放大画了一颗果实和一片种子切面。",
+     "yue": "水毒芹係會毒死人嘅植物，呢度逐個部分畫：遮形嘅花同果、有鋸齒嘅葉，仲有切開咗嘅莖腳同下面紡錘形嘅根。另外放大畫咗一粒果實同一片種子切面。",
+     "es": "La cicuta de agua, planta venenosa mortal, dibujada por partes: cabezuelas de flores y frutos en forma de sombrilla, hojas dentadas y la base del tallo abierta en corte sobre sus raíces en forma de huso. Un fruto y un corte de semilla aparecen ampliados."
     }
    },
    "note": {
@@ -6779,10 +6757,10 @@
     },
     {
      "work": "nrcs-oaks-tn2",
-     "at": "Foods section, on “making acorn”",
+     "at": "Paragraph on acorns as food, and Foods section, on “making acorn”",
      "relation": "supports",
      "claim": "Bitter acorns become food once the tannin is washed out.",
-     "quote": "The acorns were then pounded into flour, sifted for fineness, leached of bitter tannins, and cooked as mush, soup",
+     "quote": "This food is still relished today ... “Making acorn” was by and large women’s work ... The acorns were then pounded into flour, sifted for fineness, leached of bitter tannins, and cooked as mush, soup",
      "says": {
       "en": "Native women of the far western United States pound, sift, leach and cook acorns, a food still made today.",
       "zh": "美国远西地区的原住民妇女把橡子捣碎、过筛、漂去苦味、煮熟，这种食物今天还有人做。",
@@ -6811,7 +6789,7 @@
      "quote": "People become infected when they ingest an infected second intermediate host, or in the case of fascioliasis, aquatic vegetables to which the infective larval stages of the parasite are attached.",
      "says": {
       "en": "People can catch liver fluke from water plants that carry the parasite's young.",
-      "zh": "水生植物上要是带着肝吸虫的幼虫，人可能因此感染。",
+      "zh": "水生植物上要是带着肝片吸虫的幼虫，人可能因此感染。",
       "yue": "水生植物如果帶住肝吸蟲嘅幼蟲，人可以由嗰度染上肝吸蟲。",
       "es": "La gente puede contraer la duela del hígado por plantas de agua que llevan las crías del parásito."
      }
@@ -6886,17 +6864,17 @@
      "quote": "To prevent rat lungworm, do not eat raw or undercooked snails or slugs in areas where the parasite is found.",
      "says": {
       "en": "Do not eat raw or half-cooked snails or slugs where rat lungworm lives.",
-      "zh": "在有鼠肺虫的地方，不要吃生的或半生的蜗牛和蛞蝓。",
+      "zh": "在有鼠肺虫（广州管圆线虫）的地方，不要吃生的或半生的蜗牛和蛞蝓。",
       "yue": "喺有鼠肺線蟲嘅地方，唔好食生或者半生熟嘅蝸牛同蛞蝓。",
       "es": "No comas caracoles ni babosas crudos o a medio cocer donde vive el gusano pulmonar de la rata."
      }
     },
     {
      "work": "fao-edible-insects",
-     "at": "Section 6.1, after table 6.3, page 70",
+     "at": "Section 6.1, table 6.3 and the text after it on page 70",
      "relation": "supports",
      "claim": "Some insects hold as much protein as beef, weight for weight.",
-     "quote": "As shown in Table 6.3, some insects compare favourably with mammals, reptiles and fish.",
+     "quote": "Crickets Adult 8–25 ... Beef (raw) 19–26 ... Protein content (g/100 g fresh weight) ... As shown in Table 6.3, some insects compare favourably with mammals, reptiles and fish.",
      "says": {
       "en": "Some insects match meat for protein. The table gives crickets 8–25 grams and raw beef 19–26 grams per 100 grams fresh.",
       "zh": "有些虫子的蛋白质比得上肉。表里每 100 克鲜重，蟋蟀是 8 到 25 克，生牛肉是 19 到 26 克。",
@@ -6928,7 +6906,7 @@
      "at": "Page 12, Fishing and Fishing-implements",
      "relation": "history",
      "claim": "The gorge, a sliver pointed at both ends and tied at a middle groove, is among the oldest hooks.",
-     "quote": "small bone rods tapering toward both ends, and sometimes grooved around the middle, to facilitate the fastening of a line",
+     "quote": "there have been found in the cave-debris of Southern France bone implements which are identical in shape with a class still used for catching fishes and birds. I allude to small bone rods tapering toward both ends, and sometimes grooved around the middle, to facilitate the fastening of a line",
      "says": {
       "en": "Cave digs in southern France turned up bone rods pointed at both ends, some grooved in the middle to hold a line.",
       "zh": "法国南部的山洞里挖出了两头尖的骨棒，有些中间带槽，用来拴线。",
@@ -6943,10 +6921,10 @@
      "claim": "Never eat freshwater fish raw; the parasites live in people for years.",
      "quote": "People become infected by eating raw fish, crustaceans or vegetables that harbour the parasite larvae.",
      "says": {
-      "en": "People catch liver and lung flukes from raw fish, crabs, crayfish or water plants.",
-      "zh": "人会因为生的鱼、蟹、小龙虾或水生植物，感染肝吸虫和肺吸虫。",
-      "yue": "人會由生嘅魚、蟹、小龍蝦或者水生植物，染上肝吸蟲同肺吸蟲。",
-      "es": "La gente contrae duelas del hígado y del pulmón por pescado, cangrejos, cangrejos de río o plantas de agua crudos."
+      "en": "People catch flukes, which are parasites, by eating raw fish, crabs, crayfish or water plants that carry the larvae.",
+      "zh": "人吃了带有幼虫的生鱼、生蟹、生小龙虾或生的水生植物，就可能感染吸虫这类寄生虫。",
+      "yue": "人食咗帶住幼蟲嘅生魚、生蟹、生小龍蝦或者生嘅水生植物，就可能染上吸蟲呢類寄生蟲。",
+      "es": "La gente contrae duelas, que son parásitos, al comer pescado, cangrejos, cangrejos de río o plantas de agua crudos que llevan las larvas."
      }
     },
     {
@@ -6959,7 +6937,7 @@
       "en": "Most seafood should reach 145°F, about 63°C, inside.",
       "zh": "大部分海鲜内部要达到大约 63°C（145°F）。",
       "yue": "大部分海鮮入面要去到大約 63°C（145°F）。",
-      "es": "La mayoría de los mariscos deben llegar a unos 63 °C (145 °F) por dentro."
+      "es": "La mayoría de los pescados y mariscos debe llegar a unos 63 °C (145 °F) por dentro."
      }
     },
     {
@@ -6967,7 +6945,7 @@
      "at": "Ciguatera fish poisoning, prevention",
      "relation": "supports",
      "claim": "Some sea fish stay poisonous however long they are cooked.",
-     "quote": "Ciguatera toxins do not affect the texture, taste, or smell of fish, and they are not destroyed by gastric acid or by canning, cooking, freezing, pickling, salting, or smoking.",
+     "quote": "Ciguatera toxins do not affect the texture, taste, or smell of fish, and they are not destroyed by gastric acid or by canning, cooking, freezing, pickling, salting, or smoking. To prevent ciguatera fish poisoning, travelers should avoid consumption of reef fish",
      "says": {
       "en": "Some reef fish carry a poison that nobody can taste and that no cooking, salting or smoking removes.",
       "zh": "有些珊瑚礁鱼带着一种毒，谁也尝不出来，煮、腌、熏都去不掉。",
@@ -7014,10 +6992,10 @@
      "claim": "A rabbit loop is about 10 cm wide, a hand above the ground, with a fixed stop about 14 cm from its eye.",
      "quote": "with a loop of 4” (10 cm) diameter for the head of the rabbit. The snare must have a fixed stop about 5” (14 cm) from the ‘eye’ of the snare.",
      "says": {
-      "en": "The code gives the same loop size, but it also requires a fixed stop on the wire.",
-      "zh": "守则里绳圈的大小和这篇指南一样，但它还要求铁丝上有一个固定的挡头。",
-      "yue": "守則寫嘅圈一樣大細，但佢仲要求條鐵線上面有個固定嘅擋位。",
-      "es": "El código da el mismo tamaño de aro, pero además exige un tope fijo en el alambre."
+      "en": "The code gives the same loop size, 10 cm, and a fixed stop about 14 cm from the eye of the snare.",
+      "zh": "守则里绳圈的大小和这篇指南一样，也是 10 厘米；离绳套的小圈大约 14 厘米处，要有一个固定的挡头。",
+      "yue": "守則寫嘅圈一樣大細，都係 10 cm，仲有一個固定嘅擋位，離套索個「眼」（條線穿過嗰個細圈）大約 14 cm。",
+      "es": "El código da el mismo tamaño de aro, 10 cm, y un tope fijo a unos 14 cm del ojal del lazo."
      }
     },
     {
@@ -7126,7 +7104,7 @@
      "at": "Page 21, Dressing",
      "relation": "supports",
      "claim": "A small animal's skin peels off in one piece towards the head.",
-     "quote": "the skin may be stripped from the body, inside out, as a glove is turned from a hand",
+     "quote": "break the skin at the heel ... By using the knife a little around the flanks, shoulders, eyes, and lips and by severing the ears from the skull, the skin may be stripped from the body, inside out, as a glove is turned from a hand",
      "says": {
       "en": "Once the legs and head are freed, a rabbit's skin comes off inside out like a glove.",
       "zh": "腿和头剥离以后，兔皮能像手套一样里朝外脱下来。",
@@ -7229,7 +7207,7 @@
      "at": "Chapter VIII, Building by Hand, page 71",
      "relation": "supports",
      "claim": "Stop and let the lower wall stiffen before building higher",
-     "quote": "If this be not done the weight of the second building will cause the work to sag and fall out of shape.",
+     "quote": "After three or four rolls have been worked in, the piece should be laid aside for some hours to stiffen. If this be not done the weight of the second building will cause the work to sag and fall out of shape.",
      "says": {
       "en": "If a coil pot is not left to stiffen after three or four coils, the weight of the next ones makes it sag.",
       "zh": "盘条罐盘了三四条以后，要是不停下来让它变硬，后面几条的重量就会把它压得往下坠。",
@@ -7258,7 +7236,7 @@
      "quote": "While enclosed air doesn’t cause explosions, it can prevent thorough drying and trap moisture, which does cause explosions.",
      "says": {
       "en": "Trapped air does not burst a pot by itself, but it can hold damp in the clay, and damp does.",
-      "zh": "困住的空气自己不会把罐子撑炸，但它会让泥里留住潮气，而潮气会。",
+      "zh": "困住的空气自己不会把罐子撑炸，但它会让泥里留住潮气，而潮气会把罐子撑炸。",
       "yue": "困住嘅空氣本身唔會整爆個煲，但佢可以將濕氣留喺泥入面，而濕氣就會整爆佢。",
       "es": "El aire atrapado no revienta una vasija por sí solo, pero puede retener humedad en la arcilla, y la humedad sí la revienta."
      }
@@ -7272,7 +7250,7 @@
      "says": {
       "en": "Breathing silica dust can cause a lung disease; in severe cases it can be disabling, or even fatal.",
       "zh": "吸入二氧化硅粉尘会引起一种肺病，严重时可致残甚至致命。",
-      "yue": "吸入二氧化矽粉塵會引致一種肺病，嚴重嗰陣可以令人殘廢甚至冇命。",
+      "yue": "吸入二氧化矽粉塵可以引致一種肺病，嚴重嗰陣可以令人殘廢甚至冇命。",
       "es": "Respirar polvo de sílice puede causar una enfermedad pulmonar que, en casos graves, incapacita o incluso mata."
      }
     }
@@ -7326,7 +7304,7 @@
      "at": "Section 3.2, Clay extraction and processing, page 8",
      "relation": "deeper",
      "claim": "How much crushed old pottery helps a pot live through a fast fire",
-     "quote": "there is a high possibility that putting a certain amount of shaami in the clay can avoid explosions and cracks in the pots.",
+     "quote": "(A) 10% shaami in clay for a terra-cotta pot (B) 20% shaami in clay for a terra-cotta pot (C) 30% shaami in clay for a terra-cotta pot ... samples A and B exploded, but sample C was fired without any explosions or cracking. According to the results of this experiment, there is a high possibility that putting a certain amount of shaami in the clay can avoid explosions and cracks in the pots.",
      "says": {
       "en": "In a test after an Ari potter's advice, pots with 10 and 20 per cent crushed pottery (shaami) burst and the one with 30 per cent did not.",
       "zh": "照一位阿里陶工的说法做试验，掺 10% 和 20% 碎陶粉（shaami）的罐子炸了，掺 30% 的那只没有。",
@@ -7386,10 +7364,10 @@
      "claim": "Boil drinking water hard for one minute, or three minutes high in the mountains",
      "quote": "Bring water to a rolling boil for at least one minute. At altitudes above 5,000 feet (1,000 meters), boil water for three minutes.",
      "says": {
-      "en": "Boil water for at least one minute, or for three minutes above 5,000 feet.",
-      "zh": "水至少要滚开一分钟，海拔 5,000 英尺以上要滚开三分钟。",
-      "yue": "煲滾啲水至少一分鐘，喺 5,000 呎以上就三分鐘。",
-      "es": "Hierve el agua al menos un minuto, o tres minutos por encima de los 5,000 pies, unos 1,500 metros."
+      "en": "Keep water at a rolling boil for at least one minute, or for three minutes above 5,000 feet, which the page gives as 1,000 metres.",
+      "zh": "水至少要滚开一分钟；海拔 5,000 英尺以上（该页面写作 1,000 米）要滚开三分钟。",
+      "yue": "水要大滾最少一分鐘；喺 5,000 呎以上（個網頁寫係 1,000 米），就要大滾三分鐘。",
+      "es": "Mantén el agua hirviendo a borbotones al menos un minuto, o tres minutos por encima de los 5000 pies, que la página da como 1000 metros."
      }
     },
     {
@@ -7484,9 +7462,9 @@
      "quote": "CO is a common industrial hazard resulting from the incomplete burning of material containing carbon such as natural gas, gasoline, kerosene, oil, propane, coal, or wood.",
      "says": {
       "en": "Wood that burns without enough air gives off carbon monoxide.",
-      "zh": "柴火供氧不足会产生一氧化碳，所以窑要设在露天。",
-      "yue": "木頭燒得唔夠氧氣會產生一氧化碳，所以個窰要擺喺露天。",
-      "es": "La madera que arde sin suficiente aire da monóxido de carbono, por eso el horno debe estar al aire libre."
+      "zh": "木柴在空气不足的情况下燃烧，会放出一氧化碳。",
+      "yue": "木頭喺唔夠空氣嘅情況下燒，會產生一氧化碳。",
+      "es": "La madera que arde sin suficiente aire desprende monóxido de carbono."
      }
     }
    ],
@@ -7556,7 +7534,7 @@
      "says": {
       "en": "Making bricks and crushing stone are among the jobs that put harmful silica dust in the air.",
       "zh": "做砖和碎石头，都属于会把有害的硅尘扬到空气里的活儿。",
-      "yue": "整磚同碎石，都係會令有害矽塵飛上空氣嘅工作。",
+      "yue": "整磚同碎石，都係會令有害矽塵散入空氣嘅工作。",
       "es": "Hacer ladrillos y triturar piedra están entre los trabajos que lanzan al aire polvo de sílice dañino."
      }
     }
@@ -7572,10 +7550,10 @@
     "rights_basis": "CC0 1.0 stated on the Wikimedia Commons file page",
     "page_url": "https://commons.wikimedia.org/wiki/File:Brickmakers,_Tomb_of_Rekhmire_MET_DT10882.jpg",
     "shows": {
-     "en": "Egyptian workers dig mud with hoes, carry it in pots, and lift a wooden mould to leave rows of mud bricks on the ground.",
-     "zh": "埃及工人用锄头挖泥，用罐子运泥，再提起木头模子，在地上留下一排排土坯砖。",
-     "yue": "埃及工人用鋤頭掘泥，用煲仔托走，再揭起木模，喺地上留低一行行泥磚。",
-     "es": "Trabajadores egipcios cavan barro con azadas, lo llevan en vasijas y levantan un molde de madera que deja filas de ladrillos de adobe en el suelo."
+     "en": "Workers in ancient Egypt dig mud with hoes, carry it in pots, and lift a wooden mould to leave rows of mud bricks on the ground. Writing over the next group of workers in the tomb calls them captives.",
+     "zh": "古埃及的工人用锄头挖泥，用罐子运泥，再提起木头模子，在地上留下一排排土坯砖。墓中旁边那组工人上方的铭文，称他们为俘虏。",
+     "yue": "古埃及嘅工人用鋤頭掘泥，用罐托走，再揭起木模，喺地上留低一行行泥磚。墓入面隔籬嗰組工人上面嘅銘文，話佢哋係俘虜。",
+     "es": "Trabajadores en el antiguo Egipto cavan barro con azadas, lo llevan en vasijas y levantan un molde de madera que deja filas de ladrillos de adobe en el suelo. El texto sobre el grupo de trabajadores de al lado, en la misma tumba, los llama cautivos."
     }
    },
    "note": {
@@ -7599,14 +7577,14 @@
     {
      "work": "manual-for-army-bakers-1910",
      "at": "Clay oven, page 73",
-     "relation": "supports",
+     "relation": "differs",
      "claim": "Heap sand into a dome, plaster stiff mud over it, then take the sand out",
-     "quote": "Mix a stiff mud or mortar, and plaster the mold over 5 or 6 inches thick, commencing at the base.",
+     "quote": "earth or sand, about 6 feet long ... Mix a stiff mud or mortar, and plaster the mold over 5 or 6 inches thick, commencing at the base.",
      "says": {
-      "en": "Army bakers plastered stiff mud 5 or 6 inches thick, about 13 to 15 cm, over a heap of earth or sand.",
-      "zh": "军队的面包师在一堆土或沙子上，抹一层 5 或 6 英寸厚的硬泥，大约 13 到 15 厘米。",
-      "yue": "陸軍啲焗麵包師傅，喺一堆泥或者沙上面，批 5 至 6 吋厚嘅杰泥，大約 13 至 15 cm。",
-      "es": "Los panaderos del ejército ponían una capa de barro espeso de 5 o 6 pulgadas, unos 13 a 15 cm, sobre un montón de tierra o arena."
+      "en": "Army bakers also plastered stiff mud over a heap of earth or sand, but 5 or 6 inches thick, about 13 to 15 cm; this guide makes the wall 10 cm thick.",
+      "zh": "军队的面包师也是在一堆土或沙子上抹硬泥，但抹 5 或 6 英寸厚，大约 13 到 15 厘米；本指南的窑壁是 10 厘米厚。",
+      "yue": "陸軍啲焗麵包師傅，都係喺一堆泥或者沙上面批杰泥，但佢哋批 5 至 6 吋厚，大約 13 至 15 cm；呢篇指南嘅爐壁係 10 cm 厚。",
+      "es": "Los panaderos del ejército también cubrían con barro espeso un montón de tierra o arena, pero con 5 o 6 pulgadas de grosor, unos 13 a 15 cm; esta guía hace la pared de 10 cm."
      }
     },
     {
@@ -7630,9 +7608,9 @@
      "quote": "Because it is impossible to see, taste or smell the toxic fumes, CO can kill you before you are aware it is in your home.",
      "says": {
       "en": "Carbon monoxide has no colour, taste or smell, so it can kill a person who never notices it.",
-      "zh": "一氧化碳无色、无味，所以烤炉要放在室外。",
-      "yue": "一氧化碳冇色、冇味，所以個焗爐要擺喺出面。",
-      "es": "El monóxido de carbono no tiene color ni olor, por eso el horno debe ir al aire libre."
+      "zh": "一氧化碳没有颜色，也没有味道和气味，所以人还没察觉，就可能被它夺去性命。",
+      "yue": "一氧化碳冇色、冇味，又聞唔到，所以可以喺人完全冇察覺嗰陣攞走佢條命。",
+      "es": "El monóxido de carbono no tiene color, sabor ni olor, así que puede matar a una persona que nunca llega a notarlo."
      }
     },
     {
@@ -7760,7 +7738,7 @@
      "at": "Opening paragraph",
      "relation": "supports",
      "claim": "Fruit is what dries well in the open sun; roots, greens and meat want steady heat.",
-     "quote": "Vegetables (with the exception of vine dried beans) and meats are not recommended for out-of-doors drying.",
+     "quote": "The high sugar and acid content of fruits make them safe to dry out-of-doors when conditions are favorable for drying. Vegetables (with the exception of vine dried beans) and meats are not recommended for out-of-doors drying.",
      "says": {
       "en": "Only fruit is advised for drying outdoors, along with beans left on the vine; vegetables and meat are not.",
       "zh": "只有水果，加上留在藤上晾干的豆子，建议在户外晒；蔬菜和肉都不建议。",
@@ -7803,7 +7781,7 @@
      "says": {
       "en": "In 6th-century China, seasoned strips were strung on cords to dry in the shade under the north eaves, and squeezed firm by hand while still damp.",
       "zh": "6 世纪的中国，人们把调过味的肉条穿在绳上，挂在屋子北檐下阴干，趁还潮时用手捏紧实。",
-      "yue": "六世紀嘅中國，調過味嘅肉條會用繩穿住，掛喺屋北面簷下嘅陰涼處乾，趁仲濕濕哋用手揸實。",
+      "yue": "六世紀嘅中國，調過味嘅肉條會用繩穿住，掛喺屋北面嘅簷下陰乾，趁仲濕濕哋用手揸實。",
       "es": "En la China del siglo VI, las tiras sazonadas se ensartaban en cuerdas para secarse a la sombra bajo el alero norte, y se apretaban con la mano hasta quedar firmes mientras seguían húmedas."
      }
     }
@@ -7819,10 +7797,10 @@
     "rights_basis": "US Department of Agriculture bulletin of 1917; the archive's record says not in copyright",
     "page_url": "https://archive.org/details/CAT87202742",
     "shows": {
-     "en": "Shallow slatted trays of sliced fruit and vegetables propped off the grass on poles in the sun.",
-     "zh": "浅浅的条板晒盘，装着切片的水果和蔬菜，用木杆垫起、离开草地，放在太阳下。",
-     "yue": "淺身、用木條砌嘅盤，裝住切片嘅生果同蔬菜，用杆墊高離開草地，喺太陽底下曬。",
-     "es": "Bandejas de listones, poco profundas, con fruta y verdura en rodajas, apoyadas al sol sobre palos para que no toquen el pasto."
+     "en": "Five shallow trays of fruit and vegetables lie side by side in the sun, held off the grass by two poles.",
+     "zh": "五只浅晒盘并排放在太阳下，盘里是水果和蔬菜，下面用两根木杆垫着，离开草地。",
+     "yue": "五個淺身嘅盤並排喺太陽底下曬，裝住生果同蔬菜，下面用兩支杆墊高，離開草地。",
+     "es": "Cinco bandejas poco profundas con fruta y verdura, una junto a otra al sol, apoyadas sobre dos palos para que no toquen el pasto."
     }
    },
    "note": {
@@ -7887,7 +7865,7 @@
      "at": "Descriptions of the illustrations, plate 24, pages 9–10",
      "relation": "history",
      "claim": "People have long hung food over a fire to dry and harden in the smoke.",
-     "quote": "In this process they use a great deal of care to have the drying perfectly performed, to prevent the meat from spoiling, as the picture shows.",
+     "quote": "on these they lay others, so as to form a sort of grating. On this they lay their game, and then build a fire underneath, so as to harden ... them in the smoke. In this process they use a great deal of care to have the drying perfectly performed, to prevent the meat from spoiling, as the picture shows.",
      "says": {
       "en": "A French artist in Florida in the 1560s saw Timucua people harden game over a fire on a wooden grating, taking great care to dry it fully.",
       "zh": "16 世纪 60 年代，一位在佛罗里达的法国画家看到，蒂穆夸人把野味放在火上的木架上烘硬，很仔细地让它干透。",
@@ -7932,7 +7910,7 @@
      "at": "Section 9.1.1, Acute toxicity: poisoning incidents",
      "relation": "supports",
      "claim": "Some inland salt holds poisons such as barium, and taste cannot tell.",
-     "quote": "table salt contained a large amount of barium (up to 26%). The victims suffered sudden attacks of paralysis, ranging from mild to severe",
+     "quote": "Several hundred cases of acute or subacute barium poisoning occurred in the Kiating district of China, where table salt contained a large amount of barium (up to 26%). The victims suffered sudden attacks of paralysis, ranging from mild to severe",
      "says": {
       "en": "Local table salt in one district of China held so much barium that several hundred people were poisoned, with attacks of paralysis.",
       "zh": "中国有一个地区，当地食盐里的钡太多，几百人中毒，出现一阵阵的瘫痪。",
@@ -8032,7 +8010,7 @@
      "work": "fb1159-pickles-1920",
      "at": "Page 15, Sauerkraut",
      "relation": "history",
-     "claim": "About one part salt to fifty parts cabbage.",
+     "claim": "At least one part salt to forty parts vegetable by weight.",
      "quote": "One pound of salt for every 40 pounds of cabbage makes the proper strength of brine to produce the best results.",
      "says": {
       "en": "The US advice of 1920 was one part salt to forty parts cabbage.",
@@ -8066,16 +8044,16 @@
     "rights_basis": "licence stated on the Wikimedia Commons file page and checked there by its Flickr review",
     "page_url": "https://commons.wikimedia.org/wiki/File:Korea-Hanok-Jars-Kimchi-01.jpg",
     "shows": {
-     "en": "Lidded clay jars for kimchi and other pickles, standing on a raised terrace beside a traditional Korean house.",
-     "zh": "一口口带盖的陶缸，用来装辣白菜和别的腌菜，摆在一座韩国传统民居旁的高台上。",
-     "yue": "有蓋嘅瓦甕，用嚟裝韓式泡菜同其他醃菜，擺喺一間傳統韓國屋隔籬一個墊高咗嘅平台上面。",
-     "es": "Tinajas de barro con tapa para kimchi y otros encurtidos, de pie sobre una terraza elevada junto a una casa coreana tradicional."
+     "en": "Clay jars for kimchi and other pickles, crowded on a brick terrace at a traditional Korean house. Some have lids and some do not.",
+     "zh": "一口口陶缸，用来装辣白菜和别的腌菜，密密地摆在一处韩国传统民居的砖台上。有的盖着盖子，有的没有。",
+     "yue": "一個個瓦甕，用嚟裝韓式泡菜同其他醃菜，密密麻麻擺喺一間傳統韓國屋嘅磚台上面。有啲有蓋，有啲冇。",
+     "es": "Tinajas de barro para kimchi y otros encurtidos, apretadas sobre una terraza de ladrillo en una casa coreana tradicional. Unas tienen tapa y otras no."
     }
    },
    "note": {
     "text": {
      "en": "The bubbles are carbon dioxide, a heavy gas that lies in the pot like water in a bowl, and while it lasts it keeps air off the brine. This one will not hurt you in an open room, unlike the gas from a smothered fire.",
-     "zh": "冒出来的气泡是二氧化碳，这种气体比空气重，会像水一样沉在坛子底部，只要它还在，就能挡住空气接触到盐水。这种气体在通风的屋子里不伤人，不像闷住的火冒出来的那种气体。",
+     "zh": "冒出来的气泡是二氧化碳，这种气体比空气重，会像碗里的水一样积在坛子里，只要它还在，就能挡住空气接触到盐水。这种气体在通风的屋子里不伤人，不像闷住的火冒出来的那种气体。",
      "yue": "啲泡泡係二氧化碳，重過空氣，會好似水咁沉喺個煲底，佢仲喺度嗰陣可以擋住空氣唔畀佢掂到啲鹽水。呢種氣喺通風嘅屋企唔會傷人，唔似焗住嘅火出嘅嗰種氣。",
      "es": "Las burbujas son dióxido de carbono, un gas pesado que se queda en el fondo de la vasija como agua en un cuenco, y mientras dura mantiene el aire alejado de la salmuera. En una habitación abierta no te hará daño, a diferencia del gas de un fuego sofocado."
     },
@@ -8146,7 +8124,7 @@
    "plate": {
     "file": "make-vinegar.webp",
     "width": 800,
-    "height": 514,
+    "height": 554,
     "title": "Converter for continuous process, figure 2 in Making Vinegar in the Home and on the Farm",
     "creator": "US Department of Agriculture; bulletin by Edwin LeFevre",
     "year": "1924",
@@ -8154,10 +8132,10 @@
     "rights_basis": "published by the US Department of Agriculture in 1924",
     "page_url": "https://archive.org/details/MakingVinegarInTheHomeAndOnTheFarm",
     "shows": {
-     "en": "A barrel cut open to show the air holes, the filling funnel and the tap used to draw vinegar off without breaking the skin on top.",
-     "zh": "一只剖开的木桶，能看到通气孔、灌液用的漏斗，还有放醋用的龙头，这样放醋不会弄破表面那层皮。",
-     "yue": "一個切開嘅木桶，睇到入面啲氣窿、入料嘅漏斗，同埋放醋嘅龍頭，放醋嗰陣唔會整穿面層皮。",
-     "es": "Un barril abierto en corte para mostrar los agujeros de aire, el embudo de llenado y el grifo con que se saca el vinagre sin romper la nata de encima."
+     "en": "A barrel on its side, cut open to show an air hole in each end (A and B), a funnel whose pipe reaches almost to the bottom, and a tap (C).",
+     "zh": "一只横放的桶，剖开来看：两头各有一个气孔（A 和 B），漏斗的管子一直伸到快到桶底，还有一个龙头（C）。",
+     "yue": "一個打橫放嘅桶，剖開嚟睇：兩頭各有一個氣窿（A 同 B），漏斗條管一直伸到就到桶底，仲有一個水喉掣（C）。",
+     "es": "Un barril acostado, cortado para mostrar un agujero de aire en cada extremo (A y B), un embudo cuyo tubo llega casi hasta el fondo y una llave (C)."
     }
    },
    "note": {
@@ -8271,7 +8249,7 @@
      "at": "Page 13, Storage in Pits, or Banks",
      "relation": "supports",
      "claim": "Bed roots in straw or leaves under a cover of earth.",
-     "quote": "this may be lined with straw, leaves, or similar material, the produce placed in the middle in a long or conical pile, the litter lining brought up over the sides and top",
+     "quote": "this may be lined with straw, leaves, or similar material, the produce placed in the middle in a long or conical pile, the litter lining brought up over the sides and top, and the heap finally covered with earth to a depth of 2 or 3 inches",
      "says": {
       "en": "US farm advice of 1943 was to wrap a heap of roots in straw or leaves and then cover it with earth.",
       "zh": "1943 年美国给农家的建议是，用稻草或叶子把一堆根菜包起来，再盖上土。",
@@ -8297,12 +8275,12 @@
      "at": "Opening paragraph",
      "relation": "deeper",
      "claim": "Air in a closed pit can run short.",
-     "quote": "More than 60% of confined space fatalities occur among would-be rescuers",
+     "quote": "Since deaths in confined spaces often occur because the atmosphere is oxygen deficient or toxic ... More than 60% of confined space fatalities occur among would-be rescuers",
      "says": {
-      "en": "Most people who die in closed spaces with bad air had gone in to rescue someone.",
-      "zh": "死在空气不好的封闭空间里的人，大多数是进去救人的。",
-      "yue": "喺空氣唔好嘅密閉空間入面死嘅人，大部分係入去救人嗰啲。",
-      "es": "La mayoría de las personas que mueren en espacios cerrados con aire malo habían entrado a rescatar a alguien."
+      "en": "More than 60 percent of the people who die in confined spaces, where the air is often bad, had gone in to rescue someone.",
+      "zh": "死在封闭空间里的人，60% 以上是进去救人的；那种地方的空气往往不好。",
+      "yue": "密閉空間入面嘅空氣好多時都唔好；喺嗰度死嘅人，超過六成係入去救人嗰啲。",
+      "es": "Más del 60 por ciento de las personas que mueren en espacios cerrados, donde el aire suele ser malo, habían entrado a rescatar a alguien."
      }
     },
     {
@@ -8310,7 +8288,7 @@
      "at": "Paragraph (a)(1)",
      "relation": "deeper",
      "claim": "A cave-in can bury you, so line and support the walls as you go.",
-     "quote": "Each employee in an excavation shall be protected from cave-ins by an adequate protective system",
+     "quote": "Each employee in an excavation shall be protected from cave-ins by an adequate protective system designed in accordance with paragraph (b) or (c) of this section except when: ... Excavations are made entirely in stable rock; or ... Excavations are less than 5 feet (1.52m) in depth and examination of the ground by a competent person provides no indication of a potential cave-in.",
      "says": {
       "en": "US law requires a system against cave-ins in any dig, except in solid rock or in shallow digs under 5 feet that an expert has judged stable.",
       "zh": "美国法律要求，任何挖掘都要有防塌方的措施，除非挖的是坚实的岩石，或者是深度不到 5 英尺、又有内行人判断稳固的浅坑。",
@@ -8410,9 +8388,9 @@
    "note": {
     "text": {
      "en": "The sun you see on your site near midsummer misleads you: outside the tropics the midwinter noon sun stands about 47 degrees lower, nearly five fists at arm's length, so trees and hills that cast no shade on the spot near midsummer may shade it all through midwinter.",
-     "zh": "你在夏至前后看到的太阳会误导你：热带以外的地方，冬至正午的太阳比夏至低大约 47 度，差不多有五个拳头那么宽，所以夏至前后没给你遮到阴的树和山坡，到了冬至可能整天都在遮着你。",
-     "yue": "夏至前後睇到嘅太陽會呃到你：熱帶以外嘅地方，冬至正午嘅太陽要矮大約 47 度，差唔多有五個拳頭咁闊，所以夏至前後冇遮到你嗰個位嘅樹同山，去到冬至可能成日都遮住。",
-     "es": "El sol que ves cerca del solsticio de verano te engaña: fuera de los trópicos, el sol del mediodía en pleno invierno está unos 47 grados más bajo, casi cinco puños de ancho, así que árboles y colinas que no dan sombra ahí en verano pueden cubrirlo todo el día en invierno."
+     "zh": "你在夏至前后看到的太阳会误导你：热带以外的地方，冬至正午的太阳比夏至低大约 47 度，差不多有五个拳头那么宽，所以夏至前后没给你遮到阴的树和山坡，到了冬至前后可能一直遮着你。",
+     "yue": "夏至前後睇到嘅太陽會呃到你：熱帶以外嘅地方，冬至正午嘅太陽會低大約 47 度，伸直手臂計，差唔多有五個拳頭咁高，所以夏至前後冇遮到你嗰個位嘅樹同山，去到隆冬可能一直都遮住佢。",
+     "es": "El sol que ves en tu terreno cerca del solsticio de verano te engaña: fuera de los trópicos, el sol del mediodía en pleno invierno está unos 47 grados más bajo, casi cinco puños con el brazo estirado, así que árboles y colinas que no dan sombra ahí cerca del solsticio de verano pueden dársela durante todo el pleno invierno."
     },
     "test": {
      "en": "Stand a straight stick upright on the site and mark the tip of its noon shadow near midsummer, then again near midwinter. If this is right the winter shadow is several times longer, and longer the further you live from the equator; if it is wrong the two marks lie close together.",
@@ -8430,11 +8408,11 @@
      "at": "Book X, Chapter III, section 2",
      "relation": "supports",
      "claim": "a lever lets one person raise what many hands cannot",
-     "quote": "with the tongue of the lever placed under the weight, one man's strength, bearing down upon the head of it, heaves up the weight.",
+     "quote": "when an iron lever is applied to a weight which a great many hands cannot move ... with the tongue of the lever placed under the weight, one man's strength, bearing down upon the head of it, heaves up the weight.",
      "says": {
       "en": "One person pressing down on a lever can raise a weight that many hands cannot move.",
       "zh": "一个人往下压杠杆，就能撬起许多双手都搬不动的重物。",
-      "yue": "一個人㩒低條槓桿，就可以撬起好多對手都搬唔郁嘅重物。",
+      "yue": "一個人㩒低條槓桿，就可以撬起好多人合力都搬唔郁嘅重物。",
       "es": "Una sola persona que presiona una palanca hacia abajo puede levantar un peso que muchas manos no pueden mover."
      }
     },
@@ -8504,7 +8482,7 @@
      "quote": "The distance between adjacent occupied work areas shall be at least two tree lengths of the trees being felled.",
      "says": {
       "en": "Other workers must be at least two tree lengths away from a tree being felled.",
-      "zh": "别的工人离正在伐的树，至少要有两棵树那么远。",
+      "zh": "别的工人离正在伐的树，至少要有两倍树高那么远。",
       "yue": "斬緊一棵樹嗰陣，其他工人一定要離佢至少兩棵樹嘅長度。",
       "es": "Los demás trabajadores deben estar al menos a dos largos de árbol de distancia de un árbol que se está talando."
      }
@@ -8590,20 +8568,20 @@
       "en": "A simple jointed frame is not stiff enough by itself and has to be braced.",
       "zh": "简单接起来的骨架自己不够硬挺，必须加斜撑。",
       "yue": "一副簡單、有接位嘅骨架，自己唔夠硬淨，一定要加斜撐。",
-      "es": "Una estructura simple de uniones no es lo bastante rígida por sí sola y hay que ponerle riostras."
+      "es": "Una estructura simple de piezas ensambladas no es lo bastante rígida por sí sola y hay que ponerle riostras."
      }
     },
     {
      "work": "tegel-neolithic-wells-2012",
-     "at": "Conclusions",
+     "at": "Abstract and Conclusions",
      "relation": "history",
      "claim": "how old jointed timber work is",
-     "quote": "Settlers of the early Neolithic time were able to build sophisticated corner joints and log constructions, which fulfilled all of the static requirements of massive water well linings.",
+     "quote": "four wooden water wells of the early Neolithic period that were excavated in Eastern Germany. ... were dated between 5469 and 5098 BC ... Settlers of the early Neolithic time were able to build sophisticated corner joints and log constructions, which fulfilled all of the static requirements of massive water well linings.",
      "says": {
       "en": "Stone Age farmers in Germany, about 7,000 years ago, already cut strong jointed timbers for well linings.",
       "zh": "大约 7,000 年前，德国石器时代的农人已经会给水井的内壁做结实的榫接木料。",
       "yue": "大約 7,000 年前，德國嘅石器時代農民，已經識斬出堅固嘅接榫木料嚟撐井壁。",
-      "es": "Agricultores de la Edad de Piedra en Alemania, hace unos 7,000 años, ya cortaban maderas con uniones fuertes para revestir pozos."
+      "es": "Agricultores de la Edad de Piedra en Alemania, hace unos 7000 años, ya cortaban maderas con uniones fuertes para revestir pozos."
      }
     }
    ],
@@ -8701,7 +8679,7 @@
      "at": "Roof profile",
      "relation": "supports",
      "claim": "a thatched roof must slope 45 degrees or more",
-     "quote": "Therefore the pitch of a thatched roof is usually 45° or greater which is considerably steeper than that used for tiled or slated roofs.",
+     "quote": "The steeper the pitch of a roof the quicker it sheds water and, by doing so, increases the longevity of the thatch. Therefore the pitch of a thatched roof is usually 45° or greater which is considerably steeper than that used for tiled or slated roofs.",
      "says": {
       "en": "Irish thatched roofs are usually pitched at 45 degrees or steeper so they shed water fast.",
       "zh": "爱尔兰的茅草屋顶，坡度通常是 45 度或更陡，雨水才排得快。",
@@ -8792,7 +8770,7 @@
      "quote": "Combustible material should not be located where it could be ignited by the heat dissipating through the walls of fireplaces or masonry flues.",
      "says": {
       "en": "Nothing that burns may sit where heat coming through the hearth or flue wall could light it.",
-      "zh": "凡是能烧着的东西，都不许放在会被火膛壁或烟道壁透出的热点着的地方。",
+      "zh": "火膛壁或烟道壁透出的热量能引燃的地方，不许放任何能烧着的东西。",
       "yue": "凡係燒得着嘅嘢，都唔可以擺喺火爐牆或者煙道牆透出嚟嘅熱可以點着佢嘅位。",
       "es": "Nada que arda puede estar donde el calor que atraviesa la pared del fogón o del conducto pueda prenderlo."
      }
@@ -8848,10 +8826,10 @@
     "rights_basis": "US Department of Agriculture bulletin, issued December 1941",
     "page_url": "https://www.gutenberg.org/ebooks/48378",
     "shows": {
-     "en": "A 1941 drawing of a brick fireplace from the front, the side and above, with the slanted sides, the narrow throat, the smoke shelf and the flue named.",
-     "zh": "一幅 1941 年的图，画着砖砌壁炉的正面、侧面和俯视，标出了倾斜的侧墙、窄窄的喉口、挡烟台和烟道。",
-     "yue": "一幅 1941 年嘅圖，由正面、側面同上面畫一個磚火爐，標明咗斜嘅兩側、窄嘅喉位、擋煙台同煙道。",
-     "es": "Un dibujo de 1941 de un fogón de ladrillo con chimenea, visto de frente, de lado y desde arriba, con los nombres de los lados inclinados, la garganta estrecha, la repisa de humo y el conducto."
+     "en": "A 1941 drawing of a brick fireplace seen from the front, from above and cut through from the side. The flue, smoke chamber, damper, smoke shelf and hearth are named.",
+     "zh": "一幅 1941 年的图，画着砖砌壁炉的正面、俯视和侧面剖面，标出了烟道、集烟室、调节风门、挡烟台和炉床。",
+     "yue": "一幅 1941 年嘅圖，畫住一個磚火爐嘅正面、俯視圖同側面切開嘅樣，標明咗煙道、集煙室、風閘、擋煙台同爐床。",
+     "es": "Un dibujo de 1941 de una chimenea de ladrillo vista de frente, desde arriba y en corte lateral. Están rotulados el conducto, la cámara de humo, la compuerta, la repisa de humo y el hogar."
     }
    },
    "note": {
@@ -9023,7 +9001,7 @@
      "at": "Section 3.2.1, If soap is unavailable",
      "relation": "supports",
      "claim": "Soap first, plain poured water next, wood ash only as a last resort",
-     "quote": "Non-alcohol-based antiseptics, antimicrobial wipes, sand, soil or ash are not recommended as alternatives to soap and water",
+     "quote": "Non-alcohol-based antiseptics, antimicrobial wipes, sand, soil or ash are not recommended as alternatives to soap and water ... sand, soil or ash can be contaminated ... Although these alternatives are not recommended under standard conditions, they may be used as a last resort during health emergency situations",
      "says": {
       "en": "WHO and UNICEF do not recommend ash, sand or soil in place of soap, keeping them only as a last resort in health emergencies.",
       "zh": "世界卫生组织和联合国儿童基金会不建议用灰、沙子或土代替肥皂，只把它们留作卫生紧急情况下最后的办法。",
@@ -9135,9 +9113,9 @@
     {
      "work": "osha-excavation-1926-652",
      "at": "1926.652(a)(1)",
-     "relation": "differs",
-     "claim": "Dig a pit 1.5 to 2 metres deep",
-     "quote": "Each employee in an excavation shall be protected from cave-ins by an adequate protective system",
+     "relation": "supports",
+     "claim": "nobody stands in a hole deeper than 1.5 metres unless its sides are held or sloped",
+     "quote": "Each employee in an excavation shall be protected from cave-ins by an adequate protective system designed in accordance with paragraph (b) or (c) of this section except when: ... Excavations are made entirely in stable rock; or ... Excavations are less than 5 feet (1.52m) in depth and examination of the ground by a competent person provides no indication of a potential cave-in.",
      "says": {
       "en": "United States law requires protection against cave-in for anyone working in a dug hole, with an exception only for stable rock or for ground under 5 feet (1.52 m) deep that has been examined and looks safe.",
       "zh": "美国法律要求，在挖开的坑里干活，都要有防塌方的措施，例外只有稳固的岩石，或者不到 5 英尺（1.52 米）深、经人查看过、看起来安全的地。",
@@ -9214,10 +9192,10 @@
      "claim": "A tourniquet for life-threatening bleeding from an arm or leg that hard pressure cannot stop",
      "quote": "If direct manual compression is ineffective or unable to be performed, first aid providers may use a tourniquet for severe, life-threatening external extremity bleeding.",
      "says": {
-      "en": "The Red Cross allows a tourniquet on an arm or leg when firm pressure cannot stop life-threatening bleeding.",
-      "zh": "红十字会说，手臂或腿上危及性命的出血，用力按压止不住时，可以用止血带。",
-      "yue": "手腳流血流到有生命危險，撳實都止唔到嗰陣，紅十字會容許用止血帶。",
-      "es": "La Cruz Roja permite un torniquete en un brazo o una pierna cuando la presión firme no puede detener un sangrado que pone en peligro la vida."
+      "en": "The Red Cross allows a tourniquet on an arm or leg for life-threatening bleeding when firm pressure does not work or cannot be given.",
+      "zh": "红十字会说，手臂或腿上出现危及性命的出血，用力按压止不住，或者没法按压时，可以用止血带。",
+      "yue": "手腳流血流到有生命危險，而用力撳實都止唔到，或者冇辦法撳實嗰陣，紅十字會容許用止血帶。",
+      "es": "La Cruz Roja permite un torniquete en un brazo o una pierna para un sangrado que pone en peligro la vida cuando la presión firme no funciona o no se puede hacer."
      }
     },
     {
@@ -9315,10 +9293,10 @@
      "claim": "A sprain heals by rest",
      "quote": "When you can move the injured area without pain stopping you, try to keep moving it so the joint or muscle does not become stiff.",
      "says": {
-      "en": "The NHS adds that once pain allows, gentle movement keeps the joint from stiffening.",
-      "zh": "英国国民保健署还说，等疼痛允许了，轻轻活动能让关节不发僵。",
-      "yue": "國民保健署補充，等到痛得冇咁犀利、郁得到，輕輕活動可以令個關節唔會變僵硬。",
-      "es": "El NHS añade que, cuando el dolor lo permite, el movimiento suave evita que la articulación se ponga rígida."
+      "en": "The NHS adds that once you can move the injured part without pain stopping you, you should try to keep moving it, so that the joint or muscle does not stiffen.",
+      "zh": "英国国民保健署还说，等疼痛不再妨碍你活动受伤的部位，就应该尽量让它保持活动，免得关节或肌肉发僵。",
+      "yue": "國民保健署補充，受傷嘅位一旦郁得到、唔會痛到要停，就應該盡量繼續郁佢，等個關節或者肌肉唔會變僵硬。",
+      "es": "El NHS añade que, cuando ya puedas mover la parte lesionada sin que el dolor te lo impida, intentes seguir moviéndola, para que la articulación o el músculo no se ponga rígido."
      }
     },
     {
@@ -9326,12 +9304,12 @@
      "at": "Burns and Scalds, p. 273",
      "relation": "history",
      "claim": "put nothing greasy on a burn",
-     "quote": "Carbolized vaseline, olive or castor oil, and fresh lard or cream are all good.",
+     "quote": "For slight burns in order to relieve the pain some dressing to exclude the air is needed. ... Carbolized vaseline, olive or castor oil, and fresh lard or cream are all good.",
      "says": {
-      "en": "In 1911 a standard handbook still taught oil, lard and cream for slight burns.",
-      "zh": "1911 年的一本标准手册仍教人用油、猪油和奶油处理轻微烧伤。",
-      "yue": "1911 年一本標準手冊仲教人用油、豬油同忌廉醫輕微燒傷。",
-      "es": "En 1911 un manual de referencia todavía enseñaba aceite, manteca y nata para quemaduras leves."
+      "en": "In 1911 a standard handbook still taught oil, lard and cream for slight burns; this guide says to put nothing greasy on a burn.",
+      "zh": "1911 年的一本标准手册还在教人用油、猪油和奶油处理轻微烧伤；本指南说，烧伤处什么油腻的东西都不要抹。",
+      "yue": "1911 年一本標準手冊仲教人用油、豬油同忌廉醫輕微燒傷；呢篇指南就話，燒傷唔好搽任何油膩嘅嘢。",
+      "es": "En 1911 un manual de referencia todavía enseñaba a poner aceite, manteca de cerdo y crema de leche en quemaduras leves; esta guía dice que no pongas nada graso sobre una quemadura."
      }
     }
    ],
@@ -9433,10 +9411,10 @@
      "claim": "Wait until the person has been well for two full days",
      "quote": "Stay off school or work until you've not been sick or had diarrhoea for at least 2 days.",
      "says": {
-      "en": "The NHS sets the same two clear days before mixing with others again.",
-      "zh": "英国国民保健署定的也是一样：整整两天都好好的，才重新和别人来往。",
-      "yue": "國民保健署定嘅都係一樣，要足足兩日冇事，先可以再同其他人接觸。",
-      "es": "El NHS fija los mismos dos días completos sintiéndose bien antes de volver a mezclarse con los demás."
+      "en": "The NHS says to stay off school or work until you have not been sick or had diarrhoea for at least 2 days.",
+      "zh": "英国国民保健署说，要等到至少两天没有呕吐也没有腹泻，才回去上学或上班。",
+      "yue": "國民保健署話，要等到最少兩日冇嘔又冇肚屙，先好返學或者返工。",
+      "es": "El NHS dice que no vayas a la escuela ni al trabajo hasta que lleves al menos 2 días sin vómitos ni diarrea."
      }
     },
     {
@@ -9490,10 +9468,10 @@
     "rights_basis": "Wikimedia Commons states: public domain in the United States, copyright expired; it warns this may not hold in every other country",
     "page_url": "https://commons.wikimedia.org/wiki/File:1918_Influenza_Poster.jpg",
     "shows": {
-     "en": "A poster of a man covering his mouth and nose with a cloth, with the words Prevent disease.",
-     "zh": "一张海报，一个男人用布捂住口鼻，上面写着“预防疾病”。",
-     "yue": "一張海報，畫住一個男人用布掩住口鼻，上面寫住「預防疾病」。",
-     "es": "Un cartel con un hombre que se cubre la boca y la nariz con un paño, con las palabras «Prevent disease» (prevén la enfermedad)."
+     "en": "A poster with the words Prevent disease shows a man holding a cloth to his mouth. His nose is not covered.",
+     "zh": "一张海报，上面写着“预防疾病”，画的是一个男人用布捂着嘴。他的鼻子没有遮住。",
+     "yue": "一張海報，上面寫住「預防疾病」，畫住一個男人用布掩住個口。佢個鼻冇遮到。",
+     "es": "Un cartel con las palabras «Prevent disease» (prevén la enfermedad) muestra a un hombre que se tapa la boca con un paño. La nariz le queda descubierta."
     }
    }
   },
@@ -9517,7 +9495,7 @@
      "at": "Abstract, Results",
      "relation": "supports",
      "claim": "A chew stick can clean teeth as well as a brush",
-     "quote": "Miswak statistically significantly reduced plaque accumulation and gingival inflammation, performing comparably to or better than conventional toothbrushes.",
+     "quote": "Thirty-one studies met the inclusion criteria. ... Miswak statistically significantly reduced plaque accumulation and gingival inflammation, performing comparably to or better than conventional toothbrushes.",
      "says": {
       "en": "A 2026 review of 31 studies found that one kind of chew stick, miswak, reduced plaque and gum inflammation about as well as a toothbrush.",
       "zh": "2026 年一篇综述看了 31 项研究，发现一种叫米斯瓦克（miswak）的嚼木棍，减少牙菌斑和牙龈发炎的效果和牙刷差不多。",
@@ -9545,10 +9523,10 @@
      "claim": "use fluoride toothpaste twice a day",
      "quote": "Twice-daily tooth brushing with fluoride-containing toothpaste (1000 to 1500 ppm) should be encouraged.",
      "says": {
-      "en": "Twice-daily fluoride toothpaste is recommended for everyone.",
-      "zh": "建议每天两次用含氟牙膏。",
-      "yue": "建議每日用兩次含氟牙膏。",
-      "es": "Se recomienda usar pasta de dientes con flúor dos veces al día."
+      "en": "WHO says that brushing twice a day with toothpaste that contains fluoride (1000 to 1500 ppm) should be encouraged.",
+      "zh": "世界卫生组织说，应当提倡每天用含氟（1000 到 1500 ppm）的牙膏刷牙两次。",
+      "yue": "世衛話，應該鼓勵用含氟（1000 至 1500 ppm）嘅牙膏，每日刷牙兩次。",
+      "es": "La OMS dice que debe fomentarse el cepillado dos veces al día con pasta de dientes que contenga flúor (de 1000 a 1500 ppm)."
      }
     }
    ],
@@ -9607,10 +9585,10 @@
      "claim": "Use the danger list more strictly for children",
      "quote": "Not feeding well or cannot drink or breastfeed Vomiting everything Seizures/convulsions",
      "says": {
-      "en": "WHO's danger signs for a child include not being able to drink or breastfeed and vomiting everything.",
-      "zh": "世界卫生组织列出的儿童危险信号，包括不能喝水或吃奶，以及吃什么都吐。",
-      "yue": "世衛列出嘅細路危險徵兆，包括飲唔到嘢或者食唔到人奶，同埋食乜都嘔晒出嚟。",
-      "es": "Las señales de peligro de la OMS para un niño incluyen no poder beber ni mamar y vomitarlo todo."
+      "en": "WHO's danger signs for a child include feeding badly, not being able to drink or breastfeed, vomiting everything, and fits.",
+      "zh": "世界卫生组织列出的儿童危险信号，包括进食差、不能喝水或吃奶、吃什么都吐，以及抽搐。",
+      "yue": "世衛列出嘅細路危險徵兆，包括食得差、飲唔到嘢或者食唔到人奶、食乜都嘔晒出嚟，同埋抽筋。",
+      "es": "Las señales de peligro de la OMS para un niño incluyen no alimentarse bien, no poder beber ni mamar, vomitarlo todo y tener convulsiones."
      }
     },
     {
@@ -9620,10 +9598,10 @@
      "claim": "Learn the go-now signs",
      "quote": "The symptoms may come and go. They may get worse when you spend time in an affected room or building and get better when you leave or go outside.",
      "says": {
-      "en": "The NHS says carbon monoxide poisoning can fade outdoors and return inside the room that has the fire or stove.",
-      "zh": "英国国民保健署说，一氧化碳中毒的症状，到了屋外可能减轻，回到有火或炉子的那个房间又可能出现。",
-      "yue": "國民保健署話，一氧化碳中毒嘅徵狀，去到出面可以減輕，返入有嗰個火或者爐嘅房又會返嚟。",
-      "es": "El NHS dice que la intoxicación por monóxido de carbono puede disminuir al aire libre y volver dentro del cuarto que tiene el fuego o la estufa."
+      "en": "The NHS says the symptoms of carbon monoxide poisoning may come and go: worse in the affected room or building, better when you go outside.",
+      "zh": "英国国民保健署说，一氧化碳中毒的症状可能时有时无：待在受影响的房间或房子里会加重，到了屋外会减轻。",
+      "yue": "國民保健署話，一氧化碳中毒嘅徵狀可能時有時冇：喺受影響嘅房或者屋入面會差啲，去返出面就會好啲。",
+      "es": "El NHS dice que los síntomas de la intoxicación por monóxido de carbono pueden ir y venir: empeoran en el cuarto o edificio afectado y mejoran cuando sales al aire libre."
      }
     },
     {
@@ -9738,7 +9716,7 @@
      "at": "Chapter IV, Corn, 'Planting'",
      "relation": "supports",
      "claim": "plant by the leaves, not by the date",
-     "quote": "We knew when corn planting time came by observing the leaves of the wild gooseberry bushes.",
+     "quote": "We knew when corn planting time came by observing the leaves of the wild gooseberry bushes. This bush is the first of the woods to leaf in the spring. ... when they saw that the wild gooseberry bushes were almost in full leaf, they said, \"It is time for you to begin planting corn!\"",
      "says": {
       "en": "Hidatsa women began planting corn when the wild gooseberry, the first bush to leaf, was almost in full leaf.",
       "zh": "希达察（Hidatsa）妇女看到野醋栗快要长满叶子时，就开始种玉米；野醋栗是最早长叶的灌木。",
@@ -9764,7 +9742,7 @@
      "at": "Chapter 1, 'Radiation frost'",
      "relation": "supports",
      "claim": "a dry frost can leave no ice",
-     "quote": "A \"black\" frost occurs when temperature falls below 0 °C and no ice forms on the surface.",
+     "quote": "A \"black\" frost occurs when temperature falls below 0 °C and no ice forms on the surface. If the humidity is sufficiently low, then the surface temperature might not reach the ice point temperature and no frost will form. ... hoar frosts usually cause less damage than black frosts.",
      "says": {
       "en": "In dry air it can freeze hard enough to hurt plants and leave no white frost at all.",
       "zh": "空气干燥时，天可以冷到冻坏植物，却一点白霜也不结。",
@@ -9820,14 +9798,14 @@
     {
      "work": "columella-1745",
      "at": "Book II, chapter II, page 53",
-     "relation": "supports",
-     "claim": "stickiness in a squeezed clod as a sign of soil quality",
-     "quote": "you sprinkle a very little water upon a clod of it, and knead it with your hand; and if it be glutinous, and if, when pressed with the gentlest touch, it sticks to your fingers",
+     "relation": "differs",
+     "claim": "good soil makes a lump that crumbles; a shiny, sticky ribbon is clay that needs mending",
+     "quote": "you sprinkle a very little water upon a clod of it, and knead it with your hand; and if it be glutinous, and if, when pressed with the gentlest touch, it sticks to your fingers, and, as Virgil says, When handled, clammy grows, and sticks, like pitch, Fast to the fingers. And if, when the same is thrown against the ground, it does not crumble, and fall into small bits, this tells us, that, in such matter, there is a natural inherent juice and fatness",
      "says": {
-      "en": "Columella kneads a wetted clod between his fingers: if it sticks, he reads that as a sign about the soil.",
-      "zh": "科鲁迈拉把湿土块揉捏：如果会粘手，他就拿这当作判断土质的依据。",
-      "yue": "科魯邁拉將一嚿濕泥搓嚟搓去：如果會黐手，佢就用嚟睇呢啲泥係點。",
-      "es": "Columella amasa un terrón mojado entre los dedos: si se pega, eso le dice algo sobre la tierra."
+      "en": "Columella takes a wetted clod that sticks to the fingers and does not crumble as a sign of natural fatness in the soil; this guide calls soil good when the lump crumbles, and reads a sticky ribbon as clay that needs mending.",
+      "zh": "科鲁迈拉把沾湿后粘手、又不会碎开的土块，看作土里天生肥沃的标志；本指南说的好土，是能捏成团、一戳就散的，又黏又像缎带的则是需要改良的黏土。",
+      "yue": "科魯邁拉攞一嚿濕泥，如果佢黐手、掟落地又唔散，就當係啲泥天生肥沃嘅記號；呢篇指南就話，一篤就散嘅先係好泥，黐黐哋嘅泥帶就係要慢慢執好嘅黏土。",
+      "es": "Columella toma un terrón mojado que se pega a los dedos y no se desmorona como señal de una grasa natural en la tierra; esta guía llama buena a la tierra cuando el terrón se desmorona, y lee una cinta pegajosa como arcilla que hay que mejorar."
      }
     },
     {
@@ -9936,7 +9914,7 @@
      "at": "Chapter VIII, 'Tramps Afield', at figures 98 to 100",
      "relation": "history",
      "claim": "build the pile in layers of rich and earthy stuff and let it ferment",
-     "quote": "men had brought waste from the stables of Shanghai fifteen miles by water, depositing it upon the canal bank between layers of thin mud dipped from the canal, and left it to ferment",
+     "quote": "Four months before the camera fixed the activity shown, men had brought waste from the stables of Shanghai fifteen miles by water, depositing it upon the canal bank between layers of thin mud dipped from the canal, and left it to ferment",
      "says": {
       "en": "King watched farmers near Shanghai layer stable waste with canal mud and leave it four months to ferment.",
       "zh": "金（F. H. King）看到上海附近的农民把牲口棚里的粪肥和运河泥一层层叠起来，放四个月发酵。",
@@ -9956,10 +9934,10 @@
     "rights_basis": "published 1911; author died 1911 (the Archive page itself states no rights)",
     "page_url": "https://archive.org/details/farmersoffortyce00kinguoft",
     "shows": {
-     "en": "Men near Shanghai carry finished winter compost from the canal bank to a pit in the field, with a boat of manure and ashes in front.",
-     "zh": "上海附近，几个男人把沤好的冬季堆肥从运河岸边运到田里的一个坑，前面停着一条装着粪和灰的船。",
-     "yue": "上海附近，一班男人將整好嘅冬季堆肥由運河岸邊擔去田入面一個坑，前面有隻艇載住糞同灰。",
-     "es": "Cerca de Shanghái, unos hombres llevan compost de invierno ya terminado desde la orilla del canal hasta una fosa en el campo; al frente hay un bote con estiércol y ceniza."
+     "en": "Men near Shanghai carry winter compost from the canal bank to a pit in the field, with a boat of manure and ashes in front.",
+     "zh": "上海附近，几个男人把冬季堆肥从运河岸边运到田里的一个坑，前面停着一条装着粪和灰的船。",
+     "yue": "上海附近，一班男人將冬季堆肥由運河岸邊擔去田入面一個坑，前面有隻艇載住糞同灰。",
+     "es": "Cerca de Shanghái, unos hombres llevan compost de invierno desde la orilla del canal hasta una fosa en el campo; al frente hay un bote con estiércol y ceniza."
     }
    },
    "note": {
@@ -10001,9 +9979,9 @@
      "quote": "葵生三葉，然後澆之。〈澆用晨夕，日中便止。〉",
      "says": {
       "en": "Begin watering when the mallow has three leaves, in the morning and in the evening, and stop at midday.",
-      "zh": "葵菜长到三片叶子时开始浇水，早晚都行，中午停止浇水。",
+      "zh": "葵菜长到三片叶子时开始浇水，早上和傍晚浇，中午就停。",
       "yue": "啲葵菜生咗三片葉就開始淋水，朝早同夜晚都得，晏晝就停。",
-      "es": "Empieza a regar cuando la malva tiene tres hojas, por la mañana y por la tarde, y para al mediodía."
+      "es": "Empieza a regar cuando la malva tiene tres hojas, por la mañana y al atardecer, y deja de regar al mediodía."
      }
     },
     {
@@ -10011,7 +9989,7 @@
      "at": "Cato, On Agriculture, chapter LXI",
      "relation": "history",
      "claim": "sow a little thick, then thin",
-     "quote": "The other things of good agriculture are to sow seed plentifully, to thin the young sprouts, and to hill up the roots with earth.",
+     "quote": "What is the first principle of good agriculture? To plough well. What is the second? To plough again; and the third is to manure. ... The other things of good agriculture are to sow seed plentifully, to thin the young sprouts, and to hill up the roots with earth.",
      "says": {
       "en": "Cato's rules were to plough well, manure, sow plenty, thin the sprouts and draw earth up around the roots.",
       "zh": "加图的规矩是：把地犁好，上粪，多下种，间苗，再把土拢到根的周围。",
@@ -10044,10 +10022,10 @@
     "rights_basis": "published 1577; the page states the library believes it is not in copyright",
     "page_url": "https://archive.org/details/CAT10889940",
     "shows": {
-     "en": "A woodcut, printed sideways on the page, of gardeners pumping water from a tub so that it falls like rain over small beds with paths between them.",
-     "zh": "一幅木版画，在书页上是横着印的：园丁从大木桶里压水，让水像雨一样落在一小块一小块的畦上，畦与畦之间有走道。",
-     "yue": "一幅喺頁面上打橫印嘅木刻畫：園丁由大木桶泵水出嚟，令啲水好似落雨咁灑落一塊塊細田，田同田之間有小路。",
-     "es": "Grabado en madera, impreso de lado en la página: unos jardineros bombean agua de una tina de modo que cae como lluvia sobre camas pequeñas con senderos entre ellas."
+     "en": "A woodcut of an enclosed garden. At the left a man pumps water from a tub so that it falls in an arc over small beds with paths between them.",
+     "zh": "一幅木版画，画的是一座围起来的园子。左边一个男人从木桶里压水，水划出一道弧线，落在一小块一小块的畦上，畦与畦之间有走道。",
+     "yue": "一幅木刻畫，畫住一個圍住嘅園。左邊有個男人由木桶泵水，啲水彎彎咁灑落一塊塊細田，田同田之間有小路。",
+     "es": "Grabado en madera de un jardín cercado. A la izquierda, un hombre bombea agua de una tina, y el agua cae en arco sobre camas pequeñas con senderos entre ellas."
     }
    },
    "note": {
@@ -10070,10 +10048,10 @@
    "sources": [
     {
      "work": "pnw-toxic-squash",
-     "at": "'Cultural control'",
+     "at": "paragraph on human poisonings, and 'Cultural control'",
      "relation": "supports",
      "claim": "squash seed that may have crossed can give poisonous, bitter fruit",
-     "quote": "Avoid planting seeds that were harvested from cucurbits produced in home gardens where outcrossing could have occurred with cucurbit plants that contain cucurbitacins.",
+     "quote": "Humans in the US exposed to small amounts of zucchini containing cucurbitacins ... experienced an irritation of their intestines ... Do not eat squash or other cucurbit fruit if there is a noticeable bitterness. ... Avoid planting seeds that were harvested from cucurbits produced in home gardens where outcrossing could have occurred with cucurbit plants that contain cucurbitacins.",
      "says": {
       "en": "Do not plant home-saved squash seed if the parent may have crossed with a bitter kind, because the fruit can be poisonous.",
       "zh": "自家留的南瓜籽，如果亲本可能跟发苦的品种串过种，就不要种，因为结出的瓜可能有毒。",
@@ -10101,10 +10079,10 @@
      "claim": "how far apart kinds must grow, and how many plants to save from",
      "quote": "corn (maize) Zea mays Poaceae annual wind 800 feet–1/2 mile (244–805 m) 10 50–120 200+",
      "says": {
-      "en": "For corn: keep kinds 244 to 805 m apart, and save from 50 to 120 plants to keep the variety sound, not from one or two.",
-      "zh": "玉米：不同品种之间要隔开 244 到 805 米；想让品种保持健壮，要从 50 到 120 棵上留种，不能只从一两棵上留。",
-      "yue": "粟米嘅話：唔同品種之間要隔開 244 至 805 米，而且要由 50 至 120 棵度留種，個品種先健全，唔好淨係由一兩棵留。",
-      "es": "Para el maíz: mantén los tipos a entre 244 y 805 m de distancia, y guarda semilla de 50 a 120 plantas para conservar sana la variedad, no de una o dos."
+      "en": "For corn: keep kinds 244 to 805 m apart, and save from 50 to 120 plants to keep the variety sound.",
+      "zh": "玉米：不同品种之间要隔开 244 到 805 米；想让品种保持健壮，要从 50 到 120 棵上留种。",
+      "yue": "粟米嘅話：唔同品種之間要隔開 244 至 805 米，而且要由 50 至 120 棵度留種，個品種先健全。",
+      "es": "Para el maíz: mantén los tipos a entre 244 y 805 m de distancia, y guarda semilla de 50 a 120 plantas para conservar sana la variedad."
      }
     },
     {
@@ -10112,7 +10090,7 @@
      "at": "Chapter IV, Corn, 'Keeping two years' seed'",
      "relation": "deeper",
      "claim": "how many years seed stays good",
-     "quote": "The third year the seed was not so good; and it did not come up very well. The fourth year the seed would be dead and useless.",
+     "quote": "it would be fertile, and good to plant, the second spring after harvesting. The third year the seed was not so good; and it did not come up very well. The fourth year the seed would be dead and useless.",
      "says": {
       "en": "Her family's seed corn was good for two years, poor in the third and dead by the fourth.",
       "zh": "她家的玉米种，头两年好用，第三年就差了，到第四年已经死了。",
@@ -10161,7 +10139,7 @@
      "at": "Chapter 2, table 4",
      "relation": "supports",
      "claim": "how many days grain needs, taking the long end",
-     "quote": "INDICATIVE VALUES OF THE TOTAL GROWING PERIOD ... Barley/Oats/Wheat 120-150",
+     "quote": "these values are only rough approximations and it is much better to obtain the values locally. ... INDICATIVE VALUES OF THE TOTAL GROWING PERIOD ... Barley/Oats/Wheat 120-150",
      "says": {
       "en": "FAO gives barley, oats and wheat about 120 to 150 days from sowing to harvest, and says local values are better.",
       "zh": "联合国粮农组织给的数是：大麦、燕麦和小麦从播种到收割大约 120 到 150 天；它也说，当地的数字更好。",
@@ -10172,22 +10150,22 @@
     {
      "work": "qimin-yaoshu-2",
      "at": "大小麥第十 (barley and wheat), quoting the older Fan Shengzhi shu",
-     "relation": "supports",
+     "relation": "differs",
      "claim": "press the soil down with your feet after sowing",
      "quote": "覆土厚二寸，以足踐之，令種土相親。",
      "says": {
-      "en": "Cover the wheat seed two inches deep and tread on it, so that seed and soil hold close to each other.",
-      "zh": "麦种上盖两寸厚的土，再用脚踩实，让种子和土紧紧贴住。",
-      "yue": "小麥種子冚兩寸深嘅泥，再用腳踩實，等種子同泥土貼得緊。",
-      "es": "Cubre la semilla de trigo a dos pulgadas de hondo (unos 5 cm) y písala, para que la semilla y la tierra queden bien pegadas."
+      "en": "The old book covers the wheat seed two Chinese inches deep, deeper than the 2 to 3 cm in this guide; like this guide, it has you tread on it so that seed and soil hold close to each other.",
+      "zh": "那本古书要在麦种上盖两寸（古时的寸）厚的土，比本指南的 2 到 3 厘米深；和本指南一样，它也要人用脚把土踩实，让种子和土紧紧贴住。",
+      "yue": "本古書叫人將小麥種子冚兩中國寸深嘅泥，深過呢篇指南嘅 2 至 3 cm；同呢篇指南一樣，都係要用腳踩實，等種子同泥土貼得緊。",
+      "es": "El viejo libro cubre la semilla de trigo a dos pulgadas chinas de hondo, más que los 2 a 3 cm de esta guía; igual que esta guía, te hace pisarla para que la semilla y la tierra queden bien pegadas."
      }
     },
     {
      "work": "wilson-buffalo-bird-womans-garden",
-     "at": "Chapter IV, Corn, 'A morning's planting'",
-     "relation": "differs",
-     "claim": "how far apart to plant corn",
-     "quote": "the rows were about four feet apart, and the hills stood about the same distance apart in the row",
+     "at": "Chapter IV, Corn, 'Planting' and 'A morning's planting'",
+     "relation": "supports",
+     "claim": "corn in small hills: six to eight grains together, the hills 1.2 m apart each way",
+     "quote": "I planted about six to eight grains in a hill ... the rows were about four feet apart, and the hills stood about the same distance apart in the row",
      "says": {
       "en": "In her family's field corn was planted in small hills, six to eight grains to a hill, with the hills about four feet (1.2 m) apart each way.",
       "zh": "她家的地里，玉米种在一个个小土堆上，每堆六到八粒，土堆与土堆之间，前后左右都隔大约四英尺（1.2 米）。",
@@ -10251,10 +10229,10 @@
      "claim": "ergot can be the size of a kernel, and processing does not remove its poison",
      "quote": "While some ergot bodies are larger than wheat kernels, most are similar in size and shape.",
      "says": {
-      "en": "In wheat most ergot bodies are about the size and shape of the kernels, so do not look only for big ones.",
-      "zh": "小麦里的麦角，大多跟麦粒差不多大小、差不多形状，所以别只找个头大的。",
-      "yue": "小麥入面，大部分麥角嘅大細同形狀都同麥粒差唔多，所以唔好淨係搵大粒嗰啲。",
-      "es": "En el trigo, la mayoría de los cuerpos de cornezuelo tienen más o menos el tamaño y la forma de los granos, así que no busques solo los grandes."
+      "en": "In wheat some ergot bodies are larger than the kernels, but most are about the same size and shape.",
+      "zh": "小麦里的麦角，有些比麦粒大，但大多跟麦粒差不多大小、差不多形状。",
+      "yue": "小麥入面，有啲麥角大過麥粒，但大部分嘅大細同形狀都同麥粒差唔多。",
+      "es": "En el trigo, algunos cuerpos de cornezuelo son más grandes que los granos, pero la mayoría tiene más o menos el mismo tamaño y la misma forma."
      }
     },
     {
@@ -10288,7 +10266,7 @@
      "at": "storage chapter, at the table of moisture content",
      "relation": "supports",
      "claim": "dryness is what keeps grain",
-     "quote": "With a relative air humidity below 65-70 percent, many grain-degradation phenomena are slowed down, if not completely blocked.",
+     "quote": "With a relative air humidity below 65-70 percent, many grain-degradation phenomena are slowed down, if not completely blocked. In this sense, the \"safeguard\" moisture content is defined as that corresponding to an equilibrium with the air at 65-70 percent relative humidity. ... Rice 13.0% Wheat 13.0% Maize 13.0%",
      "says": {
       "en": "Grain dry enough to be in balance with air of 65 to 70 percent humidity spoils slowly or not at all; for wheat and maize FAO puts that at 13 percent water.",
       "zh": "粮食干到能跟湿度 65% 到 70% 的空气保持平衡，就坏得很慢，或者根本不坏；对小麦和玉米，联合国粮农组织说那是含水 13%。",
@@ -10337,12 +10315,12 @@
      "at": "opening section",
      "relation": "supports",
      "claim": "do not eat raw flour or dough",
-     "quote": "To stay safe, don't eat or taste raw (uncooked) flour, dough or batter.",
+     "quote": "most flour is a raw food. ... Cooking and baking is what kills any bacteria in flour, as well as in raw eggs that are often used with it. To stay safe, don't eat or taste raw (uncooked) flour, dough or batter.",
      "says": {
       "en": "Raw flour can carry germs that only cooking kills, so do not eat or taste it before it is baked.",
       "zh": "生面粉可能带有只有加热才能杀死的细菌，所以不要吃或尝生的面粉和面团。",
       "yue": "生麪粉可能有淨係煮熟先殺到嘅菌，所以唔好食或者試生麪粉同麪糰。",
-      "es": "La harina cruda puede llevar gérmenes que solo mata la cocción, así que no pruebes la masa cruda."
+      "es": "La harina cruda puede llevar gérmenes que solo mata la cocción, así que no comas ni pruebes la harina ni la masa antes de cocinarlas."
      }
     },
     {
@@ -10360,10 +10338,10 @@
     },
     {
      "work": "landis-sourdough-2021",
-     "at": "Discussion",
+     "at": "Abstract and Discussion",
      "relation": "deeper",
      "claim": "where the wild yeast in a starter comes from",
-     "quote": "Contradicting widespread beliefs about the regionality of sourdough microbiomes (e.g. the famous 'San Francisco sourdough'), our comprehensive sampling demonstrates that geographic location does not determine sourdough microbial composition.",
+     "quote": "we determined the microbial diversity of 500 sourdough starters from four continents. ... Contradicting widespread beliefs about the regionality of sourdough microbiomes (e.g. the famous 'San Francisco sourdough'), our comprehensive sampling demonstrates that geographic location does not determine sourdough microbial composition.",
      "says": {
       "en": "After sampling 500 starters, the authors found that where a starter lives does not decide which microbes are in it.",
       "zh": "作者们取样了 500 份酵种，发现酵种养在哪里，并不决定里面有哪些微生物。",
@@ -10376,7 +10354,7 @@
      "at": "Overview",
      "relation": "deeper",
      "claim": "making bread of maize alone, day after day",
-     "quote": "The disease is classically associated with a diet based on non-alkali-treated maize.",
+     "quote": "Pellagra is due to a lack of the vitamin niacin and/or its precursor tryptophan, an essential amino acid. The disease is classically associated with a diet based on non-alkali-treated maize.",
      "says": {
       "en": "Pellagra, a disease of lacking niacin, is the classic risk of living mostly on maize that was not first treated with something alkaline.",
       "zh": "糙皮病是缺少烟酸的病；主要靠玉米过活，玉米又没有先用碱性的东西处理过，最典型的风险就是得这种病。",
@@ -10513,20 +10491,20 @@
      "at": "'How to report suspected bird flu'",
      "relation": "supports",
      "claim": "suspected bird flu is reported at once",
-     "quote": "If you suspect bird flu in poultry or other captive birds, you must report it immediately",
+     "quote": "If you suspect bird flu in poultry or other captive birds, you must report it immediately to the Animal and Plant Health Agency",
      "says": {
-      "en": "Suspected bird flu has to be reported to the authorities at once, not only to neighbours.",
-      "zh": "怀疑是禽流感，就必须马上报告主管部门，不能只告诉邻居。",
-      "yue": "懷疑係禽流感，就要即刻報告當局，唔係淨係話俾鄰居知。",
-      "es": "Si se sospecha gripe aviar, hay que avisar a las autoridades de inmediato, no solo a los vecinos."
+      "en": "In Britain, if you suspect bird flu in poultry or other captive birds, you must report it immediately to the animal health agency.",
+      "zh": "在英国，怀疑家禽或其他圈养的鸟得了禽流感，必须立即报告动物卫生部门。",
+      "yue": "喺英國，如果懷疑家禽或者其他飼養嘅雀鳥有禽流感，就一定要即刻報告動物衛生機構。",
+      "es": "En Gran Bretaña, si sospechas que hay gripe aviar en aves de corral u otras aves en cautiverio, debes avisar de inmediato a la agencia de sanidad animal."
      }
     },
     {
      "work": "fda-eggs",
-     "at": "opening lines",
+     "at": "opening lines, and the advice on cooking eggs",
      "relation": "deeper",
      "claim": "a clean, whole egg can still carry germs",
-     "quote": "Fresh eggs, even those with clean, uncracked shells, may contain bacteria called Salmonella that can cause foodborne illness",
+     "quote": "Fresh eggs, even those with clean, uncracked shells, may contain bacteria called Salmonella that can cause foodborne illness ... Cook eggs until both the yolk and the white are firm.",
      "says": {
       "en": "Even a fresh, clean, uncracked egg may hold Salmonella; the same page says to cook eggs until white and yolk are firm.",
       "zh": "就算是新鲜、干净、没有裂的鸡蛋，也可能带着沙门氏菌；同一页还说，鸡蛋要做熟，直到蛋白和蛋黄都凝固。",
@@ -10539,7 +10517,7 @@
      "at": "first paragraphs",
      "relation": "supports",
      "claim": "no kitchen scraps for hens",
-     "quote": "It remains illegal to feed catering waste, kitchen scraps, meat or meat products to farmed animals.",
+     "quote": "not to feed catering or kitchen waste to livestock such as pigs and poultry, even if they are being kept as pets. It remains illegal to feed catering waste, kitchen scraps, meat or meat products to farmed animals. This is to prevent the introduction and spread of potentially devastating notifiable animal diseases",
      "says": {
       "en": "In Britain it is against the law to give kitchen scraps to hens, even pet hens, because scraps can carry animal disease.",
       "zh": "在英国，拿厨余喂母鸡是违法的，当宠物养的也不行，因为厨余可能带着动物的疫病。",
@@ -10637,10 +10615,10 @@
     },
     {
      "work": "merck-grain-overload",
-     "at": "'Etiology and Pathogenesis'",
+     "at": "opening summary",
      "relation": "supports",
      "claim": "spilled grain or a sudden change of feed can kill",
-     "quote": "associated with overingestion or a sudden change to rapidly fermentable concentrate feeds (eg, corn, barley, or wheat)",
+     "quote": "Grain overload is an acute disease of ruminants ... and in severe cases, death. ... associated with overingestion or a sudden change to rapidly fermentable concentrate feeds (eg, corn, barley, or wheat)",
      "says": {
       "en": "Grain overload follows eating too much corn, barley or wheat, or changing to it suddenly, and severe cases die.",
       "zh": "玉米、大麦或小麦吃得太多，或者突然换成吃这些，就会得“谷物过食”这种病，严重的会死。",
@@ -10702,7 +10680,7 @@
      "at": "Chapter 3, 'Milk hygiene'",
      "relation": "supports",
      "claim": "a washed udder must be dried",
-     "quote": "If udder washing is necessary, then drying afterwards is essential.",
+     "quote": "Wash off visible dirt from udders and teats prior to applying the teat-cups. If udder washing is necessary, then drying afterwards is essential.",
      "says": {
       "en": "If you wash the udder you must also dry it before milking.",
       "zh": "如果洗了乳房，挤奶之前就必须擦干。",
@@ -10717,10 +10695,10 @@
      "claim": "never pull the teat down, except gently on a small one",
      "quote": "The other method is followed by most goat milkers and is a very satisfactory way of milking. The teat is grasped between the first finger and the thumb close to the udder and drawn down the entire length",
      "says": {
-      "en": "In 1918 most goat milkers drew the teat down between finger and thumb, which the government called satisfactory for small teats.",
-      "zh": "1918 年，大多数挤奶的人是用拇指和手指把乳头往下捋的，政府认为对小乳头来说完全可以接受。",
-      "yue": "1918 年，大部分揸牛奶嘅人都係用手指公同手指捋落個乳頭，政府覺得對細粒嘅乳頭嚟講完全得。",
-      "es": "En 1918 la mayoría de los ordeñadores bajaba el pezón con el pulgar y el índice, algo que el gobierno consideraba muy satisfactorio para pezones pequeños."
+      "en": "In 1918 a US government bulletin said that most goat milkers drew the teat down between finger and thumb, and called it a very satisfactory way of milking; this guide keeps it for teats too small for the whole hand.",
+      "zh": "1918 年，美国政府的一本小册子说，大多数挤羊奶的人是用手指和拇指把奶头往下捋的，还说这是很令人满意的挤法；本指南只在奶头太小、整只手握不住时才这样挤。",
+      "yue": "1918 年美國政府一份小冊子話，大部分擠山羊奶嘅人，都係用手指公同手指捏住奶頭一路捋落去，仲話呢個方法好令人滿意；呢篇指南就淨係奶頭太細、成隻手揸唔到嗰陣先用。",
+      "es": "En 1918 un boletín del gobierno de Estados Unidos decía que la mayoría de quienes ordeñaban cabras bajaba el pezón entre el pulgar y el índice, y lo llamaba una forma muy satisfactoria de ordeñar; esta guía lo reserva para pezones demasiado pequeños para la mano entera."
      }
     },
     {
@@ -10800,10 +10778,10 @@
     },
     {
      "work": "qimin-yaoshu-6",
-     "at": "養羊第五十七, 作漉酪法 (making drained curd)",
+     "at": "養羊第五十七, 作酪法 (making curd) and 作漉酪法 (making drained curd)",
      "relation": "history",
      "claim": "hang the curd in a cloth and let the whey drip out",
-     "quote": "取好淳酪，生布袋盛，懸之，當有水出滴滴然下。",
+     "quote": "四五沸便止 ... 取好淳酪，生布袋盛，懸之，當有水出滴滴然下。",
      "says": {
       "en": "Put good thick curd in a cloth bag and hang it up; water will come out drop by drop. The milk for this curd was boiled first, four or five times up.",
       "zh": "取上好的浓稠凝乳，装进布袋吊起来，水会一滴一滴往外滴。做这种凝乳的奶先煮过，滚上四五回。",
@@ -10966,7 +10944,7 @@
      "at": "'If you suspect anthrax'",
      "relation": "supports",
      "claim": "do not move, skin or open an animal that may have died of anthrax, and report it",
-     "quote": "do not move, skin or open the carcass of any suspect animal",
+     "quote": "contact your local APHA office immediately and isolate the animal or carcass ... do not move, skin or open the carcass of any suspect animal",
      "says": {
       "en": "If anthrax is possible, leave the body where it is: do not move it, skin it or open it, and report it.",
       "zh": "如果有可能是炭疽，尸体就留在原地：不要搬动，不要剥皮，不要切开，并且要报告。",
@@ -11012,10 +10990,10 @@
     "rights_basis": "US Department of Agriculture bulletin; the page states the library believes it is not in copyright",
     "page_url": "https://archive.org/details/CAT87203157",
     "shows": {
-     "en": "A man kneels in a field and holds a shallow pan of milk for a young goat to drink.",
-     "zh": "一个男人跪在田里，端着一只浅盆，给小山羊喝奶。",
-     "yue": "一個男人跪喺田度，攞住一淺盆奶俾隻山羊仔飲。",
-     "es": "Un hombre arrodillado en un campo sostiene un recipiente bajo con leche para que beba un cabrito."
+     "en": "A man squats in a field and holds a shallow pan of milk for a young goat to drink.",
+     "zh": "一个男人蹲在田里，端着一只浅盆，给小山羊喝奶。",
+     "yue": "一個男人踎喺田度，攞住一淺盆奶俾隻山羊仔飲。",
+     "es": "Un hombre en cuclillas en un campo sostiene un recipiente bajo con leche para que beba un cabrito."
     }
    },
    "note": {
@@ -11173,7 +11151,7 @@
     "shows": {
      "en": "Two men in an open log shed boil lye down to potash in a large iron pot over a fire.",
      "zh": "两个男人在一座敞开的圆木棚里，用架在火上的大铁锅把碱水熬成钾碱。",
-     "yue": "兩個男人喺一個冇圍牆嘅木棚入面，用一個大鐵煲喺火上面將鹼水煲乾成鉀鹼。",
+     "yue": "兩個男人喺一個用原木砌、前面敞開嘅棚入面，用一個大鐵煲喺火上面將鹼水煲乾成鉀鹼。",
      "es": "En un cobertizo abierto de troncos, dos hombres hierven lejía hasta reducirla a potasa en una gran olla de hierro sobre el fuego."
     }
    },
@@ -11213,7 +11191,7 @@
      "at": "Abstract",
      "relation": "supports",
      "claim": "soap carries germs off the hands better than water alone",
-     "quote": "Handwashing with water alone reduced the presence of bacteria to 23% (p < 0.001). Handwashing with plain soap and water reduced the presence of bacteria to 8%",
+     "quote": "Bacteria of potential faecal origin (mostly Enterococcus and Enterobacter spp.) were found after no handwashing in 44% of samples. Handwashing with water alone reduced the presence of bacteria to 23% (p < 0.001). Handwashing with plain soap and water reduced the presence of bacteria to 8%",
      "says": {
       "en": "Bacteria that may come from faeces were found in 23% of samples after washing with water alone and in 8% after washing with plain soap.",
       "zh": "只用水洗过之后，23% 的样本里找到了可能来自粪便的细菌；用普通肥皂洗过之后，是 8%。",
@@ -11347,10 +11325,10 @@
     "rights_basis": "published July 1804; the page carries the Public Domain Mark",
     "page_url": "https://wellcomecollection.org/works/pzhfkqdc",
     "shows": {
-     "en": "Men load and fire stone lime kilns while donkeys and a boat carry the lime away.",
-     "zh": "男人们往石砌的石灰窑里装料、烧火，驴子和一条船把石灰运走。",
-     "yue": "一班男人喺石砌嘅石灰窰度入料、燒火，驢仔同一隻船就將啲石灰運走。",
-     "es": "Unos hombres cargan y encienden hornos de cal hechos de piedra mientras unos burros y un bote se llevan la cal."
+     "en": "Two men work on top of a smoking stone lime kiln. Around them pack animals carry boxes and barrels, and a cart stands beside a sailing boat.",
+     "zh": "两个男人在一座冒着烟的石砌石灰窑顶上干活。四周画着驮箱子和木桶的牲口，还有一辆大车停在帆船旁边。",
+     "yue": "兩個男人喺一個出緊煙嘅石砌石灰窰頂做嘢。周圍畫住啲馱住箱同木桶嘅牲口，仲有架車停喺一隻帆船隔籬。",
+     "es": "Dos hombres trabajan encima de un horno de cal de piedra que echa humo. Alrededor, unos animales de carga llevan cajas y barriles, y hay una carreta junto a un velero."
     }
    },
    "note": {
@@ -11450,7 +11428,7 @@
      "quote": "At the end of this time the hide should be evenly colored all the way through, without any white or raw streak in the center of a cut edge.",
      "says": {
       "en": "A finished hide is evenly coloured right through, with no white or raw streak in the middle of a cut edge.",
-      "zh": "鞣好的皮从里到外颜色均匀，切口中间没有一道发白的或生的。",
+      "zh": "鞣好的皮从里到外颜色均匀，切口中间没有发白或还生着的条纹。",
       "yue": "一張鞣好嘅皮，由外到內顏色都均勻，切口中間冇白色或者生皮嘅紋。",
       "es": "Una piel terminada tiene un color parejo de lado a lado, sin ninguna veta blanca o cruda en el medio de un borde cortado."
      }
@@ -11488,10 +11466,10 @@
      "claim": "leave deer brains alone where chronic wasting disease occurs, and handle the head as little as possible",
      "quote": "If you use parts of the carcass to tan the hide, it is recommended that you minimize handling of the animal’s head and brain as much as possible",
      "says": {
-      "en": "People who tan with parts of a deer, elk, caribou or moose are advised to handle its head and brain as little as possible.",
-      "zh": "用鹿、马鹿、驯鹿或驼鹿身上的部位来鞣皮的人，得到的建议是尽量少碰它的头和脑。",
-      "yue": "用鹿、馬鹿、北美馴鹿或者駝鹿身上嘅部分嚟鞣皮嘅人，建議盡量少掂隻動物嘅頭同腦。",
-      "es": "A quienes curten con partes de un venado, un uapití, un caribú o un alce se les aconseja tocar lo menos posible la cabeza y los sesos del animal."
+      "en": "People who tan a hide with parts of the animal are advised to handle its head and brain as little as possible.",
+      "zh": "用动物自身的部位来鞣皮的人，得到的建议是尽量少碰它的头和脑。",
+      "yue": "用隻動物自己嘅部分嚟鞣皮嘅人，建議盡量少掂佢嘅頭同腦。",
+      "es": "A quienes curten la piel con partes del propio animal se les aconseja tocar lo menos posible la cabeza y los sesos."
      }
     }
    ],
@@ -11594,10 +11572,10 @@
     "rights_basis": "printed in Paris between 1700 and 1799; the page carries the Public Domain Mark",
     "page_url": "https://wellcomecollection.org/works/pqpg5vrr",
     "shows": {
-     "en": "A workshop where a man lowers a frame hung with many candles into a round vat.",
-     "zh": "一间作坊里，一个男人把挂着许多蜡烛的架子往一只圆缸里放。",
-     "yue": "一個工場，入面有個男人將一個掛滿蠟燭嘅架放落一個圓桶度。",
-     "es": "Un taller donde un hombre baja a una tina redonda un bastidor con muchas velas colgadas."
+     "en": "A candle workshop: a worker standing on a step holds a ladle to the candles that hang from a hoop above a wide round pan. Others work at a table and at a large drum.",
+     "zh": "一间蜡烛作坊：一个工人站在踏凳上，把长勺举到一圈蜡烛旁边，蜡烛挂在圆架上，下面是一只宽口圆锅。另外两个人分别在桌边和一只大转轮旁干活。",
+     "yue": "一間蠟燭工場：一個工人踩住踏腳凳，攞住隻殼湊近啲蠟燭，啲蠟燭掛喺圓架上面，下面係一個闊口圓鑊。另外兩個人，一個喺枱邊，一個喺大轉輪隔籬做嘢。",
+     "es": "Un taller de velas: un trabajador, de pie sobre un escalón, acerca un cucharón a las velas que cuelgan de un aro sobre un recipiente ancho y redondo. Otros dos trabajan en una mesa y junto a un gran tambor."
     }
    },
    "note": {
@@ -11711,7 +11689,7 @@
      "at": "section 3, 'Retting of Stems for Fiber Extraction'",
      "relation": "supports",
      "claim": "five to seven days in warm summer water, longer in cold",
-     "quote": "flax stems were pulled and submerged in bodies of water, for example, lakes, rivers, and ponds, for five to seven days",
+     "quote": "In traditional water retting, as practiced in western Europe when the linen industry was flourishing, flax stems were pulled and submerged in bodies of water, for example, lakes, rivers, and ponds, for five to seven days",
      "says": {
       "en": "In western Europe flax was traditionally sunk in lakes, rivers and ponds for five to seven days.",
       "zh": "在西欧，传统的做法是把亚麻沉进湖、河和池塘里，泡五到七天。",
@@ -11734,10 +11712,10 @@
     },
     {
      "work": "noweir-flax-dust",
-     "at": "abstract",
+     "at": "title and abstract",
      "relation": "supports",
      "claim": "dust from working dry flax by hand harms the lungs",
-     "quote": "workers handling and processing flax are exposed to high concentrations of dust; the levels of dust at hackling and combing are considerably higher than at batting and spinning",
+     "quote": "Dust exposure in manual flax processing in Egypt. ... flax is processed in small workshops or homes ... workers handling and processing flax are exposed to high concentrations of dust; the levels of dust at hackling and combing are considerably higher than at batting and spinning",
      "says": {
       "en": "In small workshops and homes in Egypt, people working flax by hand breathed a great deal of dust, most of all when combing it.",
       "zh": "在埃及的小作坊和家里，手工加工亚麻的人吸进大量粉尘，梳麻的时候最多。",
@@ -11801,23 +11779,23 @@
      "claim": "wash at about 50 °C, never above 60; Watson stops at 49 °C (120 °F)",
      "quote": "The temperature of wash water is never allowed to go above 120 deg. F.",
      "says": {
-      "en": "Wash water for wool is never allowed above 120 °F, about 49 °C.",
-      "zh": "洗羊毛的水，绝不允许超过 120 °F，约 49 °C。",
-      "yue": "洗羊毛嘅水，點都唔准熱過 120 °F，大約係 49 °C。",
-      "es": "El agua para lavar lana nunca debe pasar de 120 °F, unos 49 °C."
+      "en": "Watson never allows wash water for wool above 120 °F, about 49 °C; this guide washes at about 50 °C and never goes above 60 °C.",
+      "zh": "沃森说，洗羊毛的水绝不能超过 120 °F，约 49 °C；本指南用大约 50 °C 的水洗，绝不超过 60 °C。",
+      "yue": "Watson 話，洗羊毛嘅水點都唔准熱過 120 °F，大約係 49 °C；呢篇指南用大約 50 °C 嘅水洗，永遠唔會熱過 60 °C。",
+      "es": "Watson nunca deja que el agua de lavar lana pase de 120 °F, unos 49 °C; esta guía lava a unos 50 °C y nunca pasa de 60 °C."
      }
     },
     {
      "work": "asi-processing-wool",
      "at": "'Washing and Scouring'",
-     "relation": "supports",
+     "relation": "differs",
      "claim": "hot water is needed to clear the grease, but boiling is too much",
      "quote": "The first wash waters are warm—up to 140 degrees F—and the rinses are cold.",
      "says": {
-      "en": "In wool mills the first washes go up to 140 °F, which is 60 °C, and the rinses are cold.",
-      "zh": "在毛纺厂里，头几遍洗的水最热到 140 °F，也就是 60 °C，漂洗用冷水。",
-      "yue": "喺羊毛廠，頭幾輪洗嘅水最熱去到 140 °F，即係 60 °C，過水就用凍水。",
-      "es": "En las fábricas de lana, los primeros lavados llegan hasta 140 °F, que son 60 °C, y los enjuagues son fríos."
+      "en": "In wool mills the first washes go up to 140 °F, which is 60 °C, and the rinses are cold; this guide keeps every bath about the same temperature, the rinse too.",
+      "zh": "在毛纺厂里，头几遍洗的水最热到 140 °F，也就是 60 °C，漂洗用冷水；本指南每盆水的温度都差不多，漂洗的那盆也一样。",
+      "yue": "喺羊毛廠，頭幾輪洗嘅水最熱去到 140 °F，即係 60 °C，過水就用凍水；呢篇指南就每一盆水都保持差唔多一樣嘅溫度，過水嗰盆都係。",
+      "es": "En las fábricas de lana, los primeros lavados llegan hasta 140 °F, que son 60 °C, y los enjuagues son fríos; esta guía mantiene todos los baños más o menos a la misma temperatura, también el enjuague."
      }
     },
     {
@@ -11825,7 +11803,7 @@
      "at": "'Protecting Items in Storage'",
      "relation": "supports",
      "claim": "store wool clean in a tight container; little is known about herbs",
-     "quote": "You can place insect repellents such as herbal oils into the storage container, but little is known about their effectiveness.",
+     "quote": "When storing susceptible items, be sure they are clean and pest free, and place them in an airtight container. You can place insect repellents such as herbal oils into the storage container, but little is known about their effectiveness.",
      "says": {
       "en": "Little is known about whether herbal oils work against clothes moths; what the page asks for is clean wool in an airtight container.",
       "zh": "草药精油对付衣蛾管不管用，人们知道得很少；那一页要求的是，把干净的羊毛放在密封的容器里。",
@@ -11987,10 +11965,10 @@
     "rights_basis": "Project Gutenberg's page says public domain in the USA",
     "page_url": "https://www.gutenberg.org/ebooks/25731",
     "shows": {
-     "en": "Two women kneel at a loom pegged to the ground; one holds the long flat stick that beats the weft down.",
-     "zh": "两个女人跪在一架用木桩固定在地上的织机旁；一个拿着长长的扁木棍，把纬线打下去。",
-     "yue": "兩個女人跪喺一個用木釘釘喺地下嘅織架隔籬；其中一個揸住將緯線打落去嘅長扁木條。",
-     "es": "Dos mujeres están arrodilladas ante un telar sujeto al suelo con estacas; una sostiene el palo largo y plano que aprieta la trama."
+     "en": "Two women squat on either side of a loom pegged to the ground. The one on the right holds the long flat stick that beats the weft down.",
+     "zh": "一架用木桩固定在地上的织机，两个女人蹲在两边。右边那个拿着长长的扁木棍，用来把纬线打下去。",
+     "yue": "一個用木釘釘喺地下嘅織架，兩個女人踎喺兩邊。右邊嗰個揸住將緯線打落去嘅長扁木條。",
+     "es": "Dos mujeres están en cuclillas a los lados de un telar sujeto al suelo con estacas. La de la derecha sostiene el palo largo y plano que aprieta la trama."
     }
    },
    "note": {
@@ -12016,7 +11994,7 @@
      "at": "section 'Felting shrinkage', Figure 3",
      "relation": "supports",
      "claim": "the scales let fibres slide only one way, like a ratchet",
-     "quote": "the scale edge of one fiber locks into the inter-scale gap of another fiber like a ‘ratchet’ mechanism",
+     "quote": "under mechanical agitation, friction, and pressure in the presence of moisture and heat, the scale edge of one fiber locks into the inter-scale gap of another fiber like a ‘ratchet’ mechanism",
      "says": {
       "en": "Under rubbing, moisture and heat, the scale edge of one wool fibre catches in the gap between scales on another, like a ratchet.",
       "zh": "在揉搓、潮气和热的作用下，一根羊毛纤维的鳞片边会卡进另一根纤维的鳞片缝里，就像棘轮。",
@@ -12055,12 +12033,12 @@
      "at": "Results and Discussion, on early fibre work",
      "relation": "history",
      "claim": "how old cloth is: marks of weaving in clay about 28,000 years old",
-     "quote": "impressions on fired clay from Gravettian sites in Moravia as early as 28 ka",
+     "quote": "Other early indirect evidence of fibre technology is impressions on fired clay from Gravettian sites in Moravia as early as 28 ka ... These impressions reveal weaving technology and the production of textiles.",
      "says": {
       "en": "Marks pressed into fired clay about 28,000 years ago are early evidence of fibre work, and the paper says they show weaving.",
       "zh": "大约 28,000 年前压在烧过的黏土上的印痕，是纤维活计的早期证据；论文说，它们显示的是编织。",
       "yue": "大約 28,000 年前壓喺燒過嘅泥上面嘅痕，係纖維工藝嘅早期證據，論文話嗰啲痕顯示嘅係編織。",
-      "es": "Unas marcas impresas en arcilla cocida hace unos 28,000 años son evidencia temprana del trabajo con fibras, y el artículo dice que muestran tejido."
+      "es": "Unas marcas impresas en arcilla cocida hace unos 28 000 años son evidencia temprana del trabajo con fibras, y el artículo dice que muestran tejido."
      }
     }
    ],
@@ -12075,10 +12053,10 @@
     "rights_basis": "Wellcome Collection marks it Public Domain Mark: use for any purpose without restriction under copyright law",
     "page_url": "https://wellcomecollection.org/works/akzk846f",
     "shows": {
-     "en": "Three hatters at work: one leans over a bench beside a steaming tub, one trims a hat, and finished hats stand on the racks.",
-     "zh": "三个做帽子的人在干活：一个俯在工作台上，旁边是冒热气的木桶，一个在修剪帽子，做好的帽子摆在架子上。",
-     "yue": "三個帽匠做緊嘢：一個喺冒住蒸氣嘅桶隔籬，彎身喺工作枱度做，一個修緊一頂帽，架上面擺住整好嘅帽。",
-     "es": "Tres sombrereros trabajando: uno se inclina sobre un banco junto a una tina humeante, otro recorta un sombrero, y en los estantes hay sombreros terminados."
+     "en": "Three hatters at work: one leans over a bench beside a tub, one trims a hat, and finished hats stand on the racks.",
+     "zh": "三个做帽子的人在干活：一个俯在工作台上，旁边是一只木桶，一个在修剪帽子，做好的帽子摆在架子上。",
+     "yue": "三個帽匠做緊嘢：一個喺木桶隔籬，彎身喺工作枱度做，一個修緊一頂帽，架上面擺住整好嘅帽。",
+     "es": "Tres sombrereros trabajando: uno se inclina sobre un banco junto a una tina, otro recorta un sombrero, y en los estantes hay sombreros terminados."
     }
    },
    "note": {
@@ -12163,10 +12141,10 @@
     "rights_basis": "Wellcome Collection marks it Public Domain Mark: use for any purpose without restriction under copyright law",
     "page_url": "https://wellcomecollection.org/works/dcsdfcbb",
     "shows": {
-     "en": "A tailor cuts cloth with shears at a table while two men sit cross-legged behind him, sewing by hand.",
-     "zh": "一位裁缝在桌前用大剪刀裁布，身后两个男人盘腿坐着，用手缝衣服。",
-     "yue": "一個裁縫喺枱面用大較剪剪布，後面有兩個男人盤膝坐住，用手縫緊嘢。",
-     "es": "Un sastre corta tela con tijeras en una mesa mientras dos hombres, sentados detrás de él con las piernas cruzadas, cosen a mano."
+     "en": "A tailor cuts cloth with shears at a table while two men sit behind him, sewing by hand.",
+     "zh": "一位裁缝在桌前用大剪刀裁布，身后坐着两个男人，用手缝衣服。",
+     "yue": "一個裁縫喺枱面用大較剪剪布，後面坐住兩個男人，用手縫緊嘢。",
+     "es": "Un sastre corta tela con tijeras en una mesa mientras dos hombres, sentados detrás de él, cosen a mano."
     }
    },
    "note": {
@@ -12276,16 +12254,16 @@
   "leather-goods": {
    "sources": [
     {
-     "work": "medlineplus-tetanus",
-     "at": "'Prevention'",
+     "work": "cdc-tetanus-clinical",
+     "at": "'Assessment' and 'Vaccination recommended'",
      "relation": "supports",
-     "claim": "after a puncture, a booster is due if the last was more than ten years ago",
-     "quote": "Older teenagers and adults who get injuries, especially puncture-type wounds, should get a tetanus booster if it has been more than 10 years since the last booster.",
+     "claim": "after a puncture, a booster is due if the last was more than ten years ago, and after a dirty one five",
+     "quote": "The following are examples of dirty or major wounds: Penetrating or puncture wounds ... For clean and minor wounds People with a complete tetanus primary series who received their last tetanus vaccine 10 or more years ago. For dirty or major wounds People with a complete tetanus primary series who received their last tetanus vaccine 5 or more years ago.",
      "says": {
-      "en": "After an injury, above all a puncture, an adult whose last tetanus booster was more than ten years ago should get another.",
-      "zh": "受了伤，尤其是扎伤，成年人如果上一次破伤风加强针已经过了十年以上，就应该再打一针。",
-      "yue": "受傷之後，尤其係俾嘢督穿，成年人如果上一次打破傷風加強針已經係超過十年前，就應該再打一針。",
-      "es": "Después de una herida, sobre todo si es una punción, un adulto cuyo último refuerzo contra el tétanos fue hace más de diez años debería ponerse otro."
+      "en": "The US health agency counts puncture wounds as dirty or major. For those it recommends a new tetanus vaccine if the last was five or more years ago; for clean, minor wounds, ten or more.",
+      "zh": "美国疾控中心把扎伤算作脏的或严重的伤口：上一次打破伤风疫苗如果已过五年或更久，就建议再打一针；干净的小伤口，则是十年或更久。",
+      "yue": "美國疾控中心將督穿嘅傷口當係污糟或者嚴重傷口：上次打破傷風疫苗如果過咗五年或者以上，就建議再打一針；乾淨嘅細傷口，就係十年或者以上。",
+      "es": "La agencia de salud de EE. UU. cuenta las punciones entre las heridas sucias o graves: para ellas recomienda otra vacuna contra el tétanos si la última fue hace cinco años o más; para heridas limpias y leves, hace diez o más."
      }
     },
     {
@@ -12303,10 +12281,10 @@
     },
     {
      "work": "pinhasi-areni-shoe",
-     "at": "Results, description of the shoe",
+     "at": "Introduction, and Results, description of the shoe",
      "relation": "history",
      "claim": "a one-piece shoe gathered around the foot with a lace",
-     "quote": "was made from a single piece of hide leather that wrapped around the foot. A leather thong was used to stitch the back and top of the shoe",
+     "quote": "In 2008, a leather shoe (3,653–3,627 cal. BC ... was discovered at Areni-1 Cave, Vayots Dzor province, Armenia ... was made from a single piece of hide leather that wrapped around the foot. A leather thong was used to stitch the back and top of the shoe",
      "says": {
       "en": "A shoe found in a cave in Armenia, more than five thousand years old, is one piece of leather wrapped round the foot and laced at the back and top with a thong.",
       "zh": "在亚美尼亚一个山洞里发现的一只鞋，有五千多年历史，是用一整块皮革裹住脚，后面和上面用皮条穿紧。",
@@ -12429,7 +12407,7 @@
     "shows": {
      "en": "Men beside a stream swirl sand and water in small and hanging bowls so that the light sand washes off and the heavy grains stay.",
      "zh": "溪边的男人们用小碗和吊着的碗晃荡沙和水，让轻的沙子冲走，重的颗粒留下。",
-     "yue": "一班男人喺溪邊，用細碗同吊住嘅碗搖勻沙同水，等輕沙沖走，重粒留低。",
+     "yue": "一班男人喺溪邊，將沙同水放喺細碗同吊住嘅碗入面打圈搖，等輕沙沖走，重粒留低。",
      "es": "Junto a un arroyo, unos hombres hacen girar arena y agua en tazones pequeños y en otros colgantes, para que la arena ligera se vaya con el agua y los granos pesados se queden."
     }
    },
@@ -12482,25 +12460,25 @@
      "at": "Section 'Melting Experiment'",
      "relation": "supports",
      "claim": "Only more air takes a charcoal fire from 900 °C to melting heat",
-     "quote": "When it reached 900°C, the bellows were used to increase the temperature to about 1200°C.",
+     "quote": "After the kindling of the fire, the furnace was slowly heated, and glowing charcoal accumulated until it reached the top of the furnace walls. When it reached 900°C, the bellows were used to increase the temperature to about 1200°C.",
      "says": {
       "en": "A charcoal furnace reached 900 °C by itself, and hand bellows took it to about 1200 °C.",
       "zh": "一座木炭炉自己烧到了 900 °C，用手压的风箱把它提到大约 1200 °C。",
       "yue": "一個炭爐自己燒到 900 °C，再用手動風箱就升到大約 1200 °C。",
-      "es": "Un horno de carbón vegetal llegó a 900 °C por sí solo, y unos fuelles de mano lo subieron hasta unos 1,200 °C."
+      "es": "Un horno de carbón vegetal llegó a 900 °C por sí solo, y unos fuelles de mano lo subieron hasta unos 1200 °C."
      }
     },
     {
      "work": "richardson-practical-blacksmithing-1",
      "at": "Page 218",
      "relation": "supports",
-     "claim": "pull the nozzle back between strokes so gas cannot return into the bag",
-     "quote": "when the culprit next draws down the handle, he mixes it with the air, and a violent explosion is the result",
+     "claim": "draw the nozzle back whenever you stop pumping, so gas cannot return into the bag",
+     "quote": "if fresh coal is put on, and immediately after, more especially if it be wet slack, the blowing be stopped, as in this event the large quantity of gas generated finds its way into the said bellows, and when the culprit next draws down the handle, he mixes it with the air, and a violent explosion is the result",
      "says": {
       "en": "If the blast stops, gas from fresh coal can drift back into the bellows and explode at the next stroke.",
-      "zh": "两次鼓风之间要把喷嘴往后收，不然煤气会倒灌进皮囊里。",
-      "yue": "兩次吹風之間要將個噴嘴往後縮，唔係嘅話啲氣會倒流入皮囊度。",
-      "es": "Entre soplidos hay que retirar la boquilla, o el gas vuelve al fuelle."
+      "zh": "鼓风要是停了，新加的煤放出的气会倒流进风箱，下一次鼓风时就可能爆炸。",
+      "yue": "一停咗鼓風，新落嘅煤出嘅氣可以倒流入風箱，喺下一下推風嗰陣爆炸。",
+      "es": "Si el soplo se detiene, el gas del carbón mineral recién echado puede volver al fuelle y explotar con el siguiente golpe."
      }
     }
    ],
@@ -12658,7 +12636,7 @@
      "at": "Section 'Experimentation and the simplest smelting furnaces', page 158",
      "relation": "supports",
      "claim": "Half a kilo of malachite can be smelted in a small hole in less than 25 minutes",
-     "quote": "Our experiments using different-sized pits have demonstrated that 500 g of malachite can be smelted easily within a shallow pit or posthole just 20 cm diameter and 10 cm deep",
+     "quote": "Our experiments using different-sized pits have demonstrated that 500 g of malachite can be smelted easily within a shallow pit or posthole just 20 cm diameter and 10 cm deep, under 15 cm of burning charcoal, and in less than 25 minutes",
      "says": {
       "en": "Half a kilogram of malachite was smelted easily in a hole only 20 cm wide and 10 cm deep, in under 25 minutes.",
       "zh": "半公斤孔雀石，在一个只有 20 厘米宽、10 厘米深的坑里就轻松炼成了，用了不到 25 分钟。",
@@ -12707,7 +12685,7 @@
      "at": "Section 'Summary of early work', page 1",
      "relation": "supports",
      "claim": "Be ready to fail; almost everyone's first smelts go wrong",
-     "quote": "These early blooms, besides being fist-sized at best, all had elevated carbon contents that made most of them unforgeable.",
+     "quote": "Our first 11 trials provided us with valuable experience but produced only the most pitiable examples of blooms. These early blooms, besides being fist-sized at best, all had elevated carbon contents that made most of them unforgeable.",
      "says": {
       "en": "In their first eleven tries these two smiths won only fist-sized lumps, and most of those could not be forged.",
       "zh": "头十一次试炼，这两位铁匠只得到拳头大的疙瘩，而且大多没法锻打。",
@@ -12736,9 +12714,9 @@
      "quote": "You may be exposed to fatal levels of CO poisoning in a rescue attempt.",
      "says": {
       "en": "A person who goes to help someone overcome by carbon monoxide can be killed by it too.",
-      "zh": "被炉气熏倒的人必须先移到空气流通的地方，别人才能靠近去救。",
-      "yue": "俾爐氣焗到嘅人要先搬去通風嘅地方，其他人先可以埋去救佢。",
-      "es": "A quien cae por el gas del horno hay que sacarlo al aire libre antes de que nadie más se acerque."
+      "zh": "去救一氧化碳中毒的人，自己也可能被它毒死。",
+      "yue": "有人俾一氧化碳搞到暈低，走埋去救佢嘅人都可能一樣中毒死亡。",
+      "es": "Quien va a socorrer a una persona intoxicada por monóxido de carbono también puede morir por él."
      }
     },
     {
@@ -12797,10 +12775,10 @@
      "claim": "The colour of the metal is the smith's thermometer",
      "quote": "The Flame, or White Heat, is used when your Iron hath not its Form or Size, but must be forged into both",
      "says": {
-      "en": "Moxon's smiths used a white heat to shape the iron and a lower blood-red heat only to smooth it.",
-      "zh": "莫克森书里的铁匠用白热来给铁成形，低一些的血红热只用来把它打平滑。",
-      "yue": "莫克森筆下嘅鐵匠用白熱嚟打出個形，低啲嘅血紅熱就淨係用嚟打滑佢。",
-      "es": "Los herreros de Moxon usaban un calor blanco para dar forma al hierro, y un calor más bajo, rojo sangre, solo para alisarlo."
+      "en": "Moxon's smiths used a white heat when the iron did not yet have its form and size and had to be forged into both.",
+      "zh": "莫克森书里的铁匠，在铁还没有该有的形状和大小、得靠锻打成形的时候，用的是白热。",
+      "yue": "莫克森筆下嘅鐵匠，遇到塊鐵未有形狀同大細、要鍛打出嚟嗰陣，就會用白熱。",
+      "es": "Los herreros de Moxon usaban el calor blanco cuando el hierro aún no tenía su forma ni su tamaño y había que forjarlo para darle ambos."
      }
     },
     {
@@ -12824,9 +12802,9 @@
      "quote": "Forges, blast furnaces and coke ovens produce CO, but one of the most common sources of exposure in the workplace is the internal combustion engine.",
      "says": {
       "en": "Forges give off carbon monoxide.",
-      "zh": "锻造炉会产生一氧化碳，所以要在室外工作。",
-      "yue": "打鐵爐會產生一氧化碳，所以要喺出面做。",
-      "es": "Las fraguas dan monóxido de carbono, por eso hay que trabajar al aire libre."
+      "zh": "锻造炉会产生一氧化碳。",
+      "yue": "打鐵爐會產生一氧化碳。",
+      "es": "Las fraguas desprenden monóxido de carbono."
      }
     },
     {
@@ -12837,9 +12815,9 @@
      "quote": "Occur from zinc-enriched paints and galvanized steel. Zinc exposure is the usual cause of metal fume fever.",
      "says": {
       "en": "Hot galvanized steel and zinc paint give off zinc fume, the usual cause of metal fume fever.",
-      "zh": "加热镀锌铁会释放锌烟，因此绝不能烧热镀锌或镀其他金属的废料。",
-      "yue": "燒熱鍍咗鋅嘅鐵會出鋅煙，所以千祈唔好燒熱鍍鋅或者鍍咗其他金屬嘅廢鐵。",
-      "es": "Calentar hierro galvanizado o con zinc da vapores de zinc, así que nunca calientes chatarra galvanizada o con baño."
+      "zh": "烧热的镀锌钢和含锌的漆会释放锌烟，那是金属烟热最常见的起因。",
+      "yue": "燒熱咗嘅鍍鋅鋼同含鋅油漆會出鋅煙，而鋅煙通常就係引起「金屬煙熱」嘅原因。",
+      "es": "El acero galvanizado caliente y la pintura de zinc desprenden humo de zinc, la causa habitual de la fiebre por humos metálicos."
      }
     }
    ],
@@ -12925,9 +12903,9 @@
      "quote": "welding on cadmium-coated steel can cause an acute intoxication without warning symptoms.",
      "says": {
       "en": "Heating cadmium-plated steel in welding can poison a person without any warning signs.",
-      "zh": "加热镀镉的钢铁会让人在毫无征兆的情况下中毒，绝不能用镀层或镀锌的废铁。",
-      "yue": "燒熱鍍咗鎘嘅鐵可以令人冇先兆咁中毒，千祈唔好用鍍咗嘢或者鍍咗鋅嘅廢鐵。",
-      "es": "Calentar acero con cadmio puede envenenar sin avisar, así que nunca uses hierro galvanizado o con baño."
+      "zh": "焊接时加热镀镉的钢，可能让人在毫无征兆的情况下中毒。",
+      "yue": "燒焊嗰陣燒熱鍍咗鎘嘅鋼，可以令人中毒，事前一啲警號都冇。",
+      "es": "Calentar acero recubierto de cadmio al soldarlo puede intoxicar a una persona sin ninguna señal de aviso."
      }
     }
    ],
@@ -13013,9 +12991,9 @@
      "quote": "hardening or tempering tanks... Are located as far as practicable from furnaces... Are on noncombustible flooring",
      "says": {
       "en": "Quench tanks must stand as far from the furnace as is practical, on a floor that cannot burn.",
-      "zh": "淬火槽要尽量远离熔炉。",
-      "yue": "淬火槽要擺得離個爐越遠越好。",
-      "es": "El tanque de temple debe estar lo más lejos posible del horno."
+      "zh": "淬火槽要在可行的范围内尽量远离熔炉，放在不会燃烧的地面上。",
+      "yue": "淬火缸要喺可行範圍內離個爐越遠越好，仲要擺喺燒唔着嘅地面上面。",
+      "es": "Los tanques de temple deben estar lo más lejos del horno que sea posible en la práctica, sobre un piso que no pueda arder."
      }
     }
    ],
@@ -13030,10 +13008,10 @@
     "rights_basis": "Project Gutenberg's page for the book states 'Public domain in the USA'",
     "page_url": "https://www.gutenberg.org/ebooks/38015",
     "shows": {
-     "en": "One man works at a forge fed by paired bellows while another plunges glowing bars with tongs into a trough of cold running water.",
-     "zh": "一个男人在用一对风箱鼓风的锻炉旁干活，另一个用夹钳把烧得发亮的铁条插进流着冷水的槽里。",
-     "yue": "一個男人喺一個用一對風箱鼓風嘅鍛爐度做嘢，另一個用鉗將發光嘅鐵條插落一槽流動嘅凍水度。",
-     "es": "Un hombre trabaja en una fragua alimentada por un par de fuelles mientras otro hunde con tenazas barras al rojo en una artesa de agua fría que corre."
+     "en": "One man works at a forge fed by paired bellows while another uses tongs to hold a piece of metal in a trough of cold running water.",
+     "zh": "一个男人在用一对风箱鼓风的锻炉旁干活，另一个用夹钳夹着一块金属，浸在流着冷水的槽里。",
+     "yue": "一個男人喺一個用一對風箱鼓風嘅鍛爐度做嘢，另一個用鉗夾住一件金屬，浸喺一槽流動嘅凍水度。",
+     "es": "Un hombre trabaja en una fragua alimentada por un par de fuelles mientras otro sujeta con tenazas una pieza de metal dentro de una artesa de agua fría que corre."
     }
    },
    "note": {
@@ -13150,7 +13128,7 @@
      "quote": "This spread should not be less than one-half nor more than two-thirds of the length of the legs. Use chain, rope, or boards to hold the legs in this position.",
      "says": {
       "en": "Set the feet apart by half to two-thirds of the leg length, and tie or board them so they stay there.",
-      "zh": "几条腿的脚要张开，彼此隔开腿长的一半到三分之二，再用绳子或木板拴住，让它们待着不动。",
+      "zh": "几条腿的脚要张开，彼此隔开腿长的一半到三分之二，再用绳子或木板固定住，让它们不能移动。",
       "yue": "腳同腳之間要打開到腳長嘅一半至三分之二，仲要綁住或者用板頂住，等佢哋留喺嗰度。",
       "es": "Separa las patas entre la mitad y dos tercios del largo de la pata, y átalas o fíjalas con tablas para que se queden ahí."
      }
@@ -13186,7 +13164,7 @@
      "at": "Book X, Chapter II, section 1",
      "relation": "history",
      "claim": "poles joined at the top, spread at the foot, with a rope and pulley",
-     "quote": "They are fastened together at the upper end by a bolt, then spread apart at the bottom, and so set up, being kept upright by ropes attached at the upper ends",
+     "quote": "those machines which are of necessity made ready when temples and public buildings are to be constructed. Two timbers are provided, strong enough for the weight of the load. They are fastened together at the upper end by a bolt, then spread apart at the bottom, and so set up, being kept upright by ropes attached at the upper ends",
      "says": {
       "en": "Roman builders lifted stones with two timbers joined at the top, spread at the bottom and held up by ropes.",
       "zh": "罗马的建筑工吊石头，用两根木梁，顶上连在一起，底下张开，再用绳子拉着立住。",
@@ -13206,10 +13184,10 @@
     "rights_basis": "woodcut published 1556; the Project Gutenberg record lists the book as public domain in the USA",
     "page_url": "https://www.gutenberg.org/ebooks/38015",
     "shows": {
-     "en": "Two people turning a windlass with straight levers while a rope over a pulley lowers a bucket and bundled timbers.",
-     "zh": "两个人用直杠杆转动绞盘，一根绳子绕过滑轮，放下一只桶和一捆木料。",
-     "yue": "兩個人用直桿轉動一個絞盤，一條繩繞過滑輪，將一個桶同一紮木放落去。",
-     "es": "Dos personas hacen girar un torno con palancas rectas mientras una cuerda que pasa por una polea baja un balde y unos maderos atados."
+     "en": "Two people turn a windlass with straight levers, and its rope runs over a pulley to a bundle of timbers waiting to be lowered. A bucket stands beside the timbers.",
+     "zh": "两个人用直杠杆转动绞盘，绳子绕过滑轮，拴着一捆等着放下去的木料。木料旁边放着一只桶。",
+     "yue": "兩個人用直桿轉動一個絞盤，條繩繞過滑輪，綁住一紮等住放落去嘅木。啲木隔籬擺住一個桶。",
+     "es": "Dos personas hacen girar un torno con palancas rectas; la cuerda pasa por una polea hasta un atado de maderos que esperan ser bajados. Junto a los maderos hay un balde."
     }
    },
    "note": {
@@ -13394,12 +13372,12 @@
      "at": "Main text",
      "relation": "supports",
      "claim": "the oldest wheel found had two planks and turned with its axle",
-     "quote": "The wheel is surprisingly technologically advanced, made of two ashen panels of the same tree.",
+     "quote": "the wheel is between 5.100 and 5.350 years old. This makes it the oldest in the world ever found. ... The wheel is surprisingly technologically advanced, made of two ashen panels of the same tree.",
      "says": {
       "en": "The oldest wooden wheel known, more than 5,000 years old, was made from two planks of one ash tree.",
       "zh": "已知最古老的木轮有 5,000 多年历史，是用同一棵白蜡树的两块木板做的。",
       "yue": "已知最古老嘅木轆，超過 5,000 年歷史，係用同一棵白蠟樹嘅兩塊板整成。",
-      "es": "La rueda de madera más antigua que se conoce, de más de 5,000 años, se hizo con dos tablones de un mismo fresno."
+      "es": "La rueda de madera más antigua que se conoce, de más de 5000 años, se hizo con dos tablones de un mismo fresno."
      }
     },
     {
@@ -13422,10 +13400,10 @@
      "claim": "a tough hardwood axle, and what happens when it runs too long",
      "quote": "凡車質，惟先擇長者為軸，短者為轂，其木以槐、棗、檀、榆（用榔榆）為上。檀質太久勞則發燒。",
      "says": {
-      "en": "Chinese cartwrights in 1637 chose pagoda tree, jujube, sandalwood or elm for axles and hubs, and warned that sandalwood heats up when worked too long.",
+      "en": "Chinese cartwrights in 1637 chose pagoda tree, jujube, tan wood (檀) or elm for axles and hubs, and warned that tan wood heats up when worked too long.",
       "zh": "1637 年，中国的车匠选槐木、枣木、檀木或榆木做轮轴和轮毂，并提醒说，檀木用得太久会发热。",
       "yue": "1637 年嘅中國車匠，揀槐木、棗木、檀木或者榆木嚟做軸同轂，又提醒話檀木用得太耐會發熱。",
-      "es": "En 1637 los carreteros chinos elegían sófora, azufaifo, sándalo u olmo para ejes y cubos, y advertían que el sándalo se calienta cuando trabaja demasiado tiempo."
+      "es": "En 1637 los carreteros chinos elegían sófora, azufaifo, madera de «tan» (檀) u olmo para ejes y cubos, y advertían que la madera de «tan» se calienta cuando trabaja demasiado tiempo."
      }
     },
     {
@@ -13462,10 +13440,10 @@
    "sources": [
     {
      "work": "chen-wheelbarrow-load-2015",
-     "at": "Abstract, Conclusions (doi 10.3233/WOR-141841)",
+     "at": "Abstract, Participants and Conclusions (doi 10.3233/WOR-141841)",
      "relation": "supports",
      "claim": "put the load close to the wheel",
-     "quote": "we suggest that loads be arranged in the anterior part of the bin in order to reduce muscle activity on the spine during the wheelbarrow task.",
+     "quote": "Nine participants were recruited to take part in the experiment. ... we suggest that loads be arranged in the anterior part of the bin in order to reduce muscle activity on the spine during the wheelbarrow task.",
      "says": {
       "en": "A small test with nine people found the back works least when the load sits at the front, toward the wheel.",
       "zh": "一项九个人参加的小试验发现，货放在前面、靠近轮子时，背出的力最小。",
@@ -13551,14 +13529,14 @@
     {
      "work": "fm-21-76-survival",
      "at": "Chapter 17, Log Raft",
-     "relation": "supports",
-     "claim": "dry logs from dead standing trees, spruce among the best",
+     "relation": "differs",
+     "claim": "dry, sound logs already on the ground; a dead tree still standing is a danger, felled only by the felling guide",
      "quote": "You can make a raft using any dry, dead, standing trees for logs. However, spruce trees found in polar and subpolar regions make the best rafts.",
      "says": {
-      "en": "Dead trees that are still standing and dry make good raft logs, and northern spruce is best.",
-      "zh": "死了还立着的干树，是做木筏的好料，北方的云杉最好。",
-      "yue": "仲企喺度、已經乾晒嘅枯樹，係好嘅木筏料，北方嘅雲杉最好。",
-      "es": "Los árboles muertos que siguen en pie y están secos dan buenos troncos para una balsa, y la pícea del norte es la mejor."
+      "en": "The Army manual likes dry, dead trees that are still standing, and spruce best of all; this guide uses logs already on the ground, because a dead standing tree can fall on you.",
+      "zh": "美军手册喜欢用死了还立着的干树，说云杉最好；本指南用已经倒在地上的木头，因为立着的枯树会倒下来砸到人。",
+      "yue": "美軍手冊鍾意用仲企喺度嘅乾枯樹，話雲杉最好；呢篇就用已經瞓喺地下嘅木，因為企住嘅枯樹會冧落嚟砸親人。",
+      "es": "Al manual del ejército le gustan los árboles muertos y secos que siguen en pie, y la pícea más que ninguno; esta guía usa troncos ya caídos, porque un árbol muerto en pie se te puede venir encima."
      }
     },
     {
@@ -13594,10 +13572,10 @@
      "claim": "plant-fibre rope shortens when wet, so tie it dry",
      "quote": "Slacken taut lines before they are exposed to rain or dampness because a wet rope shrinks and may break.",
      "says": {
-      "en": "Fibre rope gets shorter when it is wet, so a tight line should be slackened before rain.",
-      "zh": "纤维绳湿了会变短，所以绷紧的绳子，下雨前要放松。",
-      "yue": "纖維繩濕咗會縮短，所以落雨之前要將拉緊嘅繩放鬆。",
-      "es": "La cuerda de fibra se acorta cuando está mojada, así que una línea tensa debe aflojarse antes de la lluvia."
+      "en": "Fibre rope shrinks when it is wet and may break, so a tight line should be slackened before rain or damp.",
+      "zh": "纤维绳湿了会变短，还可能断，所以绷紧的绳子，要在淋雨或受潮之前放松。",
+      "yue": "纖維繩濕咗會縮短，仲可能會斷，所以落雨或者潮濕之前，要將拉緊嘅繩放鬆。",
+      "es": "La cuerda de fibra se encoge cuando está mojada y puede romperse, así que una línea tensa debe aflojarse antes de la lluvia o la humedad."
      }
     }
    ],
@@ -13650,7 +13628,7 @@
      "at": "What Makes a Seminole Dugout Canoe Unique?",
      "relation": "supports",
      "claim": "a canoe can also be carved with an axe",
-     "quote": "Master craftsmen make crosscuts into what becomes the belly of the canoe and knock them out with an axe in chunks.",
+     "quote": "Master craftsmen make crosscuts into what becomes the belly of the canoe and knock them out with an axe in chunks. Then, they use adzes for finer detail work and tighter curves.",
      "says": {
       "en": "Seminole canoe carvers cut across the log and knock out the wood in chunks with an axe, then finish with adzes.",
       "zh": "塞米诺尔的独木舟匠人横着圆木砍出切口，用斧子把木头一块块敲下来，再用锛子修整。",
@@ -13693,9 +13671,9 @@
     {
      "work": "vitruvius-ten-books",
      "at": "Book X, Chapter V, section 2",
-     "relation": "differs",
-     "claim": "putting the grindstone on the water wheel's own axle",
-     "quote": "Next to this larger drum there is a smaller one, also with teeth, but set horizontally, and this is attached (to the millstone).",
+     "relation": "supports",
+     "claim": "toothed wheels turn the upright wheel's motion into the flat turning of the millstone",
+     "quote": "a drum with teeth is fixed into one end of the axle. It is set vertically on its edge, and turns in the same plane with the wheel. Next to this larger drum there is a smaller one, also with teeth, but set horizontally, and this is attached (to the millstone). Thus the teeth of the drum which is fixed to the axle make the teeth of the horizontal drum move, and cause the mill to turn.",
      "says": {
       "en": "In a Roman water mill, toothed wheels turn the motion of the upright wheel into the flat turning of the millstone.",
       "zh": "在罗马的水磨里，带齿的轮子把立着的水轮的转动，变成磨盘平着的转动。",
@@ -13871,7 +13849,7 @@
      "at": "Volume 28, article Weighing Machines, equal-armed balances",
      "relation": "supports",
      "claim": "Test the balance with a load in each pan, then change the loads over",
-     "quote": "By testing the beam with the scale-pans attached and equal weights in the pans, and noting carefully the position which it takes up; and then interchanging the scales-pans",
+     "quote": "By testing the beam with the scale-pans attached and equal weights in the pans, and noting carefully the position which it takes up; and then interchanging the scales-pans ... The chief reason for testing balances with weights in the scale-pans rather than with the scale-pans empty",
      "says": {
       "en": "The test for a true balance is done with equal weights in the pans, not with the pans empty.",
       "zh": "检验一架天平准不准，要在两个盘里放上同样重的东西来试，不是空着盘试。",
@@ -13955,7 +13933,7 @@
      "at": "Section Eclipse Eye Safety",
      "relation": "supports",
      "claim": "Never look at the sun directly",
-     "quote": "it is not safe to look directly at the Sun without specialized eye protection for solar viewing",
+     "quote": "Except during the brief total phase of a total solar eclipse, when the Moon completely blocks the Sun's bright face, it is not safe to look directly at the Sun without specialized eye protection for solar viewing",
      "says": {
       "en": "Apart from the total phase of a total eclipse, looking straight at the Sun is not safe without special solar viewers.",
       "zh": "除了日全食中太阳被完全遮住的那一段，没有专门的观日镜就直接看太阳，是不安全的。",
@@ -14015,10 +13993,10 @@
      "claim": "Soot ink sits on top of the page, so water and rubbing can lift it off",
      "quote": "This ink does not involve any chemical reaction and is very stable; however, it stays on the surface of the paper, and can be removed by abrasions and water",
      "says": {
-      "en": "Soot and gum ink does not fade, but it sits on top of the paper, and rubbing or water can take it off.",
-      "zh": "烟灰和树胶做的墨不会褪色，但它浮在纸面上，摩擦或沾水就可能把它弄掉。",
-      "yue": "煙灰同樹膠整嘅墨水唔會褪色，但係佢坐喺張紙上面，擦或者水都可以整甩佢。",
-      "es": "La tinta de hollín y goma no pierde color, pero se queda encima del papel, y el roce o el agua pueden quitarla."
+      "en": "Soot and gum ink is very stable, but it stays on the surface of the paper, and rubbing or water can take it off.",
+      "zh": "烟灰和树胶做的墨非常稳定，但它浮在纸面上，摩擦或沾水就可能把它弄掉。",
+      "yue": "煙灰同樹膠整嘅墨水好穩定，但佢淨係留喺紙面，擦或者水都可以整甩佢。",
+      "es": "La tinta de hollín y goma es muy estable, pero se queda encima del papel, y el roce o el agua pueden quitarla."
      }
     },
     {
@@ -14035,16 +14013,16 @@
      }
     },
     {
-     "work": "medlineplus-co-together",
-     "at": "Section Where Found",
-     "relation": "differs",
-     "claim": "Burning things indoors to collect soot or charcoal",
-     "quote": "Charcoal grills (charcoal should never be burned indoors)",
+     "work": "cdc-carbon-monoxide",
+     "at": "Chimneys, charcoal, and portable appliances",
+     "relation": "supports",
+     "claim": "never make soot or burn charcoal indoors",
+     "quote": "Never burn charcoal indoors. Burning charcoal - red, gray, black, or white - gives off CO.",
      "says": {
-      "en": "Charcoal should never be burned indoors, because it can give off carbon monoxide.",
-      "zh": "绝不要在屋里烧木炭，因为它可能放出一氧化碳。",
-      "yue": "木炭千祈唔好喺室內燒，因為佢可以放出一氧化碳。",
-      "es": "El carbón vegetal nunca debe quemarse en interiores, porque puede soltar monóxido de carbono."
+      "en": "Never burn charcoal indoors: whatever its colour, burning charcoal gives off carbon monoxide.",
+      "zh": "绝不要在屋里烧木炭：不管烧成什么颜色，烧着的木炭都会放出一氧化碳。",
+      "yue": "千祈唔好喺室內燒炭：唔理燒到咩色，燒緊嘅炭都會放出一氧化碳。",
+      "es": "Nunca quemes carbón en interiores: sea del color que sea, el carbón encendido suelta monóxido de carbono."
      }
     }
    ],
@@ -14297,10 +14275,10 @@
     "rights_basis": "the file page states public domain: published before 1931 and the author died more than 70 years ago",
     "page_url": "https://commons.wikimedia.org/wiki/File:%E5%9C%B0%E6%96%B9%E6%B8%AC%E9%87%8F%E4%B9%8B%E5%9B%B3.jpg",
     "shows": {
-     "en": "A Japanese colour print of men with poles, ropes and instruments measuring a hilly shore.",
-     "zh": "一幅日本彩色版画，几个男人拿着杆子、绳子和仪器，在测量多山的岸边。",
-     "yue": "一幅日本彩色版畫：一班男人用桿、繩同儀器，量度有山嘅海岸。",
-     "es": "Estampa japonesa a color de unos hombres con varas, cuerdas e instrumentos que miden una costa con cerros."
+     "en": "A Japanese print of men with poles, ropes and instruments measuring a hilly shore.",
+     "zh": "一幅日本版画，几个男人拿着杆子、绳子和仪器，在测量多山的岸边。",
+     "yue": "一幅日本版畫：一班男人用桿、繩同儀器，量度有山嘅海岸。",
+     "es": "Estampa japonesa de unos hombres con varas, cuerdas e instrumentos que miden una costa con cerros."
     }
    },
    "note": {
@@ -14348,16 +14326,16 @@
      }
     },
     {
-     "work": "medlineplus-lye",
-     "at": "Section Home Care",
+     "work": "nhs-chemical-burns",
+     "at": "First aid for an acid or chemical burn",
      "relation": "supports",
-     "claim": "Flush lye off skin or out of an eye at once, and get medical help at once",
-     "quote": "If the chemical is on the skin or in the eyes, flush with lots of water for at least 15 minutes",
+     "claim": "rinse lye off the skin under running water for about one hour",
+     "quote": "Put the affected area under cool or lukewarm running water or pour lots of water over it for about 1 hour.",
      "says": {
-      "en": "Lye on skin or in an eye is flushed with a lot of water for at least fifteen minutes, and medical help is sought right away.",
-      "zh": "碱水沾到皮肤上或进了眼睛，要用大量的水冲至少十五分钟，并且马上去找医生。",
-      "yue": "鹼水整到皮膚或者入眼，要用大量水沖最少十五分鐘，仲要即刻求醫。",
-      "es": "La lejía en la piel o en un ojo se enjuaga con mucha agua durante al menos quince minutos, y se busca ayuda médica de inmediato."
+      "en": "A chemical burn on the skin needs running water for about one hour.",
+      "zh": "皮肤被化学品烧伤，要用流动的水冲大约一个小时。",
+      "yue": "皮膚俾化學品燒傷，要用流動嘅水沖大約一個鐘。",
+      "es": "Una quemadura química en la piel necesita agua corriente durante más o menos una hora."
      }
     }
    ],
@@ -14401,7 +14379,7 @@
      "at": "Part I, The Preliminaries",
      "relation": "supports",
      "claim": "One cuts, the other chooses",
-     "quote": "“Divide,” says one to the other, “and I will choose; or let me divide, and you shall choose.” If this be but once agreed upon, it is enough",
+     "quote": "is known even to girls ... two of them have a cake yet undivided, which was given between them: that each of them therefore might have that which is due, “Divide,” says one to the other, “and I will choose; or let me divide, and you shall choose.” If this be but once agreed upon, it is enough",
      "says": {
       "en": "Two girls share a cake fairly because one divides it and the other chooses.",
       "zh": "两个女孩能公平地分一块蛋糕，因为一个切，另一个挑。",
@@ -14440,7 +14418,7 @@
      "at": "Abstract, page 238",
      "relation": "supports",
      "claim": "Write the split down, because people overlook what others do",
-     "quote": "People focus on their own contributions, as focal members of the group, more than on others’ contributions",
+     "quote": "claims of responsibility routinely sum to more than 100%. This “over-claiming” occurs partly because of egocentrism: People focus on their own contributions, as focal members of the group, more than on others’ contributions",
      "says": {
       "en": "People claim more of the work than they did, partly because they notice their own work more than other people's.",
       "zh": "人们会把自己干的活说得比实际多，部分原因是，他们更留意自己干的，而不是别人干的。",
@@ -14535,10 +14513,10 @@
     "rights_basis": "the file page states public domain: published 1555",
     "page_url": "https://commons.wikimedia.org/wiki/File:Olaus_Magnus_-_On_Trade_Without_Using_Money.jpg",
     "shows": {
-     "en": "A woodcut of two groups of northern traders holding out goods to each other, among them fish, an axe and cloth.",
-     "zh": "一幅木版画，两群北方商人互相递出货物，其中有鱼、一把斧子和布。",
-     "yue": "一幅木刻畫：兩班北方商人互相遞出貨物，當中有魚、一把斧頭同布。",
-     "es": "Grabado en madera de dos grupos de comerciantes del norte que se ofrecen bienes unos a otros, entre ellos pescado, un hacha y tela."
+     "en": "A woodcut of two groups of northern traders holding out goods to each other, among them fish, an axe and an animal skin.",
+     "zh": "一幅木版画，两群北方商人互相递出货物，其中有鱼、一把斧子和一张兽皮。",
+     "yue": "一幅木刻畫：兩班北方商人互相遞出貨物，當中有魚、一把斧頭同一張獸皮。",
+     "es": "Grabado en madera de dos grupos de comerciantes del norte que se ofrecen bienes unos a otros, entre ellos pescado, un hacha y una piel de animal."
     }
    },
    "note": {
@@ -14590,7 +14568,7 @@
      "at": "Opening pages",
      "relation": "supports",
      "claim": "Some scholars doubt that people lived by barter before money",
-     "quote": "it may be positively stated that none of these theories rest on a solid basis of historical proof—that in fact they are false",
+     "quote": "That under primitive conditions men lived and live by barter ... by common consent one particular commodity is fixed on which is generally acceptable ... it may be positively stated that none of these theories rest on a solid basis of historical proof—that in fact they are false",
      "says": {
       "en": "The author says there is no historical proof that people first lived by barter and then chose a good to use as money.",
       "zh": "作者说，没有历史证据证明，人们起初靠物物交换过日子，后来才挑了一种东西当钱。",
@@ -14645,10 +14623,10 @@
     },
     {
      "work": "talking-circles",
-     "at": "Overview",
+     "at": "Overview, and the paragraph on the talking object",
      "relation": "history",
      "claim": "Only the holder of the object speaks, and nobody interrupts",
-     "quote": "Talking Circles originated with First Nations leaders - the process was used to ensure that all leaders in the tribal council were heard, and that those who were speaking were not interrupted",
+     "quote": "Talking Circles originated with First Nations leaders - the process was used to ensure that all leaders in the tribal council were heard, and that those who were speaking were not interrupted ... The main point of using the sacred object, is that whoever is holding the object in their hand has the right to speak. The circle itself is considered sacred.",
      "says": {
       "en": "First Nations teachers say talking circles come from their leaders, who used them so that everyone in council was heard. For them the circle, and often the object, is sacred.",
       "zh": "第一民族的老师们说，谈话圈出自他们的首领，首领们用它，让议事会里每个人的话都有人听。对他们来说，这个圈，常常还有那件信物，是神圣的。",
@@ -14878,7 +14856,7 @@
      "at": "Section Prevention",
      "relation": "supports",
      "claim": "Teach water early, and still keep an adult and a barrier there",
-     "quote": "Teaching school-age children basic swimming, water safety and safe rescue skills is another approach",
+     "quote": "Covering wells, using doorway barriers and playpens, fencing swimming pools and otherwise controlling access to water hazards greatly reduces water hazard exposure and risk. Community-based, supervised childcare for pre-school children can reduce drowning risk ... Teaching school-age children basic swimming, water safety and safe rescue skills is another approach",
      "says": {
       "en": "The World Health Organization names swimming and rescue lessons for school-age children as one way to prevent drowning, beside covered wells, barriers and supervised care.",
       "zh": "世界卫生组织把教上学年纪的孩子游泳和救人，列为预防溺水的一个办法，跟盖好的井、护栏和有人看护并列。",
@@ -14891,7 +14869,7 @@
      "at": "Question: How do I know if a mushroom is edible?",
      "relation": "supports",
      "claim": "No rhyme can tell a good mushroom from a deadly one",
-     "quote": "there is no test to determine edible versus poisonous mushrooms",
+     "quote": "there is no test to determine edible versus poisonous mushrooms. ... These are folk myths; they are completely untrue. ... The only way to tell if a mushroom is edible is by positive identification.",
      "says": {
       "en": "No single test or saying tells an edible mushroom from a poisonous one; you must know the exact kind.",
       "zh": "没有哪一种试法或老话，能分出蘑菇是能吃的还是有毒的；你必须认得确切是哪一种。",
@@ -14966,12 +14944,12 @@
      "at": "Abstract",
      "relation": "supports",
      "claim": "Singing together makes strangers a group",
-     "quote": "although singers and non-singers felt equally connected by timepoint 3, singers experienced much faster bonding",
+     "quote": "we followed newly formed singing and non-singing (crafts or creative writing) adult education classes over seven months. ... although singers and non-singers felt equally connected by timepoint 3, singers experienced much faster bonding",
      "says": {
-      "en": "In new evening classes, singers grew close faster than people in craft or writing classes, though the others caught up within seven months.",
-      "zh": "在新开的晚间班里，唱歌的人比手工班或写作班的人更快亲近起来，不过七个月之内，其他人也赶上了。",
-      "yue": "喺新開嘅夜間班，唱歌嘅人比手工班或者寫作班嘅人更快熟絡，不過其他人喺七個月之內都追上咗。",
-      "es": "En unas clases nocturnas nuevas, quienes cantaban estrecharon lazos más rápido que la gente de las clases de manualidades o de escritura, aunque los demás los alcanzaron en un plazo de siete meses."
+      "en": "In new classes for adults, singers grew close faster than people in craft or writing classes, though the others caught up within seven months.",
+      "zh": "在新开的成人班里，唱歌的人比手工班或写作班的人更快亲近起来，不过七个月之内，其他人也赶上了。",
+      "yue": "喺新開嘅成人班，唱歌嘅人比手工班或者寫作班嘅人更快熟絡，不過其他人喺七個月之內都追上咗。",
+      "es": "En unas clases nuevas para adultos, quienes cantaban estrecharon lazos más rápido que la gente de las clases de manualidades o de escritura, aunque los demás los alcanzaron en un plazo de siete meses."
      }
     },
     {
@@ -14979,12 +14957,12 @@
      "at": "Abstract",
      "relation": "supports",
      "claim": "Stories belong at the evening fire",
-     "quote": "Night activities steer away from tensions of the day to singing, dancing, religious ceremonies, and enthralling stories, often about known people",
+     "quote": "day talk centers on economic matters and gossip to regulate social relations. Night activities steer away from tensions of the day to singing, dancing, religious ceremonies, and enthralling stories, often about known people",
      "says": {
-      "en": "Among the Ju/'hoansi of southern Africa, talk by day was mostly about work and complaints, while the evening fire brought songs and stories.",
-      "zh": "在非洲南部的朱霍安西人（Ju/'hoansi）中，白天的话多半是干活和抱怨，晚上的火堆则带来歌和故事。",
-      "yue": "喺非洲南部嘅 Ju/'hoansi 人當中，日頭傾嘅多數係做嘢同投訴，夜晚嘅火堆就帶嚟歌同故仔。",
-      "es": "Entre los ju/'hoansi del sur de África, la charla de día trataba sobre todo de trabajo y quejas, mientras que el fuego de la noche traía canciones e historias."
+      "en": "Among the Ju/'hoansi of southern Africa, talk by day was mostly about economic matters and gossip, while the night brought singing, dancing, religious ceremonies and stories.",
+      "zh": "在非洲南部的朱霍安西人（Ju/'hoansi）中，白天的谈话多半是经济上的事和闲话，晚上则有唱歌、跳舞、宗教仪式和故事。",
+      "yue": "喺非洲南部嘅 Ju/'hoansi 人當中，日頭傾嘅多數係生計同是非，夜晚就有唱歌、跳舞、宗教儀式同講故仔。",
+      "es": "Entre los ju/'hoansi del sur de África, la charla de día trataba sobre todo de asuntos económicos y chismes, mientras que la noche traía cantos, bailes, ceremonias religiosas y relatos."
      }
     }
    ],
@@ -15087,10 +15065,10 @@
     "rights_basis": "the file page states public domain in Canada and the United States",
     "page_url": "https://commons.wikimedia.org/wiki/File:Men_raising_a_barn_(I0003941).tif",
     "shows": {
-     "en": "About twenty people push up one side of a timber barn frame with long poles, standing on its stone wall.",
-     "zh": "大约二十个人站在谷仓的石墙上，用长杆把木头谷仓框架的一面往上推。",
-     "yue": "大約二十個人企喺穀倉嘅石牆上面，用長桿將木穀倉架嘅一邊推起。",
-     "es": "Unas veinte personas levantan con palos largos un lado del armazón de madera de un granero, de pie sobre su muro de piedra."
+     "en": "More than twenty people raise one side of a timber barn frame with long poles. Most stand on top of its stone wall, and three help from the ground.",
+     "zh": "二十多个人用长杆把木头谷仓框架的一面往上推。大多数人站在石墙顶上，还有三个人在地面上帮忙。",
+     "yue": "二十幾個人用長桿將木穀倉架嘅一邊推起。大部分人企喺石牆頂，仲有三個喺地面幫手。",
+     "es": "Más de veinte personas levantan con palos largos un lado del armazón de madera de un granero. La mayoría está de pie sobre el muro de piedra, y tres ayudan desde el suelo."
     }
    },
    "note": {
@@ -15144,10 +15122,10 @@
      "claim": "Water that flows all year is not yet safe to drink",
      "quote": "Contaminated water and poor sanitation are linked to transmission of diseases such as cholera, diarrhoea, dysentery, hepatitis A, typhoid and polio",
      "says": {
-      "en": "Water that carries contamination spreads serious disease, so a steady flow is not enough.",
-      "zh": "带着污染的水会传播严重的疾病，所以光有稳定的水流还不够。",
-      "yue": "帶住污染嘅水會傳播嚴重嘅病，所以淨係有穩定嘅水流並唔夠。",
-      "es": "El agua que lleva contaminación propaga enfermedades graves, así que un caudal constante no basta."
+      "en": "Contaminated water and poor sanitation are linked to the spread of cholera, dysentery, typhoid and other serious diseases.",
+      "zh": "受污染的水和糟糕的卫生条件，与霍乱、痢疾、伤寒等严重疾病的传播有关。",
+      "yue": "受污染嘅水同差嘅衞生環境，同霍亂、痢疾、傷寒呢啲嚴重嘅病傳播有關。",
+      "es": "El agua contaminada y el mal saneamiento están ligados a la propagación del cólera, la disentería, la fiebre tifoidea y otras enfermedades graves."
      }
     },
     {
@@ -15169,7 +15147,7 @@
      "en": "Ties between people grow much faster than people. Twenty people make 190 pairs, forty make 780 and 150 make 11,175, so doubling a village gives it about four times as many relationships to keep in good order.",
      "zh": "人与人之间的关系，比人数长得快得多。二十个人有 190 对，四十个人有 780 对，150 个人有 11,175 对，所以村子大一倍，要理顺的关系大约是原来的四倍。",
      "yue": "人同人之間嘅關係，增長得快過人數好多。二十個人有 190 對，四十個有 780 對，150 個有 11,175 對，所以條村人數加一倍，要維持好嘅關係就變成大約四倍。",
-     "es": "Los lazos entre las personas crecen mucho más rápido que las personas. Veinte personas forman 190 pares, cuarenta forman 780 y 150 forman 11,175, así que duplicar una aldea le da unas cuatro veces la cantidad de relaciones que hay que mantener en buen orden."
+     "es": "Los lazos entre las personas crecen mucho más rápido que las personas. Veinte personas forman 190 pares, cuarenta forman 780 y 150 forman 11 175, así que duplicar una aldea le da unas cuatro veces la cantidad de relaciones que hay que mantener en buen orden."
     },
     "test": {
      "en": "Stand five people in a ring and run a string between every two: ten strings. Do it again with ten people: forty-five. If the idea carries over to village life, the matters brought to council grow faster than the number of people over the years. If it does not, they grow only in step.",
