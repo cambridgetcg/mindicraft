@@ -43,7 +43,7 @@
 /* stand-ins with the same measure, so nothing jumps when the real faces arrive */
 @font-face {
   font-family: "Text stand-in"; font-weight: 400; src: local("Arial"), local("Roboto"), local("Liberation Sans");
-  size-adjust: 87.7%; ascent-override: 102.6%; descent-override: 34.2%; line-gap-override: 0%;
+  size-adjust: 85.6%; ascent-override: 105.1%; descent-override: 35%; line-gap-override: 0%;
 }
 @font-face {
   font-family: "Text stand-in"; font-weight: 600 900; src: local("Arial Bold"), local("Roboto Bold"), local("Liberation Sans Bold");
@@ -166,6 +166,8 @@ body {
   text-wrap: pretty;
 }
 html[lang="zh"] body, html[lang="yue"] body { line-height: 1.75; }
+/* Chinese has no slant: emphasis is a dot under the word */
+html:is([lang="zh"], [lang="yue"]) em { font-style: normal; text-emphasis: filled dot; text-emphasis-position: under right; }
 h1, h2, h3 {
   font-family: var(--display); font-weight: 700; line-height: 1.12; text-wrap: balance;
 }
