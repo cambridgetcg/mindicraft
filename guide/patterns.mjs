@@ -28,7 +28,7 @@ const CARE_QUESTIONS = Object.freeze([
     question:
       'Can each affected person say the decision in their own words, mark a mismatch, and receive a reply before action?',
     keep_separate: 'Being heard, agreeing, recording, and understanding.',
-    source_sha256: '18f02a94bf86b788e81e4a04cff2510c885170c5226a9c37c84a1af789162e58',
+    source_sha256: 'c9458edcab222f7ed9e3835475e1dc239b2ec71f6e655a24551c86ae3771d073',
   },
   {
     id: 'settlement-and-repair',
@@ -39,7 +39,7 @@ const CARE_QUESTIONS = Object.freeze([
     question:
       'Can either side challenge the process, bring new evidence, and refuse collective punishment without losing the chance to repair?',
     keep_separate: 'Settlement, enforcement, appeal, and repair.',
-    source_sha256: '47ad37509ab10203a8bd7c46e479c97946d79444ca2769d74a28ee6eb8ee7cea',
+    source_sha256: '18b367e883f5e7cf128bd5a8a11f66ce9f7171bdc2ae9b808b46a0a783ba267b',
   },
   {
     id: 'commons-and-consent',
@@ -50,7 +50,7 @@ const CARE_QUESTIONS = Object.freeze([
     question:
       'Are inability, refusal, missed work, changing capacity, access, review, and exit all handled without shame or permanent debt?',
     keep_separate: 'Shared access, contribution, stewardship, and compulsory obligation.',
-    source_sha256: 'ecdb0c7c888f1426ed5fe3e5611173fe03040e5093d5958168c281101ac5b58c',
+    source_sha256: 'b30896de5d1e26f938186a58e46a93086c9059750432f073597dd1a98b877118',
   },
   {
     id: 'continuity-and-obligation',
@@ -61,7 +61,7 @@ const CARE_QUESTIONS = Object.freeze([
     question:
       'Can newcomers and the next generation question the rules, gain voice before contribution, and leave with a fair share?',
     keep_separate: 'Passing on knowledge and passing on obligation.',
-    source_sha256: '13937c0c8271d9b1e1d238ab030a90007ebe0eab5257865b643dc9c8c3926036',
+    source_sha256: '8947d022ee336b7718742c852dcaf4133e704bb93d038a69feb625da62316488',
   },
 ]);
 export const PATTERN_CARE_GUIDES = Object.freeze(
