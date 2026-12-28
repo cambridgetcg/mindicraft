@@ -42,7 +42,7 @@
     }
   ],
   "deploy": {
-    "on_merge": "Nothing deploys on merge: .github/workflows/verify.yml installs, tests, builds and verifies. A release is `npx wrangler pages deploy dist --project-name=mindicraft`, run by hand from guide/ (build.mjs header; guide/wrangler.toml).",
+    "on_merge": "Nothing deploys on merge: .github/workflows/verify.yml installs, tests, builds and verifies. A release is `npm run release`, run by hand from guide/ on main (guide/README.md; guide/wrangler.toml).",
     "after_deploy": "not recorded in the repository",
     "rules": "AGENTS.md: `npm --prefix guide run verify` proves the committed build; the reviewed shelves (remedies, healing arts, cognition, wildfire) keep their pinned bytes and need deliberate re-review to change. Open PRs #4–#8 change the home and the hall, so the look may move before a kit lands."
   },

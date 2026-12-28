@@ -98,7 +98,8 @@ Keep these edges honest:
   anyone to stop or throw away a medicine, never lets an open window make
   burning indoors sound safe, and says plainly that it knows no live conditions.
   Every line keeps its source and the kind of person who has to confirm it.
-  Once its review has run out, the worker says so at the top of the page.
+  Once its review has run out, the worker says so right under the first box, and at
+  the top of the plain text.
 - Difficulty XP describes reading load only. It never grants permission to
   attempt a risky craft, and scores never become protection or access gates.
 - Preserve unrelated work, especially the user-owned `next-env.d.ts`.

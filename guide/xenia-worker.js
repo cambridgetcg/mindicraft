@@ -1169,7 +1169,8 @@ const withoutSeason = (text) => text.replace(SEASON_PIECE, '');
 // state. The words, and the links to them, stay: in danger, an old page that says
 // it is old is better than none.
 
-// Where power-cut.mjs leaves room for the notice, under the first heading.
+// Where power-cut.mjs leaves room for the notice: right under the first box on the
+// page, and at the top of the plain text.
 export const POWER_CUT_MARK = '<!--power-cut-review-->';
 // The wildfire page is signed whole and holds no such mark. Its notice comes after
 // the red box and before the steps, so nobody has to read past it to be told to

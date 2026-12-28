@@ -42,4 +42,4 @@ snippet written into the page templates there. `brandkit.json` therefore names `
 ## Deploying
 
 Merging deploys nothing: `.github/workflows/verify.yml` tests, builds and verifies. A release is
-`npx wrangler pages deploy dist --project-name=mindicraft`, run by hand from `guide/`.
+`npm run release`, run by hand from `guide/` on `main`.

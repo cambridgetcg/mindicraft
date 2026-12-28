@@ -489,7 +489,7 @@ html[lang="yue"] :is(.book-kicker, .card-kicker, .system-kicker, .catalogue-kick
   font-variant-caps: all-small-caps; letter-spacing: 0.1em;
 }
 .season-pin strong { font-family: var(--book); }
-.season-pin > span:last-child { color: var(--sea); }
+.season-pin strong span { color: var(--sea); }
 .season-pin:hover { border-color: var(--sea); text-decoration: none; }
 .season-pin[hidden] { display: none; }
 

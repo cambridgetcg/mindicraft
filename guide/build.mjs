@@ -759,7 +759,7 @@ function seasonPin(lang) {
   const W = SEASON.languages[lang.code];
   return `<a class="season-pin" href="#season"><span>${esc(W.kicker)}</span> <strong>${esc(
     W.title
-  )}</strong> <span aria-hidden="true">↓</span></a>`;
+  )}&nbsp;<span aria-hidden="true">↓</span></strong></a>`;
 }
 
 const craftLawHtml = (S) => `<aside class="craft-law" aria-labelledby="craft-law-title">
