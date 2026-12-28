@@ -79,6 +79,7 @@ the whole thing — content, builder, and site.
   emoji: one grid, one line, one accent, written into the pages. A new shelf
   needs a drawing here before the build will run. `tree.json` keeps its emoji
   for agents and older clients; `brand/CREDITS.md` names the maker.
+- `dist-folder.mjs` — empties `dist/` before a build and names it after one.
 - `../index/castle-*.json` — generated map cards for the Castle shelf. They
   contain titles, short descriptions, links, and pinned provenance, never full
   room or word-brick bodies.
@@ -88,9 +89,16 @@ the whole thing — content, builder, and site.
 ```sh
 cd guide
 npm ci               # once — installs pinned `marked` (markdown -> HTML)
-npm run verify       # tests, builds dist/, then checks wildfire + Castle + Frontier + medical shelves
-npx wrangler pages deploy dist --project-name=mindicraft
+# tests, builds dist/, then checks wildfire + Castle + Frontier + medical shelves;
+# deploys only if all of that passed
+npm run verify && npx wrangler pages deploy dist --project-name=mindicraft
 ```
+
+`verify` and `build` take the last `dist/` away first, and a new one gets that
+name only when it is whole. So a build that stops, for a review that ran out or
+for any other reason, leaves nothing to deploy, and a page that left the book
+does not stay in it. `dist-folder.mjs` deletes only those two folders, and stops
+if one is a link or holds something else.
 
 `verify` also proves the learning contract, patterns view, and cognition map: all four
 languages receive the same controls, every guide remains ordinary readable

@@ -27,6 +27,7 @@ import { cardData, editionOf, lineJson } from './card-data.mjs';
 import { prepareCognition } from './cognition.mjs';
 import { countItems, numberSteps, splitFieldCard } from './field-card.mjs';
 import { assertCognitionReview } from './cognition-review.mjs';
+import { finishDist, startDist } from './dist-folder.mjs';
 import { emblem } from './emblems.mjs';
 import { buildLantern, prepareFrontiers } from './frontiers.mjs';
 import { prepareHealingArts } from './healing-arts.mjs';
@@ -44,7 +45,8 @@ import { assertWildfireReview } from './wildfire-review.mjs';
 import { MARGIN_KEEPS, MARGIN_TERMS, SEASON_MARKS } from './xenia-worker.js';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
-const DIST = join(ROOT, 'dist');
+// Empty from here on, and called dist only at the end; see dist-folder.mjs.
+const DIST = startDist(ROOT);
 const MINDICRAFT_ROOT = dirname(ROOT);
 const MINDICRAFT_INDEX = join(MINDICRAFT_ROOT, 'index');
 const BUILD_DATE = new Date().toISOString().slice(0, 10);
@@ -4593,10 +4595,13 @@ cpSync(join(ROOT, 'xenia-worker.js'), join(DIST, '_worker.js'));
 // The live CORS and cache-control headers come from decorated() in
 // xenia-worker.js. That is the one place they exist.
 
+// Everything is written: now it is the site.
+const SITE_FOLDER = finishDist(ROOT);
+
 // ---------- report ----------
 
 const total = tree.domains.reduce((n, d) => n + d.guides.length, 0);
-console.log(`built ${langs.length} languages × (${tree.domains.length} domains, ${total} guides) -> ${DIST}`);
+console.log(`built ${langs.length} languages × (${tree.domains.length} domains, ${total} guides) -> ${SITE_FOLDER}`);
 for (const lang of langs)
   if (missing[lang.code].length)
     console.log(`  ${lang.code}: ${missing[lang.code].length} file(s) missing (English shown instead):\n    ${missing[

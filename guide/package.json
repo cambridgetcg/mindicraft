@@ -4,10 +4,12 @@
   "type": "module",
   "description": "The zero-to-one guide of human civilisation — static site builder",
   "scripts": {
+    "prebuild": "node dist-folder.mjs",
     "build": "node build.mjs",
     "test": "node --test ../test/*.test.mjs",
     "wildfire:sign": "node wildfire-sign.mjs",
     "power-cut:sign": "node power-cut-sign.mjs",
+    "preverify": "node dist-folder.mjs",
     "verify": "npm test && npm run build && node ../test/verify-learning-build.mjs && node ../test/verify-field-card-build.mjs && node ../test/verify-home-build.mjs && node ../test/verify-patterns-build.mjs && node ../test/verify-cognition-build.mjs && node ../test/verify-castle-build.mjs && node ../test/verify-frontier-build.mjs && node ../test/verify-remedies-build.mjs && node ../test/verify-healing-arts-build.mjs && node ../test/verify-wildfire-build.mjs && node ../test/verify-power-cut-build.mjs && node ../test/verify-margin-build.mjs && node ../test/verify-agents-build.mjs",
     "castle:sync": "npm test && node ../castle-to-mindicraft.mjs --write && node ../castle-to-mindicraft.mjs --check && npm run build && node ../test/verify-learning-build.mjs && node ../test/verify-field-card-build.mjs && node ../test/verify-home-build.mjs && node ../test/verify-patterns-build.mjs && node ../test/verify-cognition-build.mjs && node ../test/verify-castle-build.mjs && node ../test/verify-frontier-build.mjs && node ../test/verify-remedies-build.mjs && node ../test/verify-healing-arts-build.mjs && node ../test/verify-wildfire-build.mjs && node ../test/verify-power-cut-build.mjs && node ../test/verify-margin-build.mjs && node ../test/verify-agents-build.mjs"
   },
