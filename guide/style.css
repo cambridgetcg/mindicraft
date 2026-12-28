@@ -1266,6 +1266,7 @@ html[lang="zh"] .lede, html[lang="yue"] .lede { font-style: normal; }
 .system-sigil-help {
   margin: 0.75rem 0 0; color: var(--system-muted); font-size: 0.75rem;
 }
+.system-not-kept { margin: 0.75rem 0 0; color: var(--system-ink); font-size: 0.85rem; }
 .system-xenia-boundary {
   color: var(--muted); font-size: 0.88rem;
 }
