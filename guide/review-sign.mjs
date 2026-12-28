@@ -91,6 +91,7 @@ export function signingSteps(command) {
       await sign({
         text,
         before: lastSignedEdition(guide, source, pinned),
+        receiptFrom: receiptOrigin(guide, receipt),
         today: new Date().toISOString().slice(0, 10),
         ask: (question) => Promise.race([terminal.question(question), closed]),
         say: (line) => console.log(line),
@@ -109,10 +110,23 @@ export function signingSteps(command) {
   return { stop, withDates, readThrough, mustBeYes, askName, askSentence, atTerminal };
 }
 
+const gitIn = (guide) => (...args) =>
+  execFileSync('git', ['-C', guide, ...args], { maxBuffer: 1 << 26, stdio: ['ignore', 'pipe', 'ignore'] });
+
+/** Who wrote the receipt. A program can write one too, so the reader is told. */
+function receiptOrigin(guide, file) {
+  const git = gitIn(guide);
+  try {
+    if (git('status', '--porcelain', '--', file).length) return 'it was changed in this folder and is not committed.';
+    return git('log', '-1', '--format=commit %h, %as, by %an, "%s".', '--', file).toString().replaceAll(/\p{C}/gu, '');
+  } catch {
+    return null;
+  }
+}
+
 /** The newest edition in the history whose exact bytes the receipt names. */
 function lastSignedEdition(guide, file, pinned) {
-  const git = (...args) =>
-    execFileSync('git', ['-C', guide, ...args], { maxBuffer: 1 << 26, stdio: ['ignore', 'pipe', 'ignore'] });
+  const git = gitIn(guide);
   try {
     for (const commit of git('log', '--format=%H', '--', file).toString().split('\n')) {
       if (!commit) continue;
