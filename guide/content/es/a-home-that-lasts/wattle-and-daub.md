@@ -26,7 +26,7 @@ La estructura sostiene el techo, pero los espacios entre los postes son solo agu
 4. **Prueba antes de comprometerte.** Pega un parche del tamaño de un plato sobre el zarzo y déjalo secar dos o tres días. Grietas grandes significan demasiada arcilla — agrega paja o arena. Si se deshace en polvo, falta arcilla — agrega más.
 5. **Embarra los dos lados a la vez, en pareja.** Una persona de cada lado presiona puñados de barro contra el tejido, de modo que las dos capas se aprieten *a través* de los huecos y se traben como dedos entrelazados. Trabaja de abajo hacia arriba.
 6. **Ve engrosando hasta más o menos el ancho de una mano,** cubriendo los palos por completo. Deja la superficie rugosa — una primera capa lisa no le da a la siguiente nada de dónde agarrarse.
-7. **Déjalo secar despacio — de una a varias semanas.** Sombra y aire en movimiento son lo ideal. Las grietas finas son normales; rellena con barro fresco cualquiera más ancha que un dedo.
+7. **Déjalo secar despacio — de una a varias semanas.** Sombra y aire en movimiento son lo ideal. Las grietas finas son normales; rellena con barro fresco cualquiera más ancha que un dedo — y donde hay enfermedad de Chagas, rellénalas todas (mira en Cuidado).
 8. **Termina con una capa delgada y lisa** de la misma mezcla con paja extra, o con lechada de cal si tienes cal. Renueva esta piel cada año o dos y la pared de abajo no se desgastará nunca.
 
 ## Cuidado
@@ -36,6 +36,8 @@ La estructura sostiene el techo, pero los espacios entre los postes son solo agu
 - **Una pared sin sombrero se disuelve.** El techo debe sobresalir al menos un antebrazo, para que la lluvia gotee lejos de la cara de la pared. "Buen sombrero y buenas botas" es toda la regla de las paredes de barro.
 - **Un tejido demasiado apretado se rompe; uno demasiado flojo suelta el barro.** El panel debe ceder apenas bajo la palma de tu mano.
 - **Saltarte el estiércol o la paja** da una pared que se ve bien durante un mes y luego se desprende en placas. La fibra no es opcional.
+- **En América Latina, rellena todas las grietas.** Los insectos que transmiten la enfermedad de Chagas (vinchucas, chipos, chinches besuconas) se esconden en las grietas de paredes y techos y salen de noche a picar. Rellénalas todas, deja liso el revoque de adentro, mantén limpia la casa y duerme bajo un mosquitero.
+- **Las varas de adentro de la pared arden.** Mantenlas cubiertas: donde el barro se agriete o se caiga, repáralo enseguida, y nunca dejes zarzo desnudo cerca del fogón.
 
 ## Cómo funciona
 

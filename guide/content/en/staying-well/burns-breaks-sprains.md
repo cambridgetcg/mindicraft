@@ -1,6 +1,6 @@
 ---
 title: Handle burns, breaks, and sprains
-summary: Cool burns with clean water, splint broken bones straight and still, rest sprains — and get the hurt person to real care.
+summary: Cool burns with clean water, splint broken bones still, as they lie, rest sprains — and get the hurt person to real care.
 difficulty: steady
 time: a day
 needs: [treat-cuts]
@@ -24,11 +24,14 @@ Stay calm and speak calmly. A hurt person copies the calmest voice near them.
 1. **Burns: cool first, and keep cooling.**
    - Pour or run cool clean water over the burn for a full 20 minutes. That is far longer than feels natural — time it. Cooling keeps working long after the fire is gone, because the heat inside the skin keeps burning.
    - Use cool water, not ice or icy water — extreme cold damages burned skin further.
-   - Slide off rings, bracelets, and tight clothing near the burn now, before swelling starts.
+   - Cool the burn, not the person. Keep the rest of the body covered and warm, and stop if a baby, a small child, an old person or anyone with a large burn starts to shiver or grow cold.
+   - Slide off rings, bracelets, and tight clothing near the burn now, before swelling starts. But leave anything that is stuck to the burn.
    - Do not burst blisters. The blister skin is the body's own clean cover.
    - After cooling, lay a clean, dry, non-fluffy cloth loosely over the burn. No pressing, no tight wrapping.
    - Never put butter, oil, toothpaste, mud, or ash on a burn. They seal heat in and add germs.
    - Give the person water to sip. Big burns leak a lot of body fluid.
+   - **Lye, lime, wood-ash water or any other chemical on the skin:** without touching it yourself, take off soaked clothing, brush off dry powder first, then run water over it for about 1 hour, and get medical help at once. In an eye: rinse at once, at least 30 minutes, keep rinsing on the way, and a doctor must look the same day even if it feels better.
+   - **A burn from electricity:** make sure the current is off before you touch the person. Go for real care even if the mark is small — the damage inside can be large.
 2. **Breaks: keep the bone perfectly still, as it lies.**
    - Suspect a break if the limb looks bent wrong, grinds, swells fast, or the person cannot put any weight on it.
    - Do not pull, straighten, or "set" the bone. Splint it in the position you found it.
@@ -41,16 +44,17 @@ Stay calm and speak calmly. A hurt person copies the calmest voice near them.
    - Rest it: no weight for at least a day or two. Raise it above heart level when sitting or lying.
    - Cool it with a wet cloth for 20 minutes at a time, several times a day, for the first two days.
    - Wrap it snugly (not tight) with a cloth strip for support. Same check as splints: toes and fingers stay warm and pink.
+   - After those first days, move the joint gently every day, as far as pain allows, so that it does not stiffen.
    - If the person still cannot bear any weight after two days, treat it as a possible break: splint it and head for real care.
 4. **Get the person to real medical care.** All of the above is first aid — the holding action. Broken bones need proper setting; bad burns need proper treatment. Arrange the trip the same day whenever you can.
 
 ## Watch out
 
-- **Go for real care immediately, not tomorrow, for:** any burn bigger than the person's own palm; burns on the face, hands, feet, joints, or groin; burns that look white, leathery, or charred (deep burns can be painless — that is worse, not better); any burn on a baby or small child; any open break; a limb that is cold, blue, or numb; or a suspected broken thigh, hip, or pelvis.
+- **Go for real care immediately, not tomorrow, for:** any burn bigger than the person's own palm; burns on the face, hands, feet, joints, or groin; burns that look white, leathery, or charred (deep burns can be painless — that is worse, not better); any burn from a chemical or from electricity; any burn on a baby or small child; any open break; a limb that is cold, blue, or numb; or a suspected broken thigh, hip, or pelvis.
 - **Never move someone who may have hurt their neck or back** — after a fall from height or a blow to the head or spine — unless fire, water, or collapse forces you. Moving them can paralyze. Keep the head still, keep them warm, bring help to them.
 - **Ties always feel fine at first, then swelling makes them tight.** Re-check splints, wraps, and slings every hour on the first day. Loosen early.
-- **Shock is the quiet killer after big injuries** — pale, cold, sweaty skin, fast weak pulse, confusion. Lie the person flat, raise the legs unless they are the injury, keep them warm, and treat the trip to real care as urgent.
-- **"Walking it off" a break or bad sprain** turns a six-week injury into a permanent limp. Still and rested heals; used and jarred does not.
+- **Shock is the quiet killer after big injuries** — pale, cold, sweaty skin, fast weak pulse, confusion. Lie the person flat, leave the legs down if they were hurt in a fall, a blow or a crash, keep them warm, and treat the trip to real care as urgent.
+- **"Walking it off" a break or bad sprain** turns a six-week injury into a permanent limp. A break heals still and rested, not used and jarred. A sprain needs rest for the first days, then gentle movement.
 
 ## How it works
 

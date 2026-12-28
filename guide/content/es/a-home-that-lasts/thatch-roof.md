@@ -6,7 +6,7 @@ time: una semana
 needs: [timber-frame, make-cordage]
 ---
 
-Un techo de pasto suena frágil, y sin embargo un techo de paja bien puesto mantiene seca a una familia durante veinte a cincuenta años. El secreto es el mismo que usa un pato: miles de tallos apuntando cuesta abajo, cada uno cubierto por los de arriba, de modo que una gota de lluvia solo puede correr hacia afuera y hacia abajo. Este es trabajo de paciencia, no de fuerza — cada manojo es liviano; lo que pasa es que hay cientos, y cada uno debe amarrarse como si la próxima tormenta llegara esta noche.
+Un techo de pasto suena frágil, y sin embargo un techo de paja puesto por manos expertas y bien mantenido conserva seca a una familia durante veinte a treinta años o más. El de un principiante necesita una reparación grande cada dos o tres. El secreto es el mismo que usa un pato: miles de tallos apuntando cuesta abajo, cada uno cubierto por los de arriba, de modo que una gota de lluvia solo puede correr hacia afuera y hacia abajo. Este es trabajo de paciencia, no de fuerza — cada manojo es liviano; lo que pasa es que hay cientos, y cada uno debe amarrarse como si la próxima tormenta llegara esta noche.
 
 ## Necesitas
 
@@ -33,7 +33,7 @@ Un techo de pasto suena frágil, y sin embargo un techo de paja bien puesto mant
 
 ## Cuidado
 
-- **El fuego es el único gran enemigo de la paja.** Nunca dejes que una chimenea o un fogón le mande chispas cerca; mantén el conducto de humo bien alto (lee la guía del fogón antes de encender nada bajo techo). Un incendio en un techo de paja no se apaga con un balde.
+- **El fuego es el único gran enemigo de la paja.** Nunca dejes que una chimenea o un fogón le mande chispas cerca; toda chimenea debe terminar al menos 1.8 metros por encima de la cumbrera, sin tapa (lee la guía del fogón antes de encender nada bajo techo). Un incendio en un techo de paja no se apaga con un balde.
 - **El material húmedo se pudre dentro del techo.** Si los juncos o la paja se mojaron con la lluvia, sécalos por completo antes de colocarlos. La humedad sellada adentro se convierte en moho y derrumbe.
 - **Una pendiente suave no se salva con paja más gruesa.** Por debajo de unos 45 grados, reconstruye la estructura más empinada o elige otro techo — corteza, tejuelas de madera o tepes.
 - **Escatimar en amarres** es la manera en que lados enteros del techo se despegan en una sola ráfaga. Amarra cada vara de sujeción, a cada palmo.

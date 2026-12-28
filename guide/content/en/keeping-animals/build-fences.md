@@ -12,7 +12,7 @@ The good news: a fence does not need nails or metal. Posts set deep in the groun
 
 ## You need
 
-- **Posts** — straight lengths of wood, about as thick as your arm (8–12 cm) and 1.8–2 m long. Hardwood lasts longest; chestnut, oak, and cedar resist rot. One post every 2 to 2.5 m of fence.
+- **Posts** — straight lengths of wood, about as thick as your arm (8–12 cm) and 1.8–2 m long. The heartwood — the darker wood at the middle — of chestnut, oak, or cedar resists rot best. One post every 2 to 2.5 m of fence.
 - **Rails or weaving rods** — for a rail fence, poles 3–4 m long. For a woven (wattle) fence, bendy fresh-cut rods thumb-thick or thinner: willow, hazel, or any young shoots that bend without snapping.
 - **A digging tool** — a sharpened stake, a shovel, or a heavy pointed pole to make post holes.
 - **Cordage** — rope or strong plant-fibre string for lashing rails to posts (this is why you learned knots).
@@ -26,7 +26,7 @@ The good news: a fence does not need nails or metal. Posts set deep in the groun
 3. **Dig or pound the post holes.** The rule: **one third of the post goes underground.** For a 1.8 m post, that is about 60 cm deep. A shallow post is a fence that falls over in the first storm.
 4. **Set each post.**
    - Sharpen the bottom end to a point so it drives in easier and sheds water.
-   - If you have fire, char the buried end in flames until black — charred wood rots much slower.
+   - Choose heartwood that resists rot, and peel off the bark. Don't char the buried end: sometimes that has seemed to help, sometimes it did nothing, so you can't rely on it.
    - Drop it in, hold it straight up (check by eye from two sides), and pack the hole with soil and small stones, pounding every handful firm.
 5. **Test each post** by shoving it hard. If it wobbles, pack more stones around it now, not later.
 6. **Fill the gaps between posts.** Pick one way:
@@ -38,7 +38,7 @@ The good news: a fence does not need nails or metal. Posts set deep in the groun
 ## Watch out
 
 - **Wobbly posts** — the most common failure. Cause: shallow holes or loose packing. Fix: dig deeper, pack with stones, pound hard. There is no shortcut.
-- **Rot at the ground line.** Posts break where air meets soil. Char the buried end, use rot-resistant wood, and expect to replace a few posts every couple of years anyway.
+- **Rot at the ground line.** Posts break where air meets soil. Use rot-resistant heartwood, check every post there once a year, and expect to replace a few every couple of years anyway.
 - **Goats.** They lean, climb, rub, and test every fence daily. If a goat can get its head through a gap, its body follows or it gets stuck and panics. Keep gaps narrower than a goat's head.
 - **Diggers.** Foxes and dogs dig under fences. Where predators are a worry, bury the bottom of the fence 20–30 cm deep, or lay flat stones along the outside base.
 - **Building too big too fast.** A small, strong pen beats a long, weak fence. Start with a pen you can finish well in a week; extend later.

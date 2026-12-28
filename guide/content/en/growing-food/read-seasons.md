@@ -14,15 +14,15 @@ You already know how to read a day's weather from the sky. Now zoom out. A seaso
 
 - **A way to keep a record** — a flat stick you notch, a wall you scratch marks on, charcoal on bark, or paper if you have it. Memory alone will fail you; a mark will not.
 - **A fixed spot to watch from** — the same view every day, so changes stand out.
-- **A container of water left outside overnight** — your frost detector. Ice on it in the morning means frost came, even if you slept through it.
+- **A very shallow dish of water left outside overnight** — your frost detector. Ice on it in the morning means frost came, even if you slept through it. No ice does not prove there was none.
 - **Patience** — one mark a day, every day. That is the whole job.
 
 ## Steps
 
 1. **Start counting days today.** Cut one notch per day on your stick, and a deeper notch every full moon (about every 29–30 days). Twelve to thirteen moons make a year. Now you have a calendar, even with no names for the months.
-2. **Record every frost.** Each morning, check your water container. Ice means frost — mark it with a special sign. The two marks that matter most all year are:
-    - the **last spring frost** — the final morning with ice before the long warm stretch, and
-    - the **first autumn frost** — the first ice after the warm stretch ends.
+2. **Record every frost.** Each morning, check your water dish. Ice means frost — mark it with a special sign. In dry air a frost can leave no ice at all, so look at the tender leaves too: if they have turned black, count it as frost. The two marks that matter most all year are:
+    - the **last spring frost** — the final frosty morning before the long warm stretch, and
+    - the **first autumn frost** — the first one after the warm stretch ends.
     - The days between them are your **growing season**: the stretch when tender plants can live outdoors. In mild places it can be 200+ days; in cold places, 90 or fewer.
 3. **Record the rains.** Mark wet days differently from dry days. After a year you will see the pattern: steady rain all year, a wet season and a dry season, or dry summers. This tells you whether you must store water and when to sow so seedlings catch the rain.
 4. **Record the heat.** Mark the days too hot to work at midday. That block of weeks is when shallow-rooted plants need watering most and when things dry fastest for storage.

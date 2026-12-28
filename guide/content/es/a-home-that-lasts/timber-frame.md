@@ -24,7 +24,7 @@ Todo el oficio se reduce a tres ideas: uniones que traban madera con madera, tri
 ## Pasos
 
 1. **Dibuja el plano en el suelo, a tamaño real.** Un rectángulo de unos 3 por 4 pasos es una estupenda primera casa. Comprueba que esté a escuadra con el truco de las diagonales: mide con un cordel las dos diagonales de esquina a esquina — cuando son iguales, las esquinas están bien.
-2. **Protege los pies de los postes antes de que nada entre a la tierra.** La madera se pudre donde la humedad y el aire se encuentran. Carboniza al fuego el tramo de abajo de cada poste — el largo de una rodilla — hasta ennegrecer la superficie por todos lados (el carbón resiste la podredumbre) o, mejor todavía, para los postes sobre piedras planas a nivel del suelo en vez de enterrarlos.
+2. **Protege los pies de los postes antes de que nada entre a la tierra.** La madera se pudre donde la humedad y el aire se encuentran. Usa solo duramen resistente (la parte más oscura, del centro del árbol) y, lo mejor de todo, para los postes sobre piedras planas a nivel del suelo en vez de enterrarlos. No carbonices los pies: eso no detiene la podredumbre, solo adelgaza el poste a ras del suelo, justo donde más fuerte tiene que ser.
 3. **Planta los postes.**
    - Cava cada hoyo a la profundidad de una rodilla, un poco más ancho que el poste.
    - Deja caer dentro una piedra plana para que el poste se pare encima (así no se asienta en tierra mojada).
@@ -42,7 +42,7 @@ Todo el oficio se reduce a tres ideas: uniones que traban madera con madera, tri
 ## Cuidado
 
 - **El día de izado es el día del peligro.** Las vigas sobre las cabezas pueden caer; levanta con las piernas, mantén a todos del mismo lado, acuerden las palabras («arriba — sostén — abajo») antes de levantar, y nunca te pares bajo una viga que aún no tiene clavija.
-- **Los postes enterrados sin tratar se pudren en la línea del suelo en pocos años** — y la casa queda parada sobre tobillos podridos. Carboniza los pies, páralos sobre piedras y dale pendiente a la tierra para que el agua corra lejos de cada poste.
+- **Los postes enterrados sin tratar se pudren en la línea del suelo en pocos años** — y la casa queda parada sobre tobillos podridos. Páralos sobre piedras, dale pendiente a la tierra para que el agua corra lejos de cada poste y, una vez al año, aparta la tierra y busca podredumbre a ras del suelo.
 - **Saltarse las riostras porque «hoy se siente firme».** Los amarres verdes se aflojan y el suelo se asienta. El primer viento fuerte encuentra cada triángulo que falta. Pon riostras en cada esquina, en ambas direcciones.
 - **Los nudos y grietas de un poste cargan la casa entera.** Pon tu madera más limpia y derecha en los postes y las soleras; usa las piezas nudosas para riostras y tramos cortos.
 - **Una estructura fuera de escuadra pelea contigo para siempre**: nada de lo que sigue encaja. Vuelve a revisar las diagonales después de plantar los postes, y otra vez después de poner las soleras, mientras las cosas todavía se pueden acomodar.
@@ -50,4 +50,4 @@ Todo el oficio se reduce a tres ideas: uniones que traban madera con madera, tri
 
 ## Cómo funciona
 
-La madera es enormemente fuerte a lo largo — una clavija del grosor de un dedo puede sostener colgada a una persona — pero las uniones son donde las estructuras viven o mueren. Una unión a media madera hace que dos palos compartan el mismo espacio, de modo que la carga pasa por la madera, no solo por la cuerda. Las clavijas traban la unión; las riostras en triángulo hacen el resto, porque el triángulo es la única forma que no puede cambiar sin que se rompa uno de sus lados. Poste, viga, clavija, triángulo: ese esqueleto lleva cinco mil años sosteniendo techos.
+La madera es enormemente fuerte a lo largo — una clavija del grosor de un dedo puede sostener colgada a una persona — pero las uniones son donde las estructuras viven o mueren. Una unión a media madera hace que dos palos compartan el mismo espacio, de modo que la carga pasa por la madera, no solo por la cuerda. Las clavijas traban la unión; las riostras en triángulo hacen el resto, porque el triángulo es la única forma que no puede cambiar sin que se rompa uno de sus lados. Poste, viga, clavija, triángulo: la gente lleva más de siete mil años ensamblando madera.

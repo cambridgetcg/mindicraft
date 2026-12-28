@@ -6,9 +6,9 @@ time: two weeks
 needs: [keep-fire-alive, carve-wood-tools]
 ---
 
-A raft carries you across water. A canoe carries you along it — upstream, downstream, mile after mile, with a load, and stays dry doing it. The dugout is the oldest boat we know of: a single log, hollowed out until it is a shell that floats high and slips through water instead of shoving it aside. People made these ten thousand years ago with fire and stone, and you can too.
+A raft carries you across water. A canoe carries you along it — upstream, downstream, mile after mile, with a load, and stays dry doing it. The dugout is the oldest boat we know of: a single log, hollowed out until it is a shell that floats high and slips through water instead of shoving it aside. People made these more than eight thousand years ago with fire and stone, and you can too.
 
-The secret is that fire does the digging. You don't carve a log hollow — that would take a month of blisters. You burn a little, scrape away the char (the soft blackened wood), and burn again. Fire eats in hours what a scraper eats in days. Your whole job is keeping the fire small and exactly where you want it.
+The secret is that fire does the digging. (You can also carve. Seminole canoe makers in Florida cut across the log and knock the wood out in chunks with an axe. Choose that way if you have a good metal axe, or if the season is too dry for fire.) Here you burn a little, scrape away the char (the soft blackened wood), and burn again. Fire eats in hours what a scraper eats in days. Your whole job is keeping the fire small and exactly where you want it.
 
 ## You need
 
@@ -18,6 +18,7 @@ The secret is that fire does the digging. You don't carve a log hollow — that 
 - **Scrapers and an adze or axe** — an adze is an axe with the blade turned sideways, for shaving inside a hollow. A sharp stone or shell scraper on a stick also works.
 - **A stick with marked depths** — your gauge for wall thickness. Aim for walls about 5 centimetres thick, floor about 7 to 8.
 - **Two log rollers and a helper or two** — the raw log weighs several hundred kilograms.
+- **A life jacket for every person** — worn from the first day on the water.
 
 ## Steps
 
@@ -30,11 +31,11 @@ The secret is that fire does the digging. You don't carve a log hollow — that 
 7. **Check thickness constantly.** Use your gauge stick against the outside. Where the wall nears 5 centimetres, kill the fire there with clay and water and move the coals elsewhere. Burn the middle deep, keep the ends and rim fat.
 8. **Finish by hand.** When the hollow is roughly right, put the fire out for good and shave the inside smooth with the adze and scrapers. Smooth walls shed water and show cracks early.
 9. **Test float in the shallows.** It should sit level, riding high. If it rolls to one side, shave wood off the *heavy* side's inside wall. If it sits low at one end, thin that end.
-10. **Test loaded, near shore, with a swimmer's caution** — kneel low, stay within easy reach of land for the first days. Keep the finished canoe shaded and out of the sun, or the wood checks (cracks as it dries).
+10. **Test loaded, near shore, with a swimmer's caution** — life jackets on, kneel low, stay within easy reach of land for the first days. Keep the finished canoe shaded and out of the sun, or the wood checks (cracks as it dries).
 
 ## Watch out
 
-- **The fire getting away.** One unwatched hour can burn through a wall and ruin two weeks of work — or start a wildfire. Never leave the burn alone; keep water and clay within arm's reach; kill the fire fully every night.
+- **The fire getting away.** One unwatched hour can burn through a wall and ruin two weeks of work — or start a wildfire. First clear everything that burns from 5 metres around the log. Never leave the burn alone; keep water and clay within arm's reach; put the fire out fully with water every night.
 - **Burning too hot.** Big flames burn deep cracks and go where they want. If flames stand taller than your hand, it is too hot — pull fuel out.
 - **Walls too thin.** A 3-centimetre wall splits on the first rock. When in doubt, stop burning early; you can always scrape more, never add wood back.
 - **Rot and hidden knots.** A punky (soft, rotten) patch becomes a hole underwater. Probe every suspect spot with a knife before you commit to the log.

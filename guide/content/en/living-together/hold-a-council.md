@@ -6,7 +6,7 @@ time: a week
 needs: [share-work-fairly]
 ---
 
-Some choices are too big for one person to make for everyone: where to dig the well, whether to take in newcomers. Decide those alone and half the group resents it; leave them undecided and they fester into feuds. A **council** — a meeting where everyone affected sits together, speaks in turn, and decides as a group — is the oldest tool for this.
+Some choices are too big for one person to make for everyone: where to dig the well, whether to take in newcomers. Decide those alone and half the group resents it; leave them undecided and they fester into feuds. A **council** — a meeting where everyone affected sits together, speaks in turn, and decides as a group — is a very old tool for this.
 
 A good council is not talent — it is a small set of habits any group can learn in a week.
 
@@ -14,7 +14,7 @@ A good council is not talent — it is a small set of habits any group can learn
 
 - **Everyone the decision touches, or a person each household sends to speak for it** — a decision made without someone is a decision they'll ignore.
 - **A circle to sit in** — around a fire, a table, a tree. A circle has no head, so no one talks down to the rest.
-- **A talking token** — a stick, a stone, anything you can hold up and pass. Only the holder speaks; everyone else listens.
+- **A talking token** — a stick, a stone, anything you can hold up and pass. Only the holder speaks; everyone else listens. First Nations peoples in North America hold talking circles of this kind, and for them the circle is sacred: use a plain object of your own, not a copy of theirs.
 - **One person to keep the meeting on track** — call them the **facilitator**: not a boss, just the person who passes the token, watches the time, and keeps the question in view. Rotate this job every meeting.
 - **A way to write the decision down** — a book, a board, a sheet kept in one known place. Spoken decisions melt; written ones hold.
 

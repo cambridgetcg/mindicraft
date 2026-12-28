@@ -20,7 +20,7 @@ Haz este reconocimiento con luz de día, antes de comprometerte con un campament
 
 1. **Mira hacia arriba primero.** Párate donde piensas dormir y estudia todo lo que hay encima:
    - **Ramas muertas** — peladas, grises, sin corteza, sin hojas cuando las vecinas sí las tienen. Los leñadores llaman a una rama muerta atorada en lo alto "hacedora de viudas", y ese nombre te dice todo lo que necesitas saber. Si hay madera muerta arriba, muévete; nunca acampes debajo.
-   - **Árboles muertos enteros** a distancia de caída — un árbol puede alcanzar el suelo tan lejos como su propia altura.
+   - **Árboles muertos enteros, y árboles inclinados** — al caer, un árbol puede lanzar madera más lejos que su propia altura. Quédate al menos a una vez y media su altura, y todavía más lejos si estás cuesta abajo de él.
    - **Roca suelta sobre ti** en las laderas y al pie de los acantilados. Piedras recién rotas a tus pies significan que vienen más.
 2. **Mira hacia abajo y lee la historia del agua en el suelo.**
    - Un **cauce seco** de arena lisa o grava redondeada, con orillas lavadas y limpias, es el lecho de un arroyo descansando entre crecida y crecida. Nunca acampes en uno, por plano y acogedor que se vea: una lluvia que nunca llegas a ver, cayendo lejos cuesta arriba, puede llenarlo rápido.
@@ -31,14 +31,14 @@ Haz este reconocimiento con luz de día, antes de comprometerte con un campament
    - Las señales: excrementos, senderos angostos y muy gastados, huesos o pelo esparcidos, corteza frotada, y huecos con entradas lisas y con pelos enganchados — esas son madrigueras.
    - Nunca metas la mano, hurgues ni acampes junto a una madriguera o un túnel, aunque parezca vacío.
    - No acampes *sobre* un sendero de animales — los animales los recorren de noche — y mantén tu campamento a unos 100 pasos grandes de madrigueras, restos de animales muertos y parches de bayas que los osos o los carroñeros puedan reclamar.
-   - Mantén los olores de comida lejos de donde duermes.
-5. **Juzga con desconfianza el agua en movimiento y el hielo.** El agua rápida por encima de tus rodillas puede tumbar a un adulto, y el agua fría roba las fuerzas en minutos. Nunca cruces hielo a menos que ya sepas que es grueso y sólido: no existe una forma segura de probar a solas un hielo desconocido.
+   - Mantén los olores de comida lejos de donde duermes. En zona de osos, cocina, come y guarda la comida a por lo menos 100 pasos grandes de ahí.
+5. **Juzga con desconfianza el agua en movimiento y el hielo.** El agua rápida de una crecida, con solo 15 cm de profundidad — apenas por encima del tobillo — puede tumbar a un adulto, y el agua fría roba las fuerzas en minutos. Nunca te metas en el agua de una crecida, y nunca cruces agua corriente que te pase de las rodillas. Nunca cruces hielo a menos que ya sepas que es grueso y sólido: no existe una forma segura de probar a solas un hielo desconocido.
 6. **Elige tu lugar por eliminación.** Escoge el sitio sin nada encima, sin historia de agua bajo los pies, sin bordes cerca y sin señales de animales — y da una última mirada hacia arriba antes de instalarte. El terreno aburrido es terreno seguro.
 
 ## Cuidado
 
 - **El lugar plano, arenoso y resguardado dentro de una cañada.** Es cómodo precisamente porque las crecidas lo barrieron. Este error ahoga campistas en los desiertos, donde las tormentas son raras pero violentas. Duerme en el terreno más alto y aburrido.
-- **Refugiarte bajo el árbol más grande durante una tormenta.** El árbol más alto atrae los rayos, y las tormentas son justo el momento en que caen las ramas muertas. Con truenos, prefiere el terreno bajo entre árboles pequeños de altura pareja.
+- **Refugiarte bajo el árbol más grande durante una tormenta.** El árbol más alto atrae los rayos, y las tormentas son justo el momento en que caen las ramas muertas. Con truenos, ningún lugar al aire libre es seguro: si tienes a tu alcance un edificio sólido o un auto de techo rígido, ve ahora mismo. Si de verdad no tienes ninguno de los dos, el terreno bajo entre árboles pequeños de altura pareja, fuera de cualquier cauce de crecida, solo reduce un poco el riesgo.
 - **El campamento con "vista perfecta".** Las vistas significan bordes y viento. Toma la foto y luego acampa lejos del borde.
 - **Confiar en un lugar porque lo revisaste ayer.** El viento, la lluvia y los animales reescriben el terreno cada día. Repite la mirada hacia arriba y el círculo cada vez que vuelvas.
 - **Reconocer el terreno al anochecer y con prisa.** Si la luz se está acabando, encoge tus ambiciones: un lugar pequeño y bien revisado vale más que uno grande y adivinado.

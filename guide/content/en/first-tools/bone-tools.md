@@ -12,7 +12,7 @@ Every large animal you eat carries a toolkit inside it. Fresh bone works best: i
 
 ## You need
 
-- **Fresh long bones.** Leg bones of deer, sheep, goat, or cattle. Fresh or recently cooked, not weathered white ones from the ground. Simmer the meat off; don't burn it — burnt bone turns chalky and weak.
+- **Fresh long bones.** Leg bones of deer, sheep, goat, or cattle. Fresh or recently cooked, not weathered white ones from the ground. Never from an animal that was sick or died without a known cause: bone, like hide and wool, can carry anthrax. Simmer the meat off; don't burn it — burnt bone turns chalky and weak.
 - **Stone tools.** A sharp flake for scoring (scratching deep lines) and a heavier stone for cracking. This is why stone tools come first.
 - **A grinding stone.** A flat piece of sandstone or any rough, gritty rock. Wet it — a splash of water makes grinding faster and keeps the dust down.
 - **A pointed stone flake or thorn** for drilling the needle's eye.
@@ -39,7 +39,7 @@ Every large animal you eat carries a toolkit inside it. Fresh bone works best: i
 - **Boiling too long makes bone soft and punky.** Simmer just enough to clean it — under an hour is plenty.
 - **Rushing the eye splits the needle.** Hours of grinding die in one impatient push. Drill gently, from both sides, and support the bone flat on wood while you drill.
 - **Points snap when you pry with them.** An awl pokes straight in and straight out. Twist or lever with it and you'll be grinding a new one.
-- **Cuts from raw bone can get infected.** Wash any nick with clean water right away, and get real medical care if it reddens or swells.
+- **Cuts from raw bone can get infected.** Wash any nick with soap and plenty of clean water right away, and get real medical care if it reddens or swells. A deep stab, or any wound from a hook, needs that care the same day, before it looks bad. Ask about a tetanus shot too.
 
 ## How it works
 

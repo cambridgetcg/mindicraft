@@ -37,10 +37,12 @@ Tu primera hogaza va a salir pesada, algo tosca, y va a ser lo mejor que hayas c
 
 - **Arenilla en la harina** significa que tus piedras son demasiado blandas. Cambia de piedras. Toda una vida de pan con arenilla deja los dientes planos.
 - **Masa madre echada a perder:** los olores ácidos agradables están bien, pero **vetas rosadas, naranjas o negras, moho peludo o un olor a podrido significan tirarlo todo**, lavar el tarro con agua hervida y empezar de nuevo. Nunca comas una masa madre dudosa.
+- **Nunca pruebes la harina, la masa ni la masa madre crudas.** La harina cruda puede llevar gérmenes como la salmonela y la E. coli, y solo la cocción los mata. Lávate las manos después de amasar y no dejes que los niños jueguen con la masa.
 - **Masa que nunca sube:** el cuarto está demasiado frío o la masa madre está demasiado joven. Muévela a un lugar más tibio y dale más horas; alimenta la masa madre unos días más antes de volver a intentar.
 - **Quemado por fuera, crudo por dentro** significa que el horno estaba demasiado caliente. Deja reposar el horno encendido 15–30 minutos más antes de meter el pan, u hornea una hogaza más plana.
 - **Quemaduras de vapor** al abrir un horno caliente — ábrelo lejos de tu cara.
-- **La harina húmeda se enmohece.** Muele solo lo que vayas a usar en unas pocas semanas; guárdala seca, sellada y en un lugar fresco. El grano entero dura años; la harina no.
+- **La harina húmeda se enmohece.** Muele solo lo que vayas a usar en unas pocas semanas; guárdala seca, sellada y en un lugar fresco. El grano entero, seco y fresco, dura años; la harina no.
+- **Solo pan de maíz no basta.** Quien vive casi solo de maíz puede enfermar de pelagra, un mal por falta de una vitamina. "Cultiva una parcela de grano" dice qué hacer.
 
 ## Cómo funciona
 

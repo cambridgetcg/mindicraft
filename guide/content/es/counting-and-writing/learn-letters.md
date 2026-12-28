@@ -6,7 +6,7 @@ time: un mes de práctica
 needs: [ink-and-pages]
 ---
 
-Escribir es habla que espera. Cuando sabes escribir, un pensamiento puede cruzar años y kilómetros sin que tú lo cargues. Un alfabeto es la forma más barata de escritura: en lugar de un dibujo por cada palabra —miles de dibujos que aprender—, usas un signo por cada sonido. La mayoría de los idiomas se construyen con apenas 20 a 40 sonidos distintos, así que con 20 a 40 signos alcanza para escribir todo lo que puedes decir.
+Escribir es habla que espera. Cuando sabes escribir, un pensamiento puede cruzar años y kilómetros sin que tú lo cargues. Un alfabeto es la forma más barata de escritura: en lugar de un signo por cada pedazo de palabra con significado —miles de signos que aprender—, usas un signo por cada sonido. La mayoría de los idiomas se construyen con apenas 20 a 40 sonidos distintos, así que con 20 a 40 signos alcanza para escribir todo lo que puedes decir.
 
 Una regla antes que nada: si alguien cerca de ti ya escribe, aprende su sistema en vez de inventar uno. Un alfabeto compartido vale mucho más que uno privado, por ingenioso que sea. Crea el tuyo solo si de verdad no hay ninguno que aprender.
 
@@ -31,7 +31,7 @@ Una regla antes que nada: si alguien cerca de ti ya escribe, aprende su sistema 
 
 ## Cuidado
 
-- Un signo por palabra en vez de por sonido. Ese camino exige miles de señales y años de estudio. Los signos representan sonidos, no cosas.
+- Un signo por palabra en vez de por sonido. Ese camino exige miles de señales y años de estudio. Tus signos representan sonidos, no cosas. Si tu idioma tiene sílabas sencillas, hay un tercer camino bueno: un signo por sílaba. Así funcionan los kana del japonés, y así los signos que Sequoya creó para el cheroqui, con los que miles de personas aprendieron a leer en unos meses.
 - Signos que se parecen. Los pares en espejo causan confusiones sin fin. Revisa la tabla a un brazo de distancia y con poca luz; rediseña cualquiera que te haga dudar.
 - Saltarte las vocales — los sonidos abiertos que se pueden cantar, como «aa» y «ee». Sin ellas, leer se vuelve adivinar. Dale a cada vocal su propio signo.
 - Cambiar signos a mitad de camino. Cada cambio vuelve ilegibles tus páginas viejas. Congela pronto y convive con los defectos pequeños.
@@ -40,4 +40,4 @@ Una regla antes que nada: si alguien cerca de ti ya escribe, aprende su sistema 
 
 ## Cómo funciona
 
-El habla construye palabras sin fin a partir de un conjunto pequeño y cerrado de sonidos que se recombinan. Un alfabeto le roba ese truco para la página: unas pocas decenas de signos, escritura sin fin. Por eso un niño puede aprender todos los signos en semanas, mientras que la escritura por dibujos le toma años a un escriba.
+El habla construye palabras sin fin a partir de un conjunto pequeño y cerrado de sonidos que se recombinan. Un alfabeto le roba ese truco para la página: unas pocas decenas de signos, escritura sin fin. Por eso un niño puede aprender todos los signos en semanas, mientras que una escritura con miles de signos toma años.

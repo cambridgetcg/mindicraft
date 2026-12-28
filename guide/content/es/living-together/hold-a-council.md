@@ -6,7 +6,7 @@ time: una semana
 needs: [share-work-fairly]
 ---
 
-Algunas decisiones son demasiado grandes para que una sola persona las tome por todos: dónde cavar el pozo, si recibir a los recién llegados. Decídelas solo y la mitad del grupo lo resentirá; déjalas sin decidir y se pudren hasta volverse pleitos. Un **consejo** — una reunión donde todos los afectados se sientan juntos, hablan por turno y deciden como grupo — es la herramienta más antigua para esto.
+Algunas decisiones son demasiado grandes para que una sola persona las tome por todos: dónde cavar el pozo, si recibir a los recién llegados. Decídelas solo y la mitad del grupo lo resentirá; déjalas sin decidir y se pudren hasta volverse pleitos. Un **consejo** — una reunión donde todos los afectados se sientan juntos, hablan por turno y deciden como grupo — es una herramienta muy antigua para esto.
 
 Un buen consejo no es cuestión de talento — es un puñado de hábitos que cualquier grupo puede aprender en una semana.
 
@@ -14,7 +14,7 @@ Un buen consejo no es cuestión de talento — es un puñado de hábitos que cua
 
 - **A todos los que la decisión toca, o a una persona que cada casa envía a hablar por ella** — una decisión tomada sin alguien es una decisión que esa persona va a ignorar.
 - **Un círculo donde sentarse** — alrededor de un fuego, una mesa, un árbol. Un círculo no tiene cabecera, así que nadie habla desde arriba.
-- **Un objeto de la palabra** — un palo, una piedra, cualquier cosa que se pueda alzar y pasar. Solo habla quien lo sostiene; los demás escuchan.
+- **Un objeto de la palabra** — un palo, una piedra, cualquier cosa que se pueda alzar y pasar. Solo habla quien lo sostiene; los demás escuchan. Las Primeras Naciones de Norteamérica hacen círculos de la palabra como este, y para ellas el círculo es sagrado: usa un objeto sencillo tuyo, no una copia de los suyos.
 - **Una persona que mantenga la reunión en su cauce** — llámala el **facilitador**: no un jefe, solo quien pasa el objeto, vigila el tiempo y mantiene la pregunta a la vista. Roten este puesto en cada reunión.
 - **Una forma de escribir la decisión** — un cuaderno, una tabla, una hoja guardada en un lugar que todos conozcan. Las decisiones habladas se derriten; las escritas se sostienen.
 

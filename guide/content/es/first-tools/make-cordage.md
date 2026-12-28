@@ -40,7 +40,7 @@ El método de abajo — el torcido inverso — es el único truco que hay que ap
 - **Todos los empalmes en un mismo lugar = un punto débil.** Escalona tus empalmes. Si las dos hebras se empalmaron en el mismo punto, ese punto SE VA a romper.
 - **La fibra reseca se quiebra; la empapada se afloja.** Trabaja las fibras apenas húmedas. Si la cuerda se hizo mojada, espera que se afloje al secarse — vuelve a torcerla, o hazla en seco desde el principio.
 - **Las ortigas pican hasta que las aplastas.** Agárralas firme a través de tela o de hojas; un roce tímido pica más que un agarre decidido. La picadura duele, pero se pasa.
-- **Nunca le confíes a una cuerda sin probar nada que importe.** Prueba cada tramo con más fuerza de la que le exigirá el trabajo. Una cuerda de arco o un amarre de refugio que revienta en el mal momento es peligroso.
+- **Nunca le confíes a una cuerda sin probar nada que importe.** Prueba cada tramo con más fuerza de la que le exigirá el trabajo. Luego carga un trozo de sobra poco a poco, parado bien lejos, hasta que se rompa, y al usar el resto nunca le pongas más de la cuarta parte de ese peso: los nudos, los jalones, el desgaste y la intemperie le quitan fuerza. Una cuerda de arco o un amarre de refugio que revienta en el mal momento es peligroso.
 - **La cuerda de pasto se pudre rápido cuando se moja.** Sirve para un amarre de un día; usa corteza u ortiga para lo que deba durar.
 
 ## Cómo funciona

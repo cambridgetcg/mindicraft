@@ -6,7 +6,7 @@ time: a month of practice
 needs: [ink-and-pages]
 ---
 
-Writing is speech that waits. Once you can write, a thought can cross years and miles without you carrying it. An alphabet is the cheapest kind of writing: instead of one picture for every word — thousands of pictures to learn — you use one mark for every sound. Most languages are built from only 20 to 40 distinct sounds, so 20 to 40 marks are enough to write anything you can say.
+Writing is speech that waits. Once you can write, a thought can cross years and miles without you carrying it. An alphabet is the cheapest kind of writing: instead of one sign for every meaningful piece of a word — thousands of signs to learn — you use one mark for every sound. Most languages are built from only 20 to 40 distinct sounds, so 20 to 40 marks are enough to write anything you can say.
 
 One rule first: if anyone near you already writes, learn their system instead of inventing one. A shared alphabet is worth far more than a clever private one. Build your own only if there truly is none to learn.
 
@@ -31,7 +31,7 @@ One rule first: if anyone near you already writes, learn their system instead of
 
 ## Watch out
 
-- One mark per word instead of per sound. That road needs thousands of signs and years of study. Marks stand for sounds, not things.
+- One mark per word instead of per sound. That road needs thousands of signs and years of study. Your marks stand for sounds, not things. If your language has simple syllables, there is a good third road: one mark per syllable. Japanese kana work this way, and so do the marks Sequoya made for Cherokee, which thousands learned to read within months.
 - Lookalike marks. Mirror-image pairs cause endless mix-ups. Check the chart at arm's length in dim light; redesign anything you hesitate on.
 - Skipping the vowels — the open, singable sounds like "aa" and "ee." Without them, reading becomes guessing. Give every vowel its own mark.
 - Changing marks midway. Every change makes your old pages unreadable. Freeze early and live with small flaws.
@@ -40,4 +40,4 @@ One rule first: if anyone near you already writes, learn their system instead of
 
 ## How it works
 
-Speech builds endless words from a small, closed set of sounds, recombined. An alphabet steals that trick for the page: a few dozen marks, endless writing. That is why a child can learn all the marks in weeks, while picture-writing takes a scribe years.
+Speech builds endless words from a small, closed set of sounds, recombined. An alphabet steals that trick for the page: a few dozen marks, endless writing. That is why a child can learn all the marks in weeks, while a writing with thousands of signs takes years.

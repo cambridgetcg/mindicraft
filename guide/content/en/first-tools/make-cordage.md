@@ -40,7 +40,7 @@ The method below — the reverse wrap — is the one trick to learn. It takes te
 - **All joins in one place = one weak spot.** Stagger your splices. If both strands were spliced at the same point, that point WILL break.
 - **Bone-dry fiber snaps; soaked fiber shrinks loose.** Work fibers just damp. If cord was made wet, expect it to loosen as it dries — retwist or make it dry.
 - **Nettles sting until crushed.** Grip firmly through cloth or leaves; a timid brush stings worse than a firm grab. The sting is painful but passes.
-- **Never trust untested cord with anything that matters.** Test every length harder than the job will. A snapped bowstring or shelter lashing at the wrong moment is dangerous.
+- **Never trust untested cord with anything that matters.** Test every length harder than the job will. Then load a spare piece little by little, standing well clear, until it breaks, and in use never put more than a quarter of that on the rest: knots, jerks, wear, and weather all take strength away. A snapped bowstring or shelter lashing at the wrong moment is dangerous.
 - **Grass cord rots fast when wet.** Fine for a day's lashing; use bark or nettle for anything that must last.
 
 ## How it works

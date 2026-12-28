@@ -19,7 +19,7 @@ A stream is weight falling: water sliding downhill, pulled by gravity. A wheel w
 - **A frame or two piers** of heavy posts or stacked stone, sunk below where the water can dig.
 - **A channel (a "race")** — a dug ditch or wooden trough that brings water to the wheel and takes it away. Controlling the water is half the build.
 - **A gate** — a sliding board at the head of the race. This is the off-switch. Build it first, not last.
-- **Something for the wheel to drive** — simplest: a round grindstone on the same axle, or pots lashed to the rim to lift water into a trough.
+- **Something for the wheel to drive** — simplest: pots lashed to the rim to lift water into a trough. To grind grain: two millstones and a pair of toothed wheels (step 8).
 - **Tools and helpers** — axe, adze, drill, pegs, cordage, and at least one more pair of hands for the heavy lifts.
 
 ## Steps
@@ -27,20 +27,20 @@ A stream is weight falling: water sliding downhill, pulled by gravity. A wheel w
 1. **Study the stream for a full month across seasons if you can.** Mark its highest flood line and lowest summer level. Your wheel must survive the first and still turn in the second.
 2. **Choose the wheel type by your water.**
    - Fast, shallow water: an **undershot** wheel — the stream pushes the bottom paddles as it flows past. Simplest to build.
-   - A drop of 2 metres or more (or one you can dig): an **overshot** wheel — water pours onto the top and its weight carries the wheel round. Two to three times stronger for the same stream, but needs the raised channel.
+   - A drop of 2 metres or more (or one you can dig): an **overshot** wheel — water pours onto the top and its weight carries the wheel round. About twice as strong for the same water and the same drop, but needs the raised channel.
    - Start undershot. You can rebuild overshot once the site is proven.
 3. **Dig the race** slightly to one side of the stream, with the gate at its head, so the wheel sits in a channel you control — never in the open stream, where floods own everything.
 4. **Build the wheel flat on the ground.** Make two identical rims, peg the paddles between them evenly, fix the hub, and drive the axle through. Spin it on trestles: a good wheel turns true, with no wobble bigger than a finger.
 5. **Set the piers and bearings** either side of the race, footed on rock or sunk half a metre below the channel bed. Set the bearing notches level with each other — check with a water-filled trough as your level.
 6. **Lift the wheel into its bearings** (this is the day you need every helper). Cap the bearings with lashed straps so the axle can't jump out, grease well.
 7. **Open the gate a crack.** The wheel should start on a trickle. Open further until it turns steadily — one turn every 4 to 8 seconds is a healthy working pace for a wheel this size.
-8. **Connect the work.** Mount the grindstone on the axle's dry-land end over a fixed lower stone, with a hopper (a funnel of boards) feeding grain into the middle. Adjust the stone gap until flour comes out fine, not hot.
+8. **Connect the work.** Lifting water is simplest: lash pots to the rim. To grind grain, the turning has to change direction, because the axle lies flat and a millstone must turn flat. Fix a toothed wheel upright on the axle's dry-land end. Let its teeth push a smaller toothed wheel that lies flat on an upright spindle. Fix the upper millstone to that spindle, over a lower stone that does not move, with a hopper (a funnel of boards) feeding grain into the middle. Adjust the stone gap until flour comes out fine, not hot.
 9. **Tend it like a fire.** Grease bearings every day of running. Clear leaves from the gate. Close the gate whenever no one is watching.
 
 ## Watch out
 
 - **Floods.** The river will one day rise higher than you believe. The gate and side-race exist so floodwater passes by the wheel, not through it. Never build in the main current.
-- **The machine doesn't stop for flesh.** A turning wheel and grindstone will take fingers, hair, and clothing without slowing. Close the gate before touching any moving part, every time. Keep children back; fence the wheel pit.
+- **The machine doesn't stop for flesh.** A turning wheel, its teeth, and a grindstone will take fingers, hair, and clothing without slowing. Close the gate before touching any moving part, every time. Keep children back; fence the wheel pit.
 - **Undermining.** Moving water digs under posts silently. Floor the channel under the wheel with flat stones and check footings after every high water.
 - **Dry bearings.** A hot, squealing bearing chars, seizes, and can crack the axle. Grease daily; touch-check for heat.
 - **Ice.** In freezing weather, a stopped wet wheel locks solid and splits. Either run it, or drain the race and let it stand dry.

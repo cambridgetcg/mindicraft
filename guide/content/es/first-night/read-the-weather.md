@@ -6,7 +6,7 @@ time: una semana de observación
 needs: []
 ---
 
-La lluvia fría es lo más peligroso de tus primeras noches a la intemperie. La ropa mojada le roba el calor a tu cuerpo unas 25 veces más rápido que el aire seco, y una persona empapada puede caer en un frío peligroso incluso en una noche de 10 °C. La buena noticia: el cielo casi siempre avisa, normalmente con 6 a 24 horas de anticipación. Una semana de observación honesta basta para empezar a aprender su lenguaje.
+La lluvia fría es lo más peligroso de tus primeras noches a la intemperie. La ropa mojada pierde calor mucho más rápido que la seca, sobre todo con viento, y una persona empapada puede caer en un frío peligroso incluso en una noche de 10 °C. La buena noticia: el cielo casi siempre avisa, normalmente con 6 a 24 horas de anticipación. Una semana de observación honesta basta para empezar a aprender su lenguaje.
 
 ## Necesitas
 - Tus ojos y una vista del cielo — mejor con algo de horizonte visible, para ver lo que viene y no solo lo que tienes encima.
@@ -19,7 +19,7 @@ La lluvia fría es lo más peligroso de tus primeras noches a la intemperie. La 
    - Rayas altas, finas y deshilachadas ("colas de yegua") — buen tiempo por ahora, pero si se van espesando durante el día, la lluvia suele llegar en 12–24 horas.
    - Un velo fino y lechoso que pone un anillo pálido (un halo) alrededor del sol o de la luna — humedad llegando a lo alto; la lluvia suele venir en menos de un día.
    - Una manta gris y baja que cubre todo el cielo — lluvia constante o llovizna pronto, quizá ya cayendo cerca.
-   - Torres altas en forma de coliflor creciendo hacia arriba — una tormenta en formación. Si la cima se aplana en forma de yunque, espera una tormenta eléctrica en cuestión de horas.
+   - Torres altas en forma de coliflor creciendo hacia arriba — una tormenta en formación. Si la cima ya se aplanó en forma de yunque, la tormenta eléctrica ya está ahí, y sus rayos pueden caer de 8 a 16 km por delante de la lluvia, o más. Ve ya a un edificio sólido o a un auto de techo rígido; no esperes a que llueva.
 2. Observa la dirección del cambio. Si con las horas las nubes bajan y se espesan, el mal tiempo se acerca. Si suben, se adelgazan y se abren en azul, se está yendo.
 3. Siente el viento dos veces al día:
    - Anota de dónde viene por la mañana y por la tarde (moja un dedo, o mira el pasto y el humo).
@@ -29,7 +29,7 @@ La lluvia fría es lo más peligroso de tus primeras noches a la intemperie. La 
 4. Lee la mañana:
    - Rocío espeso o escarcha en el pasto al amanecer significa que la noche estuvo despejada — lo más probable es que el día siga bueno.
    - Pasto seco al amanecer significa que las nubes taparon la noche — la lluvia puede estar cerca.
-   - Cielo rojo al amanecer suele anunciar lluvia ese día; cielo rojo al atardecer suele anunciar un mañana despejado. Esto funciona mejor donde el clima viaja de oeste a este, que es la mayor parte de Europa y Norteamérica.
+   - Cielo rojo al amanecer suele anunciar lluvia ese día; cielo rojo al atardecer suele anunciar un mañana despejado. Esto funciona mejor donde el clima viaja de oeste a este, que es la mayor parte de Europa y Norteamérica. En los trópicos, incluido Hong Kong, el clima a veces viaja de este a oeste, y también los tifones, así que allí no te fíes de un cielo rojo.
 5. Observa el humo de tu fogata. Si sube derecho: buen tiempo. Si se queda bajo y se enrosca hacia el suelo: la presión del aire está bajando — es probable que llueva.
 6. Observa a los animales. Los pájaros vuelan alto y cantan con buen tiempo; antes de una tormenta vuelan bajo o se quedan callados, porque los insectos que persiguen vuelan bajo cuando el aire está pesado. Las abejas vuelven temprano a casa antes de la lluvia.
 7. Ponte nota durante una semana. Tres miradas al cielo por día, una apuesta escrita — "lluvia", "seco" o "noche fría" — y luego compárala con lo que de verdad pasó. En una semana, la mayoría de la gente ya acierta más que una moneda al aire.
@@ -38,7 +38,7 @@ La lluvia fría es lo más peligroso de tus primeras noches a la intemperie. La 
 ## Cuidado
 - Nunca confíes en una sola señal. Actúa cuando dos o más coincidan — por ejemplo, un halo más un giro del viento.
 - Las montañas fabrican su propio clima. Ahí una tormenta puede armarse en menos de una hora; si al mediodía crecen torres sobre los picos, aléjate de crestas y cumbres a primera hora de la tarde.
-- Tormenta eléctrica justo encima de ti — ráfaga fresca repentina, nube oscura y altísima, el pelo erizado por la estática: baja de inmediato del terreno alto, aléjate de los árboles altos y solitarios, y agáchate.
+- Tormenta eléctrica justo encima de ti — ráfaga fresca repentina, nube oscura y altísima, el pelo erizado por la estática: ningún lugar al aire libre es seguro. Baja de inmediato del terreno alto, aléjate de los árboles altos y sigue hasta llegar a un edificio sólido o un auto de techo rígido. No te detengas a agacharte; no te protege de verdad.
 - Un atardecer hermoso y despejado no es "seguro" — es la receta de la noche más fría. Prepárate de todos modos.
 - Los dichos populares como "las vacas echadas" son pistas en el mejor de los casos; confía primero en el cielo.
 - Cuando las señales se contradigan o no estés seguro, prepárate para lo peor antes de que oscurezca: cubre la leña, refuerza el refugio. La preparación que no necesitabas cuesta una hora; la que te saltaste puede costarte la noche.

@@ -14,7 +14,7 @@ Carve **green wood** — wood cut fresh from a living tree. It cuts like hard ch
 
 - **A sharp stone edge and a few flakes** — from "Make sharp tools from stone". The big edge does the shaping; small flakes do the fine scraping.
 - **Green hardwood branches** — oak, ash, hazel, or beech. Hardwood feels heavy for its size, and your thumbnail barely dents it. Avoid dead standing wood: if it crumbles or feels light and corky, it is rotten.
-- **A fire burnt down to glowing coals** — for hardening tips and hollowing the spoon.
+- **A fire burnt down to glowing coals**, outdoors — for hardening tips and hollowing the spoon.
 - **A stump or flat log** — a solid surface to carve against, so the work is not in your lap.
 
 ## Steps
@@ -32,16 +32,16 @@ Carve **green wood** — wood cut fresh from a living tree. It cuts like hard ch
     - Hollow the bowl with a coal: set one glowing ember on the bowl spot, blow on it gently (a hollow reed helps aim your breath), then scrape out the charred wood with a flake. Burn, scrape, repeat until the bowl is deep enough.
     - Smooth everything by scraping with a fresh flake edge, then rub with sand.
 5. **Pegs.** Split straight-grained wood into finger-thick sticks, each a hand-span long. Point one end, leave the other flat so the mallet can strike it. Make ten — you will use them all: tent stakes, hide stretchers, hooks driven into a log.
-6. **Dry your tools slowly.** Leave finished pieces in the shade for a few days. Green wood dried fast in sun or by the fire splits open.
+6. **Dry your tools slowly.** Leave finished pieces in the shade for a few days. Green wood dried fast in sun or by the fire splits open. Even dried slowly, a green spoon may warp a little.
 
 ## Watch out
 
 - **Cutting toward your thumb** is how most carving wounds happen — usually on small finishing cuts, when you relax. Away from the body, every stroke, even tiny ones.
 - **Black char means brittle.** If a fire-hardened tip or spoon bowl turns black and cracked, you held it in flame instead of near coals. Scrape the black off and go slower.
-- **Burning through the spoon bowl.** Near the edges and bottom, scrape often and use smaller embers. Wood keeps burning after the ember comes off — wet your finger and press the spot to stop it.
+- **Burning through the spoon bowl.** Near the edges and bottom, scrape often and use smaller embers. Wood keeps burning after the ember comes off — drip water on the spot to stop it.
 - **Rotten wood shatters.** A mallet made from punky dead wood can burst on the first hard strike. Thumbnail test before you carve.
 - **A needle-pointed digging stick** snaps and leaves you carving again tomorrow. Chisel tip, always.
 
 ## How it works
 
-Fire-hardening works by drying, not by magic: heat drives the water out of the tip, and dry wood is far stiffer than wet wood. The gentle toasting also slightly toughens the surface. Go past brown into black and you have made charcoal — crumbly, not tough — which is why colour is your guide.
+Fire-hardening works by drying, not by magic: heat drives the water out of the tip, and dry wood is far stiffer than wet wood. The toasting makes the tip a little harder but also easier to break, so toast lightly and keep the tip a thick chisel. Go past brown into black and you have made charcoal — crumbly, not tough — which is why colour is your guide.

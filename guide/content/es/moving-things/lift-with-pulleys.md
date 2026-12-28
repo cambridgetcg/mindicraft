@@ -13,16 +13,16 @@ El truco de la cuerda se llama ventaja mecánica: acomoda la cuerda para que dos
 ## Necesitas
 
 - **Tres palos**, de 3–4 m de largo y del grosor de una pierna (8–12 cm), de madera sana — sin grietas, sin podredumbre, sin agujeros de pájaro carpintero. Cada uno va a cargar su parte de todo lo que levantes.
-- **Cuerda fuerte, 10–15 m** — antes de confiar en ella, que dos personas la jalen con fuerza contra un árbol, y luego revisa cada tramo buscando partes deshilachadas. Una cuerda es tan fuerte como su peor punto.
+- **Cuerda fuerte, 10–15 m, y un trozo sobrante de la misma cuerda para romperlo** — carga ese trozo poco a poco, parado bien lejos, hasta que se rompa. Nunca le pongas a tu cuerda más de la cuarta parte de ese peso, y reduce eso a la mitad si está vieja, gastada o te da dudas. Si el trozo no se rompe, cuenta la cuarta parte de lo máximo que aguantó. Sin prueba, no se levanta nada. Una cuerda es tan fuerte como su peor punto.
 - **Cordel más corto** para el amarre que une los palos.
 - **Un travesaño liso, un gancho de horqueta o una polea tallada** — una polea es una rueda con ranura que gira sobre un pasador, para que la cuerda ruede en vez de raspar. La cuerda directa sobre madera áspera funciona, pero la fricción te roba hasta un tercio de tu esfuerzo; una barra lisa engrasada o una polea de verdad te devuelve la mayor parte.
 - **Grasa** — grasa animal o sebo para donde la cuerda roce la madera.
 
 ## Pasos
 
-1. **Prueba la cuerda primero.** Un jalón fuerte entre dos personas, y luego inspección. Hazlo cada día que la uses.
-2. **Acuesta los tres palos lado a lado**, con las puntas parejas, y amárralos 30–40 cm por debajo de las puntas con un amarre de trípode: envuelve los tres juntos con muchas vueltas, luego pasa el cordel entre los palos para apretar las vueltas, y remata bien fuerte.
-3. **Levántalo** con un ayudante y abre las patas en un triángulo amplio, cada pata a 1.5–2 m de las otras. Más abierto es más estable, pero levanta menos alto.
+1. **Revisa la cuerda primero.** Cada día que la uses, mira cada tramo buscando partes deshilachadas, cortes y podredumbre. Un jalón fuerte entre dos personas puede descubrir un punto malo, pero solo prueba que la cuerda aguanta a dos personas jalando: tu límite sigue siendo la cuarta parte de lo que rompió el trozo de prueba.
+2. **Acuesta los tres palos lado a lado**, con las puntas parejas y un espacio de medio grosor de palo entre uno y otro, y amárralos 30–40 cm por debajo de las puntas con un amarre de trípode: envuelve los tres juntos con al menos ocho vueltas, más si la carga es pesada, sin cerrar los espacios, luego pasa el cordel dos veces entre cada par de palos, y remata. Ajustado, no apretado al máximo: un amarre demasiado tenso ahora se fuerza cuando abres las patas.
+3. **Levántalo** con un ayudante y abre las patas en un triángulo amplio, cada pata separada de las otras entre la mitad y dos tercios del largo de los palos: 1.5–2 m con palos de 3 m, 2–2.7 m con palos de 4 m. Más abierto es más estable, pero levanta menos alto.
 4. **Evita que las patas resbalen.** Entierra cada pata unos centímetros en el suelo, y en terreno liso o inclinado ata un lazo de cuerda alrededor de las tres patas (una traba) o clava una estaca por fuera de cada una. Las patas que resbalan son la razón por la que los trípodes se caen.
 5. **Cuelga la cuerda de izar sobre la cabeza del trípode** — sobre un travesaño engrasado apoyado en la horqueta de los palos, o a través de tu polea.
 6. **Para cargas pesadas, monta un dos a uno:** ata un extremo de la cuerda a la cabeza del trípode, bájala y pásala por un lazo o gancho fuerte en la carga, súbela de nuevo sobre la cabeza, y bájala hasta tus manos. Ahora dos tramos sostienen la carga y cada uno lleva la mitad.

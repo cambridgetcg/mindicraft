@@ -40,4 +40,4 @@ This is also the cheapest thing you will ever build. It needs no tools and no sk
 
 ## How it works
 
-Laughing, singing, and eating together in rhythm makes human bodies release trust-building chemicals. Shared stories give everyone one common memory and one set of heroes and warnings. That invisible glue is what makes a neighbor run toward your burning house instead of away from it.
+Singing and moving together in rhythm makes people feel closer to each other; the body's own painkillers may be part of the reason. Shared stories give everyone one common memory and one set of heroes and warnings. That invisible glue is what makes a neighbor run toward your burning house instead of away from it.

@@ -39,7 +39,7 @@ This is a season of small daily visits. Ten minutes a day beats three hours once
 - **Drowning with kindness.** Yellowing plants in wet soil are drowning, not thirsty. Roots need air. Finger test first.
 - **Skipping thinning** because pulling healthy seedlings feels wrong. A crowded row makes leaves and no food. Thin anyway.
 - **A late frost after a warm spell** kills tender seedlings. If frost threatens, cover plants with baskets, pots, or thick leaves in the evening — uncover in the morning.
-- **Watering leaves at dusk** leaves plants wet all night, and wet leaves breed mould and rot. Morning, at the roots.
+- **Watering leaves at dusk** leaves plants wet all night, and wet leaves breed mould and rot. Water in the morning, at the roots; in hot, dry weather evening is fine too, as long as the leaves stay dry.
 - **Mulch piled against stems** rots them like a wet bandage. Always leave that finger of space.
 - **Guarding too late.** One unfenced night can erase a month. Fence when you sow, not after.
 

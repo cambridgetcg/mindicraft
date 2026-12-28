@@ -12,14 +12,14 @@ The cure is a way to end disputes that everyone trusts, built **before** anyone 
 
 ## You need
 
-- **Agreed rules, written or memorized, made in council beforehand** — a short list of what counts as a wrong (taking, breaking, hurting, cheating) and what usually mends it. Five to ten rules is plenty to start. If your village can write, write them where all can see.
+- **Agreed rules, written or memorized, made in council beforehand** — a short list of what counts as a wrong (taking, breaking, fighting, cheating) and what usually mends it. Five to ten rules is plenty to start. If your village can write, write them where all can see.
 - **A hearer** — one calm, respected person, or three, who listen and decide. Three is better: an odd number can't tie, and three are harder to bully or bribe than one.
 - **A set time and open place** — disputes heard in daylight, in front of the village, within a few days of the complaint. Secrecy breeds rumour; delay breeds rage.
 - **Both people willing to accept the outcome** — get their word on this out loud, before the hearing starts, in front of everyone.
 
 ## Steps
 
-1. **Cool it down first.** When a quarrel flares, separate the two people and set a hearing day — usually one to three days away. Sleep shrinks most fights by half.
+1. **Cool it down first.** When a quarrel flares, separate the two people and set a hearing day — usually one to three days away. Sleep shrinks most fights by half. But violence at home, sexual violence, or harm to a child never goes to a hearing: see Watch out.
 2. **Open the hearing in front of the village.** The hearer says the rule being used and asks both people to promise, aloud, to accept the decision.
 3. **Let the first person speak all the way to the end.** No interruptions — not from the other side, not from the crowd, not from the hearer except to ask "what happened next?" Being fully heard is half of every settlement.
 4. **Let the second person speak all the way to the end.** Same protection. Same patience.
@@ -31,6 +31,7 @@ The cure is a way to end disputes that everyone trusts, built **before** anyone 
 
 ## Watch out
 
+- **Bringing violence at home to a hearing.** This way is for quarrels between two people who can both speak freely. It is not for violence at home, sexual violence, or harm to a child. There, get the person safe first; never make them face, forgive, or make peace with the one who hurt them; and go to people trained for this, and to the law.
 - **Judging your own case.** A hearer who is kin to either side, or has anything to gain, must step aside. Even honest people cannot see straight over their own fence.
 - **Deciding before the second person speaks.** Every story sounds true until you hear the other one. Force yourself to hold no opinion until both are done.
 - **Punishments that create wounds.** Shaming, beating, or ruining someone ends this dispute and plants three more. Repair, don't destroy.

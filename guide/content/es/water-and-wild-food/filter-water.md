@@ -40,9 +40,9 @@ Una regla antes que todo lo demás: **un filtro limpia, no desinfecta.** Los gé
 
 - **El atajo mortal: beber directo del filtro.** El agua clara y de sabor dulce todavía puede estar llena de gérmenes. El trabajo de este filtro es la claridad y el sabor — el trabajo del hervido es la seguridad.
 - **Carbón equivocado.** La ceniza no es carbón — da un agua amarga y áspera. Las briquetas traen pegamentos y químicos para encender. Usa solo carbón negro de madera simple.
-- **Un filtro cansado se vuelve traidor.** Cuando el agua filtrada empieza a oler o a saber otra vez a la fuente, el carbón ya está lleno. Saca el carbón, quémalo y rellena con carbón fresco — cada pocas semanas con uso regular, antes si el agua es muy sucia.
+- **Un filtro cansado se vuelve traidor.** Cuando el agua filtrada empieza a oler o a saber otra vez a la fuente, el carbón ya está lleno. Saca el carbón, quémalo y rellena con carbón fresco — cada pocas semanas con uso regular, antes si el agua es muy sucia. La arena de arriba se cansa mucho antes: con uso diario, lávala o cámbiala cada uno o dos días, o el filtro mismo se vuelve un criadero de gérmenes.
 - **Los canales hacen trampa a las capas.** Si el agua encuentra un camino rápido por un costado, se salta la limpieza. Vierte con suavidad sobre la piedra de arriba, y rearma el filtro si ves que las capas se hunden.
-- **El agua contaminada con químicos sigue contaminada lo suficiente como para importar.** El carbón atrapa algunos químicos, pero no puedes saber cuántos. El agua que huele a combustible, o la que viene de cerca de minas y campos fumigados, hay que dejarla en paz, con filtro o sin él.
+- **El agua contaminada con químicos sigue contaminada lo suficiente como para importar.** El carbón atrapa algunos químicos, pero no puedes saber cuántos. El agua que huele a combustible, la que viene de cerca de minas y campos fumigados y la que tiene una nata verde o parecida a pintura hay que dejarlas en paz, con filtro o sin él: hervirlas después no les quita el veneno.
 
 ## Cómo funciona
 

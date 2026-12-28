@@ -6,7 +6,7 @@ time: a week
 needs: [timber-frame, make-cordage]
 ---
 
-A roof of grass sounds flimsy, and yet a well-laid thatch keeps a family dry for twenty to fifty years. The secret is the same one a duck uses: thousands of stems all pointing downhill, each overlapped by the ones above, so a raindrop can only ever run outward and down. This is patient work, not strong work — every bundle is light, there are simply hundreds of them, and each must be tied down as if the next storm were coming tonight.
+A roof of grass sounds flimsy, and yet thatch laid by skilled hands and kept in repair keeps a family dry for twenty to thirty years or more. A beginner's grass roof needs a big repair every two or three. The secret is the same one a duck uses: thousands of stems all pointing downhill, each overlapped by the ones above, so a raindrop can only ever run outward and down. This is patient work, not strong work — every bundle is light, there are simply hundreds of them, and each must be tied down as if the next storm were coming tonight.
 
 ## You need
 
@@ -33,7 +33,7 @@ A roof of grass sounds flimsy, and yet a well-laid thatch keeps a family dry for
 
 ## Watch out
 
-- **Fire is thatch's one great enemy.** Never let a chimney or fire pit send sparks near it; keep any flue tall (see the hearth guide before lighting anything indoors). A thatch fire cannot be stopped with a bucket.
+- **Fire is thatch's one great enemy.** Never let a chimney or fire pit send sparks near it; any chimney must end at least 1.8 metres above the ridge, with no cap on it (see the hearth guide before lighting anything indoors). A thatch fire cannot be stopped with a bucket.
 - **Wet material rots inside the roof.** If reeds or straw got rained on, dry them fully before laying. Sealed-in damp becomes mould and collapse.
 - **A shallow pitch cannot be rescued by thicker thatch.** Below about 45 degrees, rebuild the frame steeper or choose a different roof — bark, wood shakes, or turf.
 - **Skimping on ties** is how whole roof-sides peel off in one gust. Tie every sway, every hand-span.

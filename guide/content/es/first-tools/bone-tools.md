@@ -12,7 +12,7 @@ Cada animal grande que comes lleva adentro un juego de herramientas. El hueso fr
 
 ## Necesitas
 
-- **Huesos largos frescos.** Huesos de pata de venado, oveja, cabra o vaca. Frescos o recién cocidos, no los blancos y curtidos que encuentras tirados en el suelo. Hierve la carne a fuego lento para quitarla; no lo quemes — el hueso quemado se vuelve como tiza, frágil y débil.
+- **Huesos largos frescos.** Huesos de pata de venado, oveja, cabra o vaca. Frescos o recién cocidos, no los blancos y curtidos que encuentras tirados en el suelo. Nunca de un animal que estaba enfermo o murió sin causa conocida: el hueso, igual que la piel y la lana, puede llevar ántrax (carbunco). Hierve la carne a fuego lento para quitarla; no lo quemes — el hueso quemado se vuelve como tiza, frágil y débil.
 - **Herramientas de piedra.** Una lasca afilada para marcar surcos (rayar líneas profundas) y una piedra más pesada para quebrar. Por eso las herramientas de piedra van primero.
 - **Una piedra de pulir.** Un pedazo plano de arenisca o cualquier roca áspera y arenosa. Mójala — un chorrito de agua acelera el pulido y baja el polvo.
 - **Una lasca de piedra puntiaguda o una espina** para perforar el ojo de la aguja.
@@ -39,7 +39,7 @@ Cada animal grande que comes lleva adentro un juego de herramientas. El hueso fr
 - **Hervir demasiado deja el hueso blando y esponjoso.** Hiérvelo a fuego lento solo lo justo para limpiarlo — con menos de una hora sobra.
 - **Apurar el ojo parte la aguja.** Horas de pulido mueren en un empujón impaciente. Perfora con suavidad, desde ambos lados, y apoya el hueso plano sobre madera mientras perforas.
 - **Las puntas se quiebran cuando haces palanca con ellas.** Un punzón entra recto y sale recto. Si lo tuerces o lo usas de palanca, terminarás puliendo uno nuevo.
-- **Los cortes con hueso crudo se pueden infectar.** Lava cualquier rasguño con agua limpia de inmediato, y busca atención médica de verdad si se enrojece o se hincha.
+- **Los cortes con hueso crudo se pueden infectar.** Lava cualquier rasguño con jabón y mucha agua limpia de inmediato, y busca atención médica de verdad si se enrojece o se hincha. Un pinchazo profundo, o cualquier herida de anzuelo, necesita esa atención el mismo día, antes de que se vea mal. Pregunta también por la vacuna contra el tétanos.
 
 ## Cómo funciona
 

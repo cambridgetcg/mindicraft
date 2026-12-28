@@ -40,4 +40,4 @@ Además, esto es lo más barato que vas a construir jamás. No necesita herramie
 
 ## Cómo funciona
 
-Reír, cantar y comer juntos al mismo ritmo hace que el cuerpo humano suelte sustancias que construyen confianza. Las historias compartidas les dan a todos una misma memoria y un mismo conjunto de héroes y advertencias. Ese pegamento invisible es lo que hace que un vecino corra hacia tu casa en llamas en lugar de alejarse de ella.
+Cantar y moverse juntos al mismo ritmo hace que las personas se sientan más cerca unas de otras; los analgésicos que fabrica el propio cuerpo quizá sean parte de la razón. Las historias compartidas les dan a todos una misma memoria y un mismo conjunto de héroes y advertencias. Ese pegamento invisible es lo que hace que un vecino corra hacia tu casa en llamas en lugar de alejarse de ella.

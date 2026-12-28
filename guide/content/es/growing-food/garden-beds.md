@@ -24,7 +24,7 @@ Cavar es un día de trabajo duro. Elegir merece antes un día tranquilo.
 2. **Prueba la tierra con las manos.** Cava un hoyo de dos palmos de hondo y aprieta un puñado húmedo:
     - **La buena tierra** es oscura, huele dulce y a tierra, y al apretarla forma un terrón que se desmorona cuando lo tocas. Cava aquí.
     - **La arena** no forma terrón — el agua y el alimento la atraviesan de largo.
-    - **La arcilla** se aprieta en una cinta brillante y pegajosa — a las raíces y a la lluvia les cuesta entrar.
+    - **La arcilla** se aprieta en una cinta brillante y pegajosa — a las raíces y a la lluvia les cuesta entrar, pero guarda bien el alimento, así que vale la pena arreglarla.
     - Tanto la arena como la arcilla se pueden arreglar con compost, pero si existe un parche oscuro y suelto, tómalo. Donde las ortigas o las malezas altas y frondosas crecen tupidas, la tierra suele ser rica — las malezas son honestas.
 3. **Revisa el agua dos veces.** Cerca de una fuente de agua, sí — pero no en un charco. Después de una lluvia, mira: si el agua se queda estancada en el lugar más de unas horas, las raíces ahí se ahogarán. Pendiente suave o terreno plano, nunca la hondonada más baja (ahí también se junta la helada).
 4. **Marca camas que puedas alcanzar de lado a lado.** Estaca camas de **1 a 1.2 metros de ancho** — lo bastante angostas para llegar al centro desde cualquiera de los dos lados sin pisarlas — y tan largas como quieras. Deja **senderos de 40–50 cm** entre ellas. De aquí en adelante, los pies van por los senderos, nunca sobre las camas.

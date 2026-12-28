@@ -33,7 +33,7 @@ An open charcoal fire reaches maybe 800–900°C. Melting metal out of rock need
 
 - **Leaks are the number one failure.** A bellows that hisses feels busy but starves the furnace. Seal, test, seal again — a tight small bellows beats a leaky big one.
 - **The valve flap must be soft and free.** Too stiff and it won't lift to let air in; tacked on more than one edge and it can't move at all. Thin soft leather, one edge, that's the whole trick.
-- **Fire eats nozzles.** Never push the wooden tip into the coals. At the furnace, the bellows blows into the outer end of a clay tube (called a tuyere — a fireproof clay pipe through the furnace wall). Keep the wooden nozzle a finger-length back from any glow.
+- **Fire eats nozzles.** Never push the wooden tip into the coals. At the furnace, the bellows blows into the outer end of a clay tube (called a tuyere — a fireproof clay pipe through the furnace wall). Keep the wooden nozzle a finger-length back from any glow. Don't jam it into the tube either: leave a little clear space around its end, and draw it back whenever you stop pumping. Old smiths warned that gas from the fire can drift back into the bag and explode at the next stroke.
 - **Sparks blow back.** Air out means the fire spits. Kneel to the side of the blast line, never in it, and keep the leather sides away from stray coals.
 - **Untanned or dried-out hide splits** within an hour of work. Use properly tanned leather, and grease it now and then to keep it supple.
 

@@ -24,7 +24,7 @@ Evita las formas ingeniosas: unos rectángulos cosidos entre sí hacen una túni
 
 1. Haz la aguja:
    - Quiebra o sierra una astilla de hueso un poco más larga que la aguja final.
-   - Desgástala contra la piedra áspera hasta dejarla como una varilla lisa, más delgada que un tallo de pasto, con un extremo que se afine hasta la punta.
+   - Desgástala contra la piedra áspera mojada hasta dejarla como una varilla lisa, más delgada que un tallo de pasto, con un extremo que se afine hasta la punta.
    - Perfora el ojo cerca del extremo romo: gira la punta de pedernal con suavidad contra el hueso, primero de un lado y luego del otro, hasta que los dos hoyitos se encuentren y formen un agujero. Ve despacio — si aprietas fuerte, el hueso se parte.
    - Pule toda la aguja contra la piedra fina hasta que nada atore una hebra de lana que pases a lo largo.
 2. Aprende primero tres puntadas, en un retazo:
@@ -37,18 +37,19 @@ Evita las formas ingeniosas: unos rectángulos cosidos entre sí hacen una túni
    - Cose cada costado desde el dobladillo de abajo hacia el doblez, pero detente a la distancia de un antebrazo por debajo del doblez. Esas dos aberturas son las sisas, los huecos para los brazos.
    - Hazle dobladillo a la ranura de la cabeza, a las sisas y al borde de abajo.
    - Para ponerle mangas más adelante, cose dos tubos de tela en las sisas.
-4. Haz el paño envolvente: un rectángulo sencillo, con dobladillo en los cuatro bordes, que se enrolla en la cintura o el pecho y se remete o se amarra. No necesita más costura. Es una falda, una bufanda o un cargador de bebé.
+4. Haz el paño envolvente: un rectángulo sencillo, con dobladillo en los cuatro bordes, que se enrolla en la cintura o el pecho y se remete o se amarra. No necesita más costura. Es una falda o una bufanda. Hay quien carga también a su bebé en uno, pero antes lee abajo la advertencia sobre bebés.
 5. Haz la capa: el rectángulo más grande que puedas tejer, con dobladillo todo alrededor. Cose un lazo corto de hilo en una esquina y un botón alargado de hueso (una barrita de hueso pulida) en otra, para que cierre a la altura de la garganta. También te sirve de manta.
 6. Remata cada costura: anuda el hilo y pasa la punta de regreso por las últimas puntadas antes de recortarla, para que no pueda zafarse.
 
 ## Cuidado
 
+- **Un paño para cargar bebés puede asfixiar en minutos.** El peligro es mayor antes de los cuatro meses, y en bebés prematuros o con problemas para respirar. Que la cara quede descubierta, a tu vista y separada de tu cuerpo, y revísala seguido. Que la barbilla no toque el pecho: con el cuello doblado puede dejar de respirar aunque nada le tape la boca. Ten una mano sobre el bebé cuando te muevas o te agaches. Si pesa menos de 3.6 kg, pregunta antes a una partera o en una clínica.
 - **El ojo se parte al perforarlo.** Apretaste demasiado o perforaste muy cerca del extremo. Deja al menos dos anchos de hilo de hueso alrededor del ojo, y gira con paciencia, no con fuerza.
 - **Los bordes cortados se deshilachan en flecos.** Hazle dobladillo a cada borde cortado el mismo día que lo cortas.
 - **Las costuras se rompen en la axila y el hombro.** Esos puntos reciben todo el esfuerzo. Cóselos con pespunte, y cose cada uno dos veces.
 - **La ranura de la cabeza queda muy abierta y la túnica se resbala.** Cortaste demasiado ancho. Cose la ranura parcialmente desde cada extremo, o agrégale un amarre.
 - **El hilo se enreda en nudos.** Usa tramos más cortos — como mucho, el largo de tu brazo — y encéralos.
-- **La ropa sale demasiado ajustada.** La tela no se estira como la piel. Corta todo un palmo más holgado que el cuerpo, por todas partes. La ropa suelta además abriga más: atrapa aire.
+- **La ropa sale demasiado ajustada.** La tela no se estira como la piel. Corta todo un palmo más holgado que el cuerpo, por todas partes. Esa holgura te deja ponerte otra capa, y el aire quieto entre las capas te abriga. Pero el viento atraviesa una túnica suelta: ciérrala en el cuello, las muñecas y la cintura.
 
 ## Cómo funciona
 

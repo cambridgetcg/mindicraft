@@ -40,14 +40,14 @@ Today: a small pinch bowl to learn the feel of clay, then a coil pot big enough 
 
 ## Watch out
 
-- **Never breathe dry clay dust as a habit.** One dusty afternoon won't hurt; years of it scars lungs — the fine rock dust in clay does the damage. The fix is total: work clay wet, wipe scraps with a wet rag instead of sweeping dry, do dusty jobs outside.
+- **Never breathe dry clay dust as a habit.** One dusty afternoon is unlikely to hurt; years of it, or weeks of thick dust, can scar lungs — the fine rock dust in clay does the damage. The fix is total: work clay wet, wipe scraps with a wet rag instead of sweeping dry, do dusty jobs outside.
 - **Trapped pockets explode in the fire.** It isn't the air itself — it's water. A pocket sealed in a wall keeps the clay around it from ever drying through, and in the kiln that hidden water flashes to steam, which needs over a thousand times the room, and blows the pot apart — sometimes its neighbours too. Knead well, press coils on firmly so no hollow hides beneath, never fold clay over a gap.
-- **Thin spots and thick lumps crack.** They dry at different speeds, and the wall tears along the border between them. Check by feel often; even out anything different. Finger-thick everywhere — the base is the usual secretly-thick spot.
+- **Thin spots and thick lumps crack.** They dry at different speeds, and the wall tears along the border between them. Check by feel often; even out anything different. Finger-thick everywhere — the base is the usual secretly-thick spot. If bases keep cracking, make the middle of the base a little thinner than its edge: the walls pull it outward as they shrink.
 - **A drying rim won't take a new coil.** A soft coil on a stiffened rim just sits there, then splits off as they shrink at different rates. The save: score deeply, slip generously, let it soak a minute, then weld.
 - **Too much water ruins the day.** Sloppy clay slumps, sticks, and shrinks until it cracks by itself. Water by the fingertip, not the handful. Over-wetted? Walk away and let it stiffen — more working makes it worse.
 - **Sharp corners break; curves survive.** Blend a rounded inside corner where wall meets base. Boxy pots die in the fire: a curve passes any push or heat smoothly along to its neighbours, but a corner is a dead end where the passing stops — so stress and heat pool there like water in hollows.
 - **Sun and wind tear drying pots apart.** Fast drying shrinks the outside skin while the inside is still wet and full-sized — the pot rips itself open, no fire involved. Shade and still air, always. Rims and handles are edges and dry first: drape them with a leaf or damp cloth so they wait for the body.
-- **A cracked bone-dry pot is not worth firing.** Leather-hard cracks can be healed — score, work slip in, press closed. Bone-dry cracks only grow in the fire. Recycle instead: bone-dry clay drinks water back. Soak, knead, begin again — clay forgives everything except fire.
+- **A cracked bone-dry pot is not worth firing.** Leather-hard cracks can be healed — score, work slip in, press closed. Bone-dry cracks grow in the fire. A small one in the base can sometimes be mended — dampen it and press in a little stiff clay — but a big one, or any at the rim, cannot. Recycle instead: bone-dry clay drinks water back. Soak, knead, begin again — clay forgives everything except fire.
 
 ## How it works
 

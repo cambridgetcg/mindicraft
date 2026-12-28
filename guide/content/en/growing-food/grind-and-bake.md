@@ -37,10 +37,12 @@ Your first loaf will be heavy, a bit rough, and the best thing you have ever eat
 
 - **Grit in the flour** means your stones are too soft. Change stones. A lifetime of gritty bread wears teeth flat.
 - **Starter gone wrong:** pleasant sour smells are fine, but **pink, orange, or black streaks, fuzzy mold, or a rotten smell mean throw it all out**, wash the jar with boiled water, and start again. Never eat a doubtful starter.
+- **Never taste raw flour, dough, or starter.** Raw flour can carry germs like Salmonella and E. coli, and only cooking kills them. Wash your hands after kneading, and don't let children play with the dough.
 - **Dough that never rises:** the room is too cold or the starter too young. Move it somewhere warmer and give it more hours; feed the starter a few more days before trying again.
 - **Burnt outside, raw inside** means the oven was too hot. Let the fired oven stand 15–30 minutes longer before loading, or bake a flatter loaf.
 - **Steam burns** when opening a hot oven — open it away from your face.
-- **Damp flour molds.** Grind only what you'll use within a few weeks; store it dry, sealed, and cool. Whole grain keeps for years; flour does not.
+- **Damp flour molds.** Grind only what you'll use within a few weeks; store it dry, sealed, and cool. Whole grain, dry and cool, keeps for years; flour does not.
+- **Corn bread alone is not enough.** People who live mostly on corn can fall ill with pellagra, a sickness from a missing vitamin. "Grow a patch of grain" says what to do.
 
 ## How it works
 

@@ -41,7 +41,7 @@ The firing takes two days: one to burn, one to cool — but the pots must be tru
 - **Cracks from the "quartz shiver."** A pot split cleanly, or ringing dull with a hairline crack, with no bang, usually crossed the 573 °C checkpoint (explained below) unevenly — one side hotter at the wrong moment. The save is everything that keeps heat even: a calm day (wind heats one side of the pit — or shield the windward side with earth or stones), lighting from all sides, pots not touching, slow first hour, slow cooling.
 - **Cooling too fast cracks pots too.** Never pour water on the pit, never lift a warm pot into cold air, never fire when rain threatens — a shower on a hot pit can crack the whole batch. Slow start, slow finish.
 - **Burns.** Pots under the ash blanket stay scorching long after the surface looks grey and dead. Test with a hovering palm before you touch; move hot things only with green-wood sticks or tongs.
-- **Wildfire.** This is a large open fire. Clear everything burnable for 3 m around the pit, never fire in wind, keep water or loose earth ready, and stay until only coals remain under the blanket.
+- **Wildfire.** This is a large open fire. Clear everything burnable for 8 m around the pit, never fire in wind, and keep water ready for any fire that gets away — no water, no firing; loose earth alone is not enough. Stay until only coals remain under the blanket.
 - **Dust, day after day.** Dry clay dust and the powder from crushing old pots is fine stone dust; breathing it habitually scars the lungs slowly (this harm is called silicosis). Work clay wet, crush and scrape outside, never sweep dry clay dust indoors.
 - **Some loss is normal.** Skilled pit-firers still lose a pot or two in ten. Fire several at once and keep every broken piece: crushed, they become temper for the next pots; whole, they blanket the next firing. In pottery, failure is a raw material.
 
@@ -59,10 +59,10 @@ Follow one pot down into the fire, checkpoint by checkpoint. Clay is made of fla
 
 **Reading heat by glow:** the first visible dull red is roughly 600–700 °C — the door is locking; bright red-orange is roughly 800–900 °C — a pit fire's ceiling. Hotter and longer means more welding and a stronger pot — the whole reason later kilns chase higher heat.
 
-And temper? Those sand grains or crushed-pot bits sit scattered through the smooth clay like boulders in a field: when heat stress starts a small crack, the crack runs into a grain and stops there instead of racing across the pot. Temper doesn't prevent cracks; it keeps small ones small.
+And temper? Those sand grains or crushed-pot bits sit scattered through the smooth clay like boulders in a field: when heat stress starts a small crack, the crack runs into a grain and stops there instead of racing across the pot. Temper doesn't prevent cracks; it keeps small ones small. With coarse pots, rich in temper, many potters fire much faster in the open: full heat in half an hour or so, held for only minutes. With little temper, keep to the slow way above.
 
 ## Go further
 
 - **A safe first try today:** roll three thumb-sized clay balls — one plain, one with sand, one still damp — and set them at the edge of a campfire with a green-wood stick, then stand well back. Tomorrow the damp one has likely popped; the others ring when tapped. The whole guide, in miniature.
-- **Grow the pit into a kiln.** Walls around the fire hold the heat instead of spilling it to the sky — that is all a kiln is — and push past the pit's 900 °C ceiling toward harder, eventually waterproof pots.
+- **Grow the pit into a kiln.** Walls around the fire hold the heat instead of spilling it to the sky — that is all a kiln is — and can push past the pit's 900 °C ceiling toward harder, eventually waterproof pots.
 - **Deepen the neighbours:** "Shape pots" for building with temper from the start, and "Keep a fire day and night" for the fire-craft this guide leans on.

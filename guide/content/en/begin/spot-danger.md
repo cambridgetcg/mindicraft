@@ -20,7 +20,7 @@ Do this survey in daylight, before you commit to a camp or a route. It takes a s
 
 1. **Look up first.** Stand under where you would sleep and study everything overhead:
    - **Dead branches** — bare, grey, no bark, no leaves while neighbours have them. Loggers call a hung dead branch a *widow-maker*, which tells you all you need. If there is dead wood above, move; never camp under it.
-   - **Whole dead trees** within falling distance — a tree can reach the ground as far away as it is tall.
+   - **Whole dead trees, and leaning ones** — a falling tree can throw wood farther than it is tall. Stay at least one and a half times its height away, and further still if you are downhill of it.
    - **Loose rock above you** on slopes and cliff bases. Fresh broken stones at your feet mean more are coming.
 2. **Look down and read the water story on the ground.**
    - A **dry channel** of smooth sand or rounded gravel, with clean-washed banks, is a stream bed resting between floods. Never camp in one, however flat and inviting — rain you never see, falling far uphill, can fill it fast.
@@ -31,14 +31,14 @@ Do this survey in daylight, before you commit to a camp or a route. It takes a s
    - Signs: droppings, well-worn narrow trails, scattered bones or fur, rubbed bark, and holes with smooth, hair-snagged entrances — those are dens.
    - Never reach into, poke, or camp beside a den or burrow, even one that looks empty.
    - Do not camp *on* an animal trail — animals commute along them at night — and keep your camp about 100 big steps from dens, carcasses, and berry patches that bears or scavengers may claim.
-   - Keep food smells away from where you sleep.
-5. **Judge moving water and ice with suspicion.** Fast water above your knees can knock an adult over, and cold water steals strength in minutes. Never cross ice unless you already know it is thick and solid — there is no safe way to test unknown ice alone.
+   - Keep food smells away from where you sleep. In bear country, cook, eat and store food at least 100 big steps from there.
+5. **Judge moving water and ice with suspicion.** Fast flood water only 15 cm deep — just above your ankles — can knock an adult over, and cold water steals strength in minutes. Never walk into flood water, and never cross any flowing water that comes above your knees. Never cross ice unless you already know it is thick and solid — there is no safe way to test unknown ice alone.
 6. **Choose your spot by elimination.** Pick the place with nothing overhead, no water story underfoot, no edge nearby, and no animal signs — then do one final look up before you settle. Boring ground is safe ground.
 
 ## Watch out
 
 - **The flat, sandy, sheltered spot in a gully.** It is comfortable precisely because floods swept it clean. This mistake drowns campers in deserts, where storms are rare but violent. Sleep on the boring higher ground instead.
-- **Sheltering under the biggest tree in a storm.** The tallest tree draws lightning, and storms are exactly when dead branches fall. In thunder, prefer low ground among small trees of even height.
+- **Sheltering under the biggest tree in a storm.** The tallest tree draws lightning, and storms are exactly when dead branches fall. Nowhere outside is safe in thunder: if a solid building or a hard-topped car is within reach, go now. If you truly have neither, low ground among small trees of even height, out of any flood channel, lowers the risk only slightly.
 - **A "perfect view" campsite.** Views mean edges and wind. Take the photo, then camp back from the edge.
 - **Trusting a spot because you checked it yesterday.** Wind, rain, and animals rewrite the ground daily. Re-do the look-up and the circle each time you return.
 - **Surveying at dusk in a hurry.** If light is failing, shrink your ambitions: a small, well-checked spot beats a large, guessed one.

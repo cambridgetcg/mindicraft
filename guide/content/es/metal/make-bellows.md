@@ -33,7 +33,7 @@ Una fogata abierta de carbón llega a unos 800–900°C. Sacar metal de la roca 
 
 - **Las fugas son la falla número uno.** Un fuelle que silba se siente muy ocupado, pero deja al horno con hambre. Sella, prueba, vuelve a sellar: un fuelle pequeño y hermético le gana a uno grande que fuga.
 - **La solapa de la válvula debe ser suave y libre.** Si es muy tiesa no se levanta para dejar entrar el aire; si la clavas por más de un borde, no puede moverse. Cuero delgado y suave, un solo borde: ese es todo el truco.
-- **El fuego se come las boquillas.** Nunca metas la punta de madera entre las brasas. En el horno, el fuelle sopla en el extremo exterior de un tubo de arcilla (llamado tobera: un caño de arcilla a prueba de fuego que atraviesa la pared del horno). Mantén la boquilla de madera a un dedo de distancia de todo lo que brille.
+- **El fuego se come las boquillas.** Nunca metas la punta de madera entre las brasas. En el horno, el fuelle sopla en el extremo exterior de un tubo de arcilla (llamado tobera: un caño de arcilla a prueba de fuego que atraviesa la pared del horno). Mantén la boquilla de madera a un dedo de distancia de todo lo que brille. Tampoco la encajes a presión en el tubo: deja un poco de espacio libre alrededor de la punta, y retírala cada vez que dejes de bombear. Los viejos herreros advertían que el gas del fuego puede volver a la bolsa y explotar con el siguiente golpe de aire.
 - **Las chispas saltan de vuelta.** Donde el aire sale, el fuego escupe. Arrodíllate a un lado de la línea del soplo, nunca dentro de ella, y mantén los costados de cuero lejos de las brasas sueltas.
 - **La piel sin curtir o resecada se raja** en la primera hora de trabajo. Usa cuero bien curtido y engrásalo de vez en cuando para que siga flexible.
 

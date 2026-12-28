@@ -18,7 +18,7 @@ Primero, una advertencia honesta: solo el acero toma temple. El acero es hierro 
 - **Un tanque de temple**: una olla honda con aceite vegetal o grasa animal, entibiada a temperatura de mano caliente (40–50 °C) y lo bastante honda para tragarse la hoja entera. El agua tibia funciona, pero agrieta las hojas más seguido. Ten una tapa junto al aceite.
 - **Una tira de arenisca o de grano fino** para pulir una cara de la hoja hasta que brille, y así poder leer los colores del revenido.
 - **Una lima o una esquirla de piedra dura** para la prueba de dureza.
-- **Poca luz o sombra** — vas a leer brillos tenues y colores delgados.
+- **El atardecer, o un techo con los lados abiertos** — vas a leer brillos tenues y colores delgados. Nunca un cuarto cerrado: mira Cuidado.
 
 ## Pasos
 
@@ -31,14 +31,15 @@ Primero, una advertencia honesta: solo el acero toma temple. El acero es hierro 
 4. **Prueba la dureza.** Pasa la lima por el filo. Si la lima resbala como sobre vidrio, tomó temple. Si la lima muerde, no lo tomó — recalienta e inténtalo de nuevo, o vuelve al paso 1.
 5. **Haz el revenido el mismo día — dentro de la hora.** En este momento la hoja es tan frágil que puede hacerse pedazos si se cae.
    - Pule una cara plana de la hoja con la arenisca hasta dejarla brillante.
-   - Sostén la hoja sobre las brasas encendidas, con el lomo hacia abajo y el filo hacia arriba, moviéndola sin parar. Mira cómo florecen los colores sobre el metal brillante: amarillo paja pálido (unos 200 °C), luego marrón bronce (unos 250 °C), luego púrpura, luego azul (unos 300 °C).
-   - Para un cuchillo, detente cuando el filo pase de paja a bronce: retírala y déjala enfriar al aire. Azul en el filo significa demasiado blando para un cuchillo (aunque perfecto para un resorte).
+   - Sostén la hoja sobre las brasas encendidas, con el lomo hacia abajo y el filo hacia arriba, moviéndola sin parar. Mira cómo florecen los colores sobre el metal brillante: amarillo paja pálido (unos 220 °C), luego marrón bronce (unos 250 °C), luego púrpura, luego azul (unos 300 °C).
+   - Para un cuchillo, detente cuando el filo pase de paja a bronce: retírala y déjala enfriar al aire. Azul en el filo significa demasiado blando para un cuchillo (aunque perfecto para un resorte). El tiempo también ayuda: en los talleres mantienen la hoja a este calor bajo alrededor de una hora. Si la tuya todavía se astilla, vuelve a pulir esa cara hasta que brille y entíbiala hasta el mismo color, una o dos veces más.
 6. **Ahora sí, afila** en la arenisca mojada y ajusta el mango de madera.
 
 ## Cuidado
 
+- **Monóxido de carbono.** Aquí te inclinas sobre carbón encendido, que suelta este gas venenoso, sin olor ni color. Trabaja al aire libre o bajo un techo con los lados abiertos, nunca en un cuarto cerrado, y quédate del lado desde donde sopla el viento. Dolor de cabeza, mareo, náusea o confusión, sobre todo en varias personas a la vez: primero todos al aire libre, quédense afuera, y después busquen ayuda.
 - **Un «ping» desde el tanque de temple significa una grieta.** Las causas: agua demasiado fría, hoja sobrecalentada, o filo forjado demasiado delgado. Entibia el líquido de temple, vigila el punto del imán y mantén el filo grueso como una moneda.
-- **El aceite se puede encender.** Una llama en la superficie del tanque es normal por un segundo; si sigue ardiendo, cúbrela con la tapa — nunca con agua. Templa lejos del pasto seco.
+- **El aceite se puede encender.** Una llama en la superficie del tanque es normal por un segundo; si sigue ardiendo, cúbrela con la tapa — nunca con agua. Pon la olla de aceite sobre tierra pelada o piedra, a unos pasos de la fragua, lejos de las chispas y del pasto seco, y deja que vuelva a sentirse apenas caliente en la mano entre una hoja y otra: cada temple la calienta.
 - **Saltarse el revenido es peligroso.** Una hoja sin revenido puede estallar en pleno uso y lanzar esquirlas filosas. Haz siempre el revenido, y siempre el mismo día.
 - **Sobrecalentar más allá del rojo cereza** engruesa el grano — la hoja toma temple pero igual se quiebra fácil. Si te pasas hasta el amarillo, normaliza otra vez (paso 2) antes de templar.
 - **Los colores corren rápido cerca del filo delgado.** Calienta desde el lomo y deja que el calor avance hacia el filo. Si el filo se pone azul de golpe, empieza de nuevo: vuelve a templar, vuelve a hacer el revenido.

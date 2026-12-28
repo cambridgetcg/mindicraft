@@ -15,7 +15,7 @@ You do not need skill to get a useful edge on day one. A single lucky flake can 
 - **A rock that breaks like glass.** Look for flint, chert, obsidian (volcanic glass), or fine quartzite. Test: tap it against another rock. Good stone gives a high ring, almost like porcelain, not a dull clunk. Its broken surfaces look smooth and slightly shiny, with ripple marks like a clamshell.
 - **A hammerstone.** A hard, rounded river cobble that fits your fist, about the weight of a full water bottle. Rounded, not sharp — sharp hammers shatter.
 - **A pad for your leg.** A folded hide, thick bark, or several layers of cloth. You will hold work on your thigh, and flakes cut skin easily.
-- **Eye protection.** Glasses, goggles, anything clear between a flying chip and your eye. **If you are reading this at a table rather than in trouble tonight, get something for your eyes before you start** — it is the cheapest item in this whole book and it stands against the one injury here you can never undo. If you genuinely have nothing, turn your face slightly away on every strike and know plainly that you are gambling with your sight, not merely working rough.
+- **Eye protection.** Goggles, or glasses with the sides covered. Plain glasses leave a gap at the side, and a chip can come in there. **If you are reading this at a table rather than in trouble tonight, get something for your eyes before you start** — it is the cheapest item in this whole book and it stands against the one injury here you can never undo. If you genuinely have nothing, turn your face slightly away on every strike and know plainly that you are gambling with your sight, not merely working rough.
 - **A clear patch of ground.** Flakes fly a meter or more and stay sharp for thousands of years. Work where bare feet will never walk, and clean up after.
 
 ## Steps
@@ -30,14 +30,14 @@ You do not need skill to get a useful edge on day one. A single lucky flake can 
    - Thick flakes with a steep edge (60–70 degrees): scrapers for hides and wood — they scrape without digging in.
    - The battered core itself: a chopper for rough work.
 7. **Sharpen and touch up.** Press or tap tiny flakes off a dulled edge with a pointed stone or the tip of an antler or hard stick. Small, steady pressure at the very edge — this is called retouch.
-8. **Clean the site.** Sweep every flake into one pile and bury it or dump it somewhere no one walks.
+8. **Clean the site.** Wet the waste down so it raises no dust, then sweep every flake into one pile and bury it or dump it somewhere no one walks.
 
 ## Watch out
 
-- **Flying chips hit eyes.** This is the real injury of knapping. Wear anything over your eyes, angle your face away, and never let someone stand across from you.
+- **Flying chips hit eyes.** This is the real injury of knapping. Wear your eye protection, sides covered too, angle your face away, and never let someone stand across from you.
 - **Flakes cut like razors.** Handle them by their thick backs. Expect small cuts anyway; keep them clean.
 - **Do not knap into your palm.** Hold the core on the padded thigh, never cupped in your bare hand under the strike.
-- **Stone dust is bad to breathe.** Work outdoors, and don't grind stone dry near your face for long. Wet the stone if you must grind it.
+- **Stone dust can scar your lungs for good, and that can kill.** Work outdoors with the wind behind you, and never grind stone dry. Wet it first and keep it wet.
 - **Dull clunky rock wastes your day.** If it crumbles or breaks with a grainy face, drop it and find better stone. No skill fixes bad rock.
 - **Hitting straight down does nothing.** If flakes won't come off, your angle is too steep or your spot is too far from the edge. Move closer to a corner and glance the blow.
 

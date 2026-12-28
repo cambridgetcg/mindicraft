@@ -36,7 +36,7 @@ Dos palabras primero. La **punta de trabajo** es el extremo que estás moviendo.
 5. **Ballestrinque — el arranque del amarre.** Dos vueltas cruzadas alrededor de un palo: envuelve, cruza sobre la primera vuelta, envuelve otra vez y mete la punta bajo ese cruce. Rápido, ajustable y la forma estándar de empezar un amarre. Solo, se puede aflojar, así que úsalo para arrancar, no para rematar.
 6. **Amarre cuadrado — une dos palos en ángulo recto.** Esto convierte cuerda y palos en muebles, estantes y armazones de refugio.
    - Empieza con un ballestrinque en el palo vertical, justo debajo del cruce.
-   - Pasa la cuerda sobre el palo horizontal, por detrás del vertical, sobre el horizontal del otro lado, otra vez por detrás del vertical — rodeando la unión en un patrón cuadrado. Da 3–4 vueltas firmes, acomodándolas una junto a otra, no encimadas.
+   - Pasa la cuerda sobre el palo horizontal, por detrás del vertical, sobre el horizontal del otro lado, otra vez por detrás del vertical — rodeando la unión en un patrón cuadrado. Da al menos 4 vueltas firmes, acomodándolas una junto a otra, no encimadas.
    - Ahora cambia de dirección: da 2–3 vueltas apretadas ENTRE los palos, alrededor de las vueltas mismas. Estas son las vueltas de ajuste — aprietan todo el paquete como si apretaras un tornillo.
    - Remata con dos cotes alrededor de un palo. La unión no debe moverse nada.
 7. **Prueba todo.** Carga cada nudo con más fuerza que la de su trabajo real, dale tirones y revisa que no se haya corrido. Hazlo siempre, no solo mientras aprendes.
@@ -48,8 +48,8 @@ Dos palabras primero. La **punta de trabajo** es el extremo que estás moviendo.
 - **La cuerda mojada o lisa se resbala más y se atora más.** Agrega un cote extra cuando la cuerda esté resbalosa, y no aprietes de más los nudos que vas a necesitar desatar.
 - **Las vueltas flojas hacen un amarre bamboleante.** Cada vuelta debe quedar apretada en el momento en que la colocas; un amarre flojo no se puede apretar después. Las vueltas de ajuste no son opcionales.
 - **Nunca pongas un lazo que pueda cerrarse alrededor de una persona o un animal.** Usa el as de guía — su lazo se queda del tamaño que le diste.
-- **No le confíes una vida a un solo nudo.** Todo lo que sostenga peso encima de una persona lleva respaldo: un cote extra, una segunda cuerda.
+- **No le confíes una vida a un solo nudo.** Ponle respaldo: un cote extra, una segunda cuerda. Pero el respaldo no basta: nadie se para, se sienta ni pasa debajo de una carga colgada, por bien atada que esté.
 
 ## Cómo funciona
 
-Un nudo aguanta por fricción: cada doblez obliga a la cuerda a presionarse contra sí misma, y la presión más el área de contacto agarran la carga. Por eso mismo todo nudo debilita la cuerda — los dobleces cerrados concentran el esfuerzo, así que una cuerda anudada aguanta más o menos entre la mitad y dos tercios de lo que aguantaría lisa. Los buenos nudos ponen los dobleces cerrados donde la carga los aprieta aún más; los malos, donde la carga los abre como palanca.
+Un nudo aguanta por fricción: cada doblez obliga a la cuerda a presionarse contra sí misma, y la presión más el área de contacto agarran la carga. Por eso mismo todo nudo debilita la cuerda — los dobleces cerrados concentran el esfuerzo, así que un nudo puede quitarle a la cuerda la mitad de su fuerza o un poco más. Cuenta con que le queda menos de la mitad. Los buenos nudos ponen los dobleces cerrados donde la carga los aprieta aún más; los malos, donde la carga los abre como palanca.

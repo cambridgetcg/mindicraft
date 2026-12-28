@@ -6,9 +6,9 @@ time: un día
 needs: [wool-ready, make-soap]
 ---
 
-El fieltro es la tela más antigua de todas. No necesita hilado, ni telar, ni hilo. Tomas lana suelta, la mojas con agua tibia y jabonosa, y la frotas hasta que las fibras se enredan en una sola lámina firme. Esa lámina es gruesa, cálida y corta el viento. Y no se deshilacha cuando la cortas.
+El fieltro puede ser una de las telas más antiguas de todas. No necesita hilado, ni telar, ni hilo. Tomas lana suelta, la mojas con agua tibia y jabonosa, y la frotas hasta que las fibras se enredan en una sola lámina firme. Esa lámina es gruesa, cálida y corta el viento. Y no se deshilacha cuando la cortas.
 
-Solo funciona la lana verdadera de animal: oveja, cabra, camello, conejo. Las fibras vegetales como el lino y el algodón jamás se afieltran, por mucho que frotes. Si tienes un vellón de oveja y un trozo de jabón, puedes tener tela abrigadora esta misma noche.
+Solo funciona la lana verdadera de animal: lana de oveja, o la pelusa suave de abajo de la cabra, el camello o el conejo. El pelo liso de afuera no se afieltra. Las fibras vegetales como el lino y el algodón jamás se afieltran, por mucho que frotes. Si tienes un vellón de oveja y un trozo de jabón, puedes tener tela abrigadora esta misma noche.
 
 ## Necesitas
 

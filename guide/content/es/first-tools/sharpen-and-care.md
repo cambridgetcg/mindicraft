@@ -33,11 +33,12 @@ Aprende esto una vez y todas las herramientas que llegues a tener, de piedra o d
 
 ## Cuidado
 
-- **Afilar en seco** tapa la piedra con polvo y la deja lisa como vidrio, y en herramientas de metal recalienta el filo. El agua no es opcional.
+- **Afilar en seco** tapa la piedra con polvo y la deja lisa como vidrio, y en herramientas de metal recalienta el filo. Peor aún, el polvo de piedra puede dejar cicatrices en los pulmones para siempre: afila al aire libre, con el viento a tu espalda y siempre en mojado. El agua no es opcional.
 - **Probar el filo con el pulgar** es una tradición de cicatrices. Prueba en un palo.
 - **Un filo desgastado hasta quedar demasiado delgado** se ve impresionantemente agudo y se mella al primer golpe. Los filos de piedra, sobre todo, piden un ángulo un poco más romo y robusto de lo que imaginarías: ante la duda, más empinado.
 - **El suelo húmedo destruye herramientas en silencio.** La madera dejada sobre la tierra se pudre y la cuerda cría moho en cuestión de semanas. Elevado del suelo, siempre, aunque sea por una noche.
 - **El secado rápido raja la madera.** Un mango empapado puesto justo al lado de las llamas amanecerá agrietado. Sombra y aire en movimiento, despacio.
+- **Un trapo con aceite** puede prenderse solo, sobre todo si es aceite de linaza o de nueces. Nunca lo dejes amontonado: mételo en un balde de agua en cuanto termines.
 - **Un amarre flojo descubierto tarde** falla en pleno golpe. Haz del tirón de prueba parte de levantar cualquier herramienta, no una ocasión especial.
 
 ## Cómo funciona

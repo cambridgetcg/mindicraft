@@ -33,11 +33,12 @@ Learn this once and every tool you ever own, stone or steel, gets better.
 
 ## Watch out
 
-- **Grinding dry** clogs the stone with dust and glazes it smooth, and on metal tools it overheats the edge. Water is not optional.
+- **Grinding dry** clogs the stone with dust and glazes it smooth, and on metal tools it overheats the edge. Worse, stone dust can scar your lungs for good: grind outside, wind behind you, always wet. Water is not optional.
 - **Testing the edge on your thumb** is a tradition of scars. Test on a stick.
 - **An edge ground too thin** looks impressively sharp and chips on the first blow. Stone edges especially want a slightly blunter, sturdier angle than you would guess — when in doubt, go steeper.
 - **Damp ground destroys tools quietly.** Wood laid on soil rots and cord grows mould within weeks. Off the ground, always, even overnight.
 - **Fast drying splits wood.** A soaked handle set right beside the flames will crack by morning. Shade and moving air, slowly.
+- **An oily rag** can catch fire by itself, above all with linseed or nut oil. Never leave it in a heap: soak it in a bucket of water as soon as you are done.
 - **A loose lashing found late** fails in mid-swing. Make the tug-test part of picking any tool up, not a special occasion.
 
 ## How it works

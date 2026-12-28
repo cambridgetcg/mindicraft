@@ -43,6 +43,7 @@ Estas fibras se hilan en hilo más fino y más fuerte que casi cualquier cordel 
 - **Sacarlos demasiado pronto** significa que las fibras no sueltan la madera. Puedes devolver el manojo al agua y seguir remojando.
 - **El agua del enriado apesta.** No enríes en agua de beber, y no vacíes esa agua maloliente cerca de un pozo ni donde beben los animales. Lávate las manos después de tocarla.
 - **La fibra mojada amontonada se enmohece.** Sécala extendida y aireada, nunca en pila.
+- **El polvo de los tallos secos daña los pulmones.** En talleres pequeños y casas donde se trabajaba el lino a mano, más de uno de cada cinco trabajadores tenía una enfermedad pulmonar por ese polvo. Quiebra, raspa y peina al aire libre, con el viento a tu espalda, y para si sientes el pecho apretado.
 - **La picadura de la ortiga**: las ortigas frescas pican; las enriadas ya no. Si te pica, no te rasques — el agua fresca ayuda, y se pasa en unas horas.
 
 ## Cómo funciona

@@ -18,7 +18,7 @@ One honest warning first: only steel hardens. Steel is iron with a little carbon
 - **A quench tank**: a deep pot of vegetable oil or animal fat, warmed to about hand-hot (40–50 °C), deep enough to swallow the whole blade. Warm water works but cracks blades more often. Keep a lid beside the oil.
 - **A strip of sandstone or fine grit** to polish one face of the blade bright, so you can read tempering colours.
 - **A file or a shard of hard stone** for the hardness test.
-- **Dim light or shade** — you will be reading faint glows and thin colours.
+- **Dusk, or a roof with open sides** — you will be reading faint glows and thin colours. Never a closed room: see Watch out.
 
 ## Steps
 
@@ -31,14 +31,15 @@ One honest warning first: only steel hardens. Steel is iron with a little carbon
 4. **Test the hardness.** Stroke the edge with a file. If the file skates off like on glass, it hardened. If the file bites, it didn't — reheat and try again, or revisit step 1.
 5. **Temper the same day — within the hour.** Right now the blade is brittle enough to shatter if dropped.
    - Polish one flat of the blade shiny with the sandstone.
-   - Hold the blade above glowing coals, spine down, edge up, moving constantly. Watch colours bloom on the bright metal: pale straw yellow (about 200 °C), then bronze-brown (about 250 °C), then purple, then blue (about 300 °C).
-   - For a knife, stop when the edge turns straw-to-bronze: pull it away and let it cool in air. Blue at the edge means too soft for a knife (though right for a spring).
+   - Hold the blade above glowing coals, spine down, edge up, moving constantly. Watch colours bloom on the bright metal: pale straw yellow (about 220 °C), then bronze-brown (about 250 °C), then purple, then blue (about 300 °C).
+   - For a knife, stop when the edge turns straw-to-bronze: pull it away and let it cool in air. Blue at the edge means too soft for a knife (though right for a spring). Time helps too: workshops hold a blade at this low heat for about an hour. If yours still chips, polish that flat bright again and warm it to the same colour, once or twice more.
 6. **Now sharpen** on the wet sandstone, and fit the wooden handle.
 
 ## Watch out
 
+- **Carbon monoxide.** Here you bend low over glowing charcoal, and it gives off this poison gas, which has no smell and no colour. Work outdoors or under a roof with open sides, never in a closed room, and stay upwind. Headache, dizziness, sickness or confusion, above all in several people: everyone out into open air first, stay out, then get help.
 - **A "ping" from the quench tank means a crack.** Causes: water too cold, blade overheated, or edge forged too thin. Warm the quench, watch the magnet point, keep the edge coin-thick.
-- **Oil catches fire.** A flame on the tank surface is normal for a second; if it keeps burning, cover with the lid — never water. Quench away from dry grass.
+- **Oil catches fire.** A flame on the tank surface is normal for a second; if it keeps burning, cover with the lid — never water. Stand the pot of oil on bare earth or stone, a few steps from the forge, clear of sparks and dry grass, and let it cool back to hand-hot between blades: every quench heats it.
 - **Skipping tempering is dangerous.** An untempered blade can shatter in use and throw sharp shards. Always temper, always the same day.
 - **Overheating past cherry red** grows coarse grain — the blade hardens but snaps easily anyway. If you overshoot to yellow, normalize (step 2) again before hardening.
 - **Colours run fast near the thin edge.** Warm from the spine and let heat creep to the edge. If the edge flashes blue, start over: re-harden, re-temper.

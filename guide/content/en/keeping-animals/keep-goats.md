@@ -24,14 +24,14 @@ Pick by your land: goats browse bushes, brambles, and leaves and thrive on rough
 ## Steps
 
 1. **Fence first, animals second.** Push every post and check every gap — goats find the weakness within a day.
-2. **Keep new animals penned for the first two weeks and feed them by hand daily.** They learn you mean food and the pen means home; tame animals are easier in every way.
+2. **Keep new animals penned for the first two weeks and feed them by hand daily.** They learn you mean food and the pen means home; tame animals are easier in every way. If you already keep others, pen the new ones apart for three to four weeks: they can carry sickness you cannot see.
 3. **Settle a daily rhythm — half an hour, morning and evening:**
    - Fresh water, feed or a move to fresh browse, and a head count.
    - Look at each animal for ten seconds: eating? moving well? droppings normal (firm pellets)?
 4. **Move them to fresh ground often** — rotate pastures or tether spots every few days. Gut worms picked up from droppings are the biggest slow killer, and fresh ground breaks the cycle.
 5. **Trim hooves every 6–8 weeks.** Hooves grow like fingernails; overgrown ones fold under, trap muck, and lame her. Tie her short, lift one foot, and pare the overgrown wall flat to the sole in thin slices — stop before any pink shows (blood is close).
 6. **Breed in autumn if you want milk and young.** Borrow a male (buck or ram) for a few weeks rather than keeping one — males are smelly, strong, and can be dangerous. Pregnancy runs about 5 months, so autumn breeding means spring babies, born with the grass.
-7. **At birthing, mostly stand back** — a healthy mother manages alone. Have clean dry bedding ready; see each newborn breathe, get licked dry, and drink within an hour or two — the first thick yellow milk (colostrum) carries disease protection it cannot live without.
+7. **At birthing, mostly stand back** — a healthy mother manages alone. Half an hour of hard straining with no progress means she needs help: see "Keep animals healthy and raise their young". Have clean dry bedding ready; see each newborn breathe, get licked dry, and drink within an hour or two — the first thick yellow milk (colostrum) carries disease protection it cannot live without.
 8. **Shear sheep once a year, in late spring,** after cold nights end.
 
 ## Watch out
@@ -41,6 +41,7 @@ Pick by your land: goats browse bushes, brambles, and leaves and thrive on rough
 - **Poison plants:** rhododendron, azalea, yew, and wilted cherry leaves are all deadly to goats and sheep. Learn what grows in reach and clear these before the animals arrive.
 - **Worms.** A thin animal with a rough coat, pale inner eyelids, or soft dirty droppings likely carries worms. Move the flock to clean ground, feed better, and get experienced help or an animal doctor when you can.
 - **Wet feet.** Constant mud rots hooves — the animal limps and the hoof smells foul. Keep bedding dry and give them dry ground to stand on.
+- **Births can make people sick.** Anyone pregnant stays away from goats and sheep giving birth; anyone with weak immunity or a heart problem asks a doctor first. Everyone else wears waterproof gloves for births, afterbirth, and dead young, clears the afterbirth away at once, and washes well.
 - **A down animal is an emergency.** One that will not stand needs shelter, water, and experienced help — today, not tomorrow.
 
 ## How it works

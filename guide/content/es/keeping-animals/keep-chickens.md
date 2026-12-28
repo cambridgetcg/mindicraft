@@ -1,12 +1,12 @@
 ---
 title: Cría gallinas
-summary: Construye un gallinero que los zorros no puedan abrir, alimenta a las aves con tus sobras y recoge huevos casi todos los días.
+summary: Construye un gallinero que los zorros no puedan abrir, alimenta a las aves con grano y hojas del huerto y recoge huevos casi todos los días.
 difficulty: steady
 time: una temporada
 needs: [build-fences]
 ---
 
-Una gallina es una pequeña máquina que convierte sobras, bichos y hierbas en huevos. Una gallina sana pone un huevo casi a diario en los meses cálidos — digamos de 200 a 250 huevos al año —, así que con tres o cuatro gallinas come una familia pequeña. Solo necesitan una caja segura donde dormir, un patio cercado, comida, agua y alguien que cierre la puerta por la noche.
+Una gallina es una pequeña máquina que convierte grano, bichos y hierbas en huevos. Una gallina sana pone un huevo casi a diario en los meses cálidos — digamos de 200 a 250 huevos al año —, así que con tres o cuatro gallinas come una familia pequeña. Solo necesitan una caja segura donde dormir, un patio cercado, comida, agua y alguien que cierre la puerta por la noche.
 
 Todo el oficio cabe en una frase: todo el mundo quiere comerse a una gallina. Tu verdadero trabajo es ganarle en astucia al zorro.
 
@@ -17,7 +17,7 @@ Todo el oficio cabe en una frase: todo el mundo quiere comerse a una gallina. Tu
 - **Un patio cercado** — un corral al aire libre, de al menos 1 metro cuadrado por ave; mientras más grande, mejor.
 - **Una percha** — un palo redondeado, de 4–5 cm de grosor, fijado a 30–60 cm del piso del gallinero. Las gallinas duermen agarradas a una percha, no acostadas.
 - **Nidos** — un cajón oscuro de unos 30 cm por lado por cada 3–4 gallinas, forrado con pasto seco o paja.
-- **Comida** — sobras de cocina, grano si tienes, más lo que escarben por su cuenta. Y **piedritas**: piedras pequeñas o arena gruesa que tragan para moler la comida, porque las gallinas no tienen dientes.
+- **Comida** — grano, hojas y hierbas del huerto, más lo que escarben por su cuenta; sobras de cocina, no (mira el paso 7). Y **piedritas**: piedras pequeñas o arena gruesa que tragan para moler la comida, porque las gallinas no tienen dientes.
 - **Agua** — un plato bajo que no puedan voltear, rellenado a diario.
 
 ## Pasos
@@ -31,8 +31,8 @@ Todo el oficio cabe en una frase: todo el mundo quiere comerse a una gallina. Tu
    - Mañana: abre el gallinero, pon comida y agua fresca.
    - Mediodía o tarde: recoge los huevos. Recogerlos a diario los mantiene limpios y evita que las gallinas aprendan a comérselos.
    - Atardecer: cuando todas las aves estén dentro, cierra la puerta con tranca. Cuéntalas.
-7. **Alimenta con cabeza.** Cáscaras de verdura, pan duro, arroz cocido, hierbas del huerto, bichos. Un puñado de grano por ave al día, si tienes. Nunca les des: frijoles secos crudos, aguacate, nada con moho ni comida salada — pueden matar a una gallina.
-8. **Limpia el gallinero cada semana o dos.** Rastrilla los excrementos y la cama vieja, y pon material seco y fresco. La cama vieja, después de unos meses de pudrirse, se vuelve un abono buenísimo para el huerto.
+7. **Alimenta con cabeza.** Grano, hojas y hierbas recién sacadas del huerto, bichos. Un puñado de grano por ave al día, si tienes. **Nada de carne, ni nada que haya tocado carne:** las sobras pueden propagar la peste porcina y la fiebre aftosa entre los animales. En Gran Bretaña la ley prohíbe dar cualquier sobra de cocina, incluso a gallinas de compañía. Nunca les des: frijoles secos crudos, aguacate, nada con moho ni comida salada — pueden matar a una gallina.
+8. **Limpia el gallinero cada semana o dos.** Rastrilla los excrementos y la cama vieja, y pon material seco y fresco. La cama vieja va a la pila de compost y sale convertida en un abono buenísimo para el huerto.
 
 ## Cuidado
 
@@ -41,8 +41,8 @@ Todo el oficio cabe en una frase: todo el mundo quiere comerse a una gallina. Tu
 - **Los huevos se detienen en invierno.** Las gallinas ponen según la duración del día; días cortos significan pocos huevos o ninguno. Es normal, no enfermedad — la puesta vuelve cuando los días se alargan.
 - **Una gallina que se queda en el nido todo el día**, esponjada y gruñendo, se puso "clueca": quiere empollar. Dale huevos fértiles y 21 días si quieres pollitos; si no, bájala del nido a diario hasta que se le pase.
 - **Señales de ave enferma:** encorvada, apagada, apartada del grupo, cloaca sucia (la parte trasera). Sepárala en una caja pequeña con comida y agua, y vigila de cerca a las demás. Lávate las manos después de tocar a cualquier ave.
-- **Varias aves muertas en uno o dos días es algo completamente distinto.** Que un ave se vaya encorvando poco a poco es lo corriente. Una mortandad repentina — varias aves sanas muertas en uno o dos días — es la marca de la gripe aviar, y esa sí puede pasarse a las personas. No toques con las manos desnudas a las aves enfermas ni a las recién muertas, ni sus excrementos: usa guantes o una bolsa sobre la mano, mantén la cara bien lejos, no levantes polvo, y lávate a fondo después. Mantén a los niños completamente lejos de la parvada hasta que pase, entierra a las muertas hondo y lejos del agua, y avísale a todo el que críe aves cerca de ti.
-- **No comas huevos rajados.** Guarda los huevos limpios sin lavar y en un lugar fresco: su capa natural los conserva buenos por semanas. Lava un huevo solo justo antes de cocinarlo.
+- **Varias aves muertas en uno o dos días es algo completamente distinto.** Que un ave se vaya encorvando poco a poco es lo corriente. Una mortandad repentina — varias aves sanas muertas en uno o dos días — es la marca de la gripe aviar, y esa sí puede pasarse a las personas. Avisa de inmediato a un veterinario o a la oficina de sanidad animal, y que ellos digan qué se hace con las aves: en Gran Bretaña y en muchos otros países es la ley. No toques con las manos desnudas a las aves enfermas ni a las recién muertas, ni sus excrementos: usa guantes o una bolsa sobre la mano, mantén la cara bien lejos, no levantes polvo, y lávate a fondo después. Mantén a los niños completamente lejos de la parvada hasta que pase, y avísale a todo el que críe aves cerca de ti. Solo si no puedes avisar a nadie, entierra tú a las muertas, hondo y lejos del agua.
+- **Cocina bien los huevos y no comas los rajados.** Hasta un huevo limpio y entero puede llevar salmonela: cocínalo hasta que la clara y la yema estén firmes, sobre todo para niños pequeños, ancianos, enfermos y embarazadas. Guarda los huevos limpios sin lavar y en un lugar fresco: su capa natural los conserva buenos por semanas. Lava un huevo solo justo antes de cocinarlo.
 
 ## Cómo funciona
 

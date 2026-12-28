@@ -33,10 +33,10 @@ Cada herramienta de metal del mundo empezó siendo una roca de aspecto extraño.
 
 ## Cuidado
 
-- **El oro de los tontos.** La pirita es brillante, de color latón, y suele venir en cubitos. Engaña a todo el mundo una vez. Su raya es negra verdosa, no dorada. Es una roca de hierro y azufre — casi inútil para fundir, aunque sí saca chispas contra la piedra dura.
+- **El oro de los tontos.** La pirita es brillante, de color latón, y suele venir en cubitos. Engaña a todo el mundo una vez. Su raya es negra, no dorada, y es tan dura que raya el vidrio. Es una roca de hierro y azufre — casi inútil para fundir, aunque sí saca chispas contra la piedra dura. Una roca de color latón más blanda, que un cuchillo puede rayar y que deja una raya negra verdosa, es calcopirita: mineral de cobre de verdad, pero amarrado al azufre, así que anota el lugar y déjala para después.
 - **Nunca lamas ni pruebes las rocas.** Algunos viejos buscadores probaban las rocas con la lengua. Algunas menas traen plomo o arsénico — dos venenos que se acumulan en el cuerpo. Lávate las manos después de manipular mena, antes de comer.
 - **Una roca gris muy pesada y brillante, con raya gris**, probablemente es galena — mineral de plomo. Anota dónde está, pero no planees fundirla sin saber exactamente lo que haces. Los vapores del plomo envenenan despacio y sin que se note.
-- **Esquirlas que vuelan.** Partir rocas lanza astillas filosas. Voltea la cara al golpear, o protégete los ojos.
+- **Esquirlas y polvo que vuelan.** Partir rocas lanza astillas filosas. Voltea la cara al golpear, o protégete los ojos. El polvo de la piedra rota puede dejar cicatrices en los pulmones para siempre: parte las rocas afuera, con el viento a tu espalda, y si son más de unas cuantas, mantenlas mojadas.
 - **Una mancha es una promesa, no un sueldo.** Una sola mancha verde no significa una veta rica. Prueba primero con muestras pequeñas; solo acarrea cargas de un lugar que siga dando.
 
 ## Cómo funciona

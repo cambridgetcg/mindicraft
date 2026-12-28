@@ -33,7 +33,7 @@ The fix is insulation — anything that traps still air around you. Dry dead lea
 - **Sweat is a slow trap.** If you soak your clothes with sweat while gathering, you will freeze in them later. Work at a gentle pace and open your collar while working, then close everything up when you stop.
 - **Do not skip the bed because you are tired.** Lying straight on the ground, it steals heat from you all night, faster than the air does. Ten minutes of bed-building buys eight hours of warmth.
 - **Cotton stays wet.** If any clothing layer is soaked, wring it hard and put drier layers, or leaf stuffing, between it and your skin.
-- **Know the danger signs.** Violent shivering is your body fighting well. Shivering that stops while you still feel cold, plus clumsiness or confusion, means serious hypothermia — the body failing from cold. Add insulation, curl up, and get real medical help as soon as you possibly can.
+- **Know the danger signs.** Hard shivering means your body is already losing to the cold: add dry insulation, get out of the wind, and get help now. If the shivering stops while you are still cold, or you turn clumsy or confused, it is an emergency: serious hypothermia — the body failing from cold. Keep adding insulation, curl up, and get real medical help as fast as you possibly can.
 
 ## How it works
 

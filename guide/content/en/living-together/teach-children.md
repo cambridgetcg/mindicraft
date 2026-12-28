@@ -15,7 +15,7 @@ The good news: children are learning machines. They copy everything they see, as
 - **Every adult, not one teacher.** Whoever holds a skill teaches that skill. If only one person teaches, only one person's knowledge survives.
 - **Real work at child size** — a small basket to carry, a short row to weed, a blunt knife on soft wood. Pretend tasks teach pretending; real tasks teach responsibility.
 - **Patience for slowness and mess.** A child doing a job takes three times as long and does it half as well — at first. That is the price of a village that outlives you.
-- **Stories, songs, and rhymes** — knowledge with a beat sticks for life. "Leaves of three, let it be" outlives any lecture about poison plants.
+- **Stories, songs, and rhymes** — knowledge with a beat sticks for life. "Leaves of three, let it be" outlives any lecture about poison plants. But know what a rhyme covers: that one is North American and fits poison ivy and poison oak, not poison sumac, which has seven to thirteen leaflets. Teach the poison plants of your own place by sight.
 - **A rough list of what must be passed on** — fire, water, food, shelter, healing, counting, the rules. Check it each year: which children can now do which things? Gaps in the list are holes in the village's future.
 
 ## Steps
@@ -25,11 +25,11 @@ The good news: children are learning machines. They copy everything they see, as
    - **Show:** do the task slowly while saying out loud what you do and why. "I feed the fire small sticks first, because big logs smother a young flame."
    - **Share:** do it together, their hands under yours, then yours under theirs.
    - **Hand over:** they do it alone while you watch and hold your tongue. Only step in for danger.
-3. **Match the task to the child, and grow it every year.** Around 4–6: fetching, sorting, feeding animals, weeding. Around 7–10: tending fire, real cooking, watching younger children, simple tools. Around 11–14: full shares of planting, building, and craft beside an adult. By mid-teens they should be able to run a household's basic work alone.
+3. **Match the task to the child, and grow it every year.** Around 4–6: fetching, sorting, feeding animals, weeding. Around 7–10: tending fire, real cooking, helping with younger children, simple tools. Around 11–14: full shares of planting, building, and craft beside an adult. By mid-teens they should be able to run a household's basic work alone. But no child is ever the only one watching a younger child beside water, fire, or large animals: an adult stays near and in charge.
 4. **Fence the dangerous skills, don't hide them.** Fire, blades, deep water, large animals: teach these early, formally, and one-to-one — because a child forbidden a thing will try it in secret. The fence is your presence, not their ignorance.
 5. **Let them fail small on purpose.** A burnt flatbread, a crooked stitch, a wobbly stool — cheap lessons that save expensive ones. Never rescue a task that is merely going badly; only rescue one going dangerously.
 6. **Ask them to teach it back.** Once a child can do a thing, have them show a younger child. Teaching exposes every gap in understanding, and it doubles your teachers for free.
-7. **Pack the head-knowledge into stories and songs.** Planting times, star names, which mushrooms kill, how the flood year happened, why the rules exist — tell them at the fire, in rhyme where you can. Repetition is not boring to children; it is how they store things.
+7. **Pack the head-knowledge into stories and songs.** Planting times, star names, how the flood year happened, why the rules exist — tell them at the fire, in rhyme where you can. Repetition is not boring to children; it is how they store things. No rhyme can tell a good mushroom from a deadly one. The only safe one says: leave every wild mushroom alone until an adult who truly knows them has named it.
 8. **Once a year, take stock.** Go through the skill list and mark who can do what. If only one greybeard can find clean water or set a bone, that skill is one illness away from extinction — apprentice someone to it this season.
 
 ## Watch out

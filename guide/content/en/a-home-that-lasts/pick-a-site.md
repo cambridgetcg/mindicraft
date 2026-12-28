@@ -26,7 +26,7 @@ The land always leaves clues. Water stains on tree trunks, moss on one side of r
    - Plants that love wet feet: reeds, rushes, willows. Where they grow, the ground is wet for part of the year.
    - Dark, squishy soil. Push your stick in — if it sinks easily or the hole fills with water, walk on.
 4. **Check the sun.** In the northern half of the world, a slope facing south catches the most sun; in the southern half, face north. Morning sun on your doorway dries the dew and warms you cheaply. Note where shadows fall at midday.
-5. **Look up before you look down.** Stand where the house will be and check every tree within falling distance — a tree can reach as far as it is tall. Dead trees, leaning trees, and trees with big dead branches (people call these widow-makers, because they kill) must come down first or you must move.
+5. **Look up before you look down.** Stand where the house will be and check every tree that stands closer than one and a half times its own height — a falling tree and what breaks off it can reach that far, and further still downhill. Dead trees, leaning trees, and trees with big dead branches (people call these widow-makers, because they kill) must come down first or you must move.
 6. **Check what the wind does.** Face the direction storms usually come from — locals, moss patterns, and bent trees all tell you. A rise, a rock face, or a stand of healthy trees on that side is a free windbreak.
 7. **Test the ground itself.** Dig or poke a hole a forearm deep. You want firm soil — packed earth, gravel, clay that holds its shape. Loose sand shifts; pure soft muck sinks.
 8. **Mark the spot and sleep on it.** Push stakes into the corners of a rough square, then come back the next morning. If dew is heavy there, if it feels cold, if something bothers you — trust that and look again. A day's delay is cheap.
@@ -35,9 +35,9 @@ The land always leaves clues. Water stains on tree trunks, moss on one side of r
 
 - **Beautiful riverside flats flood.** Flat, lush grass right beside a stream is flat and lush *because* the river visits. Build on the terrace above it instead.
 - **The bottom of a slope collects everything** — cold air, rainwater, and creeping damp. Move partway up instead.
-- **A lone big tree looks like nice shade** but it drops branches, draws lightning, and its roots fight your posts. Keep the house at least one tree-height away.
+- **A lone big tree looks like nice shade** but it drops branches, draws lightning, and its roots fight your posts. Keep the house at least one and a half tree-heights away.
 - **Old dry gullies are not safe** — a gully is dry until the one storm that carved it comes back. Never build in one.
-- **Don't build touching the water source.** Your waste, ash, and washing will foul it. Stay uphill and at least 50 paces from where you drink.
+- **Don't build touching the water source.** Your waste, ash, and washing will foul it. Stay at least 50 paces from where you drink, and keep the latrine, the animals, the ash, and the washing downhill of the water and at least 30 metres away, 50 where there is room. If the house has to stand above the water, set them further off and to one side, where nothing drains toward it.
 - **Animal paths matter.** A well-worn game trail through the site means large animals walk there and will keep walking there. Shift aside rather than argue.
 
 ## How it works

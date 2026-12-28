@@ -22,7 +22,7 @@ El trabajo es lento y honesto — el ancho de una mano de tela por hora ya es bu
 ## Pasos
 
 1. Urde el marco: ata tu hilo fuerte a una esquina de abajo, súbelo por la primera muesca del borde de arriba, bájalo a la primera muesca de abajo y vuelve a subir — en zigzag hasta llenar el marco — y remata con un nudo.
-   - Cada hilo debe quedar tenso como cuerda de guitarra, y todos con la misma tensión — apriétalos: todos deberían ceder igual.
+   - Cada hilo debe sentirse firme y rebotar un poco bajo la palma, todos con la misma tensión — apriétalos: todos deberían ceder igual.
 2. Teje primero un espaciador: dos o tres filas de hilo grueso de sobra, o palitos delgados, bien abajo del todo, para repartir la urdimbre pareja y darte un borde de arranque recto.
 3. Teje la primera fila de verdad: con la trama en tu palito lanzadera, pasa por encima del primer hilo de urdimbre, por debajo del segundo, por encima del tercero — y así hasta el otro lado.
    - La espada lo vuelve rápido: teje el palo plano mismo por encima y por debajo a través de la urdimbre, y luego gíralo de canto. Mantiene abierto un túnel (llamado calada), y la lanzadera pasa de un solo empujón.

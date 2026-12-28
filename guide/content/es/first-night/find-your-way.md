@@ -6,7 +6,7 @@ time: un día
 needs: []
 ---
 
-Puedes pasar una noche sin fuego y días sin comida, pero no puedes darte el lujo de perder tu campamento. Sin un punto de referencia, la gente de verdad camina en círculos, desviándose hacia un lado sin sentirlo. La solución no cuesta nada: el sol y las estrellas se mueven siguiendo un patrón fijo, y un día de práctica los convierte en tu brújula.
+Puedes pasar una noche sin fuego y días sin comida, pero no puedes darte el lujo de perder tu campamento. Cuando no puede ver el sol ni un punto de referencia, la gente de verdad camina en círculos, desviándose ahora a la izquierda, ahora a la derecha, sin sentirlo. La solución no cuesta nada: el sol y las estrellas se mueven siguiendo un patrón fijo, y un día de práctica los convierte en tu brújula.
 
 ## Necesitas
 - El sol, en un día lo bastante despejado como para dar sombra.
@@ -21,7 +21,8 @@ Puedes pasar una noche sin fuego y días sin comida, pero no puedes darte el luj
    - Clava el palo vertical en terreno plano y abierto.
    - Pon una piedra exactamente en la punta de su sombra.
    - Espera 15–30 minutos y pon la segunda piedra donde quedó ahora la punta de la sombra.
-   - La línea entre las piedras corre de oeste a este — la primera piedra es el extremo oeste. Párate con la primera piedra junto a tu pie izquierdo y la segunda junto al derecho: estás mirando al norte. Esto funciona en los dos hemisferios.
+   - La línea entre las piedras corre de oeste a este — la primera piedra es el extremo oeste. Párate con la primera piedra junto a tu pie izquierdo y la segunda junto al derecho: estás mirando más o menos al norte. Esto funciona en los dos hemisferios, pero no más allá de los círculos polares.
+   - Para una línea más exacta, marca la punta de la sombra por la mañana y traza alrededor del palo un arco que pase por esa marca. Por la tarde, marca el punto donde la punta de la sombra vuelve a tocar el arco. La línea entre esas dos marcas corre de oeste a este.
 3. Entre una medición y otra, usa el sol para direcciones aproximadas: sale más o menos por el este y se pone más o menos por el oeste en todas partes. Ese "más o menos" puede desviarse bastante en pleno verano y pleno invierno; cuando la respuesta importe, usa el palo.
 4. Apunta a líneas, no a puntos. Camina hacia algo largo que no puedas pasar de largo — un arroyo, una loma, una orilla. A un rasgo así se le llama pasamanos: aunque te desvíes, igual vas a dar con él, y luego lo sigues hasta casa.
 5. Marca tu camino mientras avanzas. En cada punto donde podrías equivocarte a la vuelta — una bifurcación, un cambio de pendiente — deja una marca: tres piedras apiladas, o una rama quebrada apuntando hacia casa. Coloca las marcas de modo que se vean desde la dirección de regreso, no solo desde la de ida.

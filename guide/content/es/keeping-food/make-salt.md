@@ -12,7 +12,7 @@ El mar está lleno de ella. Cada cubo de agua de mar tiene más o menos una part
 
 ## Necesitas
 
-- **Agua salada.** El agua de mar es la fuente habitual. Tierra adentro, busca manantiales salados — agua que sabe claramente a sal — o charcas saladas donde los animales se juntan a lamer el suelo. La prueba es el sabor: si el agua sabe fuerte a sal, dará sal.
+- **Agua salada.** El agua de mar es la fuente habitual. Tierra adentro, busca manantiales salados — agua que sabe claramente a sal — o charcas saladas donde los animales se juntan a lamer el suelo. El sabor te dice que hay sal. No puede decirte que esa sal sea segura: alguna sal de tierra adentro lleva venenos como el bario, que en un distrito de China causó parálisis repentina a varios cientos de personas. Usa un manantial de tierra adentro solo si la gente de alrededor lleva mucho tiempo comiendo su sal; si no, cambia algo por sal de mar.
 - **Agua limpia, no agua de puerto.** Toma el agua de mar de una orilla abierta con oleaje, lejos de desembocaduras de ríos, de campamentos y de cualquier cosa muerta o inmunda. Lo que hay en el agua termina en tu sal.
 - **Una olla de barro ancha** — o varias. Ancha vale más que honda, porque el agua se va por la superficie. Por eso cocinar en ollas viene primero.
 - **Una tela o una canasta de tejido apretado para filtrar** — para colar la arena, las algas y las criaturas pequeñas antes de hervir.
@@ -37,6 +37,7 @@ El mar está lleno de ella. Cada cubo de agua de mar tiene más o menos una part
 - **Agua sucia da sal sucia.** Nunca uses agua de puertos, de charcas estancadas ni de ningún lugar que huela mal. Todo lo malo que trae el agua se concentra al hervirla.
 - **Quemar la sal al final.** Un fuego fuerte sobre sal casi seca la quema hasta dejarla amarga y parda, y puede rajar la olla. Termina despacio, sobre brasas, removiendo.
 - **Un regusto amargo en el último líquido.** Las últimas cucharadas de líquido que se niegan a cristalizar guardan las sales amargas del mar. Si tu sal sabe amarga, la próxima vez escurre ese último líquido antes del secado final.
+- **La sal hecha en casa tiene muy poco yodo.** Tu cuerpo necesita yodo, sobre todo en el embarazo y la infancia, cuando el cerebro del niño está creciendo. Si vives de esta sal, come pescado de mar o un poco de algas, o toma leche hervida, y usa sal yodada cuando la consigas.
 - **Ollas rajadas.** Las ollas de barro odian los cambios bruscos de calor y odian hervir en seco. Mantén líquido en la olla hasta el mismísimo final, y calienta las ollas con suavidad.
 - **Quedarte sin leña a mitad de camino.** La salmuera a medio hervir puede quedarse esperándote sin problema — no se pierde nada. Pero junta el doble de leña de la que calculas antes de empezar.
 

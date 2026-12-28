@@ -6,9 +6,9 @@ time: a day
 needs: [wool-ready, make-soap]
 ---
 
-Felt is the oldest fabric of all. It needs no spinning, no loom, no thread. You take loose wool, wet it with warm soapy water, and rub it until the fibers tangle into one solid sheet. That sheet is thick, warm, and windproof. It does not fray when you cut it.
+Felt may be one of the oldest fabrics of all. It needs no spinning, no loom, no thread. You take loose wool, wet it with warm soapy water, and rub it until the fibers tangle into one solid sheet. That sheet is thick, warm, and windproof. It does not fray when you cut it.
 
-Only true animal wool works — sheep, goat, camel, rabbit. Plant fibers like flax and cotton will never felt, no matter how long you rub. If you have a sheep's fleece and a lump of soap, you can have warm fabric by tonight.
+Only true animal wool works — sheep's wool, or the soft under-fluff of goat, camel, or rabbit. Smooth outer hair will not felt. Plant fibers like flax and cotton will never felt, no matter how long you rub. If you have a sheep's fleece and a lump of soap, you can have warm fabric by tonight.
 
 ## You need
 

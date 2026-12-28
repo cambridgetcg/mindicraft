@@ -13,7 +13,7 @@ Be ready to fail. Almost everyone's first smelt makes only slag (melted rock was
 ## You need
 
 - **A bloomery furnace**, built and fully dried — a clay chimney about 1 metre tall with an air pipe (the tuyere, say "TWEE-yair") low on one side.
-- **Roasted, crushed ore, 10–20 kg.** Roasting means baking the raw ore in an open wood fire for an hour — it drives out water and makes it crumbly. Then smash it to pea-size bits, about 1 cm.
+- **Roasted, crushed ore, 10–20 kg.** Roasting means baking the raw ore in an open wood fire for an hour — it drives out water and makes it crumbly. Then smash it to pea-size bits, about 1 cm, keeping the dust down (see Watch out).
 - **Charcoal, 30–60 kg**, broken to walnut-size lumps. Yes, that much. Charcoal is the fuel AND the chemical that frees the iron.
 - **Bellows and at least two people.** You will pump air steadily for 4–6 hours. Take turns.
 - **Long tools**: a green-wood poker, a metal or green-wood rake, and stout wooden tongs for grabbing the bloom.
@@ -32,12 +32,13 @@ Be ready to fail. Almost everyone's first smelt makes only slag (melted rock was
 
 ## Watch out
 
-- **Carbon monoxide.** The furnace breathes out an invisible, odourless poison gas. Work outdoors only, stand upwind, and never lean over the top breathing the fumes.
+- **Carbon monoxide.** The furnace breathes out an invisible, odourless poison gas. Work outdoors only, stand upwind, and never lean over the top breathing the fumes. Headache, dizziness, sickness or confusion, above all in several people: everyone away into clean air first, stay out, then get help. Even when your head is clear again, stop for the day and see a doctor if you can: this gas can harm the heart and brain for good. If someone collapses at the furnace, move them into open air at once, but never go into a closed space after someone who has collapsed: the gas takes rescuers too.
+- **Stone dust.** Smashing 10–20 kg of crumbly ore makes a lot of fine dust, and it can scar your lungs for good. Work outside, wind behind you, sprinkle the ore as you go, and dry it again before it goes into the furnace.
 - **Steam explosions.** Water touching molten slag flashes to steam violently. Keep water for people and grass fires, never the furnace.
-- **Burns and fire.** The bloom is around 1,200 °C — it sets wooden tongs smouldering. Clear dry grass for 3 metres around before you start.
+- **Burns and fire.** The bloom is around 1,200 °C — it sets wooden tongs smouldering. Clear dry grass and anything else that burns for 5 metres around before you start.
 - **All slag, no bloom?** Usual causes: ore too poor (test richer rock), air too weak (bigger bellows, tighter pipe), or ore charged too fast (lean toward more charcoal).
 - **Bloom crumbles when hammered?** It cooled too much. Hammer only at bright yellow heat; reheat often.
 
 ## How it works
 
-Charcoal burning with limited air makes carbon monoxide gas. That gas pulls the oxygen out of the ore — ore is just iron rusted into rock — leaving iron metal behind. The furnace never gets hot enough to melt iron (that needs 1,538 °C); instead the freed iron specks stick together into a sponge, while the rock melts into slag and drains away.
+Charcoal burning with limited air makes carbon monoxide gas. That gas pulls the oxygen out of the ore — ore is just iron rusted into rock — leaving iron metal behind. Most of the furnace never gets hot enough to melt iron (that needs 1,538 °C); only right in front of the air pipe, under a very strong blast, can it melt. So the freed iron specks stick together into a sponge, while the rock melts into slag and drains away.

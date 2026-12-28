@@ -12,11 +12,12 @@ The catch: the joint takes every shock of every blow. A lazy haft sends the ston
 
 ## You need
 
-- **A stone axe head** — from "Make sharp tools from stone". Palm-sized, one sharp edge, the back end blunt and chunky. If you can, grind or peck a shallow groove around its middle; the lashing will sit in it.
+- **A stone axe head** — from "Make sharp tools from stone". Palm-sized, one sharp edge, the back end blunt and chunky. If you can, wet the stone and grind or peck a shallow groove around its middle; the lashing will sit in it.
 - **A handle** — tough, springy hardwood: ash, hickory, oak, or hazel. Green and straight, about arm length (50–60 cm), a bit thicker than your thumb. Avoid brittle wood like dead pine or willow — it shatters mid-swing.
 - **Strong cordage** — and the square lashing from "Tie knots and lashings that hold". Wet rawhide (untanned hide strip) is even better than plant cord, because it shrinks iron-tight as it dries.
 - **Two small wedges** — thin slips of hard, dry wood.
 - **Pine pitch glue (optional)** — pine resin melted with crushed charcoal, roughly 3 parts resin to 1 part charcoal.
+- **Eye cover** — goggles, or glasses with the sides covered. A stone edge throws chips when it strikes.
 
 ## Steps
 
@@ -25,13 +26,13 @@ The catch: the joint takes every shock of every blow. A lazy haft sends the ston
 3. **Split the top.** Drive your stone edge into the end grain and open a split down to the lashed band — about 10–15 cm deep.
 4. **Seat the head.** Push the stone head into the split until it sits snug, sharp edge lined up exactly with the direction of the swing. A crooked edge makes glancing blows.
 5. **Glue if you have it.** Warm the pine pitch gently beside the fire until it flows like honey, and pack it into every gap around the stone. Let it cool firm before lashing.
-6. **Lash the joint.** With wet cord or rawhide, lash in an X pattern over the wood above and below the stone, then add tight straight wraps, pulling every turn as hard as you can. Finish with the locked-off ending from the knots guide. The lashing squeezes the split shut around the stone.
+6. **Lash the joint.** With dry cord or wet rawhide, lash in an X pattern over the wood above and below the stone, then add tight straight wraps, pulling every turn as hard as you can. Finish with the locked-off ending from the knots guide. The lashing squeezes the split shut around the stone.
 7. **Wedge it.** Tap a thin hard wedge into the split beside the stone, from the top, until the head cannot wiggle at all. Trim the wedge flush.
-8. **Test in stages.** Tap the head on a log. Then light chops into soft wood. Check the lashing between each stage and retighten. Only then take a full swing — with no one within two arm-lengths, and never with anyone in front of you.
+8. **Test in stages.** Put your eye cover on. Tap the head on a log. Then light chops into soft wood. Check the lashing between each stage and retighten. Only then take a full swing — with no one within 3 metres, about four big steps, in any direction, and never with anyone in front of you.
 
 ## Watch out
 
-- **A flying head is the real danger.** Before every use — not just the first — grab the head and try hard to twist it. Any movement means stop and re-wedge, re-lash. When you swing, place people behind you, never ahead or beside the arc.
+- **A flying head is the real danger.** Before every use — not just the first — grab the head and try hard to twist it. Any movement means stop and re-wedge, re-lash. When you swing, people stand behind you and at least 3 metres away, never ahead or beside the arc.
 - **A split that runs** past the band ruins the handle. If you forgot the band in step 2, stop and add it before the head goes in.
 - **Green wood shrinks.** Your tight new haft will be loose in three or four days as the handle dries. This is normal. Re-wedge and re-lash once, and it will then stay tight.
 - **Melted pitch burns skin badly** and catches fire easily. Warm it beside the flames, never in them, and keep it off your fingers — use a stick to pack it.

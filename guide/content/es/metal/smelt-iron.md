@@ -13,7 +13,7 @@ Prepárate para fallar. Casi todas las primeras fundiciones producen solo escori
 ## Necesitas
 
 - **Un horno de lupias**, construido y bien seco: una chimenea de arcilla de más o menos 1 metro de alto, con un tubo de aire (la tobera) abajo, en un costado.
-- **Mineral tostado y triturado, 10–20 kg.** Tostar significa hornear el mineral crudo en un fuego abierto de leña durante una hora: le saca el agua y lo vuelve quebradizo. Luego rómpelo en trozos como garbanzos, de más o menos 1 cm.
+- **Mineral tostado y triturado, 10–20 kg.** Tostar significa hornear el mineral crudo en un fuego abierto de leña durante una hora: le saca el agua y lo vuelve quebradizo. Luego rómpelo en trozos como garbanzos, de más o menos 1 cm, sin levantar polvo (mira Cuidado).
 - **Carbón, 30–60 kg**, quebrado en trozos del tamaño de una nuez. Sí, tanto así. El carbón es el combustible Y el químico que libera al hierro.
 - **Fuelle y al menos dos personas.** Van a bombear aire sin parar durante 4–6 horas. Túrnense.
 - **Herramientas largas**: un atizador de madera verde, un rastrillo de metal o de madera verde, y unas tenazas robustas de madera para agarrar la lupia.
@@ -32,12 +32,13 @@ Prepárate para fallar. Casi todas las primeras fundiciones producen solo escori
 
 ## Cuidado
 
-- **Monóxido de carbono.** El horno exhala un gas venenoso invisible y sin olor. Trabaja solo al aire libre, párate del lado desde donde sopla el viento y nunca te inclines sobre la boca respirando los humos.
+- **Monóxido de carbono.** El horno exhala un gas venenoso invisible y sin olor. Trabaja solo al aire libre, párate del lado desde donde sopla el viento y nunca te inclines sobre la boca respirando los humos. Dolor de cabeza, mareo, náusea o confusión, sobre todo en varias personas a la vez: primero todos al aire limpio, quédense ahí, y después busquen ayuda. Aunque se te despeje la cabeza, para por ese día y ve a un médico si puedes: este gas puede dañar el corazón y el cerebro para siempre. Si alguien se desploma junto al horno, llévalo de inmediato al aire libre, pero nunca entres a un lugar cerrado detrás de alguien que se desplomó: el gas también se lleva a los que rescatan.
+- **Polvo de piedra.** Romper 10–20 kg de mineral quebradizo levanta mucho polvo fino, y puede dejar cicatrices en los pulmones para siempre. Trabaja afuera, con el viento a tu espalda, rocía el mineral mientras lo rompes y vuelve a secarlo antes de echarlo al horno.
 - **Explosiones de vapor.** El agua que toca escoria fundida se convierte en vapor con violencia. El agua es para las personas y los pastos encendidos, nunca para el horno.
-- **Quemaduras y fuego.** La lupia está a unos 1,200 °C: pone a humear hasta las tenazas de madera. Despeja el pasto seco 3 metros a la redonda antes de empezar.
+- **Quemaduras y fuego.** La lupia está a unos 1,200 °C: pone a humear hasta las tenazas de madera. Despeja el pasto seco y todo lo que pueda arder 5 metros a la redonda antes de empezar.
 - **¿Pura escoria y nada de lupia?** Causas comunes: mineral muy pobre (prueba una roca más rica), aire muy débil (fuelle más grande, tubo más ajustado) o mineral cargado muy rápido (inclínate hacia más carbón).
 - **¿La lupia se desmorona al martillarla?** Se enfrió demasiado. Martilla solo al amarillo brillante; recalienta seguido.
 
 ## Cómo funciona
 
-El carbón que arde con aire limitado produce monóxido de carbono. Ese gas le arranca el oxígeno al mineral — el mineral no es más que hierro oxidado metido en roca — y deja atrás hierro metálico. El horno nunca se calienta lo suficiente para fundir el hierro (eso pide 1,538 °C); en cambio, las motas de hierro liberadas se pegan entre sí formando una esponja, mientras la roca se funde en escoria y escurre afuera.
+El carbón que arde con aire limitado produce monóxido de carbono. Ese gas le arranca el oxígeno al mineral — el mineral no es más que hierro oxidado metido en roca — y deja atrás hierro metálico. Casi ninguna parte del horno se calienta lo suficiente para fundir el hierro (eso pide 1,538 °C); solo justo frente al tubo de aire, con un soplo muy fuerte, puede llegar a fundirse. Por eso las motas de hierro liberadas se pegan entre sí formando una esponja, mientras la roca se funde en escoria y escurre afuera.

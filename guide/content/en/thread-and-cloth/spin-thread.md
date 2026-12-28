@@ -13,7 +13,7 @@ For most of human history, all thread — every sail, every shirt, every fishing
 ## You need
 
 - **A straight stick**, about 25–30 cm long and roughly as thick as a pencil, smooth so fiber doesn't snag. Carve a small notch or a shallow hook shape at the top end.
-- **A weight (the whorl)** — a disc of wood, a rounded flat stone, or hard clay, about 5–8 cm across and 30–60 grams, with a hole through the middle. Push it onto the stick near the bottom, snug. Heavier spins longer and suits thick thread; lighter suits fine thread.
+- **A weight (the whorl)** — a disc of wood, a rounded flat stone, or hard clay, about 5–8 cm across, with a hole through the middle. Start around 30 grams: 15–35 grams suits ordinary thread, up to 50 suits thick string. Push it onto the stick near the bottom, snug. Heavier spins longer and suits thick thread; lighter suits fine thread.
 - **Prepared fiber** — combed plant fiber or fluffy carded wool. It must be open and airy, not matted.
 - **A short starter string**, about arm's length, tied to the stick just above the whorl. Any string will do.
 

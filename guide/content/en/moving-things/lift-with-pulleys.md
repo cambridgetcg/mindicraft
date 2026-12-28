@@ -13,16 +13,16 @@ The rope trick is called mechanical advantage: arrange the rope so two strands s
 ## You need
 
 - **Three poles**, 3–4 m long and leg-thick (8–12 cm), of sound wood — no cracks, no rot, no woodpecker holes. They will each carry a share of everything you lift.
-- **Strong rope, 10–15 m** — before trusting it, have two people yank it hard against a tree, then check every span for fraying. A rope is only as strong as its worst spot.
+- **Strong rope, 10–15 m, and a spare piece of the same rope to break** — load the spare piece little by little, standing well clear, until it breaks. Never put more than a quarter of that weight on your rope, and halve that again if the rope is old, worn, or doubtful. If the piece will not break, count a quarter of the most it held. No test, no lifting. A rope is only as strong as its worst spot.
 - **Shorter cord** for the lashing that binds the poles.
 - **A smooth crossbar, forked hook, or carved pulley** — a pulley is a grooved wheel that spins on a pin so the rope rolls instead of scrapes. Bare rope over rough wood works, but friction steals up to a third of your pull; a greased smooth bar or a real pulley gives most of it back.
 - **Grease** — fat or tallow for wherever rope rubs wood.
 
 ## Steps
 
-1. **Test the rope first.** Hard pull by two people, then inspect. Do this every day you use it.
-2. **Lay the three poles side by side**, tops level, and bind them 30–40 cm below the tops with a tripod lashing: wrap all three together many times, then wind the cord between the poles to tighten the wraps, and tie off hard.
-3. **Stand it up** with a helper and spread the feet into a wide triangle, each foot 1.5–2 m from the others. Wider is more stable but lifts less high.
+1. **Check the rope first.** Every day you use it, look over every span for fraying, cuts, and rot. A hard pull by two people can find a bad spot, but it proves only that the rope holds two people pulling: your limit is still a quarter of what broke the test piece.
+2. **Lay the three poles side by side**, tops level, with a space of half a pole's thickness between them, and bind them 30–40 cm below the tops with a tripod lashing: wrap all three together at least eight times, more for a heavy load, keeping the spaces open, then wind the cord twice between each pair of poles, and tie off. Snug, not hard: a lashing pulled tight now is overstrained when you spread the legs.
+3. **Stand it up** with a helper and spread the feet into a wide triangle, each foot half to two-thirds of the pole length from the others: 1.5–2 m for 3 m poles, 2–2.7 m for 4 m poles. Wider is more stable but lifts less high.
 4. **Stop the feet sliding.** Dig each foot a few centimetres into the ground, and on smooth or sloping ground tie a rope loop around all three feet (a hobble) or drive a stake outside each one. Sliding feet are how tripods fall.
 5. **Hang the lifting rope over the head** — over a greased crossbar resting in the crotch of the poles, or through your pulley.
 6. **For heavy loads, rig two-to-one:** tie one end of the rope to the tripod head, run it down and through a strong loop or hook on the load, back up over the head, and down to your hands. Now two strands hold the load and each carries half.

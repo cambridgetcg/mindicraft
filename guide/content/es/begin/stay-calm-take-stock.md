@@ -1,6 +1,6 @@
 ---
 title: Detente, respira, haz inventario
-summary: Calma tu respiración, revisa qué tienes y qué te duele, y haz un plan sencillo antes de hacer cualquier otra cosa.
+summary: Calma tu respiración, revisa qué tienes y qué te duele, y haz un plan sencillo antes de ir a ningún lado.
 difficulty: easy
 time: diez minutos
 needs: []
@@ -18,6 +18,8 @@ La buena noticia: la calma no es un rasgo de personalidad. Es un procedimiento, 
 
 ## Pasos
 
+**Si alguien sangra mucho o no puede respirar, atiende eso primero.** Presiona con fuerza el sangrado con una tela y sigue presionando. Vuelve aquí cuando esté controlado.
+
 1. **Deja de moverte.** Siéntate si el suelo es lo bastante seguro y seco. El movimiento alimenta el pánico; la quietud lo mata de hambre. Di en voz alta: "Me detengo a pensar". Suena tonto, pero funciona.
 2. **Calma tu respiración.** Inhala por la nariz contando hasta 4 y exhala despacio por la boca contando hasta 6, como si soplaras con suavidad una sopa caliente. Hazlo 10 veces — unos dos minutos. La exhalación larga y lenta es la parte que le dice a tu cuerpo que la señal de emergencia ya puede apagarse.
 3. **Revisa tu cuerpo, de la cabeza a los pies.** Pásate las manos por el cuerpo y mira: sangrado, dolor, algo que no se mueva bien, ropa mojada, dedos de las manos o de los pies entumecidos. Presiona con fuerza cualquier sangrado abundante con una tela y sigue presionando. Las heridas pequeñas se anotan ahora y se atienden pronto — y busca atención médica de verdad tan pronto como te sea posible.
@@ -29,11 +31,11 @@ La buena noticia: la calma no es un rasgo de personalidad. Es un procedimiento, 
 
 ## Cuidado
 
-- **Caminar antes de pensar.** Las ganas de *hacer algo* — normalmente caminar rápido en una dirección adivinada — son el error más común y el más caro. Quema energía, causa caídas y te aleja del lugar que revisarán quienes te busquen. Siéntate primero. Diez minutos de quietud nunca han matado a nadie; diez minutos de carrera, sí.
+- **Caminar antes de pensar.** Las ganas de *hacer algo* — normalmente caminar rápido en una dirección adivinada — son el error más común y el más caro. Quema energía, causa caídas y te aleja del lugar que revisarán quienes te busquen. Siéntate primero. En un lugar seguro, y si nadie sangra mucho, diez minutos de quietud casi no te cuestan nada; diez minutos de carrera han matado a gente.
 - **Ignorar los problemas pequeños.** Una piedrita en el zapato se vuelve una ampolla, y la ampolla, un pie con el que no puedes caminar. Un calcetín húmedo se vuelve dedos entumecidos. Arregla lo pequeño ahora, mientras es pequeño.
 - **Hacer un plan de diez partes.** Los planes grandes se derrumban y se llevan tu ánimo con ellos. Una frase, una o dos metas, y vuelve a planear cuando estén cumplidas.
 - **Hacer esto una vez y nunca más.** Vuelve a hacer inventario cada vez que algo cambie: el clima gira, alguien se lastima, llegas a un lugar nuevo. El procedimiento se puede reusar para siempre.
 
 ## Cómo funciona
 
-El miedo dispara una alarma corporal que acelera el corazón, vuelca azúcar en la sangre y estrecha la atención para pelear o huir — brillante para escapar de un depredador, terrible para planear. La respiración es el único cable de esa alarma que puedes alcanzar a voluntad: una exhalación lenta activa la señal calmante propia del cuerpo, y la alarma se apaga en cuestión de minutos. Cuando la alarma se calla, la parte de tu mente que planea vuelve a encenderse — y esa es la herramienta de la que depende cada una de las demás páginas de esta guía.
+El miedo dispara una alarma corporal que acelera el corazón, vuelca azúcar en la sangre y estrecha la atención para pelear o huir — brillante para escapar de un depredador, terrible para planear. La respiración es el único cable de esa alarma que puedes alcanzar a voluntad: una exhalación lenta activa la señal calmante propia del cuerpo, y en muchas personas la alarma afloja en cuestión de minutos. Cuando la alarma se calla, la parte de tu mente que planea vuelve a encenderse — y esa es la herramienta de la que depende cada una de las demás páginas de esta guía.
