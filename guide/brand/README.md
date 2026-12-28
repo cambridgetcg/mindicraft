@@ -6,10 +6,10 @@ skill (the shared toolkit, kept in a private repository). `brandkit.json` record
 
 ## The look
 
-A working book: paper `#f7f3ec`, ink `#2b2620`, ember `#b0522b`, with a dark scheme (`#191613`, ink `#ece5da`), set
-in Iowan Old Style, Palatino and Georgia, with a 🔥 emoji favicon. An agent made the first version on 2026-07-08
-(commit 72c9339d, co-authored by Claude); later changes, such as the "working book" front door of 2026-08-03, don't
-record their maker.
+Blue calico, since 2026-12-28: indigo `#1b3a86` on cotton white `#f3f6f5`, and white on near-black indigo at night.
+Madder `#a32a1c` means danger and nothing else. Every shelf has a stencil-cut mark, the cover holds an open hand, and
+difficulty is shown as dips in the vat. `guide/README.md`, "The look", gives the reasons. An agent (Sophia-Ai) made it;
+the working-book look it replaces is in the git history.
 
 Don't change the identity without its owner's word. Every asset here records who made it in `CREDITS.md`.
 
@@ -19,6 +19,8 @@ Don't change the identity without its owner's word. Every asset here records who
 |---|---|
 | `brandkit.json` | this project's details: the look and who chose it, what a release does |
 | `CREDITS.md` | who made what, with fonts and licences |
+| `cut-marks.py` | cuts the marks, the cover, the border and the icon into `guide/` |
+| `cut-fonts.py` | cuts the fonts down into `guide/fonts/`; `heading-characters.json` lists what the Chinese faces keep |
 | `check.mjs` | the check, copied from the shared toolkit; update it there, not here |
 
 `brand.json` and `kit/` arrive with the kit.

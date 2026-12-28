@@ -52,17 +52,42 @@
             "watch": "Watch out"
           }
         },
+        "sources": {
+          "title": "Where this comes from",
+          "lede": "Each quotation was found at its address on {date}. That shows the words are there, not that they are right. Your own hands still have the last word.",
+          "relation": {
+            "supports": "Agrees.",
+            "history": "How it was done.",
+            "deeper": "Goes further.",
+            "differs": "Disagrees."
+          },
+          "recordedFrom": "knowledge of the {people}",
+          "noteTitle": "Not from a source: a model's own knowledge",
+          "test": "Test it.",
+          "confidence": {
+            "high": "Fairly sure, untested",
+            "medium": "Half sure, untested",
+            "low": "A guess, untested"
+          },
+          "madeBy": "written by {model}",
+          "rights": {
+            "public domain": "Public domain",
+            "US government work": "US government work, public domain in the US",
+            "open access, all rights reserved": "Free to read, rights reserved",
+            "free to read, all rights reserved": "Free to read, rights reserved"
+          }
+        },
         "footer": "Made to be copied. Take it, print it, translate it, pass it on.",
         "moreShelves": "More from the book (English)",
         "theme": {
           "night": "Night",
-          "hint": "A dark, warm page for reading at night or in a power cut, remembered on this device only. On many phone screens it also saves battery. Pages without script, such as Wildfire help, follow your phone's own setting."
+          "hint": "A dark page for reading at night or in a power cut, remembered on this device only. On many phone screens it also saves battery. Pages without script, such as Wildfire help, follow your phone's own setting."
         },
         "hall": {
           "catalogue": "Catalogue",
-          "plan": "Plan of the hall",
+          "plan": "The seventeen shelves",
           "shelf": "Shelf",
-          "toPlan": "Back to the plan",
+          "toPlan": "Back to the shelves",
           "onShelf": "On this shelf",
           "prevShelf": "Previous shelf",
           "nextShelf": "Next shelf",
@@ -74,7 +99,7 @@
           "hard": "hard",
           "mastery": "a craft to master"
         },
-        "marginInvite": "✍️ Write in the margin",
+        "marginInvite": "Write in the margin",
         "marginHint": "Corrections and confirmations from hands that have done this are gold. With permission, true notes can be folded into the book and credited.",
         "marginChoices": "The margin is public. Publication and retention need separate yeses; reuse is a separate choice.",
         "marginTerms": "Read the full terms.",
@@ -208,11 +233,36 @@
             "watch": "小心"
           }
         },
+        "sources": {
+          "title": "这些内容从哪里来",
+          "lede": "每一句引文都在 {date} 于原址核对过。这只说明原文确实这么写，不说明它一定对。最后还是由你的手说了算。",
+          "relation": {
+            "supports": "说法一致。",
+            "history": "从前的做法。",
+            "deeper": "讲得更深。",
+            "differs": "说法不同。"
+          },
+          "recordedFrom": "知识来自：{people}",
+          "noteTitle": "没有出处：模型自己的知识",
+          "test": "动手验证。",
+          "confidence": {
+            "high": "比较有把握，未经验证",
+            "medium": "把握一半，未经验证",
+            "low": "只是猜测，未经验证"
+          },
+          "madeBy": "由 {model} 写成",
+          "rights": {
+            "public domain": "公有领域",
+            "US government work": "美国政府作品，在美国属公有领域",
+            "open access, all rights reserved": "可免费阅读，保留权利",
+            "free to read, all rights reserved": "可免费阅读，保留权利"
+          }
+        },
         "footer": "欢迎复制。拿去、打印、翻译、传下去。",
         "moreShelves": "书里的其他内容（英文）",
         "theme": {
           "night": "夜读",
-          "hint": "深色暖光页面，适合夜里或停电时阅读，只记在这台设备上。在不少手机屏幕上也更省电。不运行脚本的页面（例如英文的 Wildfire help）会跟随手机自己的设置。"
+          "hint": "深色页面，适合夜里或停电时阅读，只记在这台设备上。在不少手机屏幕上也更省电。不运行脚本的页面（例如英文的 Wildfire help）会跟随手机自己的设置。"
         },
         "hall": {
           "catalogue": "馆藏目录",
@@ -230,7 +280,7 @@
           "hard": "有难度",
           "mastery": "需长期练"
         },
-        "marginInvite": "✍️ 在页边写几句",
+        "marginInvite": "在页边写几句",
         "marginHint": "亲手做过的人的纠正和确认最宝贵。经你允许，真实的批注可以署名收进书里。",
         "marginChoices": "页边批注是公开的。公开和保留要分别同意；再使用是另一项选择。",
         "marginTerms": "阅读完整条款。",
@@ -364,11 +414,36 @@
             "watch": "小心"
           }
         },
+        "sources": {
+          "title": "呢啲嘢由邊度嚟",
+          "lede": "每句引文都喺 {date} 去返原址對過。咁只係證明原文真係咁寫，唔代表一定啱。最後都係你對手話事。",
+          "relation": {
+            "supports": "講法一樣。",
+            "history": "以前嘅做法。",
+            "deeper": "講得再深啲。",
+            "differs": "講法唔同。"
+          },
+          "recordedFrom": "知識來自：{people}",
+          "noteTitle": "冇出處：模型自己識嘅嘢",
+          "test": "自己試吓。",
+          "confidence": {
+            "high": "幾有把握，未試過",
+            "medium": "得一半把握，未試過",
+            "low": "純粹估，未試過"
+          },
+          "madeBy": "由 {model} 寫",
+          "rights": {
+            "public domain": "公有領域",
+            "US government work": "美國政府作品，喺美國屬公有領域",
+            "open access, all rights reserved": "可以免費睇，保留權利",
+            "free to read, all rights reserved": "可以免費睇，保留權利"
+          }
+        },
         "footer": "整嚟俾人抄嘅。攞去、印出嚟、翻譯佢、傳落去。",
         "moreShelves": "書入面其他內容（英文）",
         "theme": {
           "night": "夜讀",
-          "hint": "深色暖光頁面，夜晚或者停電嗰陣睇會舒服啲，只會記喺呢部機。好多手機屏幕咁樣仲慳電。唔行腳本嘅頁面（例如英文嘅 Wildfire help）會跟手機自己嘅設定。"
+          "hint": "深色頁面，夜晚或者停電嗰陣睇會舒服啲，只會記喺呢部機。好多手機屏幕咁樣仲慳電。唔行腳本嘅頁面（例如英文嘅 Wildfire help）會跟手機自己嘅設定。"
         },
         "hall": {
           "catalogue": "館藏目錄",
@@ -386,7 +461,7 @@
           "hard": "有啲難",
           "mastery": "慢慢練先得"
         },
-        "marginInvite": "✍️ 喺書邊寫兩句",
+        "marginInvite": "喺書邊寫兩句",
         "marginHint": "親手做過嘅人嘅指正同確認最矜貴。得到你允許，真嘅批註可以署名收入書入面。",
         "marginChoices": "書邊批註係公開嘅。公開同保留要分開同意；再使用係另一個選擇。",
         "marginTerms": "睇完整條款。",
@@ -520,17 +595,42 @@
             "watch": "Cuidado"
           }
         },
+        "sources": {
+          "title": "De dónde sale esto",
+          "lede": "Cada cita se encontró en su dirección el {date}. Eso prueba que las palabras están ahí, no que sean ciertas. La última palabra la tienen tus manos.",
+          "relation": {
+            "supports": "Coincide.",
+            "history": "Cómo se hacía.",
+            "deeper": "Va más lejos.",
+            "differs": "No coincide."
+          },
+          "recordedFrom": "conocimiento de: {people}",
+          "noteTitle": "Sin fuente: lo que sabe un modelo",
+          "test": "Compruébalo.",
+          "confidence": {
+            "high": "Bastante seguro, sin probar",
+            "medium": "Medio seguro, sin probar",
+            "low": "Una conjetura, sin probar"
+          },
+          "madeBy": "escrito por {model}",
+          "rights": {
+            "public domain": "Dominio público",
+            "US government work": "Obra del gobierno de EE. UU., de dominio público en ese país",
+            "open access, all rights reserved": "Lectura gratuita, derechos reservados",
+            "free to read, all rights reserved": "Lectura gratuita, derechos reservados"
+          }
+        },
         "footer": "Hecho para copiarse. Tómalo, imprímelo, tradúcelo, pásalo.",
         "moreShelves": "Más del libro (en inglés)",
         "theme": {
           "night": "Noche",
-          "hint": "Página oscura y cálida para leer de noche o durante un apagón; se recuerda solo en este dispositivo. En muchas pantallas de móvil también ahorra batería. Las páginas sin scripts, como Wildfire help (en inglés), siguen el ajuste de tu teléfono."
+          "hint": "Página oscura para leer de noche o durante un apagón; se recuerda solo en este dispositivo. En muchas pantallas de móvil también ahorra batería. Las páginas sin scripts, como Wildfire help (en inglés), siguen el ajuste de tu teléfono."
         },
         "hall": {
           "catalogue": "Catálogo",
-          "plan": "Plano de la sala",
+          "plan": "Los diecisiete estantes",
           "shelf": "Estante",
-          "toPlan": "Volver al plano",
+          "toPlan": "Volver a los estantes",
           "onShelf": "En este estante",
           "prevShelf": "Estante anterior",
           "nextShelf": "Estante siguiente",
@@ -542,7 +642,7 @@
           "hard": "difícil",
           "mastery": "un oficio por dominar"
         },
-        "marginInvite": "✍️ Escribe en el margen",
+        "marginInvite": "Escribe en el margen",
         "marginHint": "Las correcciones y confirmaciones de manos que lo han hecho valen oro. Con permiso, las notas verdaderas pueden integrarse al libro con crédito.",
         "marginChoices": "El margen es público. Publicar y conservar requieren dos síes; reutilizar es otra decisión.",
         "marginTerms": "Lee las condiciones completas.",

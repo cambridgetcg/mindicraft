@@ -4,3 +4,4 @@ node_modules/
 guide/dist/
 guide/.wrangler/
 .castle-mindicraft.off
+guide/tools/.cache/

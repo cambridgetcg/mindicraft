@@ -49,7 +49,7 @@ the whole thing — content, builder, and site.
   study reflection, local binder, quiet mode, export/import, erase, and undo.
   It sends no learner state anywhere.
 - `build.mjs` — turns all of the above into a static site in `dist/`.
-- `style.css` — the one stylesheet.
+- `style.css` — the one stylesheet. `marks.svg`, `cover.svg`, `band.svg`, `icon.svg` and `fonts/` go with it; see "The look".
 - `../index/castle-*.json` — generated map cards for the Castle shelf. They
   contain titles, short descriptions, links, and pinned provenance, never full
   room or word-brick bodies.
@@ -367,9 +367,38 @@ when opened with script, and the pin at the door comes down. To renew it, read t
 re-check every place and source in all four languages, and then move `as_of`
 and `check_by` on. Never move only the dates.
 
-## The hall
+## The look
 
-The book is laid out like an old library, after the State Hall in Vienna.
+The look is blue calico, the farmers' indigo cloth (藍印花布, Blaudruck,
+katazome, adire: many peoples found it). Paste is pushed through a cut-paper
+stencil, the cloth goes into the vat, and what the paste covered stays white.
+It is also the colour of a blueprint, and this is a book of how to build.
+
+- **Day and night are the cloth's two kinds:** blue on white, white on blue.
+  Night is near-black, so a phone gives little light and spends little battery.
+- **Every shelf has its own mark**, cut the way a paste stencil is: short
+  pieces, with bridges left between them. `marks.svg` holds them; pages point
+  at it with `<use>`. The emoji in `tree.json` stay for the public API.
+- **Difficulty is dips.** Each dip in the vat dyes deeper, so a harder craft
+  shows more and deeper swatches. The word always stands beside them.
+- **Red is madder and means danger or loss**, nothing else: warnings, wildfire,
+  evidence of harm, erasing a record.
+- Edges are cut, not rounded. Nothing floats, so nothing casts a shadow.
+- On the cover the cloth comes up green and turns blue, once, as cloth lifted
+  out of an indigo vat does in the air. Readers who ask for less motion, and
+  readers at night, get the finished blue.
+
+`marks.svg`, `cover.svg`, `band.svg` and `icon.svg` are cut by
+`brand/cut-marks.py`; the fonts by `brand/cut-fonts.py`. The build runs
+neither: it copies the committed files, needs no network, and asks nothing of
+any other site. Headings are set in a stencil face for Latin script and a black
+Song face for Chinese, cut down to the characters headings use and sliced by
+shelf, so a page fetches only a few (`test/verify-look-build.mjs` fails when a
+heading uses a character that was never cut). Body text is Alegreya Sans, and Chinese body text
+is the reader's own system face. Wildfire help fetches no typeface at all.
+
+## The shelves
+
 Each domain is a numbered shelf (I–XVII, in the tree's order) and each guide
 has a shelf mark, such as IV·3 for the third guide on shelf IV. The marks
 appear on the home page, on each shelf's page, on each guide and on its
@@ -378,23 +407,21 @@ Typing a mark into search (IV·3, IV.3 or iv 3) finds exactly that guide.
 They follow the tree's order, so adding a guide renumbers the ones after it on
 its shelf, like a new edition; the slugs stay the lasting names.
 
-The home page opens with Wildfire help, the season's pin, and the title page.
-Then the catalogue: one search box and the plan of the hall, every shelf on
-one screen. While a search has text, the plan, the season's leaf and the
-craft law step aside so the finds come straight after the box. Each shelf on
-the home page lists its guides by mark, title, difficulty and time; the full
-catalogue cards with summaries stay on each shelf's own page, and search
-still matches the summaries. Shelf pages lead to the shelves on either side,
-and each guide ends with the rest of its shelf, itself marked.
+The home page opens with Wildfire help, the season's pin, and the title. Then
+the catalogue: one search box, and every shelf's mark on one cloth. While a
+search has text, the marks, the season's leaf and the craft law step aside so
+the finds come straight after the box. Each shelf on the home page lists its
+guides by mark, title, difficulty and time; the summaries stay on each shelf's
+own page, and search still matches them. Shelf pages lead to the shelves on
+either side, and each guide ends with the rest of its shelf, itself marked.
 
-Body text is set in a book face for Latin script and the system's own face
-for Chinese. On paper, Chinese uses faces that survive being saved as PDF:
-Chrome on a Mac drops PingFang text from PDFs.
+On paper, Chinese uses faces that survive being saved as PDF: Chrome on a Mac
+has dropped PingFang text from PDFs.
 
-Pages that already run script carry a Night switch: a dark, warm palette for
-reading by a phone in a power cut. The reader's choice is kept on their device
-only. Pages that promise no script follow the system setting, and paper always
-prints in paper colours.
+Pages that already run script carry a Night switch for reading by a phone in a
+power cut. The reader's choice is kept on their device only. Pages that promise
+no script follow the system setting, and paper always prints dark on white,
+whatever the screen was set to.
 
 ## Add a language
 

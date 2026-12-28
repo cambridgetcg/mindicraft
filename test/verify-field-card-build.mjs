@@ -5,7 +5,10 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { marked } from '../guide/node_modules/marked/lib/marked.esm.js';
-import { numberSteps, splitFieldCard } from '../guide/field-card.mjs';
+import { pairBold, numberSteps, splitFieldCard } from '../guide/field-card.mjs';
+
+// the site's own reading of a guide's Markdown
+const parse = (markdown) => marked.parse(pairBold(markdown));
 
 const REPO = dirname(dirname(fileURLToPath(import.meta.url)));
 const GUIDE = join(REPO, 'guide');
@@ -16,7 +19,7 @@ const languages = JSON.parse(read(join(GUIDE, 'langs.json'))).languages;
 const english = languages.find((language) => language.code === 'en');
 const bodyOf = (raw) => raw.match(/^---\r?\n[\s\S]*?\r?\n---\r?\n?([\s\S]*)$/)[1];
 const render = ({ kind, markdown }) =>
-  kind === 'steps' ? numberSteps(marked.parse(markdown)).html : marked.parse(markdown);
+  kind === 'steps' ? numberSteps(parse(markdown)).html : parse(markdown);
 
 let pages = 0;
 for (const language of languages)
@@ -34,7 +37,7 @@ for (const language of languages)
       // Every reviewed piece is on the page as written, in the author's order.
       let cursor = html.indexOf('<div class="field-card">');
       assert.ok(cursor > 0, `${where} has a field card`);
-      for (const piece of [marked.parse(card.intro), ...[...card.front, ...card.back].map(render)]) {
+      for (const piece of [parse(card.intro), ...[...card.front, ...card.back].map(render)]) {
         if (!piece) continue;
         const at = html.indexOf(piece, cursor);
         assert.ok(at > cursor, `${where}: a reviewed section is missing or out of order`);

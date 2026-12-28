@@ -358,8 +358,8 @@ function updateDoor(words, snapshot, mode) {
   if (!door) return;
   door.textContent =
     mode === 'quiet'
-      ? `⚔ ${words.quietNav}`
-      : `⚔ ${words.nav} · ${snapshot.learning_rank.rank} · ${words.level} ${snapshot.xp.level}`;
+      ? words.quietNav
+      : `${words.nav} · ${snapshot.learning_rank.rank} · ${words.level} ${snapshot.xp.level}`;
   door.setAttribute(
     'aria-label',
     mode === 'quiet'
@@ -621,7 +621,7 @@ function statusWindow(words, snapshot, catalog) {
   heading.className = 'system-heading';
   const title = document.createElement('h2');
   title.id = 'system-window-title';
-  title.textContent = `⚔ ${words.pageTitle}`;
+  title.textContent = words.pageTitle;
   const truth = document.createElement('span');
   truth.textContent = words.selfAttested;
   heading.append(title, truth);

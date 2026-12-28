@@ -3,7 +3,10 @@ import { existsSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 
 import { marked } from '../guide/node_modules/marked/lib/marked.esm.js';
-import { countItems, numberSteps, splitFieldCard } from '../guide/field-card.mjs';
+import { pairBold, countItems, numberSteps, splitFieldCard } from '../guide/field-card.mjs';
+
+// the site's own reading of a guide's Markdown
+const parse = (markdown) => marked.parse(pairBold(markdown));
 
 const guideUrl = (path) => new URL(`../guide/${path}`, import.meta.url);
 const tree = JSON.parse(readFileSync(guideUrl('tree.json'), 'utf8'));
@@ -33,7 +36,7 @@ const textOf = (html) =>
     .replace(/<[^>]+>/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
-const stepsOf = (card) => numberSteps(marked.parse(card.front.find((s) => s.kind === 'steps').markdown));
+const stepsOf = (card) => numberSteps(parse(card.front.find((s) => s.kind === 'steps').markdown));
 
 test('every guide in every language becomes a card', () => {
   assert.equal(guides.length, languages.length * guideCount);
@@ -65,12 +68,12 @@ test('rendered piece by piece, the card reads exactly as the whole guide did', (
   for (const { path, headings, body } of guides) {
     const card = splitFieldCard(body, headings);
     const pieces = [
-      marked.parse(card.intro),
+      parse(card.intro),
       ...[...card.front, ...card.back].map(({ kind, markdown }) =>
-        kind === 'steps' ? numberSteps(marked.parse(markdown)).html : marked.parse(markdown)
+        kind === 'steps' ? numberSteps(parse(markdown)).html : parse(markdown)
       ),
     ].join('\n');
-    assert.equal(textOf(pieces), textOf(marked.parse(body)), path);
+    assert.equal(textOf(pieces), textOf(parse(body)), path);
   }
 });
 
@@ -93,7 +96,7 @@ test('each numbered step gets one anchor, and a glance lead is its step’s own 
 });
 
 test('a glance lists step leads only when every step opens with bold, and marks the cut ones', () => {
-  const leadsOf = (markdown) => numberSteps(marked.parse(markdown)).leads;
+  const leadsOf = (markdown) => numberSteps(parse(markdown)).leads;
   assert.deepEqual(leadsOf('1. **Light it.** Then wait.\n2. **Feed it**: small sticks first.\n'), [
     { html: 'Light it.', whole: true },
     { html: 'Feed it', whole: true },
@@ -112,9 +115,9 @@ test('a glance lists step leads only when every step opens with bold, and marks 
   ]);
   // A step without bold leaves the glance without leads.
   assert.equal(leadsOf('1. **Light it.** Then wait.\n2. Feed it.\n'), null);
-  // Bold that closes after CJK punctuation does not render as bold, so the
-  // page shows no lead; neither does the glance.
-  assert.equal(leadsOf('1. **晾皂。**把皂块放在阴凉处。\n'), null);
+  // Bold that closes after CJK punctuation is paired by pairBold, with or
+  // without a space after it, and a sentence that ends in 。 is whole.
+  assert.deepEqual(leadsOf('1. **晾皂。**把皂块放在阴凉处。\n'), [{ html: '晾皂。', whole: true }]);
   assert.deepEqual(leadsOf('1. **晾皂。** 把皂块放在阴凉处。\n'), [{ html: '晾皂。', whole: true }]);
   // Two lists in the steps would number the glance differently from the page.
   assert.equal(leadsOf('1. **Cover it.** Now.\n\n### If it rains\n\n1. **Shield it.** Now.\n'), null);

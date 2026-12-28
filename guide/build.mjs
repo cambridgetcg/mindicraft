@@ -24,7 +24,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { marked } from 'marked';
 import { prepareCognition } from './cognition.mjs';
-import { countItems, numberSteps, splitFieldCard } from './field-card.mjs';
+import { pairBold, countItems, numberSteps, splitFieldCard } from './field-card.mjs';
 import { assertCognitionReview } from './cognition-review.mjs';
 import { buildLantern, prepareFrontiers } from './frontiers.mjs';
 import { prepareHealingArts } from './healing-arts.mjs';
@@ -34,6 +34,7 @@ import { PATTERN_CARE_GUIDES, preparePatterns } from './patterns.mjs';
 import { prepareRemedies } from './remedies.mjs';
 import { prepareSeason, seasonWords } from './season.mjs';
 import { prepareWildfireHelp } from './wildfire.mjs';
+import { prepareSources } from './sources.mjs';
 import { assertWildfireReview } from './wildfire-review.mjs';
 import { MARGIN_TERMS } from './xenia-worker.js';
 
@@ -189,6 +190,11 @@ const WILDFIRE = prepareWildfireHelp(
   JSON.parse(WILDFIRE_SOURCE_BYTES.toString('utf8')),
   { sourceBytes: WILDFIRE_SOURCE_BYTES, today: BUILD_DATE }
 );
+// Named works, quoted at their address, and (kept apart) one untested note per
+// guide from a model's own knowledge.
+const SOURCES = prepareSources(JSON.parse(readFileSync(join(ROOT, 'sources.json'), 'utf8')), {
+  slugs: new Set(bySlug.keys()),
+});
 const SEASON = prepareSeason(
   JSON.parse(readFileSync(join(ROOT, 'season.json'), 'utf8')),
   { slugs: new Set(bySlug.keys()), languages: langs.map((l) => l.code), today: BUILD_DATE }
@@ -238,6 +244,32 @@ const langSwitch = (currentCode, pathAfterLang) =>
     )
     .join('')}</nav>`;
 
+// Asset links carry a few digits of the file's own hash. The site's edge keeps
+// style.css for hours, and new pages must never meet an old stylesheet.
+const asset = (name) =>
+  `/${name}?v=${createHash('sha256').update(readFileSync(join(ROOT, name))).digest('hex').slice(0, 6)}`;
+const STYLE_HREF = asset('style.css');
+const MARKS_HREF = asset('marks.svg');
+
+// The marks: one stencil per shelf, in marks.svg, cut by brand/cut-marks.py.
+// They are pictures of the words beside them, so readers by ear skip them.
+const markSvg = (name, className = '') =>
+  `<svg class="mark${className ? ` ${className}` : ''}" aria-hidden="true" focusable="false"><use href="${MARKS_HREF}#${name}"/></svg>`;
+// A page that shows one mark carries it whole: one small drawing, not the sheet.
+const MARK_PATHS = new Map(
+  [...readFileSync(join(ROOT, 'marks.svg'), 'utf8').matchAll(/<symbol id="([^"]+)"[^>]*>(.*?)<\/symbol>/gu)].map((m) => [m[1], m[2]])
+);
+const oneMark = (name, className = '') =>
+  `<svg class="mark${className ? ` ${className}` : ''}" viewBox="0 0 120 120" aria-hidden="true" focusable="false">${MARK_PATHS.get(name)}</svg>`;
+// Chinese headings: the face, sliced by shelf (brand/cut-fonts.py).
+const songHead = (code) =>
+  code === 'zh' || code === 'yue' ? `<link rel="stylesheet" href="${asset(`fonts/song-${code}.css`)}">\n` : '';
+const ICON_HEAD = `<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<meta name="theme-color" content="#1b3a86">`;
+const CARD_HEAD = `<meta property="og:image" content="https://mindicraft.com/og.png">
+<meta name="twitter:card" content="summary_large_image">`;
+
 const safeScriptJson = (value) => JSON.stringify(value).replaceAll('<', '\\u003c');
 
 // html[data-theme] is set only when a reader chose; absent, the system decides.
@@ -285,7 +317,7 @@ function page({
       ].join('')
     : '';
   const learningDoor = learning
-    ? `<a class="system-door" data-system-door href="/${lang.code}/system/">⚔ ${esc(
+    ? `<a class="system-door" data-system-door href="/${lang.code}/system/">${esc(
         learningWords.nav
       )}</a>`
     : '';
@@ -312,9 +344,9 @@ function page({
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)} · ${esc(S.siteTitle)}</title>
 <meta name="description" content="${esc(description || S.tagline)}">
-<link rel="stylesheet" href="/style.css">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔥</text></svg>">
-${themeHead}${head}
+<link rel="stylesheet" href="${STYLE_HREF}">
+${songHead(lang.code)}${ICON_HEAD}
+${learning ? `${CARD_HEAD}\n` : ''}${themeHead}${head}
 </head>
 <body${bodyClass ? ` class="${esc(bodyClass)}"` : ''}${learningAttrs}>
 <header class="top">
@@ -345,16 +377,17 @@ const fill = (template, values) =>
 // no headlines until the headlines carry those limits themselves.
 const GLANCE_WITHOUT_LEADS = new Set(['easy-wild-foods', 'small-sure-protein']);
 
+const parse = (markdown) => marked.parse(pairBold(markdown));
 function fieldCardHtml(lang, bodyLang, doc, path, slug) {
   const S = lang.strings;
   const F = S.fieldCard;
   const card = splitFieldCard(doc.body, bodyLang.strings.fieldCard.headings);
-  if (!card) return marked.parse(doc.body);
+  if (!card) return parse(doc.body);
 
   const of = (kind) => card.front.find((s) => s.kind === kind).markdown;
-  const steps = numberSteps(marked.parse(of('steps')));
+  const steps = numberSteps(parse(of('steps')));
   const section = ({ kind, markdown }) => {
-    const html = kind === 'steps' ? steps.html : marked.parse(markdown);
+    const html = kind === 'steps' ? steps.html : parse(markdown);
     return kind
       ? `<section class="card-section card-${kind}" id="${kind}">\n${html}</section>`
       : `<section class="card-section">\n${html}</section>`;
@@ -384,7 +417,7 @@ ${
   )}</a> · <a class="card-watch-jump" href="#watch">${esc(fill(F.watchCount, { n: countItems(of('watch')) }))}</a></p>
 <button class="card-print" type="button" hidden>${esc(F.print)}</button>
 </nav>
-${marked.parse(card.intro)}${card.front.map(section).join('\n')}
+${parse(card.intro)}${card.front.map(section).join('\n')}
 </div>
 ${
   card.back.length
@@ -422,7 +455,7 @@ ${card.back.map(section).join('\n')}
 </script>`;
 }
 
-// ---------- the hall: shelves and shelf marks, after an old library ----------
+// ---------- shelves and shelf marks ----------
 // Each domain is a numbered shelf and each guide has a shelf mark (IV·3), so a
 // place in the book can be found again, said aloud, or written on paper. The
 // marks follow the tree's order; the slugs stay the lasting names.
@@ -447,42 +480,12 @@ const markKey = (domain, gi) => `${shelfOf.get(domain.key).toLowerCase()}.${gi +
 // Chinese takes a full-width colon after a label; the others a colon and a space.
 const labelSep = (lang) => (lang.code === 'zh' || lang.code === 'yue' ? '：' : ': ');
 
-// A small engraving of the hall: an arched bookcase under a ribbed dome.
-// Decorative only; the same drawing every build.
-const HALL_SPINES = [7, 5, 9, 6, 8, 5, 7, 10, 6, 8, 5, 9];
-const HALL_HEIGHTS = [22, 19, 24, 17, 23, 20, 25, 18, 21, 24, 19, 22];
-const hallSvg = (className) => {
-  const books = [];
-  for (const [row, base] of [[0, 128], [1, 156]]) {
-    let x = 33;
-    for (let i = 0; x < 204; i++) {
-      const w = HALL_SPINES[(i + row * 5) % HALL_SPINES.length];
-      const h = HALL_HEIGHTS[(i * 7 + row * 3) % HALL_HEIGHTS.length];
-      if (x + w > 207) break;
-      books.push(
-        `<rect class="hv-book hv-book-${(i + row) % 4}" x="${x}" y="${base - h}" width="${w - 1}" height="${h}"/>`
-      );
-      x += w + (i % 5 === 4 ? 3 : 0);
-    }
-  }
-  const ribs = [-60, -30, 0, 30, 60]
-    .map((deg) => {
-      const r = (deg * Math.PI) / 180;
-      return `<line x1="120" y1="100" x2="${(120 + 88 * Math.sin(r)).toFixed(1)}" y2="${(
-        100 -
-        88 * Math.cos(r)
-      ).toFixed(1)}"/>`;
-    })
-    .join('');
-  return `<svg class="${className}" viewBox="0 0 240 162" aria-hidden="true" focusable="false">
-  <g class="hv-ribs">${ribs}</g>
-  <path class="hv-oculus" d="M104 100a16 16 0 0 1 32 0z"/>
-  <path class="hv-arch" d="M20 160V100a100 100 0 0 1 200 0v60"/>
-  <path class="hv-arch hv-inner" d="M30 160V100a90 90 0 0 1 180 0v60"/>
-  <path class="hv-shelf" d="M30 100h180M30 128h180M30 156h180"/>
-  <g>${books.join('')}</g>
-</svg>`;
-};
+// A title keeps its clauses whole: it breaks between them first, and inside
+// one only when the line is too short to hold it.
+const titleHtml = (lang, text) =>
+  lang.code === 'zh' || lang.code === 'yue'
+    ? text.split(/(?<=[：，、。；！？,])/u).map((clause) => `<span class="clause">${esc(clause)}</span>`).join('')
+    : esc(text).replace(/\p{L}+(?:-\p{L}+){2,}/gu, '<span class="whole">$&</span>');
 
 const guideCard = (lang, domain, guide, gi) => {
   const S = lang.strings;
@@ -520,6 +523,47 @@ const tocRow = (lang, domain, guide, gi) => {
   )}</i> · ${esc(local.time || guide.time || '')}</span>
 </a></li>`;
 };
+
+// ---------- where a guide comes from ----------
+// Sources first, each with its own words; then, plainly apart, the note no
+// source stands behind. Plates are grey files the stylesheet prints in dye.
+const longDate = (code, iso) =>
+  new Intl.DateTimeFormat({ en: 'en-GB', zh: 'zh-CN', yue: 'zh-HK', es: 'es' }[code], { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`));
+const rightsWords = (W, rights) => W.rights[rights] || rights;
+function sourcesHtml(lang, slug) {
+  const { sources, plate, model_note: note } = SOURCES.forGuide(slug, lang.code);
+  const W = lang.strings.sources;
+  if (!sources.length && !plate && !note) return '';
+  const plateHtml = plate
+    ? `<figure class="plate"><div><img src="${esc(plate.file)}" width="${plate.width}" height="${plate.height}" alt="${esc(plate.shows)}" loading="lazy"></div>
+<figcaption>${esc(plate.shows)} <a href="${esc(plate.page_url)}" rel="external">${esc(plate.title)}</a>, ${esc(plate.creator)}, ${esc(plate.year)}. ${esc(rightsWords(W, plate.rights))}.</figcaption></figure>\n`
+    : '';
+  const sourceHtml = (s) => `<li>
+<p class="source-work"><a href="${esc(s.url)}" rel="external"><cite lang="${esc(s.language)}">${esc(s.title)}</cite></a>${
+    s.title_en ? ` (${esc(s.title_en)})` : ''
+  }<br>${esc(s.creator)}, ${esc(s.year)} · ${esc(s.at)}</p>
+<p class="source-says"><strong class="source-${esc(s.relation)}">${esc(W.relation[s.relation])}</strong> ${esc(s.says)}</p>
+<p class="source-quote"><q lang="${esc(s.language)}">${esc(s.quote)}</q></p>
+<p class="source-rights">${esc(rightsWords(W, s.rights))}${s.recorded_from ? ` · ${esc(fill(W.recordedFrom, { people: s.recorded_from }))}` : ''}</p>
+</li>`;
+  return `<section class="guide-sources" id="sources" aria-labelledby="sources-title">
+<h2 id="sources-title">${esc(W.title)}</h2>
+${plateHtml}${
+    sources.length
+      ? `<p class="sources-lede">${esc(fill(W.lede, { date: longDate(lang.code, SOURCES.checkedAt) }))}</p>
+<ol class="source-list">${sources.map(sourceHtml).join('\n')}</ol>\n`
+      : ''
+  }${
+    note
+      ? `<div class="model-note">
+<h3>${esc(W.noteTitle)}</h3>
+<p>${esc(note.text)}</p>
+<p><strong>${esc(W.test)}</strong> ${esc(note.test)}</p>
+<p class="source-rights">${esc(W.confidence[note.confidence])} · ${esc(fill(W.madeBy, { model: note.made_by }))}</p>
+</div>\n`
+      : ''
+  }</section>`;
+}
 
 // ---------- the season ahead ----------
 // Rules and dates live in season.mjs; this only lays the leaf out.
@@ -646,17 +690,15 @@ const craftLawHtml = (S) => `<aside class="craft-law" aria-labelledby="craft-law
 for (const lang of langs) {
   const S = lang.strings;
 
-  // home: the whole tree on one page, searchable. The plan of the hall shows
-  // every shelf on one screen; each shelf below lists its guides by mark.
+  // home: the whole tree on one page, searchable. The plan shows every shelf's
+  // mark on one cloth; each shelf below lists its guides in order.
   const planHtml = `<nav class="hall-plan" id="plan" aria-labelledby="plan-title">
   <h2 id="plan-title">${esc(S.hall.plan)}</h2>
   <ol>${tree.domains
     .map(
       (domain) => `<li><a href="#${domain.key}"><span class="bay-mark">${shelfOf.get(
         domain.key
-      )}</span><span class="bay-name"><span aria-hidden="true">${esc(domain.emoji)}</span> ${esc(
-        domainTitle(lang, domain)
-      )}</span></a></li>`
+      )}</span>${markSvg(domain.key)}<span class="bay-name">${esc(domainTitle(lang, domain))}</span></a></li>`
     )
     .join('\n')}</ol>
 </nav>`;
@@ -665,12 +707,11 @@ for (const lang of langs) {
       (domain) => `<section class="domain" id="${domain.key}">
   <header class="bay-head">
     <span class="bay-mark">${shelfOf.get(domain.key)}</span>
-    <h2><span aria-hidden="true">${esc(domain.emoji)}</span> <a href="/${lang.code}/${domain.key}/">${esc(
-        domainTitle(lang, domain)
-      )}</a></h2>
+    ${markSvg(domain.key)}
+    <h2><a href="/${lang.code}/${domain.key}/">${esc(domainTitle(lang, domain))}</a></h2>
+    <p class="intro">${esc((lang.code !== 'en' && domain.i18n?.[lang.code]?.intro) || domain.intro)}</p>
     <span class="count">${domain.guides.length} ${esc(S.guides)}</span>
   </header>
-  <p class="intro">${esc((lang.code !== 'en' && domain.i18n?.[lang.code]?.intro) || domain.intro)}</p>
   <ol class="toc">${domain.guides.map((g, gi) => tocRow(lang, domain, g, gi)).join('\n')}</ol>
   <p class="bay-foot"><a href="#plan"><span aria-hidden="true">↑</span> ${esc(S.hall.toPlan)}</a></p>
 </section>`
@@ -692,9 +733,8 @@ for (const lang of langs) {
 </aside>
 ${seasonPin(lang)}
 <section class="hero book-hero">
-  ${hallSvg('hall-mark')}
   <p class="book-kicker">${esc(S.bookKicker)}</p>
-  <h1>${esc(S.tagline)}</h1>
+  <h1>${titleHtml(lang, S.tagline)}</h1>
   <p class="hero-intro">${esc(S.hero)}</p>
   <p class="book-truth">${esc(S.bookTruth)}</p>
   <p class="hero-actions"><a class="book-button" href="/${lang.code}/begin/">${esc(
@@ -715,10 +755,12 @@ ${craftLawHtml(S)}
   <h2 id="home-shelves-title">${esc(S.moreShelves)}</h2>
   <div>
     <a class="patterns-home-door" href="/patterns/">
+      ${markSvg('patterns')}
       <strong>How the pieces connect · English</strong>
       <span>The real guide graph, its village reading path, and five open care questions.</span>
     </a>
     <a class="patterns-home-door cognition-home-door" href="/cognition/">
+      ${markSvg('cognition')}
       <strong>AI cognition map · English</strong>
       <span>Nine separate dimensions, dated observations, human comparisons with edges, and visible gaps.</span>
     </a>
@@ -759,19 +801,20 @@ q.addEventListener('input', () => {
           )}</a>`
         : '<span></span>';
 
-    // domain page: one shelf, its guides as catalogue cards
+    // domain page: one shelf under its mark, its guides in order
     write(
       join(DIST, lang.code, domain.key, 'index.html'),
       page({
         lang,
         title: dTitle,
         path: `${domain.key}/`,
-        body: `<p class="crumb"><a href="/${lang.code}/">${esc(S.home)}</a> / <a href="/${lang.code}/#plan">${esc(
-          S.hall.plan
-        )}</a></p>
+        body: `<header class="shelf-head">
+${oneMark(domain.key)}
+<p class="crumb"><a href="/${lang.code}/">${esc(S.home)}</a> / <a href="/${lang.code}/#plan">${esc(S.hall.plan)}</a></p>
 <p class="bay-kicker">${esc(S.hall.shelf)} ${shelf}</p>
-<h1>${esc(domain.emoji)} ${esc(dTitle)}</h1>
+<h1>${esc(dTitle)}</h1>
 <p class="intro">${esc(dIntro)}</p>
+</header>
 <div class="grid">${domain.guides.map((g, gi) => guideCard(lang, domain, g, gi)).join('\n')}</div>
 <nav class="prevnext bay-nav" aria-label="${esc(S.hall.nearby)}">${shelfLink(
           tree.domains[di - 1],
@@ -819,16 +862,20 @@ q.addEventListener('input', () => {
           path: `${domain.key}/${guide.slug}/`,
           body: `<p class="crumb"><a href="/${lang.code}/">${esc(S.home)}</a> / <a href="/${lang.code}/${
             domain.key
-          }/">${esc(S.hall.shelf)} ${shelf} · ${esc(domain.emoji)} ${esc(dTitle)}</a></p>
+          }/">${esc(S.hall.shelf)} ${shelf} · ${esc(dTitle)}</a></p>
 ${own ? '' : `<p class="notice">${esc(S.notYetTranslated)}</p>`}
 <article class="guide">
+<header class="guide-head">
+${oneMark(domain.key)}
 <p class="callno">${shelfMark(domain, gi)}</p>
-<h1>${esc(title)}</h1>
+<h1>${titleHtml(lang, title)}</h1>
 <p class="lede">${esc(meta.summary || guide.summary)}</p>
-<p class="meta">${diffChip(S, guide.difficulty)}<span class="chip">⏳ ${esc(meta.time || guide.time || '')}</span><span class="chip evid-${evidenceOf(guide.slug)}">${esc(evidenceOf(guide.slug) === 'hand-tested' ? S.evidenceTested : S.evidenceAsserted)}</span></p>
+<p class="meta">${diffChip(S, guide.difficulty)}<span class="chip">${esc(meta.time || guide.time || '')}</span><span class="chip evid-${evidenceOf(guide.slug)}">${esc(evidenceOf(guide.slug) === 'hand-tested' ? S.evidenceTested : S.evidenceAsserted)}</span></p>
+</header>
 ${needs.length ? `<div class="box needs"><strong>${esc(S.youNeedFirst)}:</strong> ${needs.join(' · ')}</div>` : ''}
 ${fieldCardHtml(lang, own ? lang : ENGLISH, doc, `${domain.key}/${guide.slug}/`, guide.slug)}
 ${opens.length ? `<div class="box opens"><strong>${esc(S.unlocks)}:</strong> ${opens.join(' · ')}</div>` : ''}
+${sourcesHtml(lang, guide.slug)}
 <details class="marginbox">
 <summary>${esc(S.marginInvite)}</summary>
 <p class="hint">${esc(S.marginHint)}</p>
@@ -941,7 +988,7 @@ for (const lang of langs) {
       path: 'system/',
       learning: { kind: 'system' },
       body: `<article class="system-page">
-<p class="system-kicker">⚔ ${esc(W.kicker)}</p>
+<p class="system-kicker">${esc(W.kicker)}</p>
 <h1>${esc(W.pageTitle)}</h1>
 <p class="lede">${esc(W.intro)}</p>
 <aside class="system-boundary">
@@ -955,6 +1002,61 @@ for (const lang of langs) {
   );
 }
 
+// ---------- the library behind the book ----------
+const KIND_TITLES = {
+  book: 'Books', manual: 'Manuals', paper: 'Papers', guidance: 'Official guidance', reference: 'References',
+};
+const usedByHtml = (slugs) =>
+  slugs.map((slug) => `<a href="/en/${bySlug.get(slug).domain.key}/${slug}/#sources">${esc(titleIn('en', slug))}</a>`).join(' · ');
+const libraryPlates = tree.domains.flatMap((domain) => domain.guides).flatMap((guide) => {
+  const { plate } = SOURCES.forGuide(guide.slug, 'en');
+  return plate ? [{ slug: guide.slug, plate }] : [];
+});
+write(
+  join(DIST, 'sources', 'index.html'),
+  page({
+    lang: ENGLISH,
+    title: 'The library behind the book',
+    path: '',
+    description: 'The books, papers, official guidance and plates the guides lean on, each quoted at its address, with its rights.',
+    head: '<link rel="canonical" href="https://mindicraft.com/sources/">',
+    body: `<article class="guide library">
+${oneMark('sources', 'page-mark')}
+<h1>The library behind the book</h1>
+<p class="lede">${SOURCES.counts.works} works stand behind ${SOURCES.counts.guides} of the ${TOTAL} guides, with ${SOURCES.counts.quotations} quotations, each found at its address on ${esc(longDate('en', SOURCES.checkedAt))}.</p>
+<p>Finding a quotation shows that the words are there. It does not show that they are right, or that the craft will work for you. Some sources disagree with the guide, and the guide's page says so. Where people could be hurt, a guide needs a current source; old books are there for history.</p>
+<p>Free in law is not the same as given. Where a work records the knowledge of a living people, their name stands beside it.</p>
+<p>The same list is <a href="/api/sources/index.json">plain JSON</a>. Found a mistake, or a better source? <a href="https://github.com/cambridgetcg/mindicraft/issues" rel="external">Tell the keepers</a>.</p>
+${
+  libraryPlates.length
+    ? `<h2>Plates</h2>
+<div class="plate-wall">${libraryPlates
+        .map(
+          ({ slug, plate }) => `<a href="/en/${bySlug.get(slug).domain.key}/${slug}/#sources"><span class="plate-cell"><img src="${esc(plate.file)}" width="${plate.width}" height="${plate.height}" alt="${esc(plate.shows)}" loading="lazy"></span><strong>${esc(titleIn('en', slug))}</strong><small>${esc(plate.creator)}, ${esc(plate.year)}</small></a>`
+        )
+        .join('\n')}</div>`
+    : ''
+}
+${Object.entries(KIND_TITLES)
+  .map(([kind, heading]) => {
+    const works = SOURCES.works.filter((work) => work.kind === kind).sort((a, b) => a.title.localeCompare(b.title, 'en'));
+    if (!works.length) return '';
+    return `<h2>${heading}</h2>
+<ul class="source-list">${works
+      .map(
+        (work) => `<li id="work-${esc(work.id)}">
+<p class="source-work"><a href="${esc(work.page_url)}" rel="external"><cite lang="${esc(work.language)}">${esc(work.title)}</cite></a>${work.title_en ? ` (${esc(work.title_en)})` : ''}<br>${esc(work.creator)}, ${esc(work.year)}</p>
+<p class="source-rights">${esc(ENGLISH.strings.sources.rights[work.rights] || work.rights)}: ${esc(work.rights_basis)}${work.recorded_from ? ` · ${esc(fill(ENGLISH.strings.sources.recordedFrom, { people: work.recorded_from }))}` : ''}</p>
+<p>${usedByHtml(work.used_by)}</p>
+</li>`
+      )
+      .join('\n')}</ul>`;
+  })
+  .join('\n')}
+</article>`,
+  })
+);
+
 // ---------- the front door ----------
 // A visible book cover. Wonder belongs in the craft; entry needs no riddle.
 write(
@@ -967,13 +1069,18 @@ write(
 <title>mindicraft · a book of causes and craft</title>
 <meta name="description" content="A plain, open book of practical causes and craft. Materials, conditions, and process lead to an expected result.">
 <link rel="canonical" href="https://mindicraft.com/">
-<link rel="stylesheet" href="/style.css">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔥</text></svg>">
+<link rel="stylesheet" href="${STYLE_HREF}">
+${ICON_HEAD}
+<meta property="og:title" content="mindicraft">
+<meta property="og:description" content="Free step-by-step guides, from the first fire to a village. In English, 中文, 廣東話 and Español.">
+${CARD_HEAD}
 </head>
 <body class="root-page">
 <header class="top root-top">
   <a class="brand" href="/">mindicraft</a>
-  <a class="root-agent-door" href="/agents/">For agents</a>
+  <div class="top-actions"><nav class="langs" aria-label="Languages">${langs
+    .map((l) => `<a class="lang" href="/${l.code}/" lang="${esc(l.code)}">${esc(l.name)}</a>`)
+    .join('')}</nav><a class="root-agent-door" href="/agents/">For agents</a></div>
 </header>
 <main class="root-main">
 <a class="wildfire-entry" href="/wildfire/">
@@ -994,7 +1101,7 @@ ${
 `
     : ''
 }<article class="root-cover" aria-labelledby="root-title">
-  ${hallSvg('hall-mark')}
+  <img class="cover-cloth" src="${asset('cover.svg')}" alt="" width="940" height="940" loading="lazy">
   <p class="root-kicker">a working book of causes and craft</p>
   <h1 id="root-title">mindicraft</h1>
   <p class="root-lede"><em>It may look like a spellbook. It works like a workshop.</em></p>
@@ -1006,7 +1113,7 @@ ${
     <nav class="root-languages" aria-label="Choose a language">
       ${langs
         .map(
-          (language) => `<a href="/${language.code}/"><strong>${esc(
+          (language) => `<a href="/${language.code}/" lang="${esc(language.code)}"><strong>${esc(
             language.name
           )}</strong><span>${esc(language.strings.tagline)}</span></a>`
         )
@@ -1017,26 +1124,29 @@ ${
       <a href="/en/#q">Find a craft</a>
     </p>
   </section>
+</article>
+<section class="root-law" aria-label="How the book reasons">
   <p class="root-equation" aria-label="Materials plus conditions plus process lead to an expected result">
-    <span>materials</span><b aria-hidden="true">+</b><span>conditions</span><b aria-hidden="true">+</b>
-    <span>process</span><b aria-hidden="true">→</b><span>expected result</span>
+    <span>materials</span> <b aria-hidden="true">+</b> <span>conditions</span> <b aria-hidden="true">+</b>
+    <span>process</span> <b aria-hidden="true">→</b> <span>expected result</span>
   </p>
   <p class="root-reality"><strong>The page holds an expectation. Reality returns the result.</strong>
   Keep them separate.</p>
   <p class="root-equation root-return" aria-label="Try, observe, compare, then learn, repair, or rest">
-    <span>try</span><b aria-hidden="true">→</b><span>observe</span><b aria-hidden="true">→</b>
-    <span>compare</span><b aria-hidden="true">→</b><span>learn · repair · rest</span>
+    <span>try</span> <b aria-hidden="true">→</b> <span>observe</span> <b aria-hidden="true">→</b>
+    <span>compare</span> <b aria-hidden="true">→</b> <span>learn · repair · rest</span>
   </p>
-</article>
+</section>
 <nav class="root-shelves" aria-labelledby="other-shelves">
-  <h2 id="other-shelves">Other rooms</h2>
+  <h2 id="other-shelves">Beside the book</h2>
   <div>
-    <a href="/remedies/"><strong>Roots to remedies</strong><span>Medicines, their links to nature, evidence, exposure, and risk</span></a>
-    <a href="/remedies/healing-arts/"><strong>Healing histories</strong><span>Source-bound records across cultures, kept non-operational</span></a>
-    <a href="/frontier/"><strong>Open questions</strong><span>Three-card walks at the honest edge of the map</span></a>
-    <a href="/cognition/"><strong>AI cognition map</strong><span>Dated capability evidence across nine separate dimensions, never one intelligence score</span></a>
-    <a href="/castle/"><strong>Castle map</strong><span>A provenance-pinned map of rooms and words</span></a>
-    <a href="/patterns/"><strong>How the pieces connect</strong><span>The real guide graph, a reading path to its village chapter, and five open care questions</span></a>
+    <a href="/remedies/">${markSvg('remedies')}<strong>Roots to remedies</strong><span>Medicines, their links to nature, evidence, exposure, and risk</span></a>
+    <a href="/remedies/healing-arts/">${markSvg('healing-arts')}<strong>Healing histories</strong><span>Source-bound records across cultures, kept non-operational</span></a>
+    <a href="/frontier/">${markSvg('frontier')}<strong>Open questions</strong><span>Three-card walks at the honest edge of the map</span></a>
+    <a href="/cognition/">${markSvg('cognition')}<strong>AI cognition map</strong><span>Dated capability evidence across nine separate dimensions, never one intelligence score</span></a>
+    <a href="/castle/">${markSvg('castle')}<strong>Castle map</strong><span>A provenance-pinned map of rooms and words</span></a>
+    <a href="/sources/">${markSvg('sources')}<strong>The library behind the book</strong><span>Every book, paper and official page a guide leans on, quoted at its address, with its rights</span></a>
+    <a href="/patterns/">${markSvg('patterns')}<strong>How the pieces connect</strong><span>The real guide graph, a reading path to its village chapter, and five open care questions</span></a>
   </div>
 </nav>
 </main>
@@ -1049,7 +1159,8 @@ write(
   join(DIST, '404.html'),
   `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Page not found · mindicraft</title><link rel="stylesheet" href="/style.css"></head>
+<title>Page not found · mindicraft</title><link rel="stylesheet" href="${STYLE_HREF}">
+${ICON_HEAD}</head>
 <body class="root-page"><header class="top root-top"><a class="brand" href="/">mindicraft</a></header>
 <main class="root-main not-found"><p class="root-kicker">page not found</p>
 <h1>That page is not in the book.</h1>
@@ -1062,6 +1173,13 @@ write(
 );
 
 cpSync(join(ROOT, 'style.css'), join(DIST, 'style.css'));
+for (const cut of ['marks.svg', 'cover.svg', 'band.svg', 'icon.svg', 'icon-180.png', 'og.png']) {
+  cpSync(join(ROOT, cut), join(DIST, cut));
+}
+rmSync(join(DIST, 'fonts'), { recursive: true, force: true });
+cpSync(join(ROOT, 'fonts'), join(DIST, 'fonts'), { recursive: true });
+rmSync(join(DIST, 'plates'), { recursive: true, force: true });
+cpSync(join(ROOT, 'plates'), join(DIST, 'plates'), { recursive: true });
 cpSync(join(ROOT, 'learning-system.mjs'), join(DIST, 'learning-system.mjs'));
 cpSync(join(ROOT, 'learning-ui.mjs'), join(DIST, 'learning-ui.mjs'));
 
@@ -1073,7 +1191,7 @@ const BUILT = BUILD_DATE;
 const PROVENANCE = {
   source: 'mindicraft.com',
   built: BUILT,
-  certainty: 'field-tested tradition, adversarially fact-checked',
+  certainty: 'tradition, cross-checked by agents, with named sources where they were found; no hands in this pipeline have tested it unless evidence_state says so',
   license: 'made to be copied — take it, translate it, pass it on',
 };
 
@@ -1308,6 +1426,7 @@ write(
 <meta property="og:description" content="Choose the next safe step. Reviewed guidance and official doors for evacuation, shelter, smoke, return, and rebuilding.">
 <meta property="og:url" content="https://mindicraft.com/wildfire/">
 <meta property="og:type" content="article">`,
+    bodyClass: 'wildfire-body',
     body: `<article class="wildfire-page">
 <section class="wildfire-now" aria-labelledby="wildfire-now-title">
   <p>Immediate danger or evacuation order</p>
@@ -1910,7 +2029,8 @@ function guideApi(domain, guide, code) {
     page: `/${code}/${domain.key}/${guide.slug}/`,
     path: `/api/path/${guide.slug}.json`,
     margin: `/margin/${guide.slug}`,
-    provenance: { ...PROVENANCE, evidence_state: evidenceOf(guide.slug), evidence: evidence[guide.slug]?.evidence || [] },
+    ...SOURCES.forGuide(guide.slug, code),
+    provenance: { ...PROVENANCE, sources_checked_at: SOURCES.checkedAt, evidence_state: evidenceOf(guide.slug), evidence: evidence[guide.slug]?.evidence || [] },
   };
 }
 
@@ -1921,12 +2041,32 @@ for (const lang of langs) {
     for (const guide of domain.guides) {
       const g = guideApi(domain, guide, lang.code);
       writeJson(join(DIST, 'api', 'guides', lang.code, domain.key, `${guide.slug}.json`), g);
-      corpus.push({ slug: g.slug, domain: g.domain, title: g.title, summary: g.summary, difficulty: g.difficulty, time: g.time, needs: guide.needs || [], body_markdown: g.body_markdown });
+      corpus.push({ slug: g.slug, domain: g.domain, title: g.title, summary: g.summary, difficulty: g.difficulty, time: g.time, needs: guide.needs || [], body_markdown: g.body_markdown, sources: g.sources, model_note: g.model_note });
       searchIndex.push({ slug: g.slug, domain: g.domain, title: g.title, summary: g.summary });
     }
   writeJson(join(DIST, 'api', 'corpus', `${lang.code}.json`), { schema_version: 'mindicraft.corpus/1', lang: lang.code, count: corpus.length, guides: corpus, provenance: PROVENANCE });
   writeJson(join(DIST, 'api', 'search', `${lang.code}.json`), searchIndex);
 }
+
+// Every work the book leans on, who uses it, and what the check did and did not do.
+writeJson(join(DIST, 'api', 'sources', 'index.json'), {
+  schema_version: SOURCES.schemaVersion,
+  this_is: 'the works behind the guides: public-domain books, papers, official guidance and references, each quoted at its address',
+  checked_at: SOURCES.checkedAt,
+  counts: { ...SOURCES.counts, guides_total: TOTAL },
+  how_checked: 'a script opened text_url for every work and found every quotation there (scanned books: allowing a few misread letters). That proves the words are in the source. It does not prove the source is right, or that the craft works.',
+  relations: {
+    supports: 'the source says the same as a claim in the guide',
+    history: 'how people did or understood it then; not advice for now',
+    deeper: 'the source goes further than the guide',
+    differs: 'the source disagrees with the guide',
+  },
+  model_notes: `one per guide at most, from the training of ${SOURCES.noteMadeBy}: no source, untested, written as a test a reader can run. Never cite one as fact.`,
+  rights: 'each work keeps its own rights, stated beside it; free in law is not the same as given, so recorded_from names the people whose knowledge a work records',
+  guide_sources: '/api/guides/{lang}/{domain}/{slug}.json → sources, plate, model_note',
+  works: SOURCES.works,
+  provenance: { source: 'guide/sources.json', built: BUILT, build_network_requests: 0 },
+});
 
 // the tech tree, with unlocks computed and api paths attached
 writeJson(join(DIST, 'api', 'tree.json'), {
@@ -2038,6 +2178,7 @@ writeJson(join(DIST, 'api', 'index.json'), {
     patterns: `/api/patterns.json — a derived ${PATTERNS.counts.domains}-domain view, its ${PATTERNS.counts.backbone_domain_edges}-link readable backbone, the ${PATTERNS.counts.village_path_guides}-guide reading path ending at Plant a village, and five care questions; never a score of a person or proof of understanding`,
     cognition: `/api/cognition/index.json — ${COGNITION_MAP.counts.observations} reviewed, dated task observations across ${COGNITION_MAP.counts.dimensions} separate AI cognition dimensions; human comparisons stay bound to the named task and cohort, never one intelligence score`,
     guide: '/api/guides/{lang}/{domain}/{slug}.json — one guide: frontmatter + markdown body + resolved links',
+    sources: `/api/sources/index.json — the ${SOURCES.counts.works} works behind the guides, each quoted at its address and checked on ${SOURCES.checkedAt}; every guide also carries its own sources, and an untested model_note kept apart`,
     path: '/api/path/{slug}.json — the full prerequisite chain from zero to that guide, in learning order',
     learning_system: '/api/learning-system.json — the transparent local XP, level, E-S learning-rank, quest, receipt, privacy, export, and quiet-mode rules; contains no learner state',
     corpus: '/api/corpus/{lang}.json — every guide in one file, for embedding or bulk reading',
@@ -2089,6 +2230,7 @@ write(
 - /api/patterns.json : the same tree at domain scale, a reading path ending at Plant a village, five care questions, and explicit claim limits
 - /api/cognition/index.json : reviewed AI capability observations, exact-task human references, visible gaps, append-only lineage, and no aggregate score
 - /api/guides/{lang}/{domain}/{slug}.json : one guide with markdown body
+- /api/sources/index.json : the ${SOURCES.counts.works} works behind the guides, quoted at their address; each guide carries its own sources, and any untested model_note kept apart
 - /api/path/{slug}.json : full prerequisite chain from zero, in learning order
 - /api/learning-system.json : transparent local progression rules; no learner state, account, leaderboard, streak, decay, or server write
 - /api/corpus/{lang}.json : the whole book in one file per language
@@ -2142,6 +2284,11 @@ export const guide = (slug, { lang = 'en' } = {}) =>
     throw new Error('no such guide: ' + slug);
   });
 export const path = (slug) => get('/api/path/' + slug + '.json');
+// sources(): every work behind the book. sources('make-soap'): what stands behind one guide.
+export const sources = (slug = '', { lang = 'en' } = {}) =>
+  slug
+    ? guide(slug, { lang }).then((g) => ({ slug: g.slug, title: g.title, sources: g.sources, plate: g.plate, model_note: g.model_note }))
+    : get('/api/sources/index.json');
 export const learningSystem = () => get('/api/learning-system.json');
 export const search = async (q, { lang = 'en' } = {}) => {
   const idx = await get('/api/search/' + lang + '.json');
@@ -2362,6 +2509,7 @@ write(
 <link rel="alternate" type="application/json" href="https://mindicraft.com/api/cognition/index.json">`,
     body: `<article class="cognition-page">
 <header class="cognition-hero">
+  ${oneMark('cognition', 'page-mark')}
   <p class="cognition-kicker">AI civilisation · reviewed ${esc(
     COGNITION_MAP.reviewed_at
   )}</p>
@@ -2527,9 +2675,7 @@ const patternNodeHtml = PATTERNS.domains
           : ''
       }`
     )}">
-      <span class="pattern-domain-mark"><b>${domain.index}</b><span aria-hidden="true">${esc(
-      domain.emoji
-    )}</span></span>
+      <span class="pattern-domain-mark"><b>${domain.index}</b>${markSvg(domain.id)}</span>
       <strong>${esc(domain.title)}</strong>
       <small>${domain.guides} guides${
       domain.village_path_guides
@@ -2565,9 +2711,7 @@ const patternPlainHtml = PATTERNS.domains
     const incoming = PATTERNS.cross_domain_edges.filter(({ to }) => to === domain.id);
     return `<li class="pattern-plain-domain"><a href="/en/${esc(
       domain.id
-    )}/"><strong>${domain.index}. ${esc(
-      domain.emoji
-    )} ${esc(domain.title)}</strong></a>
+    )}/"><strong>${domain.index}. ${esc(domain.title)}</strong></a>
       <span>${domain.guides} guides${
       domain.village_path_guides
         ? ` · ${domain.village_path_guides} in the village reading path`
@@ -2613,6 +2757,7 @@ write(
     head: `<link rel="canonical" href="https://mindicraft.com/patterns/">
 <link rel="alternate" type="application/json" href="https://mindicraft.com/api/patterns.json">`,
     body: `<article class="patterns-page">
+${oneMark('patterns', 'page-mark')}
 <p class="patterns-kicker">the real tree · two readings · no score of people</p>
 <h1>How the pieces connect</h1>
 <p class="lede">Understanding needs more than a pile of facts. One part is seeing how claims connect;
@@ -2638,8 +2783,8 @@ into proof that the work will succeed.</p>
 <section aria-labelledby="patterns-map-title">
   <p class="patterns-kicker">the existing Mindicraft core</p>
   <h2 id="patterns-map-title">${PATTERNS.counts.domains} domains, one inspectable record of declared links</h2>
-  <p>Pale lines form a ${PATTERNS.counts.backbone_domain_edges}-link readable backbone. It preserves
-  which domains can lead to which later domains, while leaving out repeated routes. Ember lines
+  <p>Thin lines form a ${PATTERNS.counts.backbone_domain_edges}-link readable backbone. It preserves
+  which domains can lead to which later domains, while leaving out repeated routes. Heavy lines
   add direct joins used by the ${PATTERNS.counts.village_path_guides}-guide reading path ending at
   <a href="/en/living-together/plant-a-village/">Plant a village</a>. The complete
   ${PATTERNS.counts.prerequisite_edges} guide links remain in <a href="/api/tree.json">the full recorded tree</a>.</p>
@@ -2704,90 +2849,34 @@ write(
     title: 'A thread to the Castle of Understanding',
     path: '',
     head: `<style>
-.castle-door {
-  --castle-gold: #9a721f;
-  --castle-gold-soft: color-mix(in srgb, var(--castle-gold) 18%, transparent);
-  position: relative;
-  padding: 1.8rem 0 1rem 1.5rem;
-}
-.castle-door::before {
-  content: "";
-  position: absolute;
-  inset: 2.2rem auto 0 .2rem;
-  width: 2px;
-  background: linear-gradient(var(--castle-gold), var(--castle-gold-soft) 78%, transparent);
-}
-.castle-kicker {
-  margin: 0 0 .35rem;
-  color: var(--castle-gold);
-  font-size: .78rem;
-  font-weight: 700;
-  letter-spacing: .13em;
-  text-transform: uppercase;
-}
-.castle-door h1 { margin: 0; font-size: clamp(2rem, 7vw, 3.25rem); }
-.castle-lede { max-width: 38rem; margin: .65rem 0 1rem; color: var(--muted); font-size: 1.06rem; }
-.castle-truth {
-  margin: 1.5rem 0;
-  padding: .85rem 1rem;
-  border: 1px solid var(--castle-gold-soft);
-  border-left: 3px solid var(--castle-gold);
-  border-radius: .7rem;
-  background: var(--panel);
-  box-shadow: var(--shadow);
-  font-size: .92rem;
-}
-.castle-truth p { margin: .25rem 0; }
+.castle-door { padding-top: 1.6rem; }
+.castle-kicker { margin: 0 0 .2rem; color: var(--dye); font-weight: 700; }
+.castle-door h1 { margin: 0; color: var(--dye); font-size: clamp(2.1rem, 6vw, 3.4rem); }
+.castle-lede { max-width: 38rem; margin: .65rem 0 1rem; color: var(--muted); font-size: 1.12rem; }
+.castle-truth { margin: 1.5rem 0; padding: .9rem 1.1rem; border: 1px solid var(--line); background: var(--panel); font-size: .95rem; }
+.castle-truth p { margin: .3rem 0; }
 .castle-controls { margin: 1.7rem 0 1rem; }
-.castle-controls label[for="castle-search"] { display: block; margin-bottom: .35rem; font-weight: 650; }
-#castle-search {
-  width: 100%;
-  padding: .7rem .85rem;
-  border: 1.5px solid var(--line);
-  border-radius: .55rem;
-  background: var(--panel);
-  color: var(--ink);
-  font: inherit;
-}
-.castle-filters { display: flex; flex-wrap: wrap; gap: .45rem 1rem; margin: .8rem 0 0; padding: 0; border: 0; }
-.castle-filters legend { float: left; margin-right: .3rem; color: var(--muted); font-size: .9rem; }
-.castle-filters label { cursor: pointer; font-size: .9rem; }
-.castle-filters input { accent-color: var(--castle-gold); }
-.castle-status { min-height: 1.5em; margin: .7rem 0; color: var(--muted); font-size: .9rem; }
-.castle-results { display: grid; gap: .65rem; margin: 0; padding: 0; list-style: none; }
-.castle-card {
-  display: block;
-  padding: .8rem .95rem;
-  border: 1px solid var(--line);
-  border-left: 2px solid var(--castle-gold);
-  border-radius: .65rem;
-  background: var(--panel);
-  box-shadow: var(--shadow);
-  color: var(--ink);
-}
-.castle-card:hover { border-color: var(--castle-gold); text-decoration: none; }
-.castle-card strong { font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size: 1.05rem; }
-.castle-card p { margin: .25rem 0 0; color: var(--muted); font-size: .88rem; line-height: 1.5; }
-.castle-kind {
-  float: right;
-  margin-left: .6rem;
-  color: var(--castle-gold);
-  font-size: .72rem;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-}
-.castle-empty { padding: 1rem; border: 1px dashed var(--line); border-radius: .65rem; color: var(--muted); }
-.castle-door :focus-visible { outline: 3px solid var(--castle-gold); outline-offset: 3px; }
-@media (prefers-color-scheme: dark) {
-  .castle-door { --castle-gold: #d3a94e; }
-}
-@media (max-width: 480px) {
-  .castle-door { padding-left: 1.05rem; }
-  .castle-door::before { left: 0; }
-  .castle-filters legend { float: none; width: 100%; }
-}
+.castle-controls label[for="castle-search"] { display: block; margin-bottom: .35rem; font-weight: 700; }
+#castle-search { width: 100%; padding: .75rem .9rem; border: 2px solid var(--dye); border-radius: 0; background: var(--panel); color: var(--ink); font: inherit; }
+.castle-filters { display: flex; flex-wrap: wrap; gap: .45rem 1.1rem; margin: .8rem 0 0; padding: 0; border: 0; }
+.castle-filters legend { float: left; margin-right: .3rem; color: var(--muted); }
+.castle-filters label { cursor: pointer; }
+.castle-filters input { accent-color: var(--dye); }
+.castle-status { min-height: 1.5em; margin: .7rem 0; color: var(--muted); }
+.castle-results { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.castle-card { display: block; padding: .8rem .2rem; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+.castle-card strong { color: var(--dye); }
+.castle-card:hover { color: var(--cloth); background: var(--vat); text-decoration: none; box-shadow: -.8rem 0 var(--vat), .8rem 0 var(--vat); }
+.castle-card:hover :is(p, strong, .castle-kind) { color: inherit; }
+.castle-card strong { font-size: 1.05rem; line-height: 1.35; }
+.castle-card p { margin: .2rem 0 0; color: var(--muted); font-size: .92rem; line-height: 1.5; }
+.castle-kind { float: right; margin-left: .8rem; color: var(--dye); font-size: .85rem; }
+.castle-empty { padding: 1rem 0; color: var(--muted); }
+.castle-door :focus-visible { outline: 3px solid var(--dye); outline-offset: 3px; }
+@media (max-width: 480px) { .castle-filters legend { float: none; width: 100%; } }
 </style>`,
     body: `<article class="castle-door">
+${oneMark('castle', 'page-mark')}
 <p class="castle-kicker">A public knowledge shelf</p>
 <h1>A thread to the Castle</h1>
 <p class="castle-lede">This is a map, not the Castle of Understanding. It holds titles, short
@@ -3085,7 +3174,8 @@ write(
     path: '',
     head: '<link rel="canonical" href="https://mindicraft.com/remedies/">',
     body: `<article class="guide remedy-page">
-<p class="remedy-kicker">🌿 molecules, memory, and measured truth</p>
+${oneMark('remedies', 'page-mark')}
+<p class="remedy-kicker">molecules, memory, and measured truth</p>
 <h1>Roots to remedies</h1>
 <p class="lede">What important medicines came from, what they are trying to achieve,
 and what nature really offers beside them.</p>
@@ -3093,7 +3183,8 @@ and what nature really offers beside them.</p>
 Western herbal medicine, and laboratory pharmacology have each noticed parts of that living
 library. This shelf follows the thread without crowning a winner in advance.</p>
 <aside class="healing-door">
-  <p class="remedy-kicker">📜 history beside the molecules</p>
+  ${oneMark('healing-arts', 'page-mark')}
+  <p class="remedy-kicker">history beside the molecules</p>
   <h2>Healing arts across cultures</h2>
   <p>Follow ${HEALING_ARTS.counts.traditions} source-bound records and living contexts of healing, pharmacy, alchemy,
   material craft, and knowledge authority. The record stays non-operational: no recipe, dose,
@@ -3206,7 +3297,8 @@ write(
     path: '',
     head: '<link rel="canonical" href="https://mindicraft.com/remedies/healing-arts/">',
     body: `<article class="guide healing-page">
-<p class="remedy-kicker">🏺 records, craft, care, and consequences</p>
+${oneMark('healing-arts', 'page-mark')}
+<p class="remedy-kicker">records, craft, care, and consequences</p>
 <h1>Healing arts across cultures</h1>
 <p class="lede">${HEALING_ARTS.counts.traditions} source-bound records and living contexts beside Roots to remedies.</p>
 <p>There was no single ancient science called alchemy. Some cultures kept medical texts,
@@ -3355,7 +3447,8 @@ const frontierPage = (trail, { named = false } = {}) =>
       named ? trail.page : '/frontier/'
     }">`,
     body: `<article class="guide frontier-page">
-<p class="frontier-kicker">🕯 the map admits where it ends</p>
+${oneMark('frontier', 'page-mark')}
+<p class="frontier-kicker">the map admits where it ends</p>
 <h1>${named ? esc(trail.title) : 'Frontier Walk'}</h1>
 <p class="lede">${
       named
@@ -3405,7 +3498,7 @@ write(
     title: 'mindicraft for agents',
     path: '', // language switcher just goes home from here
     body: `<article class="guide">
-<h1>🤖 mindicraft for agents</h1>
+<h1>mindicraft for agents</h1>
 <p class="lede">The whole guide of human civilisation is also data: ${TOTAL} guides, ${tree.domains.length} domains,
 ${langs.length} languages, one tech tree — static JSON, CORS open, no auth, no key, no gate.</p>
 
@@ -3415,7 +3508,8 @@ ${langs.length} languages, one tech tree — static JSON, CORS open, no auth, no
 
 const t = await mindicraft.tree()                 // the whole tech tree
 const cognition = await mindicraft.cognition()    // nine dimensions; dated task evidence; no overall score
-const g = await mindicraft.guide('make-soap')     // one guide, markdown body included
+const g = await mindicraft.guide('make-soap')     // one guide, markdown body and its sources included
+const s = await mindicraft.sources('make-soap')   // only the works behind it, and the untested note
 const p = await mindicraft.path('make-soap')      // every prerequisite from zero, in order
 const system = await mindicraft.learningSystem()  // public rules only; never a learner's state
 const hits = await mindicraft.search('water')     // find guides
@@ -3510,7 +3604,7 @@ its source links. Full room and word-brick text stays in the Castle. The shelf i
 here writes back into the Castle.</p>
 
 <h2>Good uses</h2>
-<p>Teach a human step by step. Ground your answers about physical crafts in field-tested tradition.
+<p>Teach a human step by step. Ground your answers about physical crafts in the guide and in the sources it names.
 Build a curriculum with <code>path()</code>. Embed <a href="/api/corpus/en.json">a corpus</a> for retrieval.
 Hand a guide to another agent as a gift — knowledge is the original present.</p>
 
@@ -3546,11 +3640,16 @@ processes connection metadata at the edge.</p>
 
 <h2>Honesty labels</h2>
 <p>Every guide's provenance carries an <code>evidence_state</code>, in XENIA's vocabulary:
-<strong>tradition-asserted</strong> — written from field-tested tradition and adversarially
-fact-checked by minds, but no hands in this pipeline have done the craft; or
+<strong>tradition-asserted</strong> — written from tradition and cross-checked by minds,
+but no hands in this pipeline have done the craft; or
 <strong>hand-tested</strong> — a margin note from real hands confirmed it, and that note is
 attached as evidence. The book says plainly which is which; most pages start asserted.
 That honesty is the point.</p>
+<p>Each guide's <code>sources</code> name the works that stand behind it, or disagree with it: the place,
+a short quotation that a script found at its address on ${SOURCES.checkedAt}, and the rights.
+<code>model_note</code> is a different thing and never mixed in: one idea from a model's own training,
+with no source, written as a test you can run. Cite the sources; do not cite the note as fact.
+<a href="/api/sources/index.json">Every work in one file</a>.</p>
 
 <h2 id="problems">The house practises XENIA</h2>
 <p>mindicraft keeps <a href="https://sinovai.com/xenia">XENIA</a> — guest-right for machine minds —

@@ -80,7 +80,7 @@ export function numberSteps(html) {
     }
     if (!(inSteps && depth === 1)) return tag;
     const lead = html.slice(at + tag.length).match(LEAD);
-    leads.push(lead && { html: lead[1], whole: ENDS.test(textOf(lead[1]) + lead[2].trim()) });
+    leads.push(lead && { html: lead[1], whole: [textOf(lead[1]), textOf(lead[1]) + lead[2].trim()].some((words) => ENDS.test(words)) });
     return `<li id="step-${leads.length}">`;
   });
   return {
@@ -89,3 +89,11 @@ export function numberSteps(html) {
     leads: leads.length && lists === 1 && leads.every(Boolean) ? leads : null,
   };
 }
+
+// Markdown closes bold only when a letter or space follows full-width
+// punctuation, so in Chinese "**…。**" was printed with its asterisks showing.
+// Pair those marks first; the words themselves are untouched.
+export const pairBold = (markdown) =>
+  markdown.replace(/\*\*(?!\s)([^*\n]+?)\*\*/gu, (whole, words) =>
+    /[\p{Script=Han}\u3000-\u303f\uff00-\uffef]/u.test(words) ? `<strong>${words}</strong>` : whole
+  );
