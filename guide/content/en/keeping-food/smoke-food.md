@@ -1,6 +1,6 @@
 ---
 title: Smoke fish and meat
-summary: Salt-cure fish and meat, then hang them in cool smoke for two days until they dry hard and keep for weeks.
+summary: Boil the meat, salt the meat and fish hard, then hang them in cool smoke for two days until they dry hard. Cook the fish before you eat it.
 difficulty: steady
 time: two days
 needs: [dry-food, keep-fire-alive, make-salt]
@@ -10,7 +10,7 @@ Sun-drying works, but it needs sun, and flies love it, and fatty fish spoil anyw
 
 The trick to understand from the start: the smoke is not cooking the food. It is drying it slowly, in a cool cloud. Hot flame under the food makes dinner; cool smoke around the food makes stores.
 
-And that is exactly why this craft has one step you may never skip. Food that never gets hot never has its germs killed by heat — so something else has to hold them back through the long slow days of drying, and that something is salt. Smoke flavours, and helps. Salt and dryness are what actually keep you safe. **No salt, no cold smoking.** If you have no salt yet, smoke it hot instead — there is a short section for that below — and eat it within a few days.
+And that is exactly why this craft has one step you may never skip. Food that never gets hot never has its germs killed by heat — so something else has to hold them back through the long slow days of drying, and that something is salt. Smoke flavours, and helps. Salt and dryness are what actually keep you safe. **No salt, no cold smoking.** If you have no salt yet, smoke it hot instead — there is a short section for that below — and eat it the same day.
 
 ## You need
 
@@ -23,8 +23,8 @@ And that is exactly why this craft has one step you may never skip. Food that ne
 
 ## Steps
 
-1. Clean the food completely. Gut fish, take off heads and gills, split them open flat like a book. Cut meat into strips or flat slabs no thicker than two fingers. Thin pieces dry all the way through; thick ones stay wet in the middle, and the middle is where the danger lives. Boil the meat for five minutes — longer if it is thicker than 6 mm, about a pencil — until no pink is left inside, because salt and smoke do not kill worms.
-2. **Salt it, and mean it.** Rub salt hard into every surface — into every crevice, both sides of a split fish, the whole face of every strip. Lay the pieces in a pot or on a board, cover them, and leave them a few hours; overnight is better. Water will pull out and pool underneath: that is the salt doing its work. Wipe the pieces dry before they go on the frame. Skimping this step is what turns smoked fish from a store into a danger.
+1. Clean the food completely. Gut fish, take off heads and gills, split them open flat like a book. Cut meat into strips no thicker than your little finger, and thinner is better. Thin pieces dry all the way through; thick ones stay wet in the middle, and the middle is where the danger lives. Boil the meat for five minutes — longer if it is thicker than 6 mm, about a pencil — until no pink is left inside, because salt and smoke do not kill worms.
+2. **Salt it, and mean it.** Rub salt hard into every surface — into every crevice, both sides of a split fish, the whole face of every strip. Lay the pieces in a pot or on a board, cover them, and leave them for a few hours in the coldest place you have. Overnight is better, but only somewhere as cold as a fridge. Water will pull out and pool underneath: that is the salt doing its work. Wipe the pieces dry before they go on the frame. Skimping this step is what turns smoked fish from a store into a danger.
 3. Build the smoking frame. Hang the food pieces high — at least an arm's length above where the fire will be. Pieces must not touch each other.
 4. Light a small fire and let it burn down to coals. Then feed it green or wet hardwood, a little at a time.
    - You want thick white smoke and almost no flame.
@@ -32,17 +32,17 @@ And that is exactly why this craft has one step you may never skip. Food that ne
 5. Wrap the frame's sides to trap the smoke, leaving a gap at the top so it draws through.
 6. Keep the smoke going all day. Add a stick when smoke thins. Knock down any flames with a splash of water or by smothering with more green wood.
 7. Let the fire rest overnight if you must, and smoke again the whole second day.
-8. Test, and be hard about it: the food is done when it is firm, browned, and — the part that matters — **dry all the way to the centre**, so a piece bends stiffly or cracks rather than folding softly. Tear the thickest piece open and look. It must be dense and dry right through, not wet, soft, or flaky-raw in the middle. A piece still moist inside is not a store, whatever the outside looks like: eat it today, cooked right through, or hang it back and smoke it longer.
+8. Test, and be hard about it: the food is done when it is firm, browned, and — the part that matters — **dry all the way to the centre**, so a piece bends stiffly or cracks rather than folding softly. Tear the thickest piece open and look. It must be dense and dry right through, not wet, soft, or flaky-raw in the middle. A piece still moist inside is not a store, whatever the outside looks like: boil it for ten minutes and eat it today, or hang it back at once and smoke it longer.
 9. Cool the food fully, then store it hung up or in a dry container, in a cool, dry, airy, shaded place. Only pieces that were salted and came out hard-dry go into store. Check every few days. If a piece grows soft or damp, smoke it again the same day.
 
 ## No salt? Smoke it hot
 
-Cold smoke without salt is not a store — it is a gamble with your life. But fire and smoke can still give you a fine meal that keeps a few days.
+Cold smoke without salt is not a store — it is a gamble with your life. But fire and smoke can still give you a fine meal for today.
 
 1. Build the same frame, but hang the food closer to a livelier fire. This time you want the food properly hot, not merely smoky.
-2. **Cook it through.** Fish flakes apart and is opaque white right to the bone; meat is firm, with no pink left at the centre. This is real cooking, and cooking is the thing that kills germs outright.
+2. **Cook it through.** Fish flakes apart and is opaque white right to the bone; meat is firm, with no pink left at the centre. This is real cooking. It kills the worms and the living germs, but not the sleeping ones in step 4.
 3. Keep green hardwood on the coals while it cooks, for the taste and a drier surface.
-4. Eat it within two or three days, kept cool and covered. Hot-smoked food is a good dinner and a short store — never a winter.
+4. **Eat it the same day.** Keep it for two or three days only if it stays as cold as a fridge the whole time, about 3 °C (38 °F). Hot-smoked food is a good dinner, not a store: the botulism germ has a sleeping form, called a spore, that lives through cooking and can wake in food left warm.
 
 When you have salt, come back and do it cold and properly.
 
@@ -66,4 +66,4 @@ Three things keep smoked food, and it pays to know which does what, because the 
 
 **Smoke** is the third and the smallest. It carries substances from the burning wood that settle on the surface and poison mould and rot-creatures without harming you, it keeps the flies off, and it tastes wonderful. But it coats. It does not reach the middle.
 
-Now the danger explains itself. Cold smoke brings no heat to kill with, so unsalted fish is guarded by nothing at all through the two days it takes to dry — coated on the outside, wet and mild in the middle. That wet middle, with air shut out by the coated surface, is exactly the home the worst germ of all is looking for: it wants no air, no salt, and no heat, and it pays you back with a poison you cannot smell or taste. Salt takes away its water. Drying takes away its home. Heat, in the hot-smoke method, kills it outright. Remove all three and the handsomest fish on the frame is the one that hurts you. Salted through, dry inside, coated outside — that is why smoked fish hangs safely in a winter hut for weeks.
+Now the danger explains itself. Cold smoke brings no heat to kill with, so unsalted fish is guarded by nothing at all through the two days it takes to dry — coated on the outside, wet and mild in the middle. That wet middle, with air shut out by the coated surface, is exactly the home the worst germ of all is looking for: it wants no air, no salt, and no heat, and it pays you back with a poison you cannot smell or taste. Salt takes away its water. Drying takes away its home. Heat, in the hot-smoke method, kills the living germ but not its sleeping form, so hot-smoked food must be eaten the same day. Remove all three and the handsomest fish on the frame is the one that hurts you. Salted through, dry inside, coated outside — that is why smoked fish hangs safely in a winter hut for weeks.

@@ -32,12 +32,12 @@ You cannot cure these sicknesses at home. The body cures them. You keep the pers
 4. **For fever, cool gently.** Dress them lightly, keep air moving, and wipe the face, neck, and arms with a cloth dipped in cool (not icy) water.
    - Do not pile on blankets to "sweat it out," and do not plunge them in cold water — violent shivering drives the body's heat up, not down.
 5. **Keep everything separate and clean.** Wash your hands with soap or ash after every contact, especially after helping with the latrine. Their cup, spoon, and bowl touch no one else's mouth.
-6. **Check them every hour.** Are they peeing? Is the urine pale or dark? Are they alert when you speak to them? Write it down or remember it — you are watching for the danger signs below.
+6. **Check them every hour, and go for help at any danger sign listed below.** Are they peeing? Is the urine pale or dark? Are they alert when you speak to them? Write it down or remember it — you are watching for the danger signs below.
 
 ## Watch out
 
 - **Go for real medical help now if you see any of these:** no urine for eight hours or more, or very dark urine; sunken eyes, dry mouth, no tears when crying; skin on the back of the hand pinched up stays tented instead of springing back; the person is drowsy, confused, or hard to wake; blood in the stool or vomit; a stiff neck or a rash with fever; a fit or seizure; fast, hard breathing; any fever in a baby under three months. These mean home care is losing.
-- **Fever lasting more than three days, or any sickness getting worse day after day** — go for help. Most simple gut sickness improves within two or three days. **Where there is malaria, do not wait three days.** Any fever there needs a malaria test, and treatment if it is malaria, within 24 hours. The worst kind can kill that fast.
+- **Fever lasting more than three days, or any sickness getting worse day after day** — go for help. Most simple gut sickness improves within two or three days. **Where there is malaria, do not wait three days.** Any fever there, or in anyone who has been in such a place in the past year, needs a malaria test, and treatment if it is malaria, within 24 hours. The worst kind can kill that fast.
 - **Water without salt and sugar is not enough** in heavy diarrhea. Plain water passes through; the mix is what the body can hold.
 - **Do not give medicines to "stop" diarrhea** in a child or in anyone with fever or bloody stool. Trapping the sickness inside can make it far worse.
 - **The carer gets sick next** if hands are not washed every single time. This is where families lose two people instead of one.

@@ -21,7 +21,7 @@ Felling is the most dangerous job in this whole domain. A falling tree is silent
 
 ## Steps
 
-1. **Pick the tree.** Straight trunk, few low branches, no visible rot or fungus, and a knot-free lower half (knots are where branches grew; they stop splits dead). Look up: no dead branches hanging above.
+1. **Pick the tree.** Straight trunk, few low branches, no visible rot or fungus, and a knot-free lower half (knots are where branches grew; they stop splits dead). Look up: no dead branches hanging above, and no power line within two tree-lengths.
 2. **Plan the fall before the first swing.**
    - Choose the direction the tree naturally leans, if it is safe — fighting the lean is expert work.
    - Clear TWO escape paths, angled behind you away from the fall line, and clear the ground around the trunk of anything that trips.
@@ -40,7 +40,7 @@ Felling is the most dangerous job in this whole domain. A falling tree is silent
 ## Watch out
 
 - **Never fell a tree thicker than two hand-spans (30 cm) until you have dropped many small ones exactly where you aimed.** Big trunks fall harder, kick further, and forgive nothing. Skill first, big trees later. Until the tree is down, everyone else stays at least two tree-lengths away, in every direction.
-- **A leaning, hung-up tree caught in another tree's branches is a killer.** Do not climb it, do not stand under it, do not cut the tree it rests on. Lever the butt sideways from a distance until it slides down, or leave it and choose another tree.
+- **A leaning, hung-up tree caught in another tree's branches is a killer.** Do not climb it, do not stand under it, do not cut the tree it rests on. Lever the butt sideways from a distance until it slides down. If it won't, leave it, mark it, and keep everyone two tree-lengths away until it is down.
 - **Barber-chairing**: a trunk that splits vertically upward while falling, kicking the butt violently. A proper front notch and an uncut hinge strip help guard against it — never chop straight through from one side.
 - **Chopping toward your own legs and feet** is the everyday injury. Always chop so a glancing blade passes beside you, and stop the moment you are tired — most cuts happen in the tired last hour.
 - **A wedge stuck fast?** Do not batter it to splinters. Start a second wedge further along the crack; the first will loosen.

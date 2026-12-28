@@ -37,7 +37,7 @@ The land always leaves clues. Water stains on tree trunks, moss on one side of r
 - **The bottom of a slope collects everything** — cold air, rainwater, and creeping damp. Move partway up instead.
 - **A lone big tree looks like nice shade** but it drops branches, draws lightning, and its roots fight your posts. Keep the house at least one tree-height away.
 - **Old dry gullies are not safe** — a gully is dry until the one storm that carved it comes back. Never build in one.
-- **Don't build touching the water source.** Your waste, ash, and washing will foul it. Stay uphill and at least 50 paces from where you drink.
+- **Don't build touching the water source.** Your waste, ash, and washing will foul it. Keep the house above flood level and at least 50 paces from where you drink, and put the latrine, ash and washing downhill of that water, never above it.
 - **Animal paths matter.** A well-worn game trail through the site means large animals walk there and will keep walking there. Shift aside rather than argue.
 
 ## How it works

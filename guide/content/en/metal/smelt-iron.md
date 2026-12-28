@@ -32,7 +32,7 @@ Be ready to fail. Almost everyone's first smelt makes only slag (melted rock was
 
 ## Watch out
 
-- **Carbon monoxide.** The furnace breathes out an invisible, odourless poison gas. Work outdoors only, stand upwind, and never lean over the top breathing the fumes.
+- **Carbon monoxide.** The furnace breathes out an invisible, odourless poison gas. Work outdoors only, stand upwind, and never lean over the top breathing the fumes. If anyone gets a headache, or turns dizzy or sleepy, move everyone into fresh air at once and get medical help.
 - **Steam explosions.** Water touching molten slag flashes to steam violently. Keep water for people and grass fires, never the furnace.
 - **Burns and fire.** The bloom is around 1,200 °C — it sets wooden tongs smouldering. Clear dry grass for 3 metres around before you start.
 - **All slag, no bloom?** Usual causes: ore too poor (test richer rock), air too weak (bigger bellows, tighter pipe), or ore charged too fast (lean toward more charcoal).

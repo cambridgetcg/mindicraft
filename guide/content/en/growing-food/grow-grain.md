@@ -12,7 +12,7 @@ Grain is grown differently from a vegetable bed: you sow it thick, all at once, 
 
 ## You need
 
-- **Seed grain** — whole, unbroken kernels of wheat, barley, or corn that will still sprout. Test first: 10 seeds in a damp cloth; 7 sprouting means good seed. You need roughly 1–2 big handfuls of wheat or barley per pace-wide strip, or about 2–3 kg for a 10-by-10-pace patch. For corn, far less — one seed per plant.
+- **Seed grain** — whole, unbroken kernels of wheat, barley, or corn that will still sprout. Bought seed may be coated with poison and dyed to warn you: sow it, but never eat it or feed it to animals. Test first: 10 seeds in a damp cloth; 7 sprouting means good seed. You need roughly 1–2 big handfuls of wheat or barley per pace-wide strip, or about 2–3 kg for a 10-by-10-pace patch. For corn, far less — one seed per plant.
 - **Open, sunny ground** — grain hates shade and soggy soil. A gentle slope that drains is perfect.
 - **A digging tool** — hoe, spade, or a strong forked stick — to break and loosen the top hand-depth of soil.
 - **A rake or leafy branch** to cover the seed after sowing.

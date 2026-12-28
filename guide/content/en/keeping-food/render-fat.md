@@ -32,7 +32,7 @@ The word for melting fat down is **rendering**. All it means is: warm the fat sl
 
 ## Watch out
 
-- **Hot fat burns worse than boiling water.** It sticks to skin and does not wash off fast. Keep the fire low, keep children back, and never let water splash into a pot of very hot fat — it can spit violently. Add your starter water only at the beginning, when the pot is still cold.
+- **Hot fat burns worse than boiling water.** It sticks to skin and does not wash off fast. Keep the fire low, keep children back, and never let water splash into a pot of very hot fat — it can spit violently. Add your starter water only at the beginning, when the pot is still cold. If the fat catches fire, never throw water on it: cover the pot with a lid or a board, and leave it covered until it is cold.
 - **High heat ruins it.** Fat that smokes and darkens has scorched. It tastes bitter and spoils faster. If you see smoke, pull it off the heat at once.
 - **Leftover meat and blood spoil the batch.** Any red scraps rot inside the fat and turn the whole pot rancid — that means old, sour, off-smelling. Trim and strain well.
 - **Water left in the fat causes rot.** If your finished fat has droplets of liquid trapped in it, gently reheat and let all the water steam off before sealing.

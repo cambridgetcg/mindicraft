@@ -26,7 +26,7 @@ One rule covers everything on this page: **cook it thoroughly, always.** These f
 2. **At low tide, gather shellfish only where the health or fisheries office says it is safe.** If there is nobody to ask, leave them. Mussels and limpets cling to rocks; clams and cockles hide a finger-length under wet sand where you see small breathing holes.
    - Take only from clean water — never near towns, drains, harbors, or water that smells bad, because shellfish concentrate whatever is in the water.
    - Take only ones that are alive: a mussel or clam should be shut, or shut itself when you tap it. Throw away any that stay open, are cracked, or smell wrong.
-   - Boil or steam until the shells open wide, then two minutes more. Any that refuse to open, throw away.
+   - Boil until the shells open wide, then five minutes more. Or steam them for nine minutes in a pot already full of steam. Any that refuse to open, throw away.
 3. **Catch insects in the warm months.** They are the most overlooked food on earth — weight for weight, richer in protein than beef.
    - **Grasshoppers and crickets** are easiest at dawn, when cold makes them slow. Sweep them off grass into a bag.
    - **Grubs** — fat white beetle larvae — live in rotten logs. Split the wood and collect them.
@@ -36,7 +36,7 @@ One rule covers everything on this page: **cook it thoroughly, always.** These f
 
 ## Watch out
 
-- **Raw or half-raw shellfish.** They can carry germs that cause days of violent sickness. Fully open and steaming hot, plus two minutes — every time.
+- **Raw or half-raw shellfish.** They can carry germs that cause days of violent sickness. Fully open, then five minutes more at the boil — every time.
 - **Shellfish poison you cannot see or taste.** Tiny living things in the sea (when they swarm it is called a "red tide") make a poison that builds up in shellfish. **Cooking does not destroy it.** Poisoned shellfish look and taste normal, and the water can be clear. The office tests shellfish and closes shores that are not safe, so ask before every trip. If the water is discolored or foamy, or there are dead fish, eat none. Tingling lips or tongue after eating shellfish: get medical help at once, because the poison can stop a person breathing.
 - **Raw snails and slugs.** They can carry a brain-damaging parasite (rat lungworm). Never eat them raw, never on a dare; cook hard and long, and wash hands after touching them.
 - **Bright, hairy, or smelly insects.** Warning colors and fuzz usually mean chemical defenses. Dull, plain, and plentiful is the menu.

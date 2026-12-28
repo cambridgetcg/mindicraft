@@ -12,7 +12,7 @@ The work is simple but slow, and the skin sets the schedule. Most of the month i
 
 ## You need
 
-- **A fresh hide**, worked as soon as possible after skinning. If you must wait, cover the flesh side thickly with salt or dry it flat in shade. A warm wet hide left overnight is often already too far gone.
+- **A fresh hide** from an animal that was healthy when it was killed, worked as soon as possible after skinning. Never skin an animal found dead or one that died of sickness: anthrax passes to people from hides. If you must wait, cover the flesh side thickly with salt or dry it flat in shade. A warm wet hide left overnight is often already too far gone.
 - **Tannin-rich bark, a lot** — oak is best; chestnut, willow, spruce, acacia, and hemlock also work — hemlock here means the big evergreen *tree*, not the small white-flowered poison-hemlock plant, which is deadly to chew. Chew a sliver: a strong dry, puckering bitterness means tannin. You want roughly as much dry bark by weight as the wet hide weighs — a big basketful, pounded to crumbs, per medium hide.
 - **A smooth log (the beam)**, thigh-thick, propped at an angle to drape the hide over.
 - **A blunt scraper** — a flat stone edge or split bone, dull enough not to cut. Sharp blades ruin hides.
@@ -53,7 +53,7 @@ There is another road to the same place. **Brain-tan** skips bark: you soak the 
 ## Go further
 
 - **Try a jar first, not a whole hide.** Tan a scrap the size of your hand in a jar of strong oak-bark tea. In a week you can cut it and see the brown creep inward from both faces toward a pale middle — the whole month made visible and small.
-- **Taste the tannin map.** Chew slivers of oak, willow, spruce, and any local bark and rank them by how hard they pucker your mouth. The stronger the pucker, the faster the tan and the fewer weeks of waiting.
+- **Taste the tannin map.** Chew slivers of oak, willow and spruce, spit them out, and rank them by how hard they pucker your mouth. Never chew a bark you cannot name for certain: yew, oleander and black locust, among others, are poisonous. The stronger the pucker, the faster the tan and the fewer weeks of waiting.
 - **Walk the brain-tan road.** Do a small buckskin by brain and smoke instead of bark. It teaches the same lesson from the other side — oils and smoke instead of tannin — and gives a softer, cloth-like leather.
 - **Make ink from a mistake.** Steep a rusty nail in leftover bark tea and watch it go black — the tannin-plus-iron stain you avoid on a hide, turned into the ancestor of writing ink.
 - **What it unlocks.** Once you can tan, you can make anything that must bend, hold, and last wet: waterskins, pouches, harness, shoe soles, drum heads, and the cordage that binds tools. Leather is the strap that holds a made world together.

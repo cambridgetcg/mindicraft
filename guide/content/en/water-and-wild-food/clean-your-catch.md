@@ -35,10 +35,10 @@ The second half of the job is heat. Wild meat and freshwater fish can carry para
 ## Watch out
 
 - **A burst gut is the classic mistake.** If green-brown gut contents touch the meat, rinse hard with clean water, cut away any stained flesh, and cook that piece extra thoroughly.
-- **A sick animal is not food.** Thin, slow, staggering animals, or any carcass with a spotted liver or lumps of pus — bury it. Rabbits especially can carry diseases that enter through cuts in your skin, so cover any wounds on your hands before cleaning one.
+- **A sick animal is not food.** Leave alone any animal that staggers or is strangely tame: it may have rabies, so do not touch it. A thin, slow animal, or any carcass with a spotted liver or lumps of pus — bury it. Rabbits especially can carry diseases that enter through cuts in your skin, so cover any wounds on your hands before cleaning one.
 - **Never eat freshwater fish raw or pink.** Its parasites die only with full cooking. Sea fish are safer but cook them fully too.
 - **Wild pig and bear must be cooked gray to the center.** They can carry a worm (trichinella) that survives light cooking. If you have a meat thermometer, the center must reach 74°C (165°F).
-- **Cooking does not rescue spoiled meat.** Heat kills germs but not the poisons they leave behind. Sour smell or slimy feel means bury it, however hungry you are.
+- **Cooking does not rescue spoiled meat.** Heat kills germs but not all the poisons they leave behind. Sour smell or slimy feel means bury it, however hungry you are. Fish can turn poisonous and still look and smell normal, above all tuna, mackerel, and sardines. Gut fish at once and keep it cold. If you cannot, cook it or start salting it within two hours.
 - **Finish clean.** Wash hands and blade when done, and never touch your eyes or mouth mid-job.
 
 ## How it works

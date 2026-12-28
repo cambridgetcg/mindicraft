@@ -50,7 +50,7 @@ The good news: clay is common, for a reason. It is not a special kind of dirt �
 - **Too-rich clay cracks as it dries.** A snake that stretches like warm toffee, and dried scraps covered in cracks, both say the same thing: the clay shrinks too much as its water leaves. The save: knead in about one part clean fine sand to four parts clay. Potters call added sand "temper" — grains that stay the same size while the clay shrinks around them, giving it something firm to hold onto so it dries without tearing itself apart. Crushed old fired pottery works even better.
 - **Don't dig where the water is foul.** Clay from a sewage ditch or a stinking pond can carry disease into cuts and mouths. Pick a clean bank; wash your hands after digging and before eating.
 - **Grey slimy mud is not always clay.** If it smells of rot, stains black inside, and fails the roll test, it is organic muck — dead plants, not rock dust. It shrinks to nothing and stinks in the fire. Move on.
-- **Mind the bank.** A cut bank you undermine can slump onto you. Dig from the top or the side, never from under an overhang.
+- **Mind the bank.** A cut bank you undermine can slump onto you. Dig from the top or the side, never from under an overhang. Clay pits fall in without warning and bury people: never stand in a hole deeper than your chest, never burrow sideways into a face, and never dig alone.
 
 ## How it works
 

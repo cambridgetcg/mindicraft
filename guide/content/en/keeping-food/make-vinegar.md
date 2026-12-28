@@ -36,7 +36,7 @@ The trick is that vinegar is made in two steps by two invisible helpers. First, 
 - **A sealed lid can burst.** The first stage makes gas. Always use cloth, never a tight lid, until fermenting is fully done.
 - **Too cold and nothing happens; too hot and it spoils.** Keep it in that warm-ish room. If a batch just sits still and sweet for a week, it is too cold — move it somewhere warmer.
 - **Do not use homemade vinegar to preserve food.** Jars are only safe when the acid is strong enough, and you cannot judge that by taste. Use your own vinegar on meals and in cooking. For jars that must last, use bought vinegar marked 5% acidity, or salt the vegetables instead, as "Ferment vegetables in brine" shows.
-- **Metal pots corrode.** Vinegar's acid eats iron and copper over time. Ferment and store in clay, glass, or wood.
+- **Metal pots corrode.** Vinegar's acid eats iron and copper over time. Ferment and store in glass, wood, or plain unglazed clay. Never use an old, chipped, or brightly painted glazed pot: the glaze can hold lead, and sour food draws it out.
 
 ## How it works
 

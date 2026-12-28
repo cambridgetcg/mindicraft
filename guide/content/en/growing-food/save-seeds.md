@@ -42,7 +42,7 @@ One jar of dry seeds, kept safe through winter, is a whole garden waiting to hap
 - **Heat kills seeds.** Never dry them over a fire or in strong midday sun. Warm hand-heat is fine; too-hot-to-hold is death.
 - **Saving from the worst plants.** It is tempting to eat the best and seed the rest. Do the opposite, or your crop gets weaker every year.
 - **Some plants take two years to make seed.** Carrots, onions, beets, and cabbage grow a root or head the first year and only flower the second. Keep a few of the best through winter and replant them.
-- **Neighbors cross.** Two kinds of squash or corn growing close together will mix their seeds. If purity matters, grow one kind, or keep kinds far apart.
+- **Neighbors cross.** Two kinds of squash or corn growing close together will mix their seeds. If purity matters, grow one kind, or keep kinds far apart. With squash, pumpkins, and courgettes it is also a danger: a cross with a wild or ornamental gourd can give fruit that is bitter and poisonous, and cooking does not help. Taste a tiny raw piece of every fruit grown from saved seed. If it is bitter, spit it out and throw the fruit away.
 - **Mice and weevils love a seed jar.** Use tight lids, check monthly, and if you see tiny holes in beans, spread everything out, re-dry, and pick out the damaged ones.
 
 ## How it works

@@ -40,6 +40,7 @@ Half a day of digging protects everyone for months. Do it on the first or second
 - **Too close to water is the killer mistake.** Germs travel sideways through wet soil, and 30 meters is not the distance where they stop — it is a rough, hard-won minimum that assumes ordinary soil and ordinary luck. In coarse gravel, or ground with cracked rock under it, filth travels far further and far faster. So 30 meters is the floor, never the answer: if in doubt, go farther, and go lower than every water source. The dig-a-well guide states the same rule from the other end.
 - **An open pit feeds flies.** Flies land on waste, then land on food. The lid and the scoop of soil after each use are not optional.
 - **Children can fall in.** Keep the squat slot narrow, the lid heavy enough that a toddler can't shift it, and small children accompanied.
+- **Never climb into a pit that has been used,** not for something dropped and not to help someone who fell in. Rotting waste gives off gas that can kill, and it takes the rescuer too. Work from the top, with a pole, a rope or a ladder.
 - **A flooded latrine spreads everything it holds.** Never dig where water pools after rain. The soil mound around the rim is your rain wall — keep it packed.
 - **A latrine nobody uses protects nobody.** If it stinks, is too far, or has no privacy, people will go in the bushes. Fix the reason instead of scolding.
 - **A full pit does not get "one more week."** At half a meter from the top, close it and dig new. Overfull pits overflow in rain.

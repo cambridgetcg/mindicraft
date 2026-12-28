@@ -26,7 +26,7 @@ Two duties come with this tool, and they are not optional. First: check every sn
 4. **Anchor it hard.** Tie the free end to your anchor with two firm knots. Test with a strong steady pull; if the anchor shifts, find a better one.
 5. **Prop and fence.** Rest the loop against a light twig pushed into the ground so it holds its shape and position. Push a few small sticks into the trail edges on both sides, so the easiest path leads exactly through the loop. Make it look natural — animals shy from fresh, obvious changes.
 6. **Set several, and write them down.** One snare rarely catches. Set 4–6 along different trails, and record each location — a scratched map, a knot-count, marked landmarks. You must be able to find every single one again.
-7. **Check at dawn and dusk, every day, no exceptions.** An animal in a snare must not wait. If you catch one, end its life at once with one hard, decisive blow to the back of the head — quick and certain, never hesitant. If a snare has caught something you did not intend, free it if you safely can.
+7. **Check at dawn and dusk, every day, no exceptions.** An animal in a snare must not wait. If you catch one, end its life at once with one hard, decisive blow to the back of the head — quick and certain, never hesitant. If a snare has caught something you did not intend, free it only if you can do it without being bitten or scratched. Any bite or scratch, however small: wash it with soap and water for 15 minutes and get medical care at once, because of rabies.
 8. **Clean and cook thoroughly.** Skin and gut the animal away from camp, wash your hands well, and cook the meat until no pink remains anywhere.
 9. **Strike camp clean.** Moving on? Take down every snare, checked against your list.
 

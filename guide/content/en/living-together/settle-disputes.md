@@ -31,6 +31,7 @@ The cure is a way to end disputes that everyone trusts, built **before** anyone 
 
 ## Watch out
 
+- **This way is not for violence.** If someone is beaten, threatened, forced or touched against their will, or a child is harmed, get them safe first, and call the police or a doctor where there are any. Never make them face the one who did it in public, promise to accept a bargain, or stop speaking of it.
 - **Judging your own case.** A hearer who is kin to either side, or has anything to gain, must step aside. Even honest people cannot see straight over their own fence.
 - **Deciding before the second person speaks.** Every story sounds true until you hear the other one. Force yourself to hold no opinion until both are done.
 - **Punishments that create wounds.** Shaming, beating, or ruining someone ends this dispute and plants three more. Repair, don't destroy.

@@ -29,7 +29,7 @@ This is how whole peoples survived winters: sauerkraut, sour pickles, kimchi —
 7. Cover the pot mouth loosely with cloth or a lid resting ajar — bubbles must be able to escape. Do not seal it tight.
 8. Put the pot in the cool shaded spot and wait. Within two or three days it should start to bubble quietly and smell sour and fresh, like something between vinegar and green apples. That smell is success.
 9. Check every day or two. Push everything back under the liquid. Skim off any white film on the surface (see below).
-10. Taste after one week, again after two. Done is when you like it: pleasantly sour, still crisp. Then move the pot somewhere colder — cold nearly stops the change — and eat from it all winter, always pushing the rest back under the brine with clean hands.
+10. If it does not smell cleanly sour after a week, throw it out without tasting: the sourness is what holds the deadly germs back, and some of them give no bad smell. If it does, taste it then, and again after two weeks. Done is when you like it: pleasantly sour, still crisp. Then move the pot somewhere colder — cold nearly stops the change — and eat from it all winter, always pushing the rest back under the brine with clean hands.
 
 ## Watch out
 

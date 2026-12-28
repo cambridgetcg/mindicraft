@@ -64,6 +64,6 @@ And temper? Those sand grains or crushed-pot bits sit scattered through the smoo
 
 ## Go further
 
-- **A safe first try today:** roll three thumb-sized clay balls — one plain, one with sand, one still damp — and set them at the edge of a campfire with a green-wood stick, then stand well back. Tomorrow the damp one has likely popped; the others ring when tapped. The whole guide, in miniature.
+- **A safe first try today:** roll two thumb-sized clay balls, one plain and one with sand, and dry them until they no longer feel cool against your cheek. Set them at the edge of a campfire with a green-wood stick, and stand well back. Tomorrow, tap them and listen for the ring. Never put in a damp one to see what happens: it throws hot pieces. The whole guide, in miniature.
 - **Grow the pit into a kiln.** Walls around the fire hold the heat instead of spilling it to the sky — that is all a kiln is — and push past the pit's 900 °C ceiling toward harder, eventually waterproof pots.
 - **Deepen the neighbours:** "Shape pots by pinch and coil" for building with temper from the start, and "Keep a fire day and night" for the fire-craft this guide leans on.

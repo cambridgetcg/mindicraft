@@ -23,7 +23,7 @@ You can live about three days without water, but you turn slow, clumsy, and fool
 4. **Follow the animals.** Game trails join together downhill like branches joining a trunk; follow the joins. Birds flying low, fast, and straight at dawn or dusk are often heading to water. Clouds of insects at evening usually stand over damp ground.
 5. **Try a dry stream bed.** Find the lowest point, often at the outside of a bend, and dig with a stick or your hands. Damp sand within about 30–60 cm is a good sign — widen the hole, wait, and let water seep in and the mud settle before you scoop from the top.
 6. **Catch what falls from the sky.** Rain caught straight into a container is the safest wild water there is. At dawn, drag a cloth through dew-heavy grass and wring it out — slow, but it adds up.
-7. **Choose the best source you can.** Flowing beats still. Clear beats cloudy. A spring at its source beats the pool below it. Walk fifty paces upstream and check for dead animals or heavy droppings before you trust any spot.
+7. **Choose the best source you can, and boil the water before you drink it.** Flowing beats still. Clear beats cloudy. A spring at its source beats the pool below it. Walk fifty paces upstream and check for dead animals or heavy droppings before you trust any spot.
 8. **Mark the spot and the way home.** A water source you cannot find again is no source at all.
 
 ## Watch out

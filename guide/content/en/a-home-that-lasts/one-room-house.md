@@ -37,7 +37,7 @@ Work in order and do not rush the slow parts. Mud must dry. Posts must be firm b
 
 - **Wood touching wet ground rots in a few years.** Always put stone between earth and timber, and keep the drainage ditch clear.
 - **Daubing before the frame is rigid** cracks everything. Shake-test the frame first; brace it diagonally if it moves.
-- **Fire is the killer.** Keep thatch at least an arm's length from any chimney surface, and never leave a new hearth burning unwatched.
+- **Fire is the killer.** Keep thatch at least an arm's length from any chimney surface, and never leave a new hearth burning unwatched. Glowing coals kill too, with carbon monoxide, a gas you cannot see or smell: never sleep in the closed house with a smouldering fire, and read the warnings in the hearth guide before you light the first one.
 - **A leaking roof ruins mud walls in one wet season.** Fix drips the day you see them, not later.
 - **Building too big.** A small dry room beats a large unfinished one when winter comes. You can always add on.
 

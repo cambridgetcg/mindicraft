@@ -32,7 +32,7 @@ Respect both grades. Lye is caustic, meaning it slowly burns skin and can blind 
 5. **Collect the brown liquid. This is lye, and it burns skin and eyes.** First runnings are darkest and strongest; later runnings come out pale and weak — save those and pour them over your next batch of ash in place of plain water, so the little salt they carry is not wasted.
 6. **Test the strength: float the fresh egg or potato in the cooled lye.** The more salt the water carries, the harder it pushes the egg up — so how high it rides tells you how strong the lye is.
    - A patch the size of a small coin shows above the surface: strong enough to go on.
-   - It floats high, lying on its side: very strong — thin with a little rainwater.
+   - It floats high, lying on its side: very strong. To thin it, pour the lye slowly into a little rainwater, never the water into the lye.
    - It sinks: too weak. Pour the lye back through the same ash, or better, fresh ash. Each pass picks up more salt.
 7. **Still weak after a second pass? Boil it down outside, in clay or iron, never aluminium.** Simmer with the lid off, stirring with a long stick, until the tester floats. A faint soapy, sharp smell is normal.
 8. **The upgrade to strong lye: heat the lye until it steams, then stir in slaked lime a spoonful at a time.** Its old name is causticizing; think of it as a partner-trade, because the lime and the potash are about to swap partners (how it works tells the full story). Start with egg-floating lye, and do not let it boil. Properly slaked lime will not hiss or spit, but keep your face back anyway. Stir a few minutes; the liquid turns milky white. Cover it and walk away for an hour or two.

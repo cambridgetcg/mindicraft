@@ -18,7 +18,7 @@ Butter comes from cream, the fatty layer that floats up. Cheese comes from curd,
 - **A clean cloth with a fine weave** — for draining cheese. Boil it before use.
 - **A spoonful of live yogurt** — to sour the boiled milk for cheese. Live means its friendly bacteria are still alive.
 - **Salt** — it flavours and preserves both butter and cheese.
-- **Cold clean water** — for washing the butter.
+- **Cold water, boiled first and cooled** — for washing the butter.
 - **Boiling water** — to scald every bowl, jar, and spoon first. Dirty tools turn milk into poison instead of food.
 
 ## Steps
@@ -29,7 +29,7 @@ Butter comes from cream, the fatty layer that floats up. Cheese comes from curd,
 4. **Shake.** Lid on tight, jar half full, and shake steadily. First it turns to whipped cream. Keep going — after 10 to 30 minutes it suddenly "breaks": yellow grains of butter appear in a thin white liquid called buttermilk. Drink it or bake with it.
 5. **Wash the butter.** Pour off the buttermilk, add cold water, and press and fold the butter with a spoon. Pour off the cloudy water and repeat until it stays clear. Buttermilk left inside makes butter go off fast.
 6. **Salt and store.** Knead in salt — about one flat teaspoon for a lump the size of your fist. Press it into a pot, cover, keep cool. It lasts weeks.
-7. **Now the cheese: boil the milk once, let it cool to warm, then sour it with live yogurt.** Whole or skimmed milk both work. Stir in the spoonful of yogurt, cover, and stand it in a warm room (20 to 25 °C) for one to two days, until it sets like soft custard and smells cleanly sour — like yogurt. Raw milk will also sour by itself, with no yogurt, but its germs stay in the cheese. Read the first Watch out before you choose that way, and never make it so for anyone pregnant, any small child, or anyone old or already sick.
+7. **Now the cheese: boil the milk once, let it cool to warm, then sour it with live yogurt.** Whole or skimmed milk both work. When the milk is as warm as a hot bath, about 43 °C, stir in the spoonful of yogurt. Cover it, wrap the pot in blankets, and keep it that warm for 4 to 8 hours, until it sets like soft custard and smells cleanly sour — like yogurt. An ordinary room is too cool: the yogurt germs hardly grow there, and others can. If it has not set by then, throw it out. Raw milk will also sour by itself, but do not make cheese that way: its germs stay in the cheese, and they can make anyone badly ill.
 8. **Warm it gently (optional but better).** Set the pot in hot water until the curd reaches hand-hot, about 40 °C. The curd firms and the watery part — the whey — separates clearly.
 9. **Drain.** Pour everything into the boiled cloth, tie the corners, and hang it over a bowl for 6 to 12 hours. Whey drips out; soft white cheese stays in the cloth. Feed the whey to pigs or chickens. Drink it yourself only if the milk was boiled first.
 10. **Salt the cheese** — a small pinch worked through per handful, to taste. Eat within a week, kept cool. Salt it harder and press it under a weight for a day and it keeps longer.

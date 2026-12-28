@@ -22,7 +22,7 @@ One honest warning first: only steel hardens. Steel is iron with a little carbon
 
 ## Steps
 
-1. **Test your metal.** Forge a thin sliver from the same bar, heat it to bright cherry red, quench it, then snap it in your fingers or over the anvil edge. Steel snaps clean with a fine grey grain; soft iron just bends. If it bends, this bar cannot harden — pick a steelier part of the bloom (usually the denser bottom of it) and re-test.
+1. **Test your metal.** Forge a thin sliver from the same bar, heat it to bright cherry red, quench it, wrap it in thick cloth, turn your face away, and snap it over the anvil edge. Steel snaps clean with a fine grey grain; soft iron just bends. If it bends, this bar cannot harden — pick a steelier part of the bloom (usually the denser bottom of it) and re-test.
 2. **Normalize the blade.** Heat it evenly to cherry red, pull it out, and let it cool in still air until black. Do this two or three times. This relaxes the stresses of forging so the blade warps and cracks less later.
 3. **Harden.**
    - Heat the blade slowly and evenly to bright cherry red — the exact point is where a magnet stops sticking to it, about 770 °C. Keep it moving in the fire so no spot overheats.

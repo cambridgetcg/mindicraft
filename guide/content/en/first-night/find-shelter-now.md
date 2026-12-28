@@ -39,7 +39,7 @@ The good news: you do not have to build anything yet. The land has already built
 - **Dry stream beds and narrow gullies flood fast** — rain that fell far away can arrive as a wall of water. Shelter beside them, never in them.
 - **Valley bottoms are cold traps.** Cold air sinks at night and pools in low ground; a spot partway up a slope can be several degrees warmer. Aim for the middle of a slope, out of the wind.
 - **Caves and deep overhangs may be occupied.** Stay near the mouth, make some noise before entering, and back out if you smell animal.
-- **A lone tall tree in a storm attracts lightning.** In thunder, choose low, dense woods instead.
+- **In thunder, keep away from lone tall trees, rock overhangs, and cave mouths.** Lightning strikes the tree, and it can jump the gap under the rock. A solid house or a closed car is safest. With neither, choose low, dense woods.
 - **Walking after dark** causes twisted ankles and lost bearings. A poor shelter reached in daylight beats a good one you hunt for at night.
 
 ## How it works

@@ -39,7 +39,9 @@ const CARE_QUESTIONS = Object.freeze([
     question:
       'Can either side challenge the process, bring new evidence, and refuse collective punishment without losing the chance to repair?',
     keep_separate: 'Settlement, enforcement, appeal, and repair.',
-    source_sha256: '47ad37509ab10203a8bd7c46e479c97946d79444ca2769d74a28ee6eb8ee7cea',
+    source_sha256: '40f21a6720e4007d0ca9685c2f7ba87a76e08e7e51671bedf627208c36c6fa0f',
+    // Read again whole when the guide gained its warning that this way is not for violence.
+    reviewed_on: '2026-12-28',
   },
   {
     id: 'commons-and-consent',
@@ -250,13 +252,13 @@ export function preparePatterns(
     if (actualSha256 !== question.source_sha256) {
       fail(`care question ${question.id} source changed; review it before publishing`);
     }
-    const { source_sha256, ...publicQuestion } = question;
+    const { source_sha256, reviewed_on = '2026-08-11', ...publicQuestion } = question;
     return {
       ...publicQuestion,
       source: {
         path: `guide/content/en/living-together/${question.guide}.md`,
         sha256: source_sha256,
-        reviewed_on: '2026-08-11',
+        reviewed_on,
         attribution: 'project-authored audit question bound to the exact English guide bytes',
       },
     };

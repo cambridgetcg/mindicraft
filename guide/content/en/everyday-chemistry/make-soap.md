@@ -18,7 +18,7 @@ There is real chemistry hiding in this pot — a molecule cut apart and rebuilt.
 - **Clean rendered fat** — tallow (beef or sheep fat) or lard (pig fat), melted and strained so no meat scraps remain. Roughly one pot of fat to one pot of strong lye water is a fair start — perhaps 2 to 3 litres of each for a family batch — but you will adjust by testing as you cook, not by trusting the measure.
 - **A big pot** — iron or fired clay, filled no more than half way. Never aluminium; lye eats it.
 - **A long stirring stick** — arm's length at least, so spatters miss you.
-- **A fire you can control** — a gentle simmer you can walk away from, not a roar.
+- **A fire you can control** — a gentle simmer, not a roar. Someone stays with the pot the whole time: boiling lye and fat can foam over in seconds.
 - **Salt** (optional) — a few handfuls, for hard bars instead of soft soap.
 - **A mold** — a cloth-lined box, basket, or wide dish; the cloth lets you lift the block out later.
 - **Protection** — covered arms, something over your eyes (improvise if you must — any clear pane or visor beats bare eyes; a splash of hot lye can blind), a bucket of plain water within reach, and children well away.

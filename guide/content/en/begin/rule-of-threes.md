@@ -31,7 +31,7 @@ The old rule of thumb is called the rule of threes, and though the numbers are r
 - **Getting wet to get water or food.** Wading a cold stream soaks you, and wet clothing near freezing can pull your body below 35 °C — the point called hypothermia, where shivering turns to confusion. Stay dry even at the cost of a slower route.
 - **Sweating while building shelter in the cold.** Sweat is water on your skin, and wet kills warmth. Work slowly, open your layers while you work, and close them when you stop.
 - **Drinking clearly foul water in a panic on day one.** You have days of margin — use them to boil or find a cleaner source. (In a true last resort, days from help, dehydration is the faster killer — but almost nobody reading this is there, so make it safe.)
-- **Treating the threes as exact.** They are honest averages, not promises. Cold water immersion, injury, illness, or desert heat shrink every number. When conditions are harsh, act as if each clock runs at half speed.
+- **Treating the threes as exact.** They are honest averages, not promises. Cold water immersion, injury, illness, or desert heat shrink every number. When conditions are harsh, act as if each clock gives you half the time.
 
 ## How it works
 

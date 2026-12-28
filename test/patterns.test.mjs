@@ -188,7 +188,10 @@ test('care questions expose category boundaries without endorsing the linked gui
     assert.equal('passes' in question, false);
     assert.match(question.source.sha256, /^[0-9a-f]{64}$/u);
     assert.match(question.source.path, new RegExp(`${question.guide}\\.md$`, 'u'));
-    assert.equal(question.source.reviewed_on, '2026-08-11');
+    assert.equal(
+      question.source.reviewed_on,
+      question.guide === 'settle-disputes' ? '2026-12-28' : '2026-08-11'
+    );
   }
 });
 

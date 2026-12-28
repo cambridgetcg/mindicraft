@@ -265,7 +265,7 @@
       "print_title": "Print these cards before you need them",
       "print_lede": "Paper still works when the power and the internet don't. Every guide has a Print this card button.",
       "co_lead": "Power cut at home?",
-      "co_text": "Use a barbecue, camping stove or generator only outdoors, at least 6 metres (20 feet) from windows and doors. Never use one indoors, in a tent or in a garage, never leave a car engine running in a garage, and never heat your home with a gas oven or hob. They give off carbon monoxide, which you cannot see or smell. A headache, dizziness or feeling sick that eases outside can mean poisoning: get everyone into fresh air, stay out, and get medical help.",
+      "co_text": "Use a barbecue, camping stove or generator only outdoors, at least 6 metres (20 feet) from windows and doors. Never use one indoors, in a tent or in a garage, never burn charcoal indoors to keep warm, never leave a car engine running in a garage, and never heat your home with a gas oven or hob. They give off carbon monoxide, which you cannot see or smell. A headache, dizziness or feeling sick that eases outside can mean poisoning: get everyone into fresh air, stay out, and get medical help.",
       "source_line": "El Niño forecast: {outlook}, {published}; next update {next_update}. Each place names its own sources. Mindicraft does not know live conditions. This panel comes down after {check_by} unless it is checked against a newer forecast.",
       "stale": "This forecast was due to be checked by {check_by} and may be out of date. Read the latest from your weather service before relying on it."
     },

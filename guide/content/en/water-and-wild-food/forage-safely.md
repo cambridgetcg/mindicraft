@@ -20,7 +20,7 @@ The wild is full of food — and salted through it, a few plants that can kill a
 ## Steps
 
 1. **Swear the iron rule out loud**, with whoever forages with you — especially children: *if you cannot surely name it, it does not touch your lips.*
-2. **Learn three to five unmistakable local plants — completely.** Good first choices in much of the world: stinging nettle (eaten cooked; the sting cooks away), dandelion, broadleaf plantain (a low roadside leaf, not the banana), cattail, and blackberry or raspberry. For each, learn *every* feature: leaf, stem, flower, smell when crushed, where it grows, how it looks in each season. If you can name only some features, you do not know the plant yet.
+2. **Learn three to five unmistakable local plants — completely.** Good first choices in much of the world: stinging nettle (eaten cooked; the sting cooks away), dandelion, broadleaf plantain (a low roadside leaf, not the banana), and blackberry or raspberry. For each, learn *every* feature: leaf, stem, flower, smell when crushed, where it grows, how it looks in each season. If you can name only some features, you do not know the plant yet.
 3. **Learn the forbidden groups and skip them entirely as a beginner:**
    - **All mushrooms.** The death cap and destroying angel kill more foragers than everything else combined, look harmless, and reportedly taste fine. Symptoms start 6 to 24 hours later, sometimes ease — then the liver fails. No mushroom passes the iron rule without expert knowledge. None.
    - **The wild carrot-and-parsley family** — lacy leaves, umbrella-shaped heads of tiny white flowers. Poison hemlock and water hemlock hide among its edible members — water hemlock's root even smells of parsnip — and a few bites can kill. Leave the whole family alone.
@@ -37,7 +37,7 @@ The wild is full of food — and salted through it, a few plants that can kill a
 - **Hunger is the real poison-pusher.** Nearly every foraging death starts with "we were hungry and it looked right." Decide now, on a full stomach, that the rule holds on the worst day. A hungry day is survivable; hemlock is not.
 - **Children eat with their eyes.** Bright berries look like candy. Teach the rule as a game: name it fully, or bring it to a grown-up — never mouth-first.
 - **"I feel fine" can be a trap.** Some poisons — above all the deadly mushrooms — show nothing for hours.
-- **If you suspect poisoning, get medical help at once,** even if the person feels fine — a doctor, a poison line, any trained help. Do not make them vomit. Give them nothing to eat or drink. Keep someone beside them. Take along a sample of the plant, and of any vomit. No folk antidotes; speed to real care saves people.
+- **If you suspect poisoning, get medical help at once,** even if the person feels fine — a doctor, a poison line, any trained help. Do not make them vomit. Give them nothing to eat or drink while you can reach help. If help is many hours away and they are fully awake and can swallow, give small sips of safe water, because long vomiting dries a person out, and that can kill. If they are hard to wake, give nothing and lay them on their side. Keep someone beside them. Take along a sample of the plant, and of any vomit. No folk antidotes; speed to real care saves people.
 
 ## How it works
 
