@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, symlinkSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
@@ -163,15 +164,39 @@ test('the list of changes misses no kind of change', () => {
   assert.ok(shown.some(({ words, was }) => words === null && was.id === 'great-britain, danger 999'), 'a number that was taken out is shown too');
 });
 
+test('numbers that change places are shown, because the first one stands at the top of the page', () => {
+  const swapped = structuredClone(edition);
+  const [{ id, numbers }] = swapped.places;
+  assert.deepEqual(numbers.slice(0, 2).map(({ use }) => use), ['danger', 'danger']);
+  numbers.unshift(numbers.splice(1, 1)[0]);
+  const [line, ...others] = powerCutChanges(edition, swapped);
+  assert.deepEqual([line.id, others], [`${id}, in this order`, []]);
+  assert.match(line.was.words, /^danger 999, danger 112, /u);
+  assert.match(line.words, /^danger 112, danger 999, /u);
+});
+
 test('pages wait when they were opened too long ago, or when no person has opened a page behind the boxes', () => {
-  const at = (date, read = 'page', behind = []) =>
-    pagesToOpen({ boxes: [{ source_ids: behind }], never_indoors: { source_ids: [] }, sources: [{ id: 'x', observed_at: date, read }] }, today).length;
+  const page = (date, read, behind = []) => ({ boxes: [{ source_ids: behind }], never_indoors: { source_ids: [] }, sources: [{ id: 'x', url: 'https://example.org/', observed_at: date, read }] });
+  const at = (date, read = 'page', behind = [], signed = page(date, read)) => pagesToOpen(page(date, read, behind), today, signed).length;
   assert.equal(at(dayFrom(today, -POWER_CUT_SOURCE_AGE_DAYS)), 0);
   assert.equal(at(dayFrom(today, -POWER_CUT_SOURCE_AGE_DAYS - 1)), 1);
   assert.equal(at(today, 'reading-tool'), 1);
   assert.equal(at(today, 'person'), 0);
   assert.equal(at(today, 'page', ['x']), 1);
   assert.equal(at(today, 'person', ['x']), 0);
+  // "A person opened it" counts only when the last signed edition says the same.
+  assert.equal(at(today, 'person', [], null), 1);
+  assert.equal(at(today, 'person', [], page(today, 'page')), 1);
+  assert.equal(at(today, 'person', [], page(dayFrom(today, -31), 'person')), 1);
+});
+
+test('a page is not taken as opened by a person because the file says so', async () => {
+  const typed = structuredClone(edition);
+  typed.sources[1].read = 'person'; // what only signing writes
+  const result = await reader(everyYes, { from: write(typed) });
+  assert.equal(result.error, undefined);
+  assert.equal(result.unused, 0, 'the same questions as before');
+  assert.ok(result.said.includes(`${second.url}\nlast opened ${today}, but no signed edition says by whom`));
 });
 
 test('without a person at a terminal the command refuses and writes nothing', () => {
@@ -188,4 +213,12 @@ test('without a person at a terminal the command refuses and writes nothing', ()
     assert.equal(run.stdout, '');
   }
   assert.deepEqual(read(), untouched);
+});
+
+test('the command answers when it is reached through a link', (t) => {
+  const elsewhere = mkdtempSync(join(tmpdir(), 'mindicraft-sign-'));
+  t.after(() => rmSync(elsewhere, { recursive: true }));
+  symlinkSync(GUIDE, join(elsewhere, 'guide'));
+  const run = spawnSync(process.execPath, [join(elsewhere, 'guide', 'power-cut-sign.mjs')], { encoding: 'utf8', input: '' });
+  assert.deepEqual([run.status, /a person has to run this at a terminal/u.test(run.stderr)], [1, true], 'it does not end in silence');
 });
