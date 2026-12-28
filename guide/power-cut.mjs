@@ -157,19 +157,21 @@ const MUST_SAY = {
   },
   'sections.cold.baby-sofa': { en: ['Never fall asleep'], zh: ['绝对不要'], yue: ['絕對唔好'], es: ['Nunca te quedes dormido'] },
   // An ill person near anything that burns goes out before anything else is done.
-  // The fuels are named, and an electric heater is not one: someone badly chilled
-  // in an all-electric home must not be sent out into the cold.
+  // The fuels are named, the same ones in every language, and an electric heater is
+  // not one: someone badly chilled in an all-electric home must not be sent out into
+  // the cold. But fumes can come from next door, so an alarm, or several people ill
+  // at once, sends everyone out whatever heats the home.
   'sections.cold.fumes-first': {
-    en: ['a fire, a generator, a car engine', 'heater, boiler or cooker that burns gas, oil, wood, coal or charcoal', 'fumes first', 'everyone outside now', 'Call the emergency number from there or from a neighbour’s home', 'do not go back in', 'Electric heaters and cookers make no fumes'],
-    zh: ['烧过火，开过发电机、汽车发动机', '烧燃气、煤油、木柴、煤或木炭的取暖炉、炉灶、热水器', '先当作一氧化碳中毒', '所有人马上到屋外去', '在外面或邻居家打急救电话', '不要再进屋', '电取暖器和电炉灶不会产生一氧化碳'],
-    yue: ['燒過火，開過發電機、汽車引擎', '燒煤氣、石油氣、火水、柴、煤或者炭嘅暖爐、煮食爐、熱水爐', '先當係一氧化碳中毒', '所有人即刻出去屋外', '喺外面或者鄰居屋企打緊急電話', '唔好返入去', '電暖爐同電煮食爐唔會產生一氧化碳'],
-    es: ['un fuego, un generador, el motor de un coche', 'un aparato que quema gas, gasóleo, queroseno, leña o carbón (calefactor, caldera, cocina o estufa)', 'primero en el monóxido de carbono', 'todos al aire libre ya', 'Llama a emergencias desde fuera o desde la casa de un vecino', 'no vuelvan a entrar', 'solo usa electricidad no produce monóxido'],
+    en: ['a fire, a generator, an engine', 'anything that burns gas, oil, paraffin, kerosene, wood, coal or charcoal', 'fumes first', 'everyone outside now', 'Call the emergency number from there or a neighbour’s home', 'do not go back in', 'Electric heaters make no fumes, but if an alarm sounds or several are ill, get out'],
+    zh: ['烧过火，开过发电机、发动机', '任何烧燃气、煤油、柴油、木柴、煤或木炭的东西', '先当作一氧化碳中毒', '所有人马上到屋外去', '在外面或邻居家打急救电话', '不要再进屋', '电取暖器不会产生一氧化碳，但只要报警器响了，或者几个人同时不舒服，就马上出去'],
+    yue: ['燒過火，開過發電機、引擎', '任何燒煤氣、天然氣、石油氣、火水、柴油、木柴、煤或者炭嘅嘢', '先當係一氧化碳中毒', '所有人即刻出去屋外', '喺外面或者鄰居屋企打緊急電話', '唔好返入去', '電暖爐唔會產生一氧化碳，但係只要警報器響，或者幾個人一齊唔舒服，就即刻出去'],
+    es: ['un fuego, un generador, un motor', 'cualquier cosa que queme gas, gasóleo (diésel), queroseno, leña o carbón', 'primero en el monóxido de carbono', 'todos al aire libre ya', 'Llama a emergencias desde fuera o desde la casa de un vecino', 'no vuelvan a entrar', 'no producen monóxido, pero si suena una alarma o hay varios enfermos, salgan'],
   },
   'sections.cold.too-cold': {
-    en: ['call the emergency number now', 'anything that burns gas, oil, wood, coal or charcoal', 'get everyone outside first and call from there or from a neighbour’s home'],
-    zh: ['马上打急救电话', '任何烧燃气、煤油、木柴、煤或木炭的东西', '所有人先到屋外，再在外面或邻居家打电话'],
-    yue: ['即刻打緊急電話', '任何燒煤氣、石油氣、火水、柴、煤或者炭嘅嘢', '所有人出去屋外先，去到外面或者鄰居屋企再打電話'],
-    es: ['Llama ya a emergencias', 'cualquier cosa que queme gas, gasóleo, queroseno, leña o carbón', 'salgan todos primero y llama desde fuera o desde la casa de un vecino'],
+    en: ['call the emergency number now', 'anything that burns gas, oil, paraffin, kerosene, wood, coal or charcoal', 'get everyone outside first and call from there or from a neighbour’s home'],
+    zh: ['马上打急救电话', '任何烧燃气、煤油、柴油、木柴、煤或木炭的东西', '所有人先到屋外，再在外面或邻居家打电话'],
+    yue: ['即刻打緊急電話', '任何燒煤氣、天然氣、石油氣、火水、柴油、木柴、煤或者炭嘅嘢', '所有人出去屋外先，去到外面或者鄰居屋企再打電話'],
+    es: ['Llama ya a emergencias', 'cualquier cosa que queme gas, gasóleo (diésel), queroseno, leña o carbón', 'salgan todos primero y llama desde fuera o desde la casa de un vecino'],
   },
   'sections.cold.too-cold-wait': {
     en: ['not in a home that may have fumes', 'face clear', 'only if fully awake'],
@@ -210,16 +212,16 @@ const MUST_SAY = {
     es: ['Nunca en un garaje, ni con la puerta abierta'],
   },
   'sections.medicine.oxygen': {
-    en: ['backup cylinder', 'breathing gets worse: call the emergency number now', 'No flame'],
-    zh: ['换上备用氧气瓶', '呼吸更困难了：马上打急救电话', '不能有任何明火'],
-    yue: ['轉用後備氧氣樽', '呼吸辛苦咗：即刻打緊急電話', '唔可以有任何明火'],
-    es: ['reserva', 'cuesta más respirar, llama ya a emergencias', 'Que no haya fuego'],
+    en: ['backup cylinder', 'breathing gets worse: call the emergency number now', 'No flame', 'no smoking'],
+    zh: ['换上备用氧气瓶', '呼吸更困难了：马上打急救电话', '不能有任何明火', '不能抽烟'],
+    yue: ['轉用後備氧氣樽', '呼吸辛苦咗：即刻打緊急電話', '唔可以有任何明火', '唔可以食煙'],
+    es: ['reserva', 'cuesta más respirar, llama ya a emergencias', 'Que no haya fuego', 'nadie fume'],
   },
   'sections.medicine.dialysis': {
-    en: ['only what you have been shown', 'ring your kidney unit now', 'Do not wait until it is missed'],
-    zh: ['只做别人教过你的操作', '现在就打电话给透析中心', '不要等错过了才打'],
-    yue: ['淨係做人哋教過你嘅操作', '而家就打電話俾洗腎中心', '唔好等到錯過咗先打'],
-    es: ['haz solo lo que te han enseñado', 'llama ya a tu centro de diálisis', 'No esperes'],
+    en: ['only what you have been shown', 'ring your kidney unit now', 'Do not wait until it is missed', 'Short of breath, chest pain, or your heart racing or beating unevenly: call the emergency number now'],
+    zh: ['只做别人教过你的操作', '现在就打电话给透析中心', '不要等错过了才打', '喘不上气、胸口痛，或者心慌、心跳不齐：马上打急救电话'],
+    yue: ['淨係做人哋教過你嘅操作', '而家就打電話俾洗腎中心', '唔好等到錯過咗先打', '唞唔到氣、胸口痛，或者心跳得好快、好亂：即刻打緊急電話'],
+    es: ['haz solo lo que te han enseñado', 'llama ya a tu centro de diálisis', 'No esperes', 'Si te falta el aire, te duele el pecho o notas palpitaciones, llama ya a emergencias'],
   },
   'sections.medicine.fridge-medicine': {
     en: ['Never freeze it', 'Insulin that has frozen may not work: do not use it', 'for more at once'],

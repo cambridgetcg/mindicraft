@@ -254,37 +254,47 @@ const signOf = (language, words) => front(language, 'staying-well/when-to-get-he
 
 test('choking over one year old: arms round them, fist above the navel, and never the belly of a pregnant woman', () => {
   const pulls = {
-    en: [/Choking, over one year old, cannot cough or speak/, /Five hard blows between the shoulder blades/, /put your arms around them from behind/, /your fist just above the navel/, /five sharp pulls in and up/, /five and five, until it clears/, /If she is plainly pregnant, pull straight back on the middle of the chest, never the belly/],
-    zh: [/一岁以上的人噎住了，咳不出来，也说不了话/, /两块肩胛骨中间用力拍五下/, /从背后抱住他/, /一只手握成拳头，顶在肚脐上面一点的地方/, /往里、往上猛拉五下/, /轮流做，直到东西出来/, /看得出怀着孕的，要在胸口正中直直往后猛拉，绝不能勒肚子/],
-    yue: [/一歲以上嘅人哽親，咳唔出又講唔到嘢/, /兩塊肩胛骨中間大力拍背五下/, /由後面攬住佢/, /一隻手揸實拳頭，頂住肚臍上面少少嘅位/, /大力向入向上抽五下/, /輪住做，做到嗰嚿嘢出返嚟為止/, /睇得出懷咗孕嘅，要喺心口正中大力直直向後抽，千祈唔好抽個肚/],
-    es: [/alguien de más de un año, y no puede toser ni hablar/, /Cinco golpes fuertes entre los omóplatos/, /abrázalo por detrás/, /con el puño justo por encima del ombligo/, /cinco tirones fuertes hacia adentro y hacia arriba/, /cinco y cinco, hasta que salga/, /Si se le nota el embarazo, da los tirones rectos hacia atrás, sobre el centro del pecho, nunca sobre la barriga/],
+    en: [/Choking, over one year old, cannot cough or speak/, /Five hard blows between the shoulder blades/, /put your arms around them from behind/, /your fist just above the navel and your other hand over it/, /five sharp pulls in and up/, /five and five, until it clears/, /If she is plainly pregnant, or the belly is too big for your arms, pull straight back on the middle of the chest, never the belly/],
+    zh: [/一岁以上的人噎住了，咳不出来，也说不了话/, /两块肩胛骨中间用力拍五下/, /从背后抱住他/, /一只手握成拳头，顶在肚脐上面一点的地方，另一只手包住拳头/, /往里、往上猛拉五下/, /轮流做，直到东西出来/, /看得出怀着孕的，或者肚子太大、你抱不拢的，要在胸口正中直直往后猛拉，绝不能勒肚子/],
+    yue: [/一歲以上嘅人哽親，咳唔出又講唔到嘢/, /兩塊肩胛骨中間大力拍背五下/, /由後面攬住佢/, /一隻手揸實拳頭，頂住肚臍上面少少嘅位，另一隻手包住個拳頭/, /大力向入向上抽五下/, /輪住做，做到嗰嚿嘢出返嚟為止/, /睇得出懷咗孕嘅，或者個肚太大、你攬唔晒嘅，要喺心口正中大力直直向後抽，千祈唔好抽個肚/],
+    es: [/alguien de más de un año, y no puede toser ni hablar/, /Cinco golpes fuertes entre los omóplatos/, /abrázalo por detrás/, /con el puño justo por encima del ombligo y la otra mano sobre el puño/, /cinco tirones fuertes hacia adentro y hacia arriba/, /cinco y cinco, hasta que salga/, /Si se le nota el embarazo, o si no alcanzas a rodearle la barriga con los brazos, da los tirones rectos hacia atrás, sobre el centro del pecho, nunca sobre la barriga/],
   };
   const first = {
-    en: [/Breathing trouble/, /the people there have to act, as below, while someone calls for help/, /If they can still cough, let them cough/, /If you had to act, they must see a doctor afterwards, even if the thing has come out/],
-    zh: [/呼吸出问题/, /马上照下面的做，同时叫人去打电话求助/, /还咳得出来的，就让他咳/, /用过下面这些办法的，过后就算东西已经出来了，也一定要去看医生/],
-    yue: [/唞氣有問題/, /即刻照下面嘅做，同時叫人打電話求救/, /仲咳得出嘅，就由得佢咳/, /用過下面呢啲方法嘅，之後就算嗰嚿嘢已經出返嚟，都一定要去睇醫生/],
-    es: [/Problemas para respirar/, /tienen que actuar, como sigue, mientras alguien llama para pedir ayuda/, /Si todavía puede toser, déjalo toser/, /Si hubo que actuar, después tiene que verlo un médico, aunque ya haya salido lo que se atoró/],
+    en: [/Breathing trouble/, /the people there have to act, as below, while someone calls for help/, /still coughs loudly, let them cough, and do not leave them/, /If the cough is weak or silent, do not wait: start the blows below/, /If you had to act, they must see a doctor afterwards, even if the thing has come out/],
+    zh: [/呼吸出问题/, /马上照下面的做，同时叫人去打电话求助/, /还能大声咳的，就让他咳，别离开他/, /咳得没力气，或者咳不出声，就别等，马上照下面的拍背/, /用过下面这些办法的，过后就算东西已经出来了，也一定要去看医生/],
+    yue: [/唞氣有問題/, /即刻照下面嘅做，同時叫人打電話求救/, /仲咳得大聲嘅，就由得佢咳，唔好行開/, /咳得冇力，或者咳唔出聲，就唔好等，即刻照下面嘅拍背/, /用過下面呢啲方法嘅，之後就算嗰嚿嘢已經出返嚟，都一定要去睇醫生/],
+    es: [/Problemas para respirar/, /tienen que actuar, como sigue, mientras alguien llama para pedir ayuda/, /todavía tose con fuerza, déjalo toser y no te apartes de su lado/, /Si la tos es débil o no suena, no esperes: empieza con los golpes/, /Si hubo que actuar, después tiene que verlo un médico, aunque ya haya salido lo que se atoró/],
   };
   for (const language of languages)
     for (const parts of [first[language.code], pulls[language.code]]) inOrder(signOf(language, parts[0]), parts, `${language.code} ${parts[0]}`);
 });
 
-test('gasps are not breathing, and the head goes back before a breath goes in', () => {
+test('gasps are not breathing, and before a breath the mouth is looked into and the head goes back', () => {
   const breath = {
-    en: [/Does not respond, and is not breathing or only gasps; or goes limp/, /two small breaths after every thirty pushes, just enough to lift the chest/, /Before you blow, tip the head back and lift the chin/, /a baby's only a little, face straight up/, /Blow into a baby's mouth and nose together/, /pinch a child's nose shut/],
-    zh: [/叫不醒，也不喘气，或者只是隔一会儿才抽一口气；或者/, /每按三十下，就轻轻吹两口气，看到胸口刚刚起来就够了/, /吹气之前，先让他的头往后仰，托起下巴/, /婴儿只要稍微仰一点，脸朝正上方/, /用嘴把他的嘴和鼻子一起罩住/, /给小孩吹气，要捏紧他的鼻子/],
-    yue: [/嗌極冇反應，又冇呼吸，或者淨係隔一陣先抽一啖氣；或者/, /每㩒三十下，就輕輕吹兩啖氣，見到心口啱啱升起就夠/, /吹氣之前，先將佢個頭向後仰，托高下巴/, /BB就仰少少，塊面向正上方/, /用個口冚住佢個口同個鼻/, /幫細路吹氣，要捏實佢個鼻/],
-    es: [/No responde, y no respira o solo da boqueadas; o se queda flojo/, /cada treinta empujones, dos soplos suaves, lo justo para que suba el pecho/, /Antes de soplar, échale la cabeza hacia atrás y levántale el mentón/, /a un bebé, solo un poco, hasta que la cara mire recto hacia arriba/, /sóplale en la boca y la nariz a la vez/, /a un niño, ciérrale la nariz con los dedos/],
+    en: [/Does not respond, and is not breathing or only gasps; or goes limp/, /two small breaths after every thirty pushes, just enough to lift the chest/, /Before you blow, look in the mouth and take out only what you can see/, /never feel around blindly with a finger/, /Then tip the head back and lift the chin/, /a baby's only a little, face straight up/, /Blow into a baby's mouth and nose together/, /pinch a child's nose shut/],
+    zh: [/叫不醒，也不喘气，或者只是隔一会儿才抽一口气；或者/, /每按三十下，就轻轻吹两口气，看到胸口刚刚起来就够了/, /吹气之前，先看看他嘴里：只拿掉看得见的东西，绝不能用手指盲目去掏/, /再让他的头往后仰，托起下巴/, /婴儿只要稍微仰一点，脸朝正上方/, /用嘴把他的嘴和鼻子一起罩住/, /给小孩吹气，要捏紧他的鼻子/],
+    yue: [/嗌極冇反應，又冇呼吸，或者淨係隔一陣先抽一啖氣；或者/, /每㩒三十下，就輕輕吹兩啖氣，見到心口啱啱升起就夠/, /吹氣之前，先睇吓佢個口入面：淨係攞走睇得見嘅嘢，千祈唔好用手指盲咁撩/, /跟住將佢個頭向後仰，托高下巴/, /BB就仰少少，塊面向正上方/, /用個口冚住佢個口同個鼻/, /幫細路吹氣，要捏實佢個鼻/],
+    es: [/No responde, y no respira o solo da boqueadas; o se queda flojo/, /cada treinta empujones, dos soplos suaves, lo justo para que suba el pecho/, /Antes de soplar, mírale dentro de la boca y saca solo lo que puedas ver; nunca metas los dedos a ciegas/, /Luego échale la cabeza hacia atrás y levántale el mentón/, /a un bebé, solo un poco, hasta que la cara mire recto hacia arriba/, /sóplale en la boca y la nariz a la vez/, /a un niño, ciérrale la nariz con los dedos/],
   };
   for (const language of languages) inOrder(signOf(language, breath[language.code][0]), breath[language.code], language.code);
 });
 
-test('the line about blood that pours says to press, in every language', () => {
+test('someone who will not wake but breathes lies on their side, in every language', () => {
+  const side = {
+    en: [/Not truly awake/, /will not wake but breathe normally, lay them on their side, head tipped a little back, and keep watching their breathing/, /After a bad fall or blow, turn them only if they vomit or cannot breathe freely/],
+    zh: [/人不真正清醒/, /叫不醒但呼吸正常的，让他侧着躺，头稍微往后仰，一直看着他的呼吸/, /只有在他呕吐或者喘气不顺的时候，才这样翻他/],
+    yue: [/人唔係真係醒/, /嗌唔醒但係唞氣正常嘅，就將佢反去側身瞓，個頭向後仰少少，一路睇住佢唞氣/, /淨係喺佢嘔緊或者唞氣唔順嗰陣，先好咁樣反佢/],
+    es: [/No estar despierto de verdad/, /respira con normalidad, acuéstalo de lado, con la cabeza un poco hacia atrás, y no dejes de vigilar su respiración/, /gíralo solo si vomita o no puede respirar bien/],
+  };
+  for (const language of languages) inOrder(signOf(language, side[language.code][0]), side[language.code], language.code);
+});
+
+test('the line about blood that pours says to press, and what to do with a thing stuck in it, in every language', () => {
   const press = {
-    en: [/Blood that pours or spurts/, /get help now, and keep pressing/],
-    zh: [/血往外涌或往外喷/, /马上求助，一直用力压住伤口，手别松开/],
-    yue: [/啲血湧出嚟或者噴出嚟/, /即刻搵人幫手，一路撳住，唔好鬆手/],
-    es: [/Sangre que brota o sale a chorros/, /pide ayuda ya, sin dejar de presionar/],
+    en: [/Blood that pours or spurts/, /get help now, and keep pressing/, /press on each side, not on it, and do not pull it out/],
+    zh: [/血往外涌或往外喷/, /马上求助，一直用力压住伤口，手别松开/, /就压它的两边，别压在它上面，也别拔出来/],
+    yue: [/啲血湧出嚟或者噴出嚟/, /即刻搵人幫手，一路撳住，唔好鬆手/, /就撳佢兩邊，唔好撳正佢，亦唔好拔出嚟/],
+    es: [/Sangre que brota o sale a chorros/, /pide ayuda ya, sin dejar de presionar/, /presiona a cada lado, no encima, y no lo saques/],
   };
   for (const language of languages) inOrder(signOf(language, press[language.code][0]), press[language.code], language.code);
 });
