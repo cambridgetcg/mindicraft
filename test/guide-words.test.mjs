@@ -21,13 +21,13 @@ test('How to use this guide names every label the way the page does', () => {
 
     const words = ['easy', 'steady', 'hard', 'mastery'].map((level) => strings.difficultyWords[level]);
     const levels = step.split('\n').find((line) => line.includes(words[3]));
-    const quoted = [...levels.replace(/\*\*.*?\*\*/u, '').matchAll(/["「*](.+?)["」*]/gu)].map(([, word]) => word);
+    const quoted = [...levels.replace(/\*\*.*?\*\*/u, '').matchAll(/["“「*](.+?)["”」*]/gu)].map(([, word]) => word);
     assert.deepEqual(quoted, words, `${code}: the four levels, in order`);
   }
 });
 
 test('and it goes on using them wherever it sends the reader back to a label', () => {
-  const quote = { en: ['"', '"'], zh: ['"', '"'], yue: ['「', '」'], es: ['"', '"'] };
+  const quote = { en: ['"', '"'], zh: ['“', '”'], yue: ['「', '」'], es: ['"', '"'] };
   for (const { code, strings } of languages) {
     const [open, close] = quote[code];
     const rest = body(code).replace(/^2\. [\s\S]*?(?=^3\. )/m, '');
