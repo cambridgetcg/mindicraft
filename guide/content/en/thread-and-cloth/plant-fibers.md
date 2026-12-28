@@ -43,6 +43,7 @@ These fibers spin into thread finer and stronger than most grass cordage, and th
 - **Pulling out too early** means the fibers won't let go of the wood. You can put the bundle back in the water and keep soaking.
 - **The rot water is foul.** Don't ret in drinking water, and don't dump the smelly water near a well or where animals drink. Wash your hands after handling it.
 - **Wet fiber left in a heap will molder.** Dry it spread out and airy, never in a pile.
+- **The dust of dry stems harms the lungs.** In small workshops and homes where flax was worked by hand, more than one worker in five had a lung disease from it. Break, scrape, and comb outdoors with the wind behind you, and stop if your chest feels tight.
 - **Nettle stings**: fresh nettles sting; retted ones don't. If stung, don't scratch — cool water helps, and it fades within hours.
 
 ## How it works

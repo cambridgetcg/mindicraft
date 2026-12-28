@@ -6,9 +6,9 @@ time: una tarde
 needs: [barter-and-trade]
 ---
 
-Ya has cambiado bienes por bienes, así que conoces el dolor de cabeza del trueque: tienes huevos, necesitas cuerda, pero el cordelero quiere leña, no huevos. Ahora te toca buscar un cambio a tres bandas, o esperar mientras los huevos se echan a perder. El dinero es la herramienta que la gente inventó para acabar con esa búsqueda. Entenderlo te protege de que te engañen con él, venga en monedas, en papel o en números en una pantalla.
+Ya has cambiado bienes por bienes, así que conoces el dolor de cabeza del trueque: tienes huevos, necesitas cuerda, pero el cordelero quiere leña, no huevos. Ahora te toca buscar un cambio a tres bandas, o esperar mientras los huevos se echan a perder. El dinero acaba con esa búsqueda. Entenderlo te protege de que te engañen con él, venga en monedas, en papel o en números en una pantalla.
 
-Esta guía es una historia para aprender, no una cosa para construir.
+Esta guía es una historia para aprender, no una cosa para construir. La parte del trueque es una manera de pensar, no un registro de lo que pasó: algunos estudiosos dudan de que algún pueblo haya vivido sobre todo del trueque antes del dinero. Sostienen que la gente llevó la cuenta de sus deudas desde el principio, así que la promesa puede ser más vieja que la moneda.
 
 ## Necesitas
 
@@ -20,7 +20,7 @@ Esta guía es una historia para aprender, no una cosa para construir.
 
 1. **Siente el problema que el trueque no puede resolver.** El intercambio solo funciona cuando dos deseos coinciden en el mismo momento. Los comerciantes lo llaman la **doble coincidencia de deseos** — una frase elegante para decir "tienes que querer lo mío justo cuando yo quiero lo tuyo". Falla todo el tiempo.
 2. **Mira el primer arreglo: comerciar a través de un bien intermedio.** Hay bienes que casi todo el mundo acepta: grano, sal, tela, ganado. Así que aceptas grano a cambio de tus huevos aunque no necesites grano — porque el cordelero sí aceptará grano. Ese bien intermedio es el dinero recién nacido. Cualquier cosa deseada por muchos, fácil de guardar y fácil de dividir puede hacer el papel.
-3. **Mira por qué algunos bienes se ganan el puesto.** El grano se pudre; el ganado no da cambio chico. Con los siglos la gente se fue inclinando por el metal — cobre, plata, oro — porque dura, se divide en cualquier tamaño y una pieza pequeña carga mucho valor. Hace unos 2,600 años, los gobernantes de Lidia (en la Turquía de hoy) empezaron a sellar piezas de metal con un peso fijo: las primeras **monedas**. El sello quería decir: "no tienes que pesarlo tú mismo — yo respondo por él".
+3. **Mira por qué algunos bienes se ganan el puesto.** El grano se pudre; el ganado no da cambio chico. Con los siglos la gente se fue inclinando por el metal — cobre, plata, oro — porque dura, se divide en cualquier tamaño y una pieza pequeña carga mucho valor. Hace unos 2,600 años, los gobernantes de Lidia (en la Turquía de hoy) empezaron a sellar piezas de metal con un peso fijo: unas de las primeras **monedas**. El sello quería decir: "no tienes que pesarlo tú mismo — yo respondo por él". Más o menos por la misma época, un taller en Henan, China, fundía monedas de bronce con forma de pala.
 4. **Mira el segundo salto: el dinero como promesa escrita.** Cargar metal es pesado y peligroso. Así que los comerciantes empezaron a dejar el metal con un guardián de confianza y a llevar consigo la *nota* del guardián: "Este papel vale una pieza de plata — lo prometo". Si todos confían en el guardián, la nota misma se vuelve dinero. Eso es todo lo que es el papel moneda: una promesa que pasa de mano en mano.
 5. **Ahora ponle nombre a lo que el dinero hace en realidad.** Tres trabajos, y cualquier cosa que haga los tres es dinero:
    - **Un intermediario para los intercambios** — todos lo aceptan, así que dos personas cualesquiera pueden comerciar.

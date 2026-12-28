@@ -1,6 +1,6 @@
 ---
 title: Atiende quemaduras, fracturas y torceduras
-summary: Enfría las quemaduras con agua limpia, entablilla los huesos rotos derechos y quietos, deja reposar las torceduras — y lleva al herido a atención de verdad.
+summary: Enfría las quemaduras con agua limpia, entablilla los huesos rotos quietos, tal como están, deja reposar las torceduras — y lleva al herido a atención de verdad.
 difficulty: steady
 time: un día
 needs: [treat-cuts]
@@ -24,11 +24,14 @@ Mantén la calma y habla con calma. Una persona herida imita la voz más tranqui
 1. **Quemaduras: enfría primero, y sigue enfriando.**
    - Vierte o deja correr agua limpia y fresca sobre la quemadura durante 20 minutos completos. Es mucho más de lo que parece natural — tómale el tiempo. El enfriamiento sigue actuando mucho después de que el fuego se fue, porque el calor dentro de la piel sigue quemando.
    - Usa agua fresca, no hielo ni agua helada — el frío extremo daña aún más la piel quemada.
-   - Quita ya los anillos, pulseras y ropa apretada cerca de la quemadura, antes de que empiece la hinchazón.
+   - Enfría la quemadura, no a la persona. Mantén el resto del cuerpo cubierto y abrigado, y detente si un bebé, un niño pequeño, una persona mayor o alguien con una quemadura grande empieza a temblar o a enfriarse.
+   - Quita ya los anillos, pulseras y ropa apretada cerca de la quemadura, antes de que empiece la hinchazón. Pero deja lo que esté pegado a la quemadura.
    - No revientes las ampollas. La piel de la ampolla es la cubierta limpia del propio cuerpo.
    - Después de enfriar, pon una tela limpia, seca y sin pelusa suelta sobre la quemadura, sin apretar. Nada de presionar ni envolver apretado.
    - Nunca pongas mantequilla, aceite, pasta de dientes, lodo ni ceniza en una quemadura. Encierran el calor y añaden gérmenes.
    - Dale a la persona agua para tomar a sorbos. Las quemaduras grandes pierden mucho líquido del cuerpo.
+   - **Lejía, cal, agua de ceniza o cualquier otro químico en la piel:** sin tocarlo tú, quita la ropa empapada, sacude primero el polvo seco, después deja correr agua encima durante 1 hora más o menos, y busca ayuda médica de inmediato. En un ojo: enjuaga de inmediato, al menos 30 minutos, sigue enjuagando en el camino, y un médico tiene que verlo el mismo día aunque se sienta mejor.
+   - **Una quemadura por electricidad:** asegúrate de que la corriente esté cortada antes de tocar a la persona. Ve por atención de verdad aunque la marca sea pequeña — el daño por dentro puede ser grande.
 2. **Fracturas: mantén el hueso perfectamente quieto, tal como está.**
    - Sospecha una fractura si el miembro se ve doblado donde no debe, cruje, se hincha rápido, o la persona no puede apoyar nada de peso en él.
    - No jales, no endereces, no intentes "acomodar" el hueso. Entablíllalo en la posición en que lo encontraste.
@@ -41,16 +44,17 @@ Mantén la calma y habla con calma. Una persona herida imita la voz más tranqui
    - Déjala reposar: nada de peso durante al menos un día o dos. Mantenla por encima del nivel del corazón al sentarse o acostarse.
    - Enfríala con una tela mojada durante 20 minutos cada vez, varias veces al día, los primeros dos días.
    - Envuélvela ajustada (no apretada) con una tira de tela como soporte. La misma revisión que con las tablillas: los dedos de manos y pies deben seguir tibios y rosados.
+   - Pasados esos primeros días, mueve la articulación con suavidad todos los días, hasta donde el dolor lo permita, para que no se ponga rígida.
    - Si después de dos días la persona todavía no puede apoyar nada de peso, trátala como una posible fractura: entablilla y ponte en camino hacia atención de verdad.
 4. **Lleva a la persona a atención médica de verdad.** Todo lo anterior es primeros auxilios — la acción de contención. Los huesos rotos necesitan un acomodo hecho como se debe; las quemaduras graves necesitan tratamiento como se debe. Organiza el viaje el mismo día siempre que puedas.
 
 ## Cuidado
 
-- **Ve por atención de verdad de inmediato, no mañana, si hay:** cualquier quemadura más grande que la palma de la propia persona; quemaduras en la cara, las manos, los pies, las articulaciones o la ingle; quemaduras que se ven blancas, acartonadas o carbonizadas (las quemaduras profundas pueden no doler — eso es peor, no mejor); cualquier quemadura en un bebé o niño pequeño; cualquier fractura abierta; un miembro frío, azulado o dormido; o una posible fractura de muslo, cadera o pelvis.
+- **Ve por atención de verdad de inmediato, no mañana, si hay:** cualquier quemadura más grande que la palma de la propia persona; quemaduras en la cara, las manos, los pies, las articulaciones o la ingle; quemaduras que se ven blancas, acartonadas o carbonizadas (las quemaduras profundas pueden no doler — eso es peor, no mejor); cualquier quemadura por un químico o por electricidad; cualquier quemadura en un bebé o niño pequeño; cualquier fractura abierta; un miembro frío, azulado o dormido; o una posible fractura de muslo, cadera o pelvis.
 - **Nunca muevas a alguien que pueda haberse lastimado el cuello o la espalda** — tras una caída desde altura o un golpe en la cabeza o la columna — a menos que el fuego, el agua o un derrumbe te obliguen. Moverlo puede dejarlo paralizado. Mantén la cabeza quieta, mantenlo abrigado, y lleva la ayuda hasta él.
 - **Los amarres siempre se sienten bien al principio, y luego la hinchazón los vuelve apretados.** Revisa las tablillas, vendajes y cabestrillos cada hora el primer día. Afloja temprano.
-- **El shock es el asesino silencioso después de las lesiones grandes** — piel pálida, fría y sudorosa, pulso rápido y débil, confusión. Acuesta a la persona, levántale las piernas salvo que sean lo lesionado, mantenla abrigada, y trata el viaje hacia atención de verdad como urgente.
-- **"Aguantar caminando" una fractura o una torcedura fuerte** convierte una lesión de seis semanas en una cojera permanente. Quieto y en reposo sana; usado y sacudido, no.
+- **El shock es el asesino silencioso después de las lesiones grandes** — piel pálida, fría y sudorosa, pulso rápido y débil, confusión. Acuesta a la persona, déjale las piernas abajo si se lastimó en una caída, un golpe o un choque, mantenla abrigada, y trata el viaje hacia atención de verdad como urgente.
+- **"Aguantar caminando" una fractura o una torcedura fuerte** convierte una lesión de seis semanas en una cojera permanente. Una fractura sana quieta y en reposo, no usada y sacudida. Una torcedura necesita reposo los primeros días, y después movimiento suave.
 
 ## Cómo funciona
 

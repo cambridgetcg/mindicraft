@@ -13,7 +13,7 @@ Durante casi toda la historia humana, todo el hilo — cada vela de barco, cada 
 ## Necesitas
 
 - **Un palo recto**, de unos 25–30 cm de largo y más o menos del grosor de un lápiz, liso para que la fibra no se enganche. Talla una muesca pequeña o un ganchito poco profundo en la punta de arriba.
-- **Un peso (la tortera)** — un disco de madera, una piedra plana redondeada o arcilla dura, de unos 5–8 cm de ancho y 30–60 gramos, con un agujero en el centro. Enclávalo en el palo cerca del extremo de abajo, bien ajustado. Uno más pesado gira más tiempo y va bien para hilo grueso; uno más liviano, para hilo fino.
+- **Un peso (la tortera)** — un disco de madera, una piedra plana redondeada o arcilla dura, de unos 5–8 cm de ancho, con un agujero en el centro. Empieza con unos 30 gramos: de 15 a 35 van bien para hilo común, y hasta 50 para cordel grueso. Enclávalo en el palo cerca del extremo de abajo, bien ajustado. Uno más pesado gira más tiempo y va bien para hilo grueso; uno más liviano, para hilo fino.
 - **Fibra preparada** — fibra vegetal peinada o lana cardada y esponjosa. Debe estar abierta y aireada, no apelmazada.
 - **Un cordel corto para arrancar**, más o menos del largo de tu brazo, atado al palo justo encima de la tortera. Sirve cualquier cordel.
 

@@ -12,7 +12,7 @@ La buena noticia: una cerca no necesita clavos ni metal. Unos postes bien hundid
 
 ## Necesitas
 
-- **Postes** — maderos rectos, más o menos del grosor de tu brazo (8–12 cm) y de 1.8–2 m de largo. La madera dura es la que más aguanta; el castaño, el roble y el cedro resisten la pudrición. Un poste por cada 2 a 2.5 m de cerca.
+- **Postes** — maderos rectos, más o menos del grosor de tu brazo (8–12 cm) y de 1.8–2 m de largo. El duramen — la madera más oscura del centro — de castaño, roble o cedro es lo que mejor resiste la pudrición. Un poste por cada 2 a 2.5 m de cerca.
 - **Travesaños o varas para tejer** — para una cerca de travesaños, palos de 3–4 m de largo. Para una cerca tejida (de zarzo), varas flexibles recién cortadas, del grosor de un pulgar o más delgadas: sauce, avellano o cualquier brote joven que se doble sin quebrarse.
 - **Algo para cavar** — una estaca afilada, una pala o un palo pesado con punta para abrir los hoyos de los postes.
 - **Cuerda** — soga o cordel fuerte de fibra vegetal para amarrar los travesaños a los postes (para esto aprendiste los nudos).
@@ -26,7 +26,7 @@ La buena noticia: una cerca no necesita clavos ni metal. Unos postes bien hundid
 3. **Cava o abre los hoyos de los postes.** La regla: **un tercio del poste va bajo tierra.** Para un poste de 1.8 m, eso es más o menos 60 cm de profundidad. Un poste poco enterrado es una cerca que se cae con la primera tormenta.
 4. **Coloca cada poste.**
    - Afila la punta de abajo para que entre más fácil y escurra el agua.
-   - Si tienes fuego, quema el extremo que irá enterrado hasta que quede negro: la madera carbonizada se pudre mucho más despacio.
+   - Elige duramen que resista la pudrición y quítale la corteza. No carbonices el extremo enterrado: a veces pareció ayudar y a veces no hizo nada, así que no es de fiar.
    - Mételo en el hoyo, sostenlo bien derecho (revísalo a ojo desde dos lados) y rellena el hoyo con tierra y piedras pequeñas, apisonando firme cada puñado.
 5. **Prueba cada poste** empujándolo con fuerza. Si se tambalea, mete más piedras alrededor ahora, no después.
 6. **Rellena los espacios entre postes.** Elige una de estas formas:
@@ -38,7 +38,7 @@ La buena noticia: una cerca no necesita clavos ni metal. Unos postes bien hundid
 ## Cuidado
 
 - **Postes flojos** — la falla más común. Causa: hoyos poco profundos o relleno suelto. Solución: cava más hondo, rellena con piedras, golpea fuerte. No hay atajo.
-- **Pudrición a ras de suelo.** Los postes se quiebran justo donde el aire toca la tierra. Carboniza el extremo enterrado, usa madera que resista la pudrición y, aun así, cuenta con reemplazar algunos postes cada par de años.
+- **Pudrición a ras de suelo.** Los postes se quiebran justo donde el aire toca la tierra. Usa duramen que resista la pudrición, revisa cada poste ahí una vez al año y, aun así, cuenta con reemplazar algunos cada par de años.
 - **Las cabras.** Se recargan, trepan, se rascan y ponen a prueba la cerca todos los días. Si una cabra puede meter la cabeza por un hueco, el cuerpo la sigue — o se queda atorada y entra en pánico. Mantén los huecos más angostos que la cabeza de una cabra.
 - **Los excavadores.** Los zorros y los perros cavan por debajo de las cercas. Donde los depredadores sean un riesgo, entierra la base de la cerca 20–30 cm, o tiende piedras planas a lo largo de la base por el lado de fuera.
 - **Construir demasiado grande demasiado rápido.** Un corral pequeño y fuerte vale más que una cerca larga y débil. Empieza con un corral que puedas terminar bien en una semana; ya lo ampliarás después.

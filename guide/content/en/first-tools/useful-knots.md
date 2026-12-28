@@ -36,7 +36,7 @@ Two words first. The **working end** is the end you're moving. The **standing pa
 5. **Clove hitch — the lashing starter.** Two crossing turns around a pole: wrap around, cross over the first wrap, wrap around again, and tuck the end under that crossing. Quick, adjustable, and the standard way to begin a lashing. Alone it can loosen, so use it as a starter, not a finisher.
 6. **Square lashing — bind two poles at a right angle.** This turns cord and sticks into furniture, racks, and shelter frames.
    - Start with a clove hitch on the upright pole, just below the crossing.
-   - Wrap the cord over the cross pole, behind the upright, over the cross pole on the other side, behind the upright again — around the joint in a square pattern. Make 3–4 firm wraps, laying them side by side, not piled up.
+   - Wrap the cord over the cross pole, behind the upright, over the cross pole on the other side, behind the upright again — around the joint in a square pattern. Make at least 4 firm wraps, laying them side by side, not piled up.
    - Now change direction: make 2–3 tight turns BETWEEN the poles, around the wraps themselves. These are frapping turns — they squeeze the whole bundle like tightening a screw.
    - Finish with two half hitches around a pole. The joint should not wiggle at all.
 7. **Test everything.** Load each knot harder than its real job, jerk it, then check it hasn't slipped. Do this every time, not just while learning.
@@ -48,8 +48,8 @@ Two words first. The **working end** is the end you're moving. The **standing pa
 - **Wet or slick cord slips more and jams more.** Add an extra half hitch on slippery cord, and don't over-tighten knots you'll need to untie.
 - **Loose wraps make a wobbly lashing.** Every single turn must be pulled tight as you lay it; you cannot tighten a sloppy lashing afterward. The frapping turns are not optional.
 - **Never put a loop that can tighten around a person or animal.** Use the bowline — its loop stays the size you made it.
-- **Don't trust one knot for a life.** Anything holding weight over a person gets backed up: an extra hitch, a second cord.
+- **Don't trust one knot for a life.** Back it up: an extra hitch, a second cord. But a backup is not enough: nobody stands, sits, or passes under a hanging load, however well it is tied.
 
 ## How it works
 
-A knot holds by friction: every bend forces the rope to press on itself, and pressure plus contact area grips the load. That's also why every knot weakens rope — sharp bends concentrate stress, so a knotted rope holds roughly half to two-thirds of what the plain rope would. Good knots put the sharp bends where the load pins them tighter; bad knots put them where the load levers them open.
+A knot holds by friction: every bend forces the rope to press on itself, and pressure plus contact area grips the load. That's also why every knot weakens rope — sharp bends concentrate stress, so a knot can take away half a rope's strength or a little more. Count on less than half being left. Good knots put the sharp bends where the load pins them tighter; bad knots put them where the load levers them open.

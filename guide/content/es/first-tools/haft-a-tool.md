@@ -12,11 +12,12 @@ El problema: la unión recibe cada sacudida de cada golpe. Un enmangado flojo ma
 
 ## Necesitas
 
-- **Una cabeza de hacha de piedra** — de "Haz herramientas afiladas de piedra". Del tamaño de tu palma, con un filo agudo y la parte de atrás roma y maciza. Si puedes, desgasta o pica una ranura poco profunda alrededor de su centro; el amarre se asentará ahí.
+- **Una cabeza de hacha de piedra** — de "Haz herramientas afiladas de piedra". Del tamaño de tu palma, con un filo agudo y la parte de atrás roma y maciza. Si puedes, moja la piedra y desgasta o pica una ranura poco profunda alrededor de su centro; el amarre se asentará ahí.
 - **Un mango** — madera dura, resistente y elástica: fresno, nogal americano, roble o avellano. Verde y recto, más o menos del largo de tu brazo (50–60 cm), un poco más grueso que tu pulgar. Evita las maderas quebradizas como el pino muerto o el sauce: se hacen pedazos a mitad del golpe.
 - **Cordaje fuerte** — y el amarre cuadrado de "Ata nudos y amarres que aguantan". El cuero crudo mojado (una tira de piel sin curtir) es incluso mejor que la cuerda de plantas, porque al secarse encoge y aprieta como hierro.
 - **Dos cuñas pequeñas** — láminas delgadas de madera dura y seca.
 - **Pegamento de brea de pino (opcional)** — resina de pino derretida con carbón molido, más o menos 3 partes de resina por 1 de carbón.
+- **Protección para los ojos** — gafas de seguridad, o lentes con los lados cubiertos. Un filo de piedra suelta esquirlas al golpear.
 
 ## Pasos
 
@@ -25,13 +26,13 @@ El problema: la unión recibe cada sacudida de cada golpe. Un enmangado flojo ma
 3. **Parte la punta.** Clava tu filo de piedra en la veta del extremo y abre una raja hasta la banda amarrada — de unos 10–15 cm de profundidad.
 4. **Asienta la cabeza.** Empuja la cabeza de piedra dentro de la raja hasta que quede bien ajustada, con el filo alineado exactamente con la dirección del golpe. Un filo torcido da golpes que resbalan.
 5. **Pega si tienes con qué.** Calienta la brea de pino con suavidad junto al fuego hasta que fluya como miel, y rellena con ella cada hueco alrededor de la piedra. Deja que se enfríe y endurezca antes de amarrar.
-6. **Amarra la unión.** Con cuerda mojada o cuero crudo, amarra en forma de X sobre la madera por arriba y por abajo de la piedra, y luego agrega vueltas rectas y apretadas, jalando cada vuelta con todas tus fuerzas. Remata con el cierre asegurado de la guía de nudos. El amarre aprieta la raja y la cierra alrededor de la piedra.
+6. **Amarra la unión.** Con cuerda seca o cuero crudo mojado, amarra en forma de X sobre la madera por arriba y por abajo de la piedra, y luego agrega vueltas rectas y apretadas, jalando cada vuelta con todas tus fuerzas. Remata con el cierre asegurado de la guía de nudos. El amarre aprieta la raja y la cierra alrededor de la piedra.
 7. **Acúñala.** Golpea suavemente una cuña delgada y dura dentro de la raja, junto a la piedra, desde arriba, hasta que la cabeza no se mueva ni un poco. Recorta la cuña al ras.
-8. **Prueba por etapas.** Da golpecitos con la cabeza sobre un tronco. Luego cortes suaves en madera blanda. Revisa el amarre entre etapa y etapa y vuelve a apretarlo. Solo entonces da un golpe completo — sin nadie a menos de dos brazos de distancia, y nunca con alguien delante de ti.
+8. **Prueba por etapas.** Ponte la protección para los ojos. Da golpecitos con la cabeza sobre un tronco. Luego cortes suaves en madera blanda. Revisa el amarre entre etapa y etapa y vuelve a apretarlo. Solo entonces da un golpe completo — sin nadie a menos de 3 metros (unos cuatro pasos grandes) en cualquier dirección, y nunca con alguien delante de ti.
 
 ## Cuidado
 
-- **Una cabeza que sale volando es el verdadero peligro.** Antes de cada uso — no solo del primero — agarra la cabeza e intenta torcerla con fuerza. Cualquier movimiento significa parar, volver a acuñar y volver a amarrar. Cuando des el golpe, pon a la gente detrás de ti, nunca delante ni a los lados del arco.
+- **Una cabeza que sale volando es el verdadero peligro.** Antes de cada uso — no solo del primero — agarra la cabeza e intenta torcerla con fuerza. Cualquier movimiento significa parar, volver a acuñar y volver a amarrar. Cuando des el golpe, la gente va detrás de ti y al menos a 3 metros, nunca delante ni a los lados del arco.
 - **Una raja que corre** más allá de la banda arruina el mango. Si olvidaste la banda en el paso 2, detente y agrégala antes de meter la cabeza.
 - **La madera verde encoge.** Tu enmangado nuevo y apretado estará flojo en tres o cuatro días, cuando el mango se seque. Es normal. Vuelve a acuñar y amarrar una vez, y después quedará firme.
 - **La brea derretida quema la piel gravemente** y se prende con facilidad. Caliéntala junto a las llamas, nunca dentro de ellas, y mantenla lejos de tus dedos: usa un palito para rellenar.

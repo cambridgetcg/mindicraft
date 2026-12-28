@@ -12,8 +12,8 @@ Work in order and do not rush the slow parts. Mud must dry. Posts must be firm b
 
 ## You need
 
-- **A good site** — flat or gently sloped ground, higher than the land around it so rain runs away, not into your floor. Not under a dead tree. Near water but above any flood line you can see or ask about.
-- **Nine to twelve straight posts**, each about as thick as your leg (12–15 cm) and 3 metres long — these are the skeleton. Hardwood lasts longest; char the buried ends in a fire to slow rot.
+- **A good site** — flat or gently sloped ground, higher than the land around it so rain runs away, not into your floor. At least one and a half tree-heights from any dead or leaning tree. Near water but above any flood line you can see or ask about.
+- **Nine to twelve straight posts**, each about as thick as your leg (12–15 cm) and 3 metres long — these are the skeleton. Use the heartwood (the darker core) of a tree that resists rot: oak, chestnut, cedar. Do not char the ends: that only thins the post at ground level, just where rot attacks.
 - **Flat stones** for the base under each post and around the floor edge — stone does not rot, wood does.
 - **Long flexible sticks** (hazel, willow, or any springy wood, finger-thick) — hundreds of them, for weaving the walls. This weave is called wattle.
 - **Daub** — a mud plaster of roughly 2 parts clay-rich soil, 1 part sand, and a big handful of chopped straw per bucket, mixed with water to thick-porridge texture. The straw is the reinforcement; without it the mud cracks.
@@ -26,7 +26,7 @@ Work in order and do not rush the slow parts. Mud must dry. Posts must be firm b
 2. **Dig a drainage ditch** around the outside, one spade deep, sloping away downhill. Water is the house's main enemy — deal with it first.
 3. **Set the posts.** Dig holes 60 cm deep at each corner, at the middle of each long wall, and either side of the doorway. Drop a flat stone in each hole, stand the post on it, check it is vertical, then pack earth and small stones back in hard, tamping every hand-width of fill.
 4. **Tie the tops together.** Lash or peg horizontal beams along the post tops, about 2 metres up. Now the skeleton stands. Push it — it should not sway.
-5. **Weave the walls.** Thread the flexible sticks horizontally between the posts, over-under-over, each row alternating with the last, like a giant basket. Leave gaps only for the doorway and one small window.
+5. **Weave the walls.** Thread the flexible sticks horizontally between the posts, over-under-over, each row alternating with the last, like a giant basket. Leave gaps only for the doorway, the air vent of the hearth, and one window in another wall, big enough and low enough for a grown person to climb out if fire blocks the door.
 6. **Build the hearth and chimney.** Follow your hearth guide: stone or fired-clay only near fire, never bare wattle. Do this before the thatch and the daub, so the chimney passes cleanly through and the thatch can be laid well clear of it.
 7. **Raise the roof and thatch it.** Follow your roof guide: rafters at 45 degrees or steeper so rain runs off, thatch laid bottom row first and kept at least an arm's length from the chimney. Make the roof overhang the walls by at least 40 cm all round — this eave is the umbrella that keeps rain off your mud.
 8. **Daub the walls last, under the finished roof.** Press handfuls of the mud mix into the weave from both sides at once, so the layers grip each other through the gaps. Build up to about 5 cm thick per side. The roof now shields the drying mud from rain and hot sun — daub that dries too fast or gets rained on cracks and falls. Let it dry 1–2 weeks; fill cracks with more daub as they appear.
@@ -35,9 +35,9 @@ Work in order and do not rush the slow parts. Mud must dry. Posts must be firm b
 
 ## Watch out
 
-- **Wood touching wet ground rots in a few years.** Always put stone between earth and timber, and keep the drainage ditch clear.
+- **Wood touching wet ground rots in a few years.** Always put stone between earth and timber, and keep the drainage ditch clear. Once a year, scrape the soil away from the foot of each post and look for rot at ground level.
 - **Daubing before the frame is rigid** cracks everything. Shake-test the frame first; brace it diagonally if it moves.
-- **Fire is the killer.** Keep thatch at least an arm's length from any chimney surface, and never leave a new hearth burning unwatched.
+- **Fire is the killer.** Keep thatch at least an arm's length from any chimney surface, and never leave a new hearth burning unwatched. Keep the window clear: it is your second way out.
 - **A leaking roof ruins mud walls in one wet season.** Fix drips the day you see them, not later.
 - **Building too big.** A small dry room beats a large unfinished one when winter comes. You can always add on.
 

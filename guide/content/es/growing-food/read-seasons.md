@@ -14,15 +14,15 @@ Ya sabes leer en el cielo el clima de un día. Ahora aléjate un paso: una estac
 
 - **Una forma de llevar registro** — un palo plano donde hacer muescas, una pared donde rayar marcas, carbón sobre corteza, o papel si lo tienes. La memoria sola te va a fallar; una marca no.
 - **Un punto fijo desde donde mirar** — la misma vista todos los días, para que los cambios salten a la vista.
-- **Un recipiente con agua dejado afuera toda la noche** — tu detector de heladas. Si amanece con hielo, hubo helada, aunque hayas dormido de largo.
+- **Un plato muy poco profundo con agua, dejado afuera toda la noche** — tu detector de heladas. Si amanece con hielo, hubo helada, aunque hayas dormido de largo. Que no haya hielo no prueba que no la hubo.
 - **Paciencia** — una marca al día, todos los días. Ese es todo el trabajo.
 
 ## Pasos
 
 1. **Empieza a contar los días hoy.** Haz una muesca por día en tu palo, y una más profunda en cada luna llena (más o menos cada 29–30 días). Doce o trece lunas hacen un año. Ya tienes un calendario, aunque los meses no tengan nombre.
-2. **Registra cada helada.** Cada mañana revisa tu recipiente de agua. Hielo significa helada — márcala con un signo especial. Las dos marcas más importantes de todo el año son:
-    - la **última helada de primavera** — la última mañana con hielo antes del largo tramo cálido, y
-    - la **primera helada de otoño** — el primer hielo cuando ese tramo cálido termina.
+2. **Registra cada helada.** Cada mañana revisa tu plato de agua. Hielo significa helada — márcala con un signo especial. Con aire seco, una helada puede no dejar nada de hielo, así que mira también las hojas tiernas: si se pusieron negras, cuenta como helada. Las dos marcas más importantes de todo el año son:
+    - la **última helada de primavera** — la última mañana con helada antes del largo tramo cálido, y
+    - la **primera helada de otoño** — la primera cuando ese tramo cálido termina.
     - Los días entre las dos son tu **temporada de cultivo**: el periodo en que las plantas delicadas pueden vivir al aire libre. En lugares templados puede pasar de 200 días; en lugares fríos, 90 o menos.
 3. **Registra las lluvias.** Marca los días de lluvia distinto de los secos. Al cabo de un año verás el patrón: lluvia pareja todo el año, una estación húmeda y una seca, o veranos secos. Eso te dice si tendrás que almacenar agua y cuándo sembrar para que las plántulas alcancen la lluvia.
 4. **Registra el calor.** Marca los días en que hace demasiado calor para trabajar al mediodía. Ese bloque de semanas es cuando las plantas de raíces poco profundas más necesitan riego, y cuando todo se seca más rápido para almacenarlo.

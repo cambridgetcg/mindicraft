@@ -12,9 +12,9 @@ You will not finish it. A village is planted like a tree: you do the first seaso
 
 ## You need
 
-- **People — roughly 20 to 150.** Fewer than 20, and one bad season or feud can end it; more than 150, and strangers appear before the habits are set.
+- **People — roughly 20 to 150.** Fewer than 20, and one bad season or feud can end it; many more than 150, and strangers appear before the habits are set. The 150 is a rule of thumb, not a proven limit.
 - **A year of food, or a plan for one.** The first harvest often fails or comes late, and hunger is the number one village-killer.
-- **Water you have tested through the seasons.** A spring or stream that runs in the driest month, not just the wet one.
+- **Water you have tested through the seasons.** A spring or stream that runs in the driest month, not just the wet one. Flowing is not the same as safe: boil what you drink (a rolling boil for 1 minute, 3 minutes above about 1,000 meters), and keep latrines and animal pens downhill of the water, at least 30 meters away, 50 where there is room. Boiling kills germs but does not take out mine waste or farm chemicals, so look at what lies upstream too.
 - **The three skills from the earlier chapters, in living heads.** A builder of shared works, a grower and storer of grain, and the habit of council.
 - **A clear claim to the land.** Agreed with neighbors, rulers, or whoever else believes they own it. A village built on a disputed claim is a war waiting.
 - **Written first rules.** Even ten lines: how decisions are made, how newcomers join, how someone may leave with their fair share.

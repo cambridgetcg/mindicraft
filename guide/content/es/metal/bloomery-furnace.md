@@ -27,20 +27,20 @@ Una fogata gasta su calor en el cielo. Un horno de fundición es una chimenea de
    - No añadas más de unos 15 cm de altura por día, para que cada anillo se afirme antes de cargar el siguiente. Alisa cada unión con los dedos mojados.
    - Detente a 1 o 1.2 m de alto — la altura del pecho. Más alto tira mejor, pero se agrieta más fácil; este es el tamaño honesto para empezar.
 5. Deja dos aberturas mientras construyes:
-   - El agujero de la tobera, a 15–20 cm sobre el piso, del tamaño justo para que el tubo de arcilla lo atraviese apuntando ligeramente **hacia abajo**, hacia adentro del horno.
+   - El agujero de la tobera, a 20–30 cm sobre el piso, del tamaño justo para que el tubo de arcilla lo atraviese apuntando ligeramente **hacia abajo**, hacia adentro del horno.
    - Un arco al frente, en la base, de unos 15 cm de ancho y 20 cm de alto: tu puerta para rastrillar ceniza, escoria y metal. Durante una fundición se tapa con ladrillos y arcilla.
-6. Asienta la tobera en su agujero y sella alrededor con arcilla. La boquilla del fuelle se encuentra con el extremo exterior de la tobera: la madera se queda afuera, la arcilla aguanta el calor.
+6. Asienta la tobera en su agujero y sella alrededor con arcilla. La boquilla del fuelle sopla dentro del extremo exterior de la tobera, con un poco de espacio libre alrededor: la madera se queda afuera, la arcilla aguanta el calor.
 7. Sécalo despacio. Deja que se seque al aire mientras construyes, y luego deja reposar el horno terminado dos o tres días. Después enciende un fuego pequeño adentro y mantenlo pequeño medio día antes de dejarlo crecer. Secar despacio es casi toda esta semana.
 8. Haz una prueba de fuego antes de meter mineral: llénalo de carbón, tapa el arco y bombea. En menos de una hora la pared se siente tibia y el punto donde pega el chorro de aire brilla adentro de un blanco amarillento. Ahora sí está probado.
 
 ## Cuidado
 
-- **Monóxido de carbono, desde el primer fuego.** Hasta los fuegos de secado y de prueba hacen que la chimenea exhale por su boca un gas venenoso invisible y sin olor. Construye y enciende este horno **solo al aire libre** — un techo contra la lluvia está bien, paredes no; un horno metido en un cobertizo o bajo un alero es una trampa. Párate del lado desde donde sopla el viento, y nunca te inclines sobre la boca de un horno encendido para mirar adentro. Un dolor de cabeza o un mareo mientras trabajas significan aire malo, no cansancio: aléjate al aire limpio.
+- **Monóxido de carbono, desde el primer fuego.** Hasta los fuegos de secado y de prueba hacen que la chimenea exhale por su boca un gas venenoso invisible y sin olor. Construye y enciende este horno **solo al aire libre** — un techo contra la lluvia está bien, paredes no; un horno metido en un cobertizo o bajo un alero es una trampa. Párate del lado desde donde sopla el viento, y nunca te inclines sobre la boca de un horno encendido para mirar adentro. Dolor de cabeza, mareo, náusea o confusión mientras trabajas significan aire malo, no cansancio: primero todos al aire limpio, quédense ahí, y después busquen ayuda.
 - **Reventones de vapor.** El agua atrapada en la arcilla se vuelve vapor cuando se calienta rápido, y el vapor puede hacer saltar esquirlas calientes de la pared — o volarle un pedazo entero. Seca despacio; empieza siempre suave cualquier fuego. Esta es la única regla que duele si te la saltas.
 - **Van a aparecer grietas.** Las grietas finas como un cabello son normales: párchalas con arcilla blanda con desgrasante. Una grieta ancha que atraviesa la pared significa poco desgrasante o demasiada prisa: párchala, y mezcla más paja la próxima vez.
-- **La altura de la tobera importa.** Muy baja, y se ahoga en ceniza y escoria; muy alta, y el fondo se queda frío y tu metal se congela entre los desechos. Mantenla a 15–20 cm sobre el piso.
+- **La altura de la tobera importa.** Muy baja, y se ahoga en ceniza y escoria; muy alta, y el fondo se queda frío y tu metal se congela entre los desechos. Mantenla a 20–30 cm sobre el piso.
 - **Construir demasiado rápido** hace que la pared húmeda se desplome bajo su propio peso. Quince centímetros por día se siente lento. Es más rápido que reconstruir.
-- **Fuego sobre tu cabeza.** La boca de la chimenea escupe chispas. Despeja las ramas y los techos que queden encima, ten agua y un montón de arena al alcance, y nunca te inclines sobre la boca de un horno en marcha: puede eructar llamas.
+- **Fuego sobre tu cabeza.** La boca de la chimenea escupe chispas. Despeja las ramas y los techos que queden encima, y todo lo que pueda arder en 5 m a la redonda; ten agua y un montón de arena al alcance, y nunca te inclines sobre la boca de un horno en marcha: puede eructar llamas.
 
 ## Cómo funciona
 

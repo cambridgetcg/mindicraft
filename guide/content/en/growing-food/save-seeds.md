@@ -33,16 +33,17 @@ One jar of dry seeds, kept safe through winter, is a whole garden waiting to hap
 5. **Dry the seeds hard.** Spread them one layer deep on cloth, in shade with moving air — not hot sun, which can cook them. Stir daily. Small seeds take about a week; big beans and squash seeds take two to three.
    - Test: a truly dry bean shatters when hit with a stone instead of squashing. A dry squash seed snaps, not bends.
 6. **Jar and label.** Put fully dry seeds in a dry jar with a tight lid. Write the plant name and the year. Add a small cloth bag of dry ash or well-toasted rice to catch stray dampness if you have it.
-7. **Store cool, dry, and dark** — a cellar, a buried pot, the coldest corner of the house. Cool and dry is the whole secret. Most seeds kept this way last 2–5 years.
+7. **Store cool, dry, and dark** — a cellar, a buried pot, the coldest corner of the house. Cool and dry is the whole secret. Most seeds kept this way last 2–5 years; corn is short-lived, so plan on two.
 8. **Test before spring.** A few weeks before planting, roll 10 seeds in a damp cloth and keep it warm. If 7 or more sprout in one to two weeks, your seeds are good.
 
 ## Watch out
 
 - **Damp seeds rot or sprout in the jar.** If in doubt, dry longer. A seed sealed up wet is a seed lost.
 - **Heat kills seeds.** Never dry them over a fire or in strong midday sun. Warm hand-heat is fine; too-hot-to-hold is death.
-- **Saving from the worst plants.** It is tempting to eat the best and seed the rest. Do the opposite, or your crop gets weaker every year.
+- **Saving from the worst plants.** It is tempting to eat the best and seed the rest. Do the opposite, or your crop gets weaker every year. Corn needs many parents: save from at least 50 good plants, not only the best few, or the line weakens.
 - **Some plants take two years to make seed.** Carrots, onions, beets, and cabbage grow a root or head the first year and only flower the second. Keep a few of the best through winter and replant them.
-- **Neighbors cross.** Two kinds of squash or corn growing close together will mix their seeds. If purity matters, grow one kind, or keep kinds far apart.
+- **Neighbors cross.** Two kinds of squash or corn growing close together will mix their seeds. If purity matters, grow one kind, or keep kinds 250 to 800 m apart.
+- **Bitter squash is poison.** Squash that has crossed with a wild or ornamental gourd can bear fruit that looks normal and makes you badly ill, and cooking does not cure it. Save squash seed only where no gourd or wild squash grows within 800 m. When you eat fruit grown from saved seed, taste a raw crumb first: if it is bitter, spit it out and throw away the fruit, its seeds, and the plant.
 - **Mice and weevils love a seed jar.** Use tight lids, check monthly, and if you see tiny holes in beans, spread everything out, re-dry, and pick out the damaged ones.
 
 ## How it works

@@ -1,6 +1,6 @@
 ---
 title: Stop, breathe, take stock
-summary: Slow your breathing, check what you have and what hurts, and make a simple plan before doing anything else.
+summary: Slow your breathing, check what you have and what hurts, and make a simple plan before you go anywhere.
 difficulty: easy
 time: ten minutes
 needs: []
@@ -18,6 +18,8 @@ The good news: calm is not a personality trait. It is a procedure, and this is i
 
 ## Steps
 
+**If anyone is bleeding hard or cannot breathe, deal with that first.** Press firmly on the bleeding with cloth and keep pressing. Come back here once it is under control.
+
 1. **Stop moving.** Sit down if the ground is safe and dry enough. Movement feeds panic; stillness starves it. Say out loud: "I am stopping to think." Sounds silly, works anyway.
 2. **Slow your breathing.** Breathe in through your nose for a count of 4, then out slowly through your mouth for a count of 6, like blowing gently on hot soup. Do this 10 times — about two minutes. The long, slow out-breath is the part that tells your body the emergency signal can stand down.
 3. **Check your body, head to toe.** Run your hands over yourself and look: bleeding, pain, anything that will not move right, wet clothes, numb fingers or toes. Press firmly on any heavy bleeding with cloth and keep pressing. Small injuries get noted now, treated soon — and get real medical care as soon as you possibly can.
@@ -29,11 +31,11 @@ The good news: calm is not a personality trait. It is a procedure, and this is i
 
 ## Watch out
 
-- **Walking before thinking.** The urge to *do something* — usually to walk fast in a guessed direction — is the most common and most costly mistake. It burns energy, causes falls, and moves you away from the place searchers will check. Sit first. Ten minutes of stillness has never killed anyone; ten minutes of running has.
+- **Walking before thinking.** The urge to *do something* — usually to walk fast in a guessed direction — is the most common and most costly mistake. It burns energy, causes falls, and moves you away from the place searchers will check. Sit first. In a safe spot, with nobody bleeding hard, ten minutes of stillness costs you almost nothing; ten minutes of running has killed people.
 - **Ignoring small problems.** A pebble in a shoe becomes a blister becomes a foot you cannot walk on. A damp sock becomes numb toes. Fix small things now, while they are small.
 - **Making a ten-part plan.** Big plans collapse and take your morale with them. One sentence, one or two goals, then re-plan when those are done.
 - **Doing this once and never again.** Take stock again whenever anything changes — weather turns, someone gets hurt, you arrive somewhere new. The procedure is reusable forever.
 
 ## How it works
 
-Fear triggers a body alarm that speeds the heart, dumps sugar into the blood, and narrows attention for fighting or fleeing — brilliant for escaping a predator, terrible for planning. Breathing is the one alarm wire you can reach by choice: a slow out-breath activates the body's own calming signal, and the alarm winds down within minutes. Once the alarm quiets, the planning part of your mind comes back online — and that is the tool every other page of this guide depends on.
+Fear triggers a body alarm that speeds the heart, dumps sugar into the blood, and narrows attention for fighting or fleeing — brilliant for escaping a predator, terrible for planning. Breathing is the one alarm wire you can reach by choice: a slow out-breath activates the body's own calming signal, and for many people the alarm eases within minutes. Once the alarm quiets, the planning part of your mind comes back online — and that is the tool every other page of this guide depends on.

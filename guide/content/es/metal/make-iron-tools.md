@@ -41,6 +41,7 @@ Haz los proyectos en este orden. Cada uno enseña un movimiento que el siguiente
 
 ## Cuidado
 
+- **La chatarra con recubrimiento suelta veneno.** Si usas chatarra en vez de hierro de lupia, nunca calientes una pieza con una capa gris brillante de zinc (galvanizado), con otro baño de metal o con pintura. Los humos del zinc dan fiebre, náusea y tos, y el baño de cadmio puede envenenarte sin aviso.
 - **Punzonar sin agujero de respaldo** abolla tu yunque y atasca el punzón. Empuja siempre el último tramo del agujero sobre el agujero del bloque, y voltea la pieza para punzonar desde ambos lados — el agujero queda más limpio y sin grietas.
 - **Todavía no adelgaces el filo del cuchillo.** Un filo delgado como papel se agrietará o se desmoronará en el temple, que viene después. Déjalo grueso como el canto de una moneda; el afilado llega después del tratamiento con calor.
 - **Este cuchillo todavía está blando.** Recién salido del yunque cortará, pero se desafilará rápido y se doblará. Es lo esperado — la siguiente guía lo arregla.

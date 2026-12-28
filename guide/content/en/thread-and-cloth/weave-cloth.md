@@ -22,7 +22,7 @@ The work is slow and honest — a hand's-width of cloth per hour is good going a
 ## Steps
 
 1. Warp the frame: tie your strong thread to a bottom corner, run it up over the top edge's first notch, down to the bottom's first notch, and back up — zigzagging until the frame is filled — then tie off.
-   - Every thread should be tight as a guitar string, at the same tension — press them; they should all give equally.
+   - Every thread should feel firm and spring back a little under your palm, all at the same tension — press them; they should all give equally.
 2. Weave a spacer first: two or three rows of thick scrap yarn or thin sticks at the very bottom, to spread the warp evenly and give a straight starting edge.
 3. Weave the first true row: with the weft on your shuttle stick, go over the first warp thread, under the second, over the third — repeat to the far side.
    - The sword stick makes this fast: weave the flat stick itself over-under across the warp, then turn it on edge. It holds a tunnel open (called the shed), and the shuttle slides through in one push.

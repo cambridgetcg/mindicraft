@@ -8,7 +8,7 @@ needs: [make-cordage]
 
 Water is heavy — one litre weighs one kilogram — and you need two to four litres a day just for drinking, more in heat or hard work. If you can only drink at the stream, the stream owns you: every camp and every journey bends around it. A bottle sets you free, and a stored supply means a sick day or a dry spell does not become an emergency.
 
-Nature already makes containers. Gourds grow into bottles, bark folds into buckets, bamboo comes pre-divided into sealed cups — and rain, the cleanest water you will ever get for free, just needs something spread out to catch it.
+Nature already makes containers. Gourds grow into bottles, bark folds into buckets, bamboo comes pre-divided into sealed cups — and rain, free water from the sky, just needs something spread out to catch it, and a boil before you drink it.
 
 ## You need
 
@@ -32,6 +32,7 @@ Nature already makes containers. Gourds grow into bottles, bark folds into bucke
 3. **Cut a bamboo canteen.** Saw through the stalk just *below* one node, and again just below the *next* node up: the lower node stays inside your piece as the sealed bottom, and the top cut — made before the next node — leaves the mouth open. Bind a cordage ring around the rim so it does not split, and add a sling.
 4. **Catch rain.** Stretch your cloth or tarp at a slant between sticks, with the low corner draining into a container. No cloth? Angle big leaves into a chain, each dripping into the next.
    - After a dry spell, let the first minutes of rain wash the dust off your catcher before you start collecting.
+   - Rain that has run over cloth, bark, leaves, or a roof is raw water: it picks up dust, germs, and droppings on the way. Boil it before you drink it.
 5. **Set up storage at camp.** Keep the main supply off the ground on stones or a rack, in shade, every mouth covered — a tied-down cloth at minimum, a fitted lid or plug when you can.
 6. **Split your water into two families and mark them.** Boiled drinking water in one set of vessels, raw washing water in another; never mix them, and pour out rather than dipping in.
 

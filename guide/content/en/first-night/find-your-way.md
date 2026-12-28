@@ -6,7 +6,7 @@ time: a day
 needs: []
 ---
 
-You can go a night without fire and days without food, but you cannot afford to lose your camp. Without a reference point, people really do walk in circles, drifting to one side without feeling it. The fix costs nothing: the sun and stars move in a fixed pattern, and one day of practice makes them your compass.
+You can go a night without fire and days without food, but you cannot afford to lose your camp. When they cannot see the sun or a landmark, people really do walk in circles, wandering now left, now right, without feeling it. The fix costs nothing: the sun and stars move in a fixed pattern, and one day of practice makes them your compass.
 
 ## You need
 - The sun, on a day clear enough to cast a shadow.
@@ -21,7 +21,8 @@ You can go a night without fire and days without food, but you cannot afford to 
    - Push the stick upright into flat, open ground.
    - Put a stone exactly at the tip of its shadow.
    - Wait 15–30 minutes, then put the second stone at the shadow tip's new spot.
-   - The line between the stones runs west to east — the first stone is the west end. Stand with the first stone at your left foot and the second at your right: you are facing north. This works in both hemispheres.
+   - The line between the stones runs west to east — the first stone is the west end. Stand with the first stone at your left foot and the second at your right: you are facing roughly north. This works in both hemispheres, but not beyond the polar circles.
+   - For a truer line, mark the shadow tip in the morning and draw an arc around the stick through that mark. In the afternoon, mark where the shadow tip touches the arc again. The line between these two marks runs west to east.
 3. Use the sun for rough directions in between: it rises roughly east and sets roughly west everywhere. "Roughly" can be off by a lot in midsummer and midwinter; when the answer matters, use the stick.
 4. Aim for lines, not points. Walk toward something long you cannot miss — a stream, a ridge, a shoreline. A feature like this is called a handrail: even if you drift, you will still hit it, then follow it home.
 5. Mark your trail as you go. At every place you could choose wrongly on the way back — a fork, a slope change — leave a mark: three stacked stones, or a snapped branch pointing home. Place marks so they are visible from the return direction, not just the way you came.

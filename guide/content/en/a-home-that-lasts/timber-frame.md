@@ -24,7 +24,7 @@ The whole craft comes down to three ideas: joints that lock wood to wood, triang
 ## Steps
 
 1. **Draw the plan on the ground, full size.** A rectangle about 3 by 4 paces is a fine first house. Check it is square with the diagonal trick: measure both corner-to-corner diagonals with a cord — when they are equal, the corners are true.
-2. **Protect the post feet before anything goes in the ground.** Wood rots where damp and air meet. Char the bottom knee-length of each post in a fire until the surface is blackened all round — charcoal resists rot — or, better, stand posts on flat stones at ground level instead of burying them.
+2. **Protect the post feet before anything goes in the ground.** Wood rots where damp and air meet. Use only lasting heartwood (the darker core of the tree) and, best of all, stand the posts on flat stones at ground level instead of burying them. Do not char the feet: that does not keep rot out, it only thins the post at ground level, just where it must be strongest.
 3. **Set the posts.**
    - Dig each hole knee-deep, a bit wider than the post.
    - Drop in a flat stone for the post to stand on (so it doesn't sit in wet soil).
@@ -42,7 +42,7 @@ The whole craft comes down to three ideas: joints that lock wood to wood, triang
 ## Watch out
 
 - **Raising is the danger day.** Beams overhead can fall; lift with your legs, keep everyone on the same side, agree on the words ("up — hold — down") before you lift, and never stand under a beam that is not yet pegged.
-- **Buried untreated posts rot at the ground line in a few years** — the house then stands on rotten ankles. Char the feet, stand them on stones, and slope the earth so water runs away from every post.
+- **Buried untreated posts rot at the ground line in a few years** — the house then stands on rotten ankles. Stand them on stones, slope the earth so water runs away from every post, and once a year scrape the soil away and look for rot at ground level.
 - **Skipping braces because "it feels solid today."** Green lashings loosen and soil settles. The first big wind finds every missing triangle. Brace every corner, both directions.
 - **Knots and cracks in a post carry the whole house.** Put your cleanest, straightest wood in the posts and plates; use knotty pieces for braces and short bits.
 - **A frame out of square fights you forever** — nothing after it fits. Re-check the diagonals after the posts are set and again after the plates go on, while things can still be nudged.
@@ -50,4 +50,4 @@ The whole craft comes down to three ideas: joints that lock wood to wood, triang
 
 ## How it works
 
-Wood is hugely strong along its length — a finger-thick peg can hang a person — but joints are where frames live or die. A lap joint makes two sticks share the same space so load passes through wood, not just through rope. Pegs lock the joint; the triangle braces do the rest, because a triangle is the one shape that cannot change without a side breaking. Post, beam, peg, triangle: that skeleton has held roofs up for five thousand years.
+Wood is hugely strong along its length — a finger-thick peg can hang a person — but joints are where frames live or die. A lap joint makes two sticks share the same space so load passes through wood, not just through rope. Pegs lock the joint; the triangle braces do the rest, because a triangle is the one shape that cannot change without a side breaking. Post, beam, peg, triangle: people have been jointing timber for more than seven thousand years.

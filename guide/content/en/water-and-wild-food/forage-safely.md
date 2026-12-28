@@ -37,7 +37,7 @@ The wild is full of food — and salted through it, a few plants that can kill a
 - **Hunger is the real poison-pusher.** Nearly every foraging death starts with "we were hungry and it looked right." Decide now, on a full stomach, that the rule holds on the worst day. A hungry day is survivable; hemlock is not.
 - **Children eat with their eyes.** Bright berries look like candy. Teach the rule as a game: name it fully, or bring it to a grown-up — never mouth-first.
 - **"I feel fine" can be a trap.** Some poisons — above all the deadly mushrooms — show nothing for hours.
-- **If poisoning is suspected:** stop eating, keep the person resting and sipping safe water, keep a sample of the plant, and get real medical care fast — a doctor, a poison line, any trained help. No folk antidotes; speed to real care saves people.
+- **If poisoning is suspected:** stop eating, and give nothing more to eat or drink unless a doctor or poison line says so. Do not try to make the person vomit: they could choke. Keep them resting, and if they grow drowsy or pass out but still breathe, lay them on their side and keep watching their breathing. If it stops, push on the chest at once, as step 3 of "Know when to go for real help" shows. Keep a sample of the plant, and get real medical care fast — a doctor, a poison line, any trained help. No folk antidotes; speed to real care saves people.
 
 ## How it works
 

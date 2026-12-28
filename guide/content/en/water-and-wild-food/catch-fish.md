@@ -30,12 +30,13 @@ Two tools, two days. Day one: hook and hand line. Day two: the funnel trap.
    - Tie the funnel into the basket mouth, pointing inward, so the trap has an easy way in and a hard way out.
 6. **Set the trap in moving water.** Place it in a narrow channel with the funnel mouth facing downstream, so fish nosing their way upstream swim straight in. Pile rocks or push in sticks on both sides — a fence called a weir — so the trap is the only way through. Weigh it down with stones. Drop bait inside. In still water, just sink it baited near weeds.
 7. **Check the trap every morning and evening.** Take your catch, re-bait, reset.
-8. **Cook every fish fully.** Gut it (slit the belly, remove the innards), then roast or boil until the flesh is opaque and flakes apart. Freshwater fish especially can carry parasites — worms killed only by real cooking. No raw freshwater fish, ever.
+8. **Cook every fish fully.** Gut it (slit the belly, remove the innards), then roast or boil until the flesh is opaque and flakes apart. Freshwater fish especially can carry parasites — worms killed only by real cooking. No raw freshwater fish, ever. And cooking does not make every sea fish safe: read "Watch out" before you eat one.
 
 ## Watch out
 
 - **Pulling too soon on the hand line.** A gorge hook only works after the bait is swallowed. Nibbles mean wait; a steady pull means strike.
 - **Raw or rare freshwater fish.** Parasites in raw fish can live in you for years. Cook until it flakes; no exceptions.
+- **Sea fish that no cooking makes safe.** Never eat pufferfish, porcupine fish, or ocean sunfish. In warm seas leave the big reef hunters alone, such as barracuda, grouper, and moray eel, and never eat the head, guts, liver, or roe of any reef fish. Mackerel, tuna, sardines, and herring grow a poison when they lie warm: chill them the moment they are caught, or cook and eat them straight away. You can seldom see, smell, or taste these poisons, and no cooking, salting, or smoking takes them out.
 - **Fish spines and gill covers.** Many fish have sharp defensive spines. Grip firmly across the body behind the head, and treat any puncture like a dirty wound: wash it well.
 - **Deep or fast water.** No fish is worth being swept away, and cold water steals your strength in minutes. Set traps where the water is below your knees.
 - **A trap that gaps.** Fish escape through any hole wider than two fingers. Weave tight, and check the funnel-to-basket joint first when a baited trap comes up empty.

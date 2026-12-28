@@ -6,7 +6,7 @@ time: una temporada
 needs: [plant-and-tend, read-seasons]
 ---
 
-Las verduras te alimentan hoy. El grano te alimenta en febrero. El trigo, la cebada y el maíz son pastos cuyas semillas son paquetitos densos de comida que, bien secos, duran años — por eso todos los pueblos sedentarios de la Tierra construyeron su vida alrededor de un campo de grano. Una buena parcela, de unos 10 por 10 pasos, puede dar suficiente para hornear pan durante semanas.
+Las verduras te alimentan hoy. El grano te alimenta en febrero. El trigo, la cebada y el maíz son pastos cuyas semillas son paquetitos densos de comida que, bien secos y en un lugar fresco, duran años — por eso todos los pueblos sedentarios de la Tierra construyeron su vida alrededor de un campo de grano. Una buena parcela, de unos 10 por 10 pasos, puede dar suficiente para hornear pan durante semanas.
 
 El grano se cultiva distinto que una cama de verduras: lo siembras tupido, todo de una vez, te olvidas de él por meses, y luego lo cosechas todo de una vez. El trabajo es pesado al principio y al final, y ligero en medio.
 
@@ -21,14 +21,14 @@ El grano se cultiva distinto que una cama de verduras: lo siembras tupido, todo 
 
 ## Pasos
 
-1. **Elige el grano según tu lugar.**
-   - Cebada: la más resistente y la más rápida (unos 90–110 días), aguanta suelo pobre y frío. El mejor primer grano.
-   - Trigo: el grano del pan, unos 100–130 días para el trigo de primavera. El trigo de invierno se siembra en otoño, duerme bajo el frío y madura a principios del verano siguiente.
-   - Maíz: necesita calor y 100–140 días sin heladas, pero da la mayor cantidad de comida por semilla.
+1. **Elige el grano según tu lugar.** Los días cambian con la variedad y el clima, así que cuenta con el plazo largo.
+   - Cebada: la más resistente y a menudo la más rápida (unos 90–150 días), aguanta suelo pobre y frío. El mejor primer grano.
+   - Trigo: el grano del pan, unos 100–150 días para el trigo de primavera. El trigo de invierno se siembra en otoño, duerme bajo el frío y madura a principios del verano siguiente.
+   - Maíz: necesita calor y 100–180 días sin heladas, pero da la mayor cantidad de comida por semilla. No vivas solo de maíz (mira Cuidado).
 2. **Despeja y rompe el terreno** cuando la tierra esté húmeda pero no lodosa. Corta las malezas, afloja con pala o azadón los 10–15 cm de arriba, deshaz los terrones y rastrilla hasta dejarlo más o menos parejo. Si tienes estiércol viejo o composta, incorpóralos.
 3. **Siembra.**
    - Trigo y cebada: esparce la semilla a mano, pareja, recorriendo la parcela en dos direcciones para que caiga tupida — las semillas a uno o dos anchos de pulgar entre sí. La siembra tupida les quita la luz a las malezas.
-   - Maíz: planta las semillas una por una, a 3–5 cm de profundidad, a un pie (30 cm) de distancia, en un bloque de hileras cortas — nunca en una sola línea larga. El polen del maíz viaja con la brisa, y un bloque lo atrapa; una sola hilera da mazorcas medio vacías.
+   - Maíz: planta las semillas una por una, a 3–5 cm de profundidad, a un pie (30 cm) de distancia, en un bloque de hileras cortas — nunca en una sola línea larga. El polen del maíz viaja con la brisa, y un bloque lo atrapa; una sola hilera da mazorcas medio vacías. Otra manera probada: de seis a ocho granos juntos en un montículo, con los montículos a 1.2 m entre sí en ambos sentidos. Donde la tierra de arriba se seca, siembra más hondo, más o menos el largo de un dedo.
 4. **Tapa la semilla.** Arrastra un rastrillo o una rama con hojas sobre la parcela para que el trigo y la cebada queden a 2–3 cm bajo tierra. Aprieta la tierra con los pies o con una tabla — la semilla que toca tierra firme y húmeda germina mejor.
 5. **Vigila con más empeño la primera semana y en la maduración.** Los pájaros arrancan la semilla que está brotando; todo el mundo se come el grano maduro. Cerca, espanta y revisa a diario en esos dos momentos.
 6. **Desyerba una o dos veces al principio.** Cuando el grano mida una mano de alto, arranca las malezas más grandes. Después de que el grano cierre sobre el suelo, se defiende casi solo.
@@ -42,6 +42,7 @@ El grano se cultiva distinto que una cama de verduras: lo siembras tupido, todo 
 - **El suelo encharcado pudre la semilla.** Si los charcos duran un día después de la lluvia, elige otro terreno o cava primero unas zanjitas de drenaje.
 - **Una siembra demasiado rala cría malezas en vez de grano.** Ante la duda, siembra más tupido — al grano le gusta apretujarse.
 - **El vuelco:** la lluvia y el viento pueden tumbar el grano alto y sobreabonado. No pongas estiércol de más; cosecha rápido las zonas tumbadas antes de que el grano germine en el suelo.
+- **No vivas solo de maíz.** Quien come casi solo maíz puede enfermar de pelagra, un mal por falta de la vitamina niacina, a menos que el maíz se cueza antes con cal, como se hace desde hace siglos en México y Centroamérica. Cómelo con frijoles, leche, carne o pescado. La cal quema la piel y los ojos: aprende esa cocción de alguien que la conozca.
 - **Si no apartas nada, siembras una sola vez en la vida.** Antes de comer nada de la cosecha, separa la semilla del próximo año — los granos más llenos, al menos tanto como sembraste.
 
 ## Cómo funciona

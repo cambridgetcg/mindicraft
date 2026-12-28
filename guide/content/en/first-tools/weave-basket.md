@@ -15,7 +15,7 @@ The whole craft is one move, repeated: a thin rod goes in front of one upright s
 - **30 to 40 long thin shoots** — willow is best; hazel, dogwood, or bramble (thorns stripped) also work. Look for shoots that grew in one year: straight, no side branches, about pencil-thick, at least arm-long. Test one: it should bend around your wrist without snapping.
 - **6 thicker rods** — thumb-thick and about a forearm long, for the base cross that everything else builds on.
 - **A knife or a sharp stone flake** — to cut and trim ends.
-- **Water** — fresh-cut ("green") shoots bend right away. Shoots cut more than a day or two ago are stiff; soak them fully underwater for a day or more first.
+- **Water** — fresh-cut ("green") shoots bend right away. Once shoots have dried they are stiff; soak them fully underwater first, a day or more for thin ones, sometimes a week or more for thick ones, then keep them wrapped in an old cloth for about a day.
 
 ## Steps
 
@@ -31,10 +31,10 @@ The whole craft is one move, repeated: a thin rod goes in front of one upright s
 
 ## Watch out
 
-- **Rods that snap** are too dry. Don't fight them — soak them a full day, or cut fresh ones.
-- **An even number of uprights** breaks the pattern: the weave lands on the same side every round and nothing locks. Always odd.
+- **Rods that snap** are too dry. Don't fight them — soak them longer (thick ones can need a week), or cut fresh ones.
+- **An even number of uprights** breaks the pattern when you weave with one shoot: it lands on the same side every round and nothing locks. Keep it odd. If you are stuck with an even number, pass the shoot behind two uprights together once each round.
 - **Loose weaving** makes a floppy basket that spills. Pack every row down hard before starting the next.
-- **Green rods shrink as they dry**, so a snug new basket loosens a little. Weave tighter than feels necessary.
+- **Green rods shrink as they dry**, so a basket of fresh-cut rods turns wobbly and weak. Weave tighter than feels necessary. For a basket that must last, let cut willow half-dry for six to eight weeks and weave it then: it still bends, and it holds better.
 - **Cut ends are sharp** and sit at eye height while you work. Trim points as you go, not just at the end.
 
 ## How it works

@@ -12,7 +12,7 @@ The sea is full of it. Every bucket of seawater is about one part salt in thirty
 
 ## You need
 
-- **Salty water.** Seawater is the usual source. Inland, look for salt springs — water that tastes clearly salty — or salty pools where animals gather to lick the ground. Taste is your test: if the water tastes strongly of salt, it will make salt.
+- **Salty water.** Seawater is the usual source. Inland, look for salt springs — water that tastes clearly salty — or salty pools where animals gather to lick the ground. Taste tells you that there is salt in it. It cannot tell you that the salt is safe: some inland salt holds poisons such as barium, which struck several hundred people in one district of China with sudden paralysis. Use an inland spring only if people nearby have long eaten its salt; if not, trade for sea salt.
 - **Clean water, not harbour water.** Take seawater from an open shore with waves, away from river mouths, camps, and anything dead or foul. What is in the water ends up in your salt.
 - **A wide clay pot** — or several. Wide beats deep, because water leaves from the surface. This is why cooking in pots comes first.
 - **A cloth or tight basket to filter with** — to strain out sand, weed, and small creatures before boiling.
@@ -37,6 +37,7 @@ The sea is full of it. Every bucket of seawater is about one part salt in thirty
 - **Dirty water makes dirty salt.** Never use water from harbours, stagnant pools, or anywhere that smells bad. Everything bad in the water concentrates as it boils down.
 - **Burning the salt at the end.** Strong fire on nearly-dry salt scorches it bitter and brown and can crack your pot. Finish slow, on coals, stirring.
 - **A bitter aftertaste in the very last liquid.** The final spoonfuls of liquid that refuse to crystallise hold the sea's bitter salts. If your salt tastes bitter, pour that last liquid off before the final drying next time.
+- **Home-made salt holds very little iodine.** Your body needs iodine, above all in pregnancy and childhood, when a child's brain is growing. If this is the salt you live on, eat sea fish or a little seaweed, or drink boiled milk, and use iodized salt when you can get it.
 - **Cracked pots.** Clay pots hate sudden heat changes and hate boiling dry. Keep liquid in the pot until the very end, and warm pots gently.
 - **Running out of firewood halfway.** Half-boiled brine left standing just waits for you, so no harm — but gather twice the wood you expect before you start.
 

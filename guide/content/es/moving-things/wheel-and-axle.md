@@ -6,7 +6,7 @@ time: una semana
 needs: [fell-and-split-wood, carve-wood-tools]
 ---
 
-Una rueda parece obvia y no lo es en absoluto. Las primeras ruedas de verdad no eran rebanadas de tronco — una rebanada de tronco se agrieta siguiendo sus anillos de crecimiento en cuestión de semanas. Eran discos armados con tres tablones unidos borde con borde, y eso es exactamente lo que vas a construir. Junto con un eje — la barra redonda sobre la que gira la rueda — convierte el arrastrar en rodar, y el empujón de una sola persona en una carreta llena en movimiento.
+Una rueda parece obvia y no lo es en absoluto. Las primeras ruedas de verdad no eran rebanadas de tronco — una rebanada de tronco se agrieta siguiendo sus anillos de crecimiento en cuestión de semanas. Eran discos armados con dos o tres tablones unidos borde con borde, y eso es exactamente lo que vas a construir. (La más antigua que se ha encontrado, de más de cinco mil años, tiene dos tablones y estaba fija a su eje, así que giraban juntos. Aquí la rueda gira sobre el eje.) Junto con un eje — la barra redonda sobre la que gira la rueda — convierte el arrastrar en rodar, y el empujón de una sola persona en una carreta llena en movimiento.
 
 Tómate la semana completa. Una rueda que "gira pareja" — que da vueltas sin bambolearse ni brincar — es la diferencia entre una herramienta y un montón de leña, y esa precisión nace del ajuste paciente, no de la fuerza.
 

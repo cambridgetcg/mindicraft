@@ -19,6 +19,7 @@ Pero el agua también es el asesino más rápido de toda esta guía. Una balsa e
 - **Mucha cuerda fuerte** — 20 a 30 metros como mínimo. Soga de verdad, o cordaje de fibra vegetal bien hecho. Cada amarre en el que escatimes es un tronco que se va sin ti.
 - **Una pértiga para empujar**, de 3 a 4 metros de largo, para moverte en agua poco profunda, más un remo tosco por si el agua es más honda que la pértiga.
 - **Un cuchillo o un hacha** para hacer las muescas en los troncos.
+- **Un chaleco salvavidas para cada persona, puesto.** Sin chaleco no se cruza.
 - **Un ayudante, si es posible.** Las balsas pesan mucho, y alguien debería vigilar desde la orilla en la primera flotada.
 
 ## Pasos
@@ -28,15 +29,15 @@ Pero el agua también es el asesino más rápido de toda esta guía. Una balsa e
 3. **Tiende los troncos uno junto al otro**, alternando los extremos gruesos (el extremo grueso de un tronco a la izquierda, el del siguiente a la derecha) para que la balsa quede pareja.
 4. **Haz muescas en los troncos** donde irán los palos transversales — un corte plano y poco profundo en la parte de arriba de cada tronco, cerca de cada extremo. Los palos asentados en muescas no pueden rodar.
 5. **Amarra los palos transversales.** En cada punto de cruce, haz un amarre cuadrado: pasa la cuerda por encima del palo y por debajo del tronco, alternando direcciones, 6 a 8 vueltas bien apretadas, luego 2 a 3 vueltas de ajuste — vueltas que rodean el propio amarre para apretarlo — y remata con dos cotes.
-   - Moja la cuerda antes de atar si es de fibra vegetal; al secarse encoge y agarra más fuerte.
+   - Ata la cuerda de fibra vegetal seca y bien apretada: mojada se acorta, y al secarse se afloja. Revisa otra vez cada amarre justo antes de apartarte de la orilla.
 6. **Agrega un segundo par de palos transversales por debajo** si te sobra cuerda, reflejando los de arriba, para que cada tronco quede emparedado. Esa es la diferencia entre una balsa y un montón suelto.
 7. **Prueba en vacío.** Empuja la balsa al agua atada a una cuerda, déjala reposar, jálala de vuelta. Busca troncos que floten hundidos o amarres que se hayan aflojado.
 8. **Prueba con carga, en la parte baja.** Párate sobre ella con el agua a la altura de las rodillas. Debería sostenerte con la cubierta al nivel del agua o por encima. Si el agua pasa por encima, agrega otro tronco — no te "arriesgues".
-9. **Cruza de rodillas o sentado, cerca del centro.** Empuja con la pértiga contra el fondo en agua poco profunda; rema en la más honda. Mantén la carga atada a la balsa, y a ti mismo suelto — nunca te ates a ella.
+9. **Cruza de rodillas o sentado, cerca del centro.** Chalecos puestos. Empuja con la pértiga contra el fondo en agua poco profunda; rema en la más honda. Mantén la carga atada a la balsa, y a ti mismo suelto — nunca te ates a ella.
 
 ## Cuidado
 
-- **El agua fría mata en minutos, no en horas.** Por debajo de unos 15 °C, caer al agua te roba el aliento y las fuerzas rápidamente. Si el agua está fría, no cruces — rodea a pie, o espera un plan más cálido.
+- **El agua fría mata en minutos, no en horas.** Caer al agua puede cortarte el aliento y hacerte aspirar agua incluso a 25 °C, y entre 10 y 15 °C el choque puede ser tan malo como en agua casi helada. Después se te van las fuerzas. Vístete para el agua, no para el aire. Si el agua está fría, no cruces — rodea a pie, o espera un plan más cálido.
 - **La corriente.** Si un palo tirado al agua avanza más rápido que una caminata lenta, el río va demasiado rápido. Una balsa no se puede dirigir contra la corriente; va adonde va el río.
 - **Troncos verdes o empapados.** La balsa flota al principio, bebe agua durante una hora, y luego se hunde bajo tus pies a mitad del cruce. Prueba cada tronco por separado antes de que se una a la balsa.
 - **Un solo amarre grande en vez de muchos.** Una sola vuelta alrededor de todo el montón se afloja de inmediato. Amarra cada punto de cruce por separado.

@@ -24,14 +24,14 @@ Elige según tu terreno: las cabras ramonean arbustos, zarzas y hojas, y prosper
 ## Pasos
 
 1. **Primero la cerca, después los animales.** Empuja cada poste y revisa cada hueco: las cabras encuentran la debilidad en un día.
-2. **Mantén a los animales nuevos en el corral las primeras dos semanas y dales de comer de tu mano a diario.** Aprenden que tú significas comida y que el corral significa casa; los animales mansos son más fáciles en todo sentido.
+2. **Mantén a los animales nuevos en el corral las primeras dos semanas y dales de comer de tu mano a diario.** Aprenden que tú significas comida y que el corral significa casa; los animales mansos son más fáciles en todo sentido. Si ya tienes otros, encierra a los nuevos aparte durante tres a cuatro semanas: pueden traer enfermedades que no se ven.
 3. **Fija un ritmo diario — media hora por la mañana y media por la tarde:**
    - Agua fresca, alimento o un cambio a ramoneo fresco, y un conteo de cabezas.
    - Mira a cada animal diez segundos: ¿come? ¿se mueve bien? ¿excremento normal (bolitas firmes)?
 4. **Muévelos a terreno fresco con frecuencia** — rota las pasturas o los puntos de amarre cada pocos días. Las lombrices que recogen del excremento son el gran asesino lento, y el terreno fresco rompe el ciclo.
 5. **Recorta las pezuñas cada 6–8 semanas.** Las pezuñas crecen como las uñas; si crecen de más se doblan hacia dentro, atrapan mugre y dejan coja a la animal. Átala corto, levántale una pata y rebaja la pared crecida hasta dejarla al ras de la planta, en tajadas delgadas — detente antes de que asome algo rosado (la sangre está cerca).
 6. **Cruza en otoño si quieres leche y crías.** Pide prestado un macho (macho cabrío o carnero) por unas semanas en vez de tener uno propio: los machos apestan, son fuertes y pueden ser peligrosos. La preñez dura unos 5 meses, así que cruzar en otoño da crías en primavera, nacidas junto con el pasto.
-7. **En el parto, mantente casi siempre a distancia** — una madre sana se las arregla sola. Ten lista cama limpia y seca; comprueba que cada recién nacido respire, sea lamido hasta quedar seco y beba dentro de la primera hora o dos — la primera leche espesa y amarilla (el calostro) lleva la protección contra enfermedades sin la que no puede vivir.
+7. **En el parto, mantente casi siempre a distancia** — una madre sana se las arregla sola. Media hora de pujos fuertes sin avance significa que necesita ayuda: mira "Mantén sanos a tus animales y saca adelante a sus crías". Ten lista cama limpia y seca; comprueba que cada recién nacido respire, sea lamido hasta quedar seco y beba dentro de la primera hora o dos — la primera leche espesa y amarilla (el calostro) lleva la protección contra enfermedades sin la que no puede vivir.
 8. **Trasquila a las ovejas una vez al año, a fines de primavera,** cuando terminen las noches frías.
 
 ## Cuidado
@@ -41,6 +41,7 @@ Elige según tu terreno: las cabras ramonean arbustos, zarzas y hojas, y prosper
 - **Plantas venenosas:** el rododendro, la azalea, el tejo y las hojas marchitas de cerezo son mortales para cabras y ovejas. Aprende qué crece a su alcance y elimina estas plantas antes de que lleguen los animales.
 - **Lombrices.** Un animal flaco, con el pelaje áspero, los párpados internos pálidos o el excremento blando y sucio, probablemente carga lombrices. Mueve el rebaño a terreno limpio, aliméntalo mejor y busca a alguien con experiencia o un médico de animales en cuanto puedas.
 - **Patas mojadas.** El lodo constante pudre las pezuñas: el animal cojea y la pezuña huele feo. Mantén la cama seca y dales suelo seco donde pararse.
+- **Los partos pueden enfermar a las personas.** Cualquier persona embarazada se mantiene lejos de las cabras y ovejas de parto; quien tenga las defensas bajas o un problema del corazón pregunta antes a un médico. Los demás usan guantes impermeables para los partos, las placentas y las crías muertas, retiran la placenta enseguida y se lavan bien.
 - **Un animal echado que no se levanta es una emergencia.** Uno que no quiere pararse necesita refugio, agua y ayuda con experiencia — hoy, no mañana.
 
 ## Cómo funciona

@@ -34,11 +34,11 @@ The work runs: cook, beat, lift, press, dry. Beating is most of the labor and ne
 
 ## Watch out
 
-- Lye burns skin and blinds eyes. Cover up, never splash, keep the pot where children and animals cannot reach. On skin, rinse at once with lots of plain water. In an eye, rinse long and gently and get real medical care when you can.
+- Lye burns skin and blinds eyes. Cover up, never splash, keep the pot where children and animals cannot reach, and have a full bucket of clean water beside it before you start. On skin, rinse at once under running water for about 1 hour, and get medical help at once. In an eye, rinse at once and gently for at least 30 minutes, keep rinsing on the way, and have a doctor look the same day even if it feels better.
 - Under-beaten pulp makes lumpy, weak sheets that split. There is no shortcut; beat until the jar test clouds evenly.
 - Pulp settles fast. Stir before every single dip, or early sheets come out thick and late ones ghost-thin.
 - A hesitating lift. Pausing or tilting mid-lift leaves waves and holes. One smooth motion — and a failed sheet just goes back in the vat, nothing wasted.
-- Hot, fast drying. Sun or fireside makes sheets curl and wrinkle. Dry slowly, in shade, weighted flat if needed.
+- Hot, fast drying of loose sheets. Sun or fireside makes them curl and wrinkle. Dry loose sheets slowly, in shade, weighted flat if needed. Fast drying works only when the whole wet sheet is stuck flat to a smooth, warm wall, as Chinese papermakers have long done it.
 - Sour rot. Wet pulp and pressed stacks grow mold within a couple of warm days. Work each batch through; do not let it stand.
 
 ## How it works

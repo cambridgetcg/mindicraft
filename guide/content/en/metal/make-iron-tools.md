@@ -41,6 +41,7 @@ Do the projects in this order. Each one teaches a move the next one needs, and t
 
 ## Watch out
 
+- **Coated scrap gives off poison.** If you use scrap instead of bloom iron, never heat a piece with a shiny grey zinc coat (galvanized), any other metal plating, or paint. Zinc fumes bring fever, nausea and coughing, and cadmium plating can poison you without warning.
 - **Punching without a backing hole** dents your anvil and jams the punch. Always drive the last bit of a hole over the block's hole, and flip the work to punch from both sides — cleaner hole, no cracks.
 - **Don't thin the knife edge yet.** A paper-thin edge will crack or crumble in the hardening step that comes next. Leave it thick as a coin's rim; sharpening comes after heat treatment.
 - **This knife is still soft.** Straight off the anvil it will cut, then dull fast and bend. That's expected — the next guide fixes it.

@@ -17,7 +17,8 @@ Talar es el trabajo más peligroso de todo este dominio. Un árbol que cae es si
 - **5 o más cuñas de madera** — de la madera más dura que tengas (roble, carpe, o cualquier madera que abolle tu uña antes de que tu uña la abolle a ella). Cada una de una mano de largo, afilada hasta dejarla en filo romo de cincel. Sécalas junto al fuego para endurecerlas. Las cuñas de piedra también sirven para iniciar grietas.
 - **Árboles del tamaño correcto** — para tu primera estructura, troncos de uno a dos palmos de grosor (15–30 cm). Lo bastante grandes para servir, lo bastante pequeños para no matarte.
 - **Un día despejado con poco viento** — el viento desvía a los árboles al caer. Si las ramas se mecen fuerte, espera.
-- **Un ayudante, si de algún modo es posible** — para vigilar la copa del árbol mientras tú vigilas tu corte, y para gritar.
+- **Un ayudante, si de algún modo es posible** — para vigilar la copa del árbol mientras tú vigilas tu corte, y para gritar, a no menos de dos alturas de árbol de distancia.
+- **Un casco, o lo más duro que puedas hacerte para la cabeza, y algo que proteja los ojos** — para ti y para el ayudante. Caen ramas muertas y vuelan astillas.
 
 ## Pasos
 
@@ -25,8 +26,8 @@ Talar es el trabajo más peligroso de todo este dominio. Un árbol que cae es si
 2. **Planea la caída antes del primer hachazo.**
    - Elige la dirección hacia la que el árbol se inclina por sí solo, si es segura — pelear contra la inclinación es trabajo de expertos.
    - Despeja DOS rutas de escape, en ángulo hacia atrás y lejos de la línea de caída, y limpia el suelo alrededor del tronco de todo lo que haga tropezar.
-3. **Corta la muesca delantera.** Del lado que mira hacia donde debe caer el árbol, abre una muesca — una boca ancha y abierta — hasta más o menos un tercio del grosor del tronco, a la altura de la rodilla. Da golpes hacia abajo y golpes hacia arriba que se encuentren, sacando las astillas.
-4. **Haz el corte trasero.** Pásate al lado opuesto. Corta un segundo tajo un poco POR ENCIMA del piso de la muesca, avanzando hacia ella — pero DETENTE antes de que los cortes se junten. Deja entre ambos una franja de madera sin cortar, de más o menos un pulgar de grosor. Esa franja es la bisagra: guía al árbol mientras cae.
+3. **Corta la muesca delantera.** Del lado que mira hacia donde debe caer el árbol, abre una muesca — una boca ancha y abierta — hasta más o menos un tercio del grosor del tronco, tan abajo como puedas sin dejar de estar bien parado. Da golpes hacia abajo y golpes hacia arriba que se encuentren, sacando las astillas.
+4. **Haz el corte trasero.** Pásate al lado opuesto. Corta un segundo tajo al menos 5 cm (dos pulgares) POR ENCIMA del piso de la muesca, avanzando hacia ella — pero DETENTE antes de que los cortes se junten. Deja entre ambos una franja de madera sin cortar, de unos 5 cm de grosor. Esa franja es la bisagra: guía al árbol mientras cae.
 5. **Cuando cruja y empiece a inclinarse: muévete.** Grita una advertencia, camina rápido por una ruta de escape y no dejes de mirar el árbol. Nunca le des la espalda. La base puede patear hacia atrás y saltar del tocón al aterrizar.
 6. **Desrama desde el lado seguro.** Párate del lado del tronco opuesto a la rama que estás cortando, para que el tronco proteja tus piernas. Corta las ramas al ras, avanzando de la base hacia la copa. Ojo: las ramas dobladas atrapadas bajo el tronco son resortes — pueden azotar al cortarlas.
 7. **Corta a la medida** ahí donde quedó el tronco, abriendo una V alrededor de todo el contorno. Los troncos cortos se mueven más fácil (mira cómo mover cosas pesadas).
@@ -39,8 +40,8 @@ Talar es el trabajo más peligroso de todo este dominio. Un árbol que cae es si
 
 ## Cuidado
 
-- **Nunca tumbes un árbol de más de dos palmos (30 cm) de grosor hasta que hayas puesto muchos pequeños exactamente donde apuntaste.** Los troncos grandes caen más duro, patean más lejos y no perdonan nada. Primero la destreza, después los árboles grandes — y despeja siempre a tu alrededor un espacio más largo que la altura del árbol.
-- **Un árbol inclinado que quedó enganchado en las ramas de otro es un asesino.** No lo trepes, no te pares debajo, no cortes el árbol que lo sostiene. Palanquea la base de lado, desde lejos, hasta que se deslice — o déjalo ahí y elige otro árbol.
+- **Nunca tumbes un árbol de más de dos palmos (30 cm) de grosor hasta que hayas puesto muchos pequeños exactamente donde apuntaste.** Los troncos grandes caen más duro, patean más lejos y no perdonan nada. Primero la destreza, después los árboles grandes — y con cualquier árbol, todo el que no esté cortando se queda al menos a dos alturas de árbol hasta que haya caído y tú lo llames.
+- **Un árbol inclinado que quedó enganchado en las ramas de otro es un asesino.** No lo trepes, no te pares debajo, no cortes el árbol que lo sostiene. Tampoco intentes bajarlo con una palanca. Déjalo, márcalo para que todos lo vean, que nadie se acerque a menos de dos alturas de árbol, y elige otro.
 - **La «silla de barbero»**: un tronco que se raja verticalmente hacia arriba mientras cae, pateando la base con violencia. La franja de bisagra lo evita — nunca cortes de lado a lado desde un solo frente.
 - **Cortar hacia tus propias piernas y pies** es la herida de todos los días. Corta siempre de modo que un hachazo desviado pase a un lado de ti, y para en cuanto te canses: la mayoría de los cortes ocurren en la última hora, la del cansancio.
 - **¿Una cuña atascada?** No la muelas a golpes hasta astillarla. Empieza una segunda cuña más adelante en la grieta; la primera se soltará.

@@ -6,7 +6,7 @@ time: una tarde
 needs: []
 ---
 
-Construir una casa significa mover piedras, troncos y vigas mucho más pesados que tú. Intentar moverlos a pura fuerza te va a lastimar la espalda — y la espalda es la única herramienta que no puedes reemplazar aquí afuera. La buena noticia: tres trucos simples — la palanca, la rampa y el rodillo — permiten que una persona cuidadosa mueva cargas que diez personas no podrían levantar a pulso. Todas las grandes construcciones de piedra de la Tierra se levantaron con estas tres ideas.
+Construir una casa significa mover piedras, troncos y vigas mucho más pesados que tú. Intentar moverlos a pura fuerza te va a lastimar la espalda — y la espalda es la única herramienta que no puedes reemplazar aquí afuera. La buena noticia: tres trucos simples — la palanca, la rampa y el rodillo — permiten que una persona cuidadosa mueva cargas que diez personas no podrían levantar a pulso. Muchas de las grandes construcciones de piedra de la Tierra se levantaron con estas tres ideas; otras usaron además cuerdas y poleas (mira la guía de levantar cosas pesadas).
 
 El truco detrás de todas es el mismo: cambiar distancia por esfuerzo. Empuja algo un trecho largo con una fuerza pequeña, en vez de un trecho corto con una fuerza enorme. Haces el mismo trabajo total, pero tu cuerpo sí puede entregarlo.
 

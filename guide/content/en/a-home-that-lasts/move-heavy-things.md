@@ -6,7 +6,7 @@ time: an afternoon
 needs: []
 ---
 
-Building a home means moving stones, logs, and beams far heavier than you. Trying to muscle them will hurt your back — and your back is the one tool you cannot replace out here. The good news: three simple tricks — the lever, the ramp, and the roller — let one careful person move loads that ten people could not lift straight up. Every great stone building on Earth was raised with these three ideas.
+Building a home means moving stones, logs, and beams far heavier than you. Trying to muscle them will hurt your back — and your back is the one tool you cannot replace out here. The good news: three simple tricks — the lever, the ramp, and the roller — let one careful person move loads that ten people could not lift straight up. Many of the great stone buildings on Earth were raised with these three ideas; others had ropes and pulleys as well (see the lifting guide).
 
 The trick behind all of them is the same: trade distance for effort. Push something a long way with a small force, instead of a short way with a huge force. You do the same total work, but your body can actually deliver it.
 

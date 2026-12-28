@@ -24,7 +24,7 @@ The digging is one hard day. The choosing deserves a slow one first.
 2. **Test the soil with your hands.** Dig a hole two hand-spans deep and squeeze a damp handful:
     - **Good soil** is dark, smells sweet and earthy, and squeezes into a lump that crumbles when you poke it. Dig here.
     - **Sand** will not hold a lump at all — water and food run straight through it.
-    - **Clay** squeezes into a shiny, sticky ribbon — roots and rain both struggle to enter.
+    - **Clay** squeezes into a shiny, sticky ribbon — roots and rain both struggle to enter, but it holds plant food well, so it is worth mending.
     - Sand and clay can both be mended with compost, but if a dark crumbly patch exists, take it. Where nettles or tall lush weeds grow thick, the soil is usually rich — weeds are honest.
 3. **Check the water twice.** Close to a water source, yes — but not in a puddle. After rain, look: if water stands on the spot for more than a few hours, roots there will drown. Gentle slope or flat, never the lowest bowl of land (that is also where frost pools).
 4. **Mark out beds you can reach across.** Stake out beds about **1 to 1.2 metres wide** — narrow enough to reach the middle from either side without stepping in — and as long as you like. Leave **paths of 40–50 cm** between them. From now on, feet on paths only, never on beds.

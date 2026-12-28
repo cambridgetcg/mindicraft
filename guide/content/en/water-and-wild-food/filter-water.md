@@ -40,9 +40,9 @@ One rule before anything else: **a filter cleans, it does not disinfect.** Germs
 
 - **The deadly shortcut: drinking straight from the filter.** Clear, sweet-tasting water can still be full of germs. This filter's job is clarity and taste — boiling's job is safety.
 - **Wrong charcoal.** Ash is not charcoal — it makes bitter, harsh water. Briquettes carry binders and lighter chemicals. Use only black char from plain wood.
-- **A tired filter turns traitor.** When filtered water starts to smell or taste of the source again, the charcoal is full. Dig out the charcoal, burn it, and repack fresh — every few weeks in regular use, sooner for very dirty water.
+- **A tired filter turns traitor.** When filtered water starts to smell or taste of the source again, the charcoal is full. Dig out the charcoal, burn it, and repack fresh — every few weeks in regular use, sooner for very dirty water. The top sand tires much sooner: in daily use, wash or change it every day or two, or the filter itself becomes a breeding place for germs.
 - **Channels cheat the layers.** If water finds one fast path down the side, it skips the cleaning. Pour gently onto the top stone, and repack if you see the layers slumping.
-- **Chemical-tainted water stays tainted enough to matter.** Charcoal grabs some chemicals but you cannot know how much. Water smelling of fuel, or from near mines and sprayed fields, should be left alone, filter or no filter.
+- **Chemical-tainted water stays tainted enough to matter.** Charcoal grabs some chemicals but you cannot know how much. Water smelling of fuel, water from near mines and sprayed fields, and water with green or paint-like scum should be left alone, filter or no filter: boiling it afterwards does not take the poison out.
 
 ## How it works
 

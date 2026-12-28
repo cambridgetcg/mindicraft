@@ -41,7 +41,7 @@ This one machine changes what a village can own: a coil-builder makes three pots
 - **Hidden air bubbles** come from skipped kneading: a soft bump you cannot centre now, a steam blister in the kiln later. The save at the wheel: pierce the bump, press it closed, carry on. The real save: knead properly.
 - **Wrong speed for the stage.** Fast to centre, medium to pull, slow for the rim — the clay's outward fling grows with speed, a helper while centring and a rim-flaring wrecker at the finish.
 - **Guard the spinning rim, and your back.** A 30 kg flywheel at speed can bruise a reaching hand — stop it with the stick, never fingers, and keep small children clear. Lift the disc with bent knees and a straight back, or with a friend. Build the wheel where it will live.
-- **Never breathe dry clay dust as a habit.** One dusty day is nothing; a dusty workshop for years scars the lungs. Work wet, work outside, wet-wipe, never dry-sweep or dry-sand.
+- **Never breathe dry clay dust as a habit.** One dusty day is unlikely to hurt you; weeks of thick dust, or years in a dusty workshop, can scar the lungs. Work wet, work outside, wet-wipe, never dry-sweep or dry-sand.
 - **Wet things and fire do not mix.** A pot fired before it is bone-dry can explode from trapped steam — so can a wet stone used as a kiln prop. Dry everything until it no longer feels cool against your cheek. And a fresh-fired pot looks cool long before it is: move hot pots with sticks and patience.
 
 ## How it works

@@ -15,7 +15,7 @@ Todo el oficio es un solo movimiento, repetido: una vara delgada pasa por delant
 - **De 30 a 40 varas largas y delgadas** — el sauce es lo mejor; también sirven el avellano, el cornejo o la zarza (con las espinas quitadas). Busca varas que hayan crecido en un solo año: rectas, sin ramitas laterales, del grosor de un lápiz y al menos tan largas como tu brazo. Prueba una: debe doblarse alrededor de tu muñeca sin quebrarse.
 - **6 varas más gruesas** — del grosor de un pulgar y largas como un antebrazo, para la cruz de la base sobre la que se construye todo lo demás.
 - **Un cuchillo o una lasca de piedra afilada** — para cortar y recortar las puntas.
-- **Agua** — las varas recién cortadas ("verdes") se doblan de inmediato. Las cortadas hace más de uno o dos días están tiesas; primero remójalas por completo bajo el agua durante un día o más.
+- **Agua** — las varas recién cortadas ("verdes") se doblan de inmediato. Cuando ya se secaron están tiesas; primero remójalas por completo bajo el agua, un día o más las delgadas, a veces una semana o más las gruesas, y luego déjalas envueltas en un trapo viejo más o menos un día.
 
 ## Pasos
 
@@ -31,10 +31,10 @@ Todo el oficio es un solo movimiento, repetido: una vara delgada pasa por delant
 
 ## Cuidado
 
-- **Las varas que se quiebran** están demasiado secas. No pelees con ellas: remójalas un día entero, o corta otras frescas.
-- **Un número par de palos verticales** rompe el patrón: el tejido cae del mismo lado en cada vuelta y nada queda trabado. Siempre impar.
+- **Las varas que se quiebran** están demasiado secas. No pelees con ellas: remójalas más tiempo (las gruesas pueden necesitar una semana), o corta otras frescas.
+- **Un número par de palos verticales** rompe el patrón cuando tejes con una sola vara: cae del mismo lado en cada vuelta y nada queda trabado. Que sea impar. Si solo te queda un número par, pasa la vara por detrás de dos palos juntos una vez en cada vuelta.
 - **Un tejido flojo** hace una canasta blanda que derrama todo. Aprieta bien cada fila antes de empezar la siguiente.
-- **Las varas verdes encogen al secarse**, así que una canasta nueva y ajustada se afloja un poco. Teje más apretado de lo que parezca necesario.
+- **Las varas verdes encogen al secarse**, así que una canasta de varas recién cortadas queda floja y débil. Teje más apretado de lo que parezca necesario. Si la canasta tiene que durar, deja que el sauce cortado se seque a medias de seis a ocho semanas y téjelo entonces: todavía se dobla, y aguanta mejor.
 - **Las puntas cortadas son filosas** y quedan a la altura de tus ojos mientras trabajas. Recórtalas sobre la marcha, no solo al final.
 
 ## Cómo funciona

@@ -22,7 +22,7 @@ The one rule is short: **ask first**. If you are not sure you may take something
 
 ## Steps
 
-1. **Know exactly what you want, and why, before you ask.** Write it down: what knowledge, from whom, what you will use it for, and who else will ever hear it. Ask for no more than that purpose needs. Every extra question is a burden on them and one more thing for you to keep safe.
+1. **Know exactly what you want, and why, before you ask.** Write it down: what knowledge, from whom, what you will use it for, and who else will ever hear it. Ask for no more than that purpose needs. Every extra question is a burden on them and one more thing for you to keep safe. Where a people has its own rules for being asked, follow theirs, and let them change the question.
 2. **Ask openly, and say who you are and why.** Go yourself, by daylight, under your own name. Tell them who you are; who you are asking for — yourself, or your council; what you want; what you will do with it; who else will hear it; when and how often you would come; and that they can tell you to stop at any time. Ask the person who speaks for the household. For something the whole village keeps — its rain record, its count of the common flock — ask its council, and wait for it to meet and decide.
 3. **Wait for a clear yes.** Only a yes is leave. Silence is not a yes. Neither is a shrug, a "maybe", or a child of the house saying "I'm sure they won't mind." If no answer comes, you have no leave: leave that thing out. If they say no, thank them and go. A no is an answer, not a problem to get around.
 4. **Write down exactly what they agreed to, and keep it.** Before you take anything, write: which household or village agreed, and who spoke for it; the day; exactly what you may take; and each use, one by one — for your own planning, to tell at market, to put into a sum with other households' counts, to pass to another village. Each use is separate: leave to plan with a count is not leave to tell it. Write how long the leave lasts ("until next harvest", "three years"), any conditions (which days to come, how they want to be named), and that they may say stop at any time. Read it aloud, both of you make your marks, and keep one copy each. Give the agreement a short name — "Ford village, first agreement" — and if it ever changes, give the new one a new name.
@@ -32,6 +32,7 @@ The one rule is short: **ask first**. If you are not sure you may take something
 8. **When you add others' counts together, don't let your sums give away what they asked you to keep.** A household may let its count go into a sum — the valley's whole barley harvest — but ask that its own count be told to no one. Then:
    - Use only counts whose keepers agreed they may go into a sum. Putting a count into a sum never makes it right to use a count you had no leave for.
    - Wait until enough households have given. Set the smallest number in council beforehand — ten households is a fair start — and say it out loud. Households whose counts are already told openly at market don't add to that number. A sum of only two gives each one away: anyone who knows one share can work out the other. Often this means telling nothing yet. Say so, rather than tell a sum that gives a household away.
+   - Look at the two biggest shares too. If all the others together are small beside the biggest, don't tell the sum, however many gave: the second-biggest household can take away its own share and come close to the biggest one's count.
    - Never tell the biggest, the smallest, or the middle share: each one is a single household's own count.
    - Never tell a second sum that leaves one household out: the difference between the two is that household's count.
    - Round what you tell — "about four hundred baskets" — and name who gave, never how much each gave.
@@ -47,7 +48,7 @@ The one rule is short: **ask first**. If you are not sure you may take something
 - **Leave for one use stretched to cover another.** Leave to plan with it is not leave to tell it at market; leave for this year is not leave forever. Check the written agreement, not your memory of it.
 - **Using what you had before they agreed.** Their yes covers what you take from that day on. Anything you heard or copied before stays out of your book and out of your sums.
 - **Adding baskets that are not the same basket.** Ford's basket and the hill village's basket may hold different amounts. Add counts only in the same measure, or turn them into one measure openly and write down how you did it.
-- **A sum that tells more than it should.** A sum of two, the biggest share, or a sum told again with one household missing each gives one household's count away. When in doubt, don't tell it.
+- **A sum that tells more than it should.** A sum of two, a sum that is nearly all one household's, the biggest share, or a sum told again with one household missing each gives one household's count away. When in doubt, don't tell it.
 
 ## How it works
 

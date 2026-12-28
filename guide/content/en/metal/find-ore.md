@@ -33,10 +33,10 @@ Every metal tool in the world started as a strange-looking rock. Rock with enoug
 
 ## Watch out
 
-- **Fool's gold.** Pyrite is brassy, shiny, often in little cubes. It fools everyone once. Its streak is greenish-black, not golden. It is an iron-and-sulfur rock — nearly useless for smelting, though it does make sparks against hard stone.
+- **Fool's gold.** Pyrite is brassy, shiny, often in little cubes. It fools everyone once. Its streak is black, not golden, and it is hard enough to scratch glass. It is an iron-and-sulfur rock — nearly useless for smelting, though it does make sparks against hard stone. A softer brassy rock, one a knife can scratch, with a greenish-black streak is chalcopyrite: real copper ore, but locked up with sulfur, so note the spot and leave it for later.
 - **Never lick or taste rocks.** Some old-timers tasted rocks to test them. Some ores carry lead or arsenic — both are poisons that build up in you. Wash your hands after handling ore, before eating.
 - **Very heavy, shiny gray rock with a gray streak** is likely galena — lead ore. Note where it is, but do not plan to smelt it without knowing exactly what you are doing. Lead fumes poison slowly and invisibly.
-- **Flying chips.** Cracking rocks throws sharp splinters. Turn your face away as you strike, or shield your eyes.
+- **Flying chips and dust.** Cracking rocks throws sharp splinters. Turn your face away as you strike, or shield your eyes. The dust of broken stone can scar your lungs for good: crack rocks outside with the wind behind you, and when there are more than a few, keep them wet.
 - **A stain is a promise, not a paycheck.** One green smear does not mean a rich vein. Test small samples first; only haul loads from a spot that keeps giving.
 
 ## How it works

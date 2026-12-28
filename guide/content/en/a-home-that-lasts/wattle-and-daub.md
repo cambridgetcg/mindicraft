@@ -26,7 +26,7 @@ A frame keeps the roof up, but the spaces between the posts are just holes for w
 4. **Test before you commit.** Slap a plate-sized patch onto the wattle and let it dry two or three days. Big cracks mean too much clay — add straw or sand. Crumbling dust means too little clay — add more.
 5. **Daub both sides at once, in pairs.** One person each side presses handfuls into the weave so the two layers squeeze together *through* the gaps and lock like clasped fingers. Work from the bottom up.
 6. **Build up to about a hand-width thick,** covering the sticks completely. Leave the surface rough — a smooth first coat gives the next coat nothing to grip.
-7. **Let it dry slowly — one to several weeks.** Shade and moving air are perfect. Hairline cracks are normal; fill anything wider than a finger with fresh daub.
+7. **Let it dry slowly — one to several weeks.** Shade and moving air are perfect. Hairline cracks are normal; fill anything wider than a finger with fresh daub — and where there is Chagas disease, fill every crack (see Watch out).
 8. **Finish with a thin smooth coat** of the same mix with extra straw, or limewash if you have lime. Renew this skin every year or two and the wall beneath never wears.
 
 ## Watch out
@@ -36,6 +36,8 @@ A frame keeps the roof up, but the spaces between the posts are just holes for w
 - **A wall with no hat dissolves.** The roof must overhang by a forearm at least, so rain drips clear of the face. "A good hat and good boots" is the whole rule of mud walls.
 - **Too-tight weave snaps; too-loose weave sheds mud.** The panel should flex slightly under your palm.
 - **Skipping the dung or straw** gives a wall that looks fine for a month, then sheets off in slabs. Fiber is not optional.
+- **In Latin America, fill every crack.** The bugs that spread Chagas disease hide in cracks in walls and roofs, and come out at night to bite. Fill them all, keep the inside plaster smooth and the house clean, and sleep under a net.
+- **The sticks inside the wall burn.** Keep them covered: where mud has cracked or fallen away, patch it at once, and never leave bare wattle near the hearth.
 
 ## How it works
 

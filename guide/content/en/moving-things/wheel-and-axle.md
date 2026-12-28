@@ -6,7 +6,7 @@ time: a week
 needs: [fell-and-split-wood, carve-wood-tools]
 ---
 
-A wheel looks obvious and is anything but. The first real wheels were not slices of tree trunk — a trunk slice cracks apart along its growth rings within weeks. They were discs built from three planks joined edge to edge, and that is exactly what you will build. Paired with an axle — the round bar the wheel spins on — it turns dragging into rolling, and one person's push into a cart-load moved.
+A wheel looks obvious and is anything but. The first real wheels were not slices of tree trunk — a trunk slice cracks apart along its growth rings within weeks. They were discs built from two or three planks joined edge to edge, and that is exactly what you will build. (The oldest one found, more than five thousand years old, has two planks and was fixed to its axle, so both turned together. Here the wheel turns on the axle.) Paired with an axle — the round bar the wheel spins on — it turns dragging into rolling, and one person's push into a cart-load moved.
 
 Take the full week. A wheel that "turns true" — spins without wobble or bump — is the difference between a tool and firewood, and truth comes from patient fitting, not force.
 
