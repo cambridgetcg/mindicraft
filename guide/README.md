@@ -217,10 +217,12 @@ in order, with every link. A new or moved line needs both files changed, and new
 need a new signature. The warning at the top of `begin/get-found.md` is there too, in
 four languages.
 
-This covers the whole page file, with its title, its descriptions, and the site's own
-line above and below it. So a new site name or English footer needs a new signature
-too. What other pages say about wildfire is not signed; a check after the build holds
-the words of the doors to this page.
+This covers the whole page file, with its title and its descriptions. What the site
+itself puts around the page, its name above and its footer below, is not signed. It
+stands as exact text in `wildfire-frame.mjs`, and the build stops if anything else is
+there. So a new footer needs a change in that file and no new signature; it must hold
+no advice and no number. What other pages say about wildfire is not signed either; a
+check after the build holds the words of the doors to this page.
 
 The look of the page is not covered. A check stops words and numbers that `style.css`
 would print, but it cannot see a line that a style hides or paints over. So open the
