@@ -29,7 +29,7 @@ test('the committed wildfire source produces the small frozen build contract', (
     paths: 6,
     support_needs: 6,
     regions: 7,
-    sources: 42,
+    sources: 51,
   });
   assert.deepEqual(prepared.freshness, {
     today: TODAY,
@@ -147,14 +147,14 @@ test('review, next-review, and source-observation dates are explicit and bounded
   assert.throws(
     () => prepareWildfireHelp(copy(), {
       sourceBytes,
-      today: '2026-08-02',
+      today: '2026-12-27',
     }),
     /must not be before source\.reviewed_at/u
   );
   assert.throws(
     () => prepareWildfireHelp(copy(), {
       sourceBytes,
-      today: '2026-09-04',
+      today: '2027-02-27',
     }),
     /review is overdue/u
   );
@@ -176,15 +176,15 @@ test('review, next-review, and source-observation dates are explicit and bounded
   assert.throws(() => prepare(noWindow), /must follow review within 62 days/u);
 
   const longWindow = copy();
-  longWindow.next_review_due = '2026-12-31';
+  longWindow.next_review_due = '2027-03-01';
   assert.throws(() => prepare(longWindow), /must follow review within 62 days/u);
 
   const futureObservation = copy();
-  futureObservation.sources[0].observed_at = '2026-08-04';
+  futureObservation.sources[0].observed_at = '2026-12-29';
   assert.throws(() => prepare(futureObservation), /observed after the guide review/u);
 
   const staleObservation = copy();
-  staleObservation.sources[0].observed_at = '2026-07-02';
+  staleObservation.sources[0].observed_at = '2026-11-26';
   assert.throws(() => prepare(staleObservation), /within 31 days of review/u);
 });
 
@@ -203,6 +203,22 @@ test('the finite path and region progression remains complete and ordered', () =
     stepOrder.paths[0].steps[0],
   ];
   assert.throws(() => prepare(stepOrder), /source\.paths\[0\]\.steps must remain/u);
+
+  assert.deepEqual(copy().paths[0].steps.map(({ id }) => id), [
+    'obey-or-go',
+    'official-route',
+    'take-close-items',
+    'cannot-leave',
+    'trapped-by-fire',
+    'tell-one-person',
+  ]);
+
+  const missingTrapped = copy();
+  missingTrapped.paths[0].steps.splice(4, 1);
+  assert.throws(
+    () => prepare(missingTrapped),
+    /source\.paths\[0\]\.steps must remain/u
+  );
 
   const regionOrder = copy();
   [regionOrder.regions[1], regionOrder.regions[2]] = [

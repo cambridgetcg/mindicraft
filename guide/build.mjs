@@ -1312,9 +1312,11 @@ ${WILDFIRE.source.paths[0].steps
 Words you can use:
 ${WILDFIRE.source.paths[0].say}
 
-OFFICIAL CURRENT INFORMATION
-Choose the country or region yourself. Open the relevant official site for
-current orders and routes. Mindicraft does not know live conditions.
+OFFICIAL STARTING POINTS
+Choose the country or region yourself. Get orders and routes from your local
+authorities, local radio and phone alerts. These official sites are starting
+points; not all of them show current orders.
+Mindicraft does not know live conditions.
 
 ${WILDFIRE.source.regions
   .filter((region) => region.id !== 'global')
@@ -1382,8 +1384,10 @@ ${WILDFIRE.source.support_needs
   .join('\n')}
 
 OFFICIAL HELP BY REGION
-Open these sites again for current orders, roads, shelter availability, return
-clearance, deadlines, and eligibility. This saved copy does not know them.
+Get orders and routes from your local authorities, local radio and phone alerts.
+These official sites are starting points for roads, shelters, return clearance,
+deadlines, and eligibility; not all of them show current orders. This saved copy
+does not know them.
 
 ${WILDFIRE.source.regions
   .map(
@@ -1485,8 +1489,9 @@ ${WILDFIRE.source.paths.map(wildfirePathHtml).join('\n')}
 <section class="wildfire-official" id="official-help">
   <h2>Official help where you are</h2>
   <p><strong>Choose your country or region yourself.</strong> Mindicraft does not detect or store it.
-  These links leave Mindicraft only when you open them. Reopen the official site for current orders,
-  roads, shelter availability, return clearance, aid deadlines, and eligibility.</p>
+  These links leave Mindicraft only when you open them. Get current orders, roads, shelters and return
+  clearance from your local authorities, local radio and phone alerts. These sites are starting points;
+  not all of them show current orders.</p>
   ${WILDFIRE.source.regions.map(wildfireRegionHtml).join('\n')}
 </section>
 

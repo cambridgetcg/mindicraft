@@ -38,7 +38,7 @@ assert.deepEqual(api.counts, {
   paths: 6,
   support_needs: 6,
   regions: 7,
-  sources: 42,
+  sources: 51,
 });
 assert.deepEqual(api.edition.paths.map(({ id }) => id), source.paths.map(({ id }) => id));
 assert.deepEqual(api.edition.regions.map(({ id }) => id), source.regions.map(({ id }) => id));
@@ -134,7 +134,7 @@ for (const lang of langs) {
 
 assert.equal(apiIndex.counts.wildfire_paths, 6);
 assert.equal(apiIndex.counts.wildfire_regions, 7);
-assert.equal(apiIndex.counts.wildfire_sources, 42);
+assert.equal(apiIndex.counts.wildfire_sources, 51);
 assert.match(apiIndex.endpoints.wildfire, /\/api\/wildfire\/index\.json/u);
 assert.match(apiIndex.rules, /current local authorities override it/u);
 assert.match(client, /export const wildfire = \(\) => get\('\/api\/wildfire\/index\.json'\)/u);

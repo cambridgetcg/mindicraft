@@ -24,6 +24,7 @@ const PATH_STEP_ORDER = Object.freeze({
     'official-route',
     'take-close-items',
     'cannot-leave',
+    'trapped-by-fire',
     'tell-one-person',
   ]),
   'safe-away': Object.freeze([
@@ -135,9 +136,9 @@ const CORE_TEXT = Object.freeze({
   return_step:
     'Return only after local authorities reopen the area. Enter a fire-damaged building only after the responsible authority or a qualified inspector says it is safe. A quiet street, map, or social post is not clearance.',
   return_water_step:
-    'Follow local public-health advice before using tap or private-well water, or food exposed to fire, ash, heat, damaged packaging, or lost refrigeration. Sealed, undamaged supplies from a safe source can still be used.',
+    'Ask local health officials before using tap, tank, or well water. Boiling does not remove fire chemicals and may put harmful vapour in the air. Throw away food touched by fire heat, smoke, ash, or firefighting chemicals, food that lost refrigeration, damaged packets, and cans or jars near the heat, even if they look fine. When in doubt, throw it out.',
   return_ash_step:
-    'Keep children, pets, older adults, and people with heart or lung conditions away from ash cleanup. Burned-structure ash may contain hazardous material; follow the local debris program before cleanup and use the protection it requires.',
+    'Keep children, pets, older adults, pregnant people, and people with heart or lung conditions away from ash cleanup. Ash from burned buildings can be more hazardous. Ask local authorities before cleanup. Wear a close-fitting N95, P100, or equivalent respirator, goggles, gloves, and long clothing. Do not dry-sweep or use a leaf blower.',
 });
 
 const SOURCE_KINDS = new Set([
@@ -160,6 +161,10 @@ const SOURCE_KINDS = new Set([
 const SOURCE_AUTHORITIES = new Map([
   ['www.ready.gov', {
     publishers: ['Ready.gov, United States Department of Homeland Security'],
+    kinds: ['government-emergency-guidance'],
+  }],
+  ['readyforwildfire.org', {
+    publishers: ['California Department of Forestry and Fire Protection (CAL FIRE)'],
     kinds: ['government-emergency-guidance'],
   }],
   ['www.fema.gov', {
@@ -192,6 +197,10 @@ const SOURCE_AUTHORITIES = new Map([
   ['www.who.int', {
     publishers: ['World Health Organization'],
     kinds: ['international-public-health-guidance'],
+  }],
+  ['www.fsis.usda.gov', {
+    publishers: ['United States Department of Agriculture'],
+    kinds: ['public-health-guidance'],
   }],
   ['www.ifrc.org', {
     publishers: ['International Federation of Red Cross and Red Crescent Societies'],
@@ -252,6 +261,10 @@ const SOURCE_AUTHORITIES = new Map([
     kinds: ['government-live-router'],
   }],
   ['prepare.campaign.gov.uk', {
+    publishers: ['Government of the United Kingdom'],
+    kinds: ['government-emergency-guidance'],
+  }],
+  ['beready.campaign.gov.uk', {
     publishers: ['Government of the United Kingdom'],
     kinds: ['government-emergency-guidance'],
   }],
