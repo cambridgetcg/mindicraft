@@ -149,6 +149,81 @@ const CORE_TEXT = Object.freeze({
     'Ash from burned buildings can hold harmful chemicals. Keep children and pets away. Older adults, pregnant people, and people with heart or lung disease should not clean it up. Ask local authorities before you start. Wear a respirator (N95, P100, or P2), goggles, gloves, long sleeves and trousers, and sturdy shoes. Do not dry sweep. Wash ash off skin.',
 });
 
+// The page's own short words that could kill if they were turned round, or if a
+// link led to the wrong step. {take-shelter} stands for that step's real number.
+const PAGE_LOCKS = Object.freeze({
+  top_box: Object.freeze({
+    heading_above: 'Immediate danger or evacuation order',
+    heading: 'Leave now. Do not finish this page.',
+    shelter_question: 'Told to take shelter, or that it is too late to leave?',
+    shelter_answer: 'Take shelter now.',
+    call: 'Cannot get out? Call now:',
+    call_elsewhere: 'Elsewhere: your local emergency number',
+    button_leave_now: 'Leave-now steps',
+    button_cannot_leave: 'I cannot get out',
+    button_caught_outside: 'I am in a car or on foot',
+    button_official_help: 'Official local help',
+  }),
+  leave_steps: Object.freeze({
+    heading_above: 'Leave first',
+    'cannot-leave': 'Cannot get out.',
+    'take-shelter': 'Take shelter.',
+    'caught-outside': 'In a car or on foot.',
+  }),
+  text_files: Object.freeze({
+    card_title: 'WILDFIRE — LEAVE NOW',
+    danger_title: 'IN DANGER NOW',
+    shelter: 'Told to take shelter, or too late to leave? Go to step {take-shelter}.',
+    cannot_leave: 'Cannot get out? Call now, then go to step {cannot-leave}.',
+    caught_outside: 'In a car or on foot near the fire? Go to step {caught-outside}.',
+    call: 'CALL FOR HELP',
+    steps_below: 'The steps are under "{leave-now title}" below.',
+  }),
+  limits: Object.freeze({
+    exception: 'Wildfire exception:',
+    lost_person:
+      'When wildfire or an evacuation order threatens you, this page replaces the general lost-person stay-put and signal-fire advice in the civilisation guide.',
+    live:
+      'Mindicraft does not know live conditions: not where the fire is, which roads are open, or whether a shelter has space. Follow local alerts and radio first. Choose the country or region yourself. These pages lead to official services and may not show live orders.',
+    saved_copy:
+      'Open these sites again for current orders, roads, shelter availability, return clearance, deadlines, and eligibility. This saved copy does not know them.',
+    choose_region: 'Choose your country or region yourself.',
+    reopen:
+      'Mindicraft does not detect or store it. These links leave Mindicraft only when you open them. Reopen the official site for current orders, roads, shelter availability, return clearance, aid deadlines, and eligibility.',
+    danger: 'Immediate danger:',
+    call: 'Call',
+    emergency: 'Emergency:',
+  }),
+  get_found_page: Object.freeze({
+    en:
+      '**Wildfire or evacuation danger:** Do not use this stay-put or signal-fire guide. Leave at once, or take shelter if local authorities tell you to. Open [Wildfire help](/wildfire/) (English).',
+    zh: '**山火或疏散危险：** 不要照这篇“留在原地”或生火发信号的指南做。立即撤离；如果当地部门要你就地躲避，就照他们说的做。打开[山火帮助（英文）](/wildfire/)。',
+    yue: '**山火或者疏散危險：** 唔好跟呢篇「留喺原地」或者生火發信號嘅指南。即刻撤離；如果當地部門叫你就地避難，就照佢哋講嘅做。打開[山火幫助（英文）](/wildfire/)。',
+    es:
+      '**Peligro de incendio forestal u orden de evacuación:** No uses esta guía de quedarte quieto ni hagas señales de fuego. Sal de inmediato o, si las autoridades locales te lo indican, refúgiate. Abre [Ayuda para incendios forestales (en inglés)](/wildfire/).',
+  }),
+  tool_links: Object.freeze({
+    human: '/wildfire/',
+    leave_now_text: '/wildfire/leave-now.txt',
+    full_offline_text: '/wildfire/quick.txt',
+    take_shelter: '/wildfire/#leave-now-take-shelter',
+    cannot_leave: '/wildfire/#leave-now-cannot-leave',
+    caught_outside: '/wildfire/#leave-now-caught-outside',
+    official_help: '/wildfire/#official-help',
+  }),
+});
+
+// Headings, labels, and file notes. A person reads them; only the keys are fixed.
+const PAGE_LABELS = Object.freeze([
+  'site_name', 'search_description', 'share_description', 'say', 'step', 'cited', 'source',
+  'checked', 'greeting_above', 'limits_heading', 'choices_spoken', 'choices_heading',
+  'path_above', 'needs_heading', 'needs_note', 'official_heading', 'official_site',
+  'review_heading', 'review_dates', 'carry_heading', 'carry_card', 'carry_full',
+  'carry_json', 'carry_correction', 'text_official', 'text_society', 'text_dates',
+  'text_full_guide', 'text_reviewed', 'text_review_again', 'text_edition', 'text_boundary',
+  'text_regions', 'text_checked', 'text_correction', 'text_page', 'text_json',
+]);
+
 const SOURCE_KINDS = new Set([
   'government-accessibility-guidance',
   'government-assistance-router',
@@ -714,6 +789,57 @@ function validateBoundary(boundary) {
   );
 }
 
+/** A signed sentence, with its step numbers and dates read from the same edition. */
+export function fillWildfireWords(edition, words, mark = (value) => value) {
+  const [leave] = edition.paths;
+  return words.replace(/\{([^{}]*)\}/gu, (_, name) => {
+    if (name === 'reviewed_at' || name === 'next_review_due') return mark(edition[name]);
+    if (name === 'leave-now title') return mark(leave.title.toUpperCase());
+    const index = leave.steps.findIndex((step) => step.id === name);
+    if (index < 0) fail(`leave-now has no ${name} step`);
+    return mark(String(index + 1));
+  });
+}
+
+function validatePageWords(source) {
+  const words = source.page_words;
+  const label = 'source.page_words';
+  exactKeys(
+    words,
+    [...Object.keys(PAGE_LOCKS), 'labels', 'card_links', 'card_notes'],
+    [],
+    label
+  );
+  for (const [group, locked] of Object.entries(PAGE_LOCKS)) {
+    exactKeys(words[group], Object.keys(locked), [], `${label}.${group}`);
+    for (const [key, text] of Object.entries(locked)) {
+      if (words[group][key] !== text) fail(`${label}.${group}.${key} must remain: ${text}`);
+    }
+  }
+  exactKeys(words.labels, PAGE_LABELS, [], `${label}.labels`);
+  for (const key of PAGE_LABELS) {
+    plain(words.labels[key], `${label}.labels.${key}`, { max: 300 });
+    fillWildfireWords(source, words.labels[key]);
+  }
+  // The small card gives one link per region, the one closest to local orders. Its
+  // note is printed too where it holds a number or an address that someone may need
+  // when the link itself does not open.
+  const regions = source.regions.filter((region) => region.id !== 'global');
+  exactKeys(words.card_links, regions.map((region) => region.id), [], `${label}.card_links`);
+  for (const region of regions) {
+    if (!region.links.some((link) => link.source_id === words.card_links[region.id])) {
+      fail(`${label}.card_links.${region.id} must be one of the links of that region`);
+    }
+  }
+  list(words.card_notes, `${label}.card_notes`, { max: regions.length });
+  unique(words.card_notes, `${label}.card_notes`);
+  for (const region of words.card_notes) {
+    if (!Object.hasOwn(words.card_links, region)) {
+      fail(`${label}.card_notes names no region ${region}`);
+    }
+  }
+}
+
 function validateCoreSafety(source) {
   const byId = new Map(source.paths.map((path) => [path.id, path]));
   // The step order is already locked, so every named step is present here.
@@ -810,6 +936,7 @@ function validateSourceRoot(source, today) {
       'next_review_due',
       'care',
       'boundary',
+      'page_words',
       'paths',
       'support_needs',
       'regions',
@@ -884,6 +1011,7 @@ function validateSourceRoot(source, today) {
   }
 
   validateCoreSafety(source);
+  validatePageWords(source);
 
   exactKeys(source.rights, ['summary', 'reuse'], [], 'source.rights');
   plain(source.rights.summary, 'source.rights.summary', { max: 260 });

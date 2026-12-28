@@ -4,6 +4,9 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { prepareWildfireHelp } from '../guide/wildfire.mjs';
+import { assertWildfireReading } from '../guide/wildfire-reading.mjs';
+
 const REPO = dirname(dirname(fileURLToPath(import.meta.url)));
 const GUIDE = join(REPO, 'guide');
 const DIST = join(GUIDE, 'dist');
@@ -30,7 +33,13 @@ assert.deepEqual(
   ['schema_version', 'edition', 'counts', 'links', 'provenance'].sort()
 );
 assert.deepEqual(api.edition, source);
-assert.equal(api.provenance.source_digest, digest);
+assert.deepEqual(api.provenance, {
+  source: 'guide/wildfire.json',
+  source_digest: digest,
+  reviewed_at: source.reviewed_at,
+  next_review_due: source.next_review_due,
+  build_network_requests: 0,
+});
 assert.equal(receipt.sources['wildfire.json'], digest);
 assert.equal(api.edition.reviewed_at, source.reviewed_at);
 assert.equal(api.edition.next_review_due, source.next_review_due);
@@ -53,6 +62,25 @@ assert.deepEqual(api.links, {
   official_help: '/wildfire/#official-help',
   correction: source.correction,
 });
+
+// The finished files read as the signed edition says, word for word and in order.
+const prepared = prepareWildfireHelp(source, { sourceBytes, today: source.reviewed_at });
+assertWildfireReading(prepared, { html, leaveNow, quick });
+// And the comparison is awake: each of these must stop it on the real files.
+for (const [name, from, to] of [
+  ['html', '<strong>Take shelter now.</strong>', '<strong>Drive out anyway.</strong>'],
+  ['html', '<strong>Cannot get out.</strong> ', ''],
+  ['html', 'href="#leave-now-take-shelter"', 'href="#leave-now"'],
+  ['html', 'href="tel:999"', 'href="tel:911"'],
+  ['leaveNow', 'Go to step 5.', 'Go to step 6.'],
+  ['leaveNow', 'Follow local alerts', 'Ignore local alerts'],
+  ['quick', 'Australia: Triple Zero (000)\nNew Zealand: 111', 'Australia: 111\nNew Zealand: Triple Zero (000)'],
+]) {
+  const files = { html, leaveNow, quick };
+  assert.ok(files[name].includes(from), from);
+  files[name] = files[name].replace(from, to);
+  assert.throws(() => assertWildfireReading(prepared, files), /wildfire-reading/u, from);
+}
 
 assert.match(html, /<link rel="canonical" href="https:\/\/mindicraft\.com\/wildfire\/">/u);
 assert.match(html, /<meta name="description" content="A reviewed, printable wildfire/u);
@@ -230,6 +258,13 @@ const hiddenInPrint = style.match(/^.*\.wildfire-now-actions \{ display: none !i
 assert.ok(hiddenInPrint, 'the print rule that hides buttons');
 assert.doesNotMatch(hiddenInPrint, /wildfire-now-call|wildfire-now-shelter/u);
 assert.match(style, /min-height: 3\.1rem/u);
+// A style sheet can print words too. Only the door on the cover page may.
+const wordsInStyle = [
+  ...style
+    .replaceAll(/\\[0-9a-f]{1,6}/giu, '')
+    .matchAll(/([^{}]*)\{[^{}]*content:\s*["'][^"']*\p{L}/gu),
+].map(([, selector]) => selector.trim());
+assert.deepEqual([...new Set(wordsInStyle)], ['.wildfire-entry::after']);
 
 console.log(
   `verified wildfire help: ${api.counts.paths} paths, ${api.counts.regions} regional routers, ${api.counts.sources} sources, exact reviewed bytes`

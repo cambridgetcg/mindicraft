@@ -21,6 +21,109 @@
       "accounts, precise-location collection, telemetry, donations, advertising, or public survivor posts"
     ]
   },
+  "page_words": {
+    "top_box": {
+      "heading_above": "Immediate danger or evacuation order",
+      "heading": "Leave now. Do not finish this page.",
+      "shelter_question": "Told to take shelter, or that it is too late to leave?",
+      "shelter_answer": "Take shelter now.",
+      "call": "Cannot get out? Call now:",
+      "call_elsewhere": "Elsewhere: your local emergency number",
+      "button_leave_now": "Leave-now steps",
+      "button_cannot_leave": "I cannot get out",
+      "button_caught_outside": "I am in a car or on foot",
+      "button_official_help": "Official local help"
+    },
+    "leave_steps": {
+      "heading_above": "Leave first",
+      "cannot-leave": "Cannot get out.",
+      "take-shelter": "Take shelter.",
+      "caught-outside": "In a car or on foot."
+    },
+    "text_files": {
+      "card_title": "WILDFIRE — LEAVE NOW",
+      "danger_title": "IN DANGER NOW",
+      "shelter": "Told to take shelter, or too late to leave? Go to step {take-shelter}.",
+      "cannot_leave": "Cannot get out? Call now, then go to step {cannot-leave}.",
+      "caught_outside": "In a car or on foot near the fire? Go to step {caught-outside}.",
+      "call": "CALL FOR HELP",
+      "steps_below": "The steps are under \"{leave-now title}\" below."
+    },
+    "limits": {
+      "exception": "Wildfire exception:",
+      "lost_person": "When wildfire or an evacuation order threatens you, this page replaces the general lost-person stay-put and signal-fire advice in the civilisation guide.",
+      "live": "Mindicraft does not know live conditions: not where the fire is, which roads are open, or whether a shelter has space. Follow local alerts and radio first. Choose the country or region yourself. These pages lead to official services and may not show live orders.",
+      "saved_copy": "Open these sites again for current orders, roads, shelter availability, return clearance, deadlines, and eligibility. This saved copy does not know them.",
+      "choose_region": "Choose your country or region yourself.",
+      "reopen": "Mindicraft does not detect or store it. These links leave Mindicraft only when you open them. Reopen the official site for current orders, roads, shelter availability, return clearance, aid deadlines, and eligibility.",
+      "danger": "Immediate danger:",
+      "call": "Call",
+      "emergency": "Emergency:"
+    },
+    "get_found_page": {
+      "en": "**Wildfire or evacuation danger:** Do not use this stay-put or signal-fire guide. Leave at once, or take shelter if local authorities tell you to. Open [Wildfire help](/wildfire/) (English).",
+      "zh": "**山火或疏散危险：** 不要照这篇“留在原地”或生火发信号的指南做。立即撤离；如果当地部门要你就地躲避，就照他们说的做。打开[山火帮助（英文）](/wildfire/)。",
+      "yue": "**山火或者疏散危險：** 唔好跟呢篇「留喺原地」或者生火發信號嘅指南。即刻撤離；如果當地部門叫你就地避難，就照佢哋講嘅做。打開[山火幫助（英文）](/wildfire/)。",
+      "es": "**Peligro de incendio forestal u orden de evacuación:** No uses esta guía de quedarte quieto ni hagas señales de fuego. Sal de inmediato o, si las autoridades locales te lo indican, refúgiate. Abre [Ayuda para incendios forestales (en inglés)](/wildfire/)."
+    },
+    "tool_links": {
+      "human": "/wildfire/",
+      "leave_now_text": "/wildfire/leave-now.txt",
+      "full_offline_text": "/wildfire/quick.txt",
+      "take_shelter": "/wildfire/#leave-now-take-shelter",
+      "cannot_leave": "/wildfire/#leave-now-cannot-leave",
+      "caught_outside": "/wildfire/#leave-now-caught-outside",
+      "official_help": "/wildfire/#official-help"
+    },
+    "labels": {
+      "site_name": "Mindicraft",
+      "search_description": "A reviewed, printable wildfire evacuation and recovery guide with official regional help, smoke safety, return checks, and practical rebuilding steps.",
+      "share_description": "Choose the next safe step. Reviewed guidance and official doors for evacuation, shelter, smoke, return, and rebuilding.",
+      "say": "Words you can use",
+      "step": "Step",
+      "cited": "Sources",
+      "source": "Source",
+      "checked": "checked",
+      "greeting_above": "Reviewed emergency guide · English",
+      "limits_heading": "What this page knows—and does not know",
+      "choices_spoken": "Choose what is true now",
+      "choices_heading": "What is true now?",
+      "path_above": "One next step",
+      "needs_heading": "Ask for one practical need",
+      "needs_note": "You can read or copy these words. A local authority or service may ask for more detail.",
+      "official_heading": "Official help where you are",
+      "official_site": "Official or recognized humanitarian site",
+      "review_heading": "Sources and review",
+      "review_dates": "This edition was checked on {reviewed_at}. It must be reviewed again by {next_review_due}. Every numbered link below goes to the named official or recognized humanitarian source.",
+      "carry_heading": "Carry or share this guide",
+      "carry_card": "Small leave-now text card",
+      "carry_full": "Full plain text for saving or printing",
+      "carry_json": "Reviewed JSON for tools and agents",
+      "carry_correction": "Report a correction",
+      "text_official": "OFFICIAL CURRENT INFORMATION",
+      "text_society": "Find your recognized Red Cross or Red Crescent society:",
+      "text_dates": "Reviewed {reviewed_at}; review again by {next_review_due}.",
+      "text_full_guide": "Full guide: https://mindicraft.com/wildfire/",
+      "text_reviewed": "Reviewed:",
+      "text_review_again": "Review again by:",
+      "text_edition": "Source edition:",
+      "text_boundary": "IMPORTANT BOUNDARY",
+      "text_regions": "OFFICIAL HELP BY REGION",
+      "text_checked": "Checked",
+      "text_correction": "Correction:",
+      "text_page": "Human page: https://mindicraft.com/wildfire/",
+      "text_json": "JSON: https://mindicraft.com/api/wildfire/index.json"
+    },
+    "card_links": {
+      "united-states": "us-fema-app",
+      "canada": "canada-provinces",
+      "european-union": "france-wildfire",
+      "united-kingdom": "uk-alerts",
+      "australia": "australia-state-links",
+      "new-zealand": "nz-civil-defence"
+    },
+    "card_notes": ["united-states", "european-union", "australia"]
+  },
   "paths": [
     {
       "id": "leave-now",

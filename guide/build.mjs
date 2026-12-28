@@ -40,7 +40,8 @@ import { openPowerCut } from './power-cut.mjs';
 import { prepareRemedies } from './remedies.mjs';
 import { SEARCH_SOURCE, foldText } from './search.mjs';
 import { prepareSeason, seasonWords } from './season.mjs';
-import { prepareWildfireHelp } from './wildfire.mjs';
+import { fillWildfireWords, prepareWildfireHelp } from './wildfire.mjs';
+import { assertWildfireReading } from './wildfire-reading.mjs';
 import { assertWildfireReview } from './wildfire-review.mjs';
 import { MARGIN_KEEPS, MARGIN_TERMS, SEASON_MARKS } from './xenia-worker.js';
 
@@ -1347,7 +1348,13 @@ writeJson(join(DIST, 'api', 'cognition', 'index.json'), COGNITION_MAP);
 // Emergency guidance is a reviewed shelf outside the learning tree. It has no
 // progress, form, location request, live incident claim, or browser script.
 // The same edition is carried as HTML, JSON, and plain text.
+//
+// Every word a reader meets there comes from wildfire.json, so that the signature
+// covers it. Write no words here: assertWildfireReading, at the end of this file,
+// stops the build.
 
+const WILDFIRE_WORDS = WILDFIRE.source.page_words;
+const wildfireFill = (words, mark) => fillWildfireWords(WILDFIRE.source, words, mark);
 const WILDFIRE_SOURCE_BY_ID = new Map(
   WILDFIRE.source.sources.map((source) => [source.id, source])
 );
@@ -1355,43 +1362,34 @@ const WILDFIRE_SOURCE_NUMBER_BY_ID = new Map(
   WILDFIRE.source.sources.map((source, index) => [source.id, index + 1])
 );
 const wildfireSourceRefs = (sourceIds) =>
-  `<span class="wildfire-citations" aria-label="Sources">Sources: ${sourceIds
+  `<span class="wildfire-citations" aria-label="${esc(WILDFIRE_WORDS.labels.cited)}">${esc(
+    WILDFIRE_WORDS.labels.cited
+  )}: ${sourceIds
     .map((sourceId) => {
       const source = WILDFIRE_SOURCE_BY_ID.get(sourceId);
       const number = WILDFIRE_SOURCE_NUMBER_BY_ID.get(sourceId);
-      return `<a href="${esc(source.url)}" aria-label="Source ${number}: ${esc(
-        source.title
+      return `<a href="${esc(source.url)}" aria-label="${esc(
+        `${WILDFIRE_WORDS.labels.source} ${number}: ${source.title}`
       )}">[${number}]</a>`;
     })
     .join(' ')}</span>`;
 
-// What someone in danger looks for first. The numbers and the step numbers are
-// read from the reviewed edition, so the page and the texts cannot drift from it.
+// What someone in danger looks for first.
 const WILDFIRE_LEAVE_NOW = WILDFIRE.source.paths[0];
 const WILDFIRE_CALLS = WILDFIRE.source.regions.filter((region) => region.emergency);
-const wildfireLeaveStepNumber = (stepId) => {
-  const index = WILDFIRE_LEAVE_NOW.steps.findIndex((step) => step.id === stepId);
-  if (index < 0) throw new Error(`wildfire: leave-now has no ${stepId} step`);
-  return index + 1;
-};
-// The steps for someone who cannot follow "leave now" stand out in the list.
-const WILDFIRE_STEP_SIGNS = Object.freeze({
-  'cannot-leave': 'Cannot get out.',
-  'take-shelter': 'Take shelter.',
-  'caught-outside': 'In a car or on foot.',
-});
 
 const wildfireUrgentPathHtml = (
   path
 ) => `<section class="wildfire-path wildfire-path-urgent" id="${esc(path.id)}">
   <div class="wildfire-path-heading">
-    <p>Leave first</p>
+    <p>${esc(WILDFIRE_WORDS.leave_steps.heading_above)}</p>
     <h2>${esc(path.title)}</h2>
     <span>${esc(path.summary)}</span>
   </div>
   <ol>${path.steps
     .map((step) => {
-      const sign = WILDFIRE_STEP_SIGNS[step.id];
+      // The steps for someone who cannot follow "leave now" stand out in the list.
+      const sign = WILDFIRE_WORDS.leave_steps[step.id];
       return `<li id="${esc(path.id)}-${esc(step.id)}"${
         sign ? ' class="wildfire-step-instead"' : ''
       }>
@@ -1400,20 +1398,20 @@ const wildfireUrgentPathHtml = (
     })
     .join('')}</ol>
   <div class="wildfire-say">
-    <strong>Words you can use</strong>
+    <strong>${esc(WILDFIRE_WORDS.labels.say)}</strong>
     <p>${esc(path.say)}</p>
   </div>
   <div class="wildfire-path-sources">${path.steps
     .map(
       (step, index) =>
-        `<div><span>Step ${index + 1}</span> ${wildfireSourceRefs(step.source_ids)}</div>`
+        `<div><span>${esc(WILDFIRE_WORDS.labels.step)} ${index + 1}</span> ${wildfireSourceRefs(step.source_ids)}</div>`
     )
     .join('')}</div>
 </section>`;
 
 const wildfirePathHtml = (path) => `<section class="wildfire-path" id="${esc(path.id)}">
   <div class="wildfire-path-heading">
-    <p>One next step</p>
+    <p>${esc(WILDFIRE_WORDS.labels.path_above)}</p>
     <h2>${esc(path.title)}</h2>
     <span>${esc(path.summary)}</span>
   </div>
@@ -1426,7 +1424,7 @@ const wildfirePathHtml = (path) => `<section class="wildfire-path" id="${esc(pat
     )
     .join('')}</ol>
   <div class="wildfire-say">
-    <strong>Words you can use</strong>
+    <strong>${esc(WILDFIRE_WORDS.labels.say)}</strong>
     <p>${esc(path.say)}</p>
   </div>
 </section>`;
@@ -1439,9 +1437,9 @@ const wildfireRegionHtml = (region) => `<details class="wildfire-region" id="reg
     <p>${esc(region.scope)}</p>
     ${
       region.emergency
-        ? `<p class="wildfire-call"><strong>Immediate danger:</strong> <a href="${esc(region.emergency.call)}">Call ${esc(
-            region.emergency.display
-          )}</a> ${wildfireSourceRefs([region.emergency.source_id])}</p>`
+        ? `<p class="wildfire-call"><strong>${esc(WILDFIRE_WORDS.limits.danger)}</strong> <a href="${esc(
+            region.emergency.call
+          )}">${esc(`${WILDFIRE_WORDS.limits.call} ${region.emergency.display}`)}</a> ${wildfireSourceRefs([region.emergency.source_id])}</p>`
         : ''
     }
     <ul>${region.links
@@ -1449,8 +1447,8 @@ const wildfireRegionHtml = (region) => `<details class="wildfire-region" id="reg
         const source = WILDFIRE_SOURCE_BY_ID.get(link.source_id);
         return `<li><a href="${esc(source.url)}"><strong>${esc(
           link.label
-        )}</strong></a><span>${esc(link.purpose)}</span><small>Official or recognized humanitarian site · checked ${esc(
-          source.observed_at
+        )}</strong></a><span>${esc(link.purpose)}</span><small>${esc(
+          `${WILDFIRE_WORDS.labels.official_site} · ${WILDFIRE_WORDS.labels.checked} ${source.observed_at}`
         )}</small></li>`;
       })
       .join('')}</ul>
@@ -1462,13 +1460,7 @@ const WILDFIRE_PAYLOAD = Object.freeze({
   edition: WILDFIRE.source,
   counts: WILDFIRE.counts,
   links: Object.freeze({
-    human: '/wildfire/',
-    leave_now_text: '/wildfire/leave-now.txt',
-    full_offline_text: '/wildfire/quick.txt',
-    take_shelter: '/wildfire/#leave-now-take-shelter',
-    cannot_leave: '/wildfire/#leave-now-cannot-leave',
-    caught_outside: '/wildfire/#leave-now-caught-outside',
-    official_help: '/wildfire/#official-help',
+    ...WILDFIRE_WORDS.tool_links,
     correction: WILDFIRE.source.correction,
   }),
   provenance: Object.freeze({
@@ -1492,32 +1484,18 @@ writeJson(join(WILDFIRE_API_DIR, 'index.json'), WILDFIRE_PAYLOAD);
 // then where to go when it cannot be followed, then whom to call.
 const wildfireDangerText = `1. ${WILDFIRE_LEAVE_NOW.steps[0].text}
 
-Told to take shelter, or too late to leave? Go to step ${wildfireLeaveStepNumber(
-  'take-shelter'
-)}.
-Cannot get out? Call now, then go to step ${wildfireLeaveStepNumber('cannot-leave')}.
-In a car or on foot near the fire? Go to step ${wildfireLeaveStepNumber(
-  'caught-outside'
-)}.
+${wildfireFill(WILDFIRE_WORDS.text_files.shelter)}
+${wildfireFill(WILDFIRE_WORDS.text_files.cannot_leave)}
+${wildfireFill(WILDFIRE_WORDS.text_files.caught_outside)}
 
-CALL FOR HELP
+${WILDFIRE_WORDS.text_files.call}
 ${WILDFIRE_CALLS.map((region) => `${region.title}: ${region.emergency.display}`).join('\n')}
-Elsewhere: your local emergency number`;
+${WILDFIRE_WORDS.top_box.call_elsewhere}`;
 
-// One link per region on the card: the one that leads closest to local orders.
-// Its note is printed too where it holds a number or address someone may need
-// when the link itself does not open.
-const WILDFIRE_CARD_LINKS = Object.freeze({
-  'united-states': 'us-fema-app',
-  canada: 'canada-provinces',
-  'european-union': 'france-wildfire',
-  'united-kingdom': 'uk-alerts',
-  australia: 'australia-state-links',
-  'new-zealand': 'nz-civil-defence',
-});
-const WILDFIRE_CARD_NOTES = new Set(['united-states', 'european-union', 'australia']);
+// Notes in the plain texts turn to a new line after 78 characters at most.
+const wildfireWrap = (words) => words.replace(/(?=.{79})(.{1,78}) /gu, '$1\n');
 
-const wildfireLeaveNowText = `WILDFIRE — LEAVE NOW
+const wildfireLeaveNowText = `${WILDFIRE_WORDS.text_files.card_title}
 
 ${wildfireDangerText}
 
@@ -1526,63 +1504,56 @@ ${WILDFIRE_LEAVE_NOW.steps
   .map((step, index) => `${index + 2}. ${step.text}`)
   .join('\n\n')}
 
-Words you can use:
+${WILDFIRE_WORDS.labels.say}:
 ${WILDFIRE_LEAVE_NOW.say}
 
-OFFICIAL CURRENT INFORMATION
+${WILDFIRE_WORDS.labels.text_official}
 ${WILDFIRE.source.boundary.authority}
-Mindicraft does not know live conditions: not where the fire is, which roads
-are open, or whether a shelter has space. Follow local alerts and radio first.
-Choose the country or region yourself. These pages lead to official services
-and may not show live orders.
+${wildfireWrap(WILDFIRE_WORDS.limits.live)}
 
 ${WILDFIRE.source.regions
   .filter((region) => region.id !== 'global')
   .map((region) => {
     const link = region.links.find(
-      ({ source_id: sourceId }) => sourceId === WILDFIRE_CARD_LINKS[region.id]
+      ({ source_id: sourceId }) => sourceId === WILDFIRE_WORDS.card_links[region.id]
     );
-    if (!link) throw new Error(`wildfire: the card has no link for ${region.id}`);
     return `${region.title}\n${region.scope}\n${link.label}: ${
-      WILDFIRE_CARD_NOTES.has(region.id) ? `${link.purpose}\n` : ''
+      WILDFIRE_WORDS.card_notes.includes(region.id) ? `${link.purpose}\n` : ''
     }${WILDFIRE_SOURCE_BY_ID.get(link.source_id).url}`;
   })
   .join('\n\n')}
 
-Elsewhere or not sure
-Find your recognized Red Cross or Red Crescent society:
+${WILDFIRE.source.regions[0].title}
+${WILDFIRE_WORDS.labels.text_society}
 ${WILDFIRE_SOURCE_BY_ID.get('ifrc-directory').url}
 
-Reviewed ${WILDFIRE.source.reviewed_at}; review again by ${
-  WILDFIRE.source.next_review_due
-}.
-Full guide: https://mindicraft.com/wildfire/
+${wildfireFill(WILDFIRE_WORDS.labels.text_dates)}
+${WILDFIRE_WORDS.labels.text_full_guide}
 `;
 write(join(WILDFIRE_PAGE_DIR, 'leave-now.txt'), wildfireLeaveNowText);
 
 const wildfireQuickText = `${WILDFIRE.source.title.toUpperCase()}
 
-IN DANGER NOW
+${WILDFIRE_WORDS.text_files.danger_title}
 ${wildfireDangerText}
 
-The steps are under "${WILDFIRE_LEAVE_NOW.title.toUpperCase()}" below.
+${wildfireFill(WILDFIRE_WORDS.text_files.steps_below)}
 
-Reviewed: ${WILDFIRE.source.reviewed_at}
-Review again by: ${WILDFIRE.source.next_review_due}
-Source edition: ${WILDFIRE.sourceDigest}
+${WILDFIRE_WORDS.labels.text_reviewed} ${WILDFIRE.source.reviewed_at}
+${WILDFIRE_WORDS.labels.text_review_again} ${WILDFIRE.source.next_review_due}
+${WILDFIRE_WORDS.labels.text_edition} ${WILDFIRE.sourceDigest}
 
 ${WILDFIRE.source.care.title}
 ${WILDFIRE.source.care.message}
 ${WILDFIRE.source.care.next_step}
 
-IMPORTANT BOUNDARY
+${WILDFIRE_WORDS.labels.text_boundary}
 ${WILDFIRE.source.boundary.live_status}
 ${WILDFIRE.source.boundary.authority}
 ${WILDFIRE.source.boundary.emergency}
 ${WILDFIRE.source.boundary.privacy}
 
-When wildfire or an evacuation order threatens you, this page replaces the
-general lost-person stay-put and signal-fire advice in the civilisation guide.
+${wildfireWrap(WILDFIRE_WORDS.limits.lost_person)}
 
 ${WILDFIRE.source.paths
   .map(
@@ -1591,29 +1562,30 @@ ${path.summary}
 ${path.steps
   .map(
     (step, stepIndex) =>
-      `  ${stepIndex + 1}) ${step.text}\n     Sources: ${step.source_ids
+      `  ${stepIndex + 1}) ${step.text}\n     ${WILDFIRE_WORDS.labels.cited}: ${step.source_ids
         .map((sourceId) => WILDFIRE_SOURCE_BY_ID.get(sourceId).url)
         .join(' | ')}`
   )
   .join('\n')}
-Words you can use: ${path.say}`
+${WILDFIRE_WORDS.labels.say}: ${path.say}`
   )
   .join('\n\n')}
 
-ASK FOR ONE PRACTICAL NEED
+${WILDFIRE_WORDS.labels.needs_heading.toUpperCase()}
 ${WILDFIRE.source.support_needs
   .map((need) => `- ${need.title}: ${need.ask}`)
   .join('\n')}
 
-OFFICIAL HELP BY REGION
-Open these sites again for current orders, roads, shelter availability, return
-clearance, deadlines, and eligibility. This saved copy does not know them.
+${WILDFIRE_WORDS.labels.text_regions}
+${wildfireWrap(WILDFIRE_WORDS.limits.saved_copy)}
 
 ${WILDFIRE.source.regions
   .map(
     (region) => `${region.title}
 ${region.scope}
-${region.emergency ? `Emergency: ${region.emergency.display}\n` : ''}${region.links
+${
+      region.emergency ? `${WILDFIRE_WORDS.limits.emergency} ${region.emergency.display}\n` : ''
+    }${region.links
       .map((link) => {
         const source = WILDFIRE_SOURCE_BY_ID.get(link.source_id);
         return `- ${link.label}: ${link.purpose}\n  ${source.url}`;
@@ -1622,60 +1594,67 @@ ${region.emergency ? `Emergency: ${region.emergency.display}\n` : ''}${region.li
   )
   .join('\n\n')}
 
-SOURCES
+${WILDFIRE_WORDS.labels.cited.toUpperCase()}
 ${WILDFIRE.source.sources
   .map(
     (source, index) =>
-      `[${index + 1}] ${source.title} — ${source.publisher}\n${source.url}\nChecked ${source.observed_at}`
+      `[${index + 1}] ${source.title} — ${source.publisher}\n${source.url}\n${WILDFIRE_WORDS.labels.text_checked} ${source.observed_at}`
   )
   .join('\n\n')}
 
-Correction: ${WILDFIRE.source.correction}
-Human page: https://mindicraft.com/wildfire/
-JSON: https://mindicraft.com/api/wildfire/index.json
+${WILDFIRE_WORDS.labels.text_correction} ${WILDFIRE.source.correction}
+${WILDFIRE_WORDS.labels.text_page}
+${WILDFIRE_WORDS.labels.text_json}
 `;
 write(join(WILDFIRE_PAGE_DIR, 'quick.txt'), wildfireQuickText);
+
+// The words, with the page source turning to a new line before the parts named.
+const wildfireLines = (words, ...starts) =>
+  starts.reduce((text, start) => text.replace(` ${start}`, `\n  ${start}`), esc(words));
 
 write(
   join(WILDFIRE_PAGE_DIR, 'index.html'),
   page({
     lang: langs.find((language) => language.code === 'en'),
-    title: 'Wildfire help — leave safely, find support, rebuild',
+    title: WILDFIRE.source.title,
     path: '',
-    description:
-      'A reviewed, printable wildfire evacuation and recovery guide with official regional help, smoke safety, return checks, and practical rebuilding steps.',
+    description: WILDFIRE_WORDS.labels.search_description,
     showLanguageSwitch: false,
     head: `<link rel="canonical" href="https://mindicraft.com/wildfire/">
-<meta property="og:title" content="Wildfire help — leave safely, find support, rebuild">
-<meta property="og:description" content="Choose the next safe step. Reviewed guidance and official doors for evacuation, shelter, smoke, return, and rebuilding.">
+<meta property="og:title" content="${esc(WILDFIRE.source.title)}">
+<meta property="og:description" content="${esc(WILDFIRE_WORDS.labels.share_description)}">
 <meta property="og:url" content="https://mindicraft.com/wildfire/">
 <meta property="og:type" content="article">`,
     body: `<article class="wildfire-page">
 <section class="wildfire-now" aria-labelledby="wildfire-now-title">
-  <p>Immediate danger or evacuation order</p>
-  <h1 id="wildfire-now-title">Leave now. Do not finish this page.</h1>
+  <p>${esc(WILDFIRE_WORDS.top_box.heading_above)}</p>
+  <h1 id="wildfire-now-title">${esc(WILDFIRE_WORDS.top_box.heading)}</h1>
   <p>${esc(WILDFIRE.source.paths[0].steps[0].text)}</p>
-  <p class="wildfire-now-shelter"><a href="#leave-now-take-shelter">Told to take shelter, or that it is too late to leave? <strong>Take shelter now.</strong></a></p>
+  <p class="wildfire-now-shelter"><a href="#leave-now-take-shelter">${esc(
+    WILDFIRE_WORDS.top_box.shelter_question
+  )} <strong>${esc(WILDFIRE_WORDS.top_box.shelter_answer)}</strong></a></p>
   <div class="wildfire-now-call">
-    <p><strong>Cannot get out? Call now:</strong></p>
+    <p><strong>${esc(WILDFIRE_WORDS.top_box.call)}</strong></p>
     <ul>${WILDFIRE_CALLS.map(
       (region) => `<li><a href="${esc(region.emergency.call)}">${esc(
         region.title
       )} <strong>${esc(region.emergency.display)}</strong></a></li>`
-    ).join('')}<li>Elsewhere: your local emergency number</li></ul>
+    ).join('')}<li>${esc(WILDFIRE_WORDS.top_box.call_elsewhere)}</li></ul>
   </div>
   <div class="wildfire-now-actions">
-    <a class="wildfire-primary-action" href="#leave-now">Leave-now steps</a>
-    <a href="#leave-now-cannot-leave">I cannot get out</a>
-    <a href="#leave-now-caught-outside">I am in a car or on foot</a>
-    <a href="#official-help">Official local help</a>
+    <a class="wildfire-primary-action" href="#leave-now">${esc(
+      WILDFIRE_WORDS.top_box.button_leave_now
+    )}</a>
+    <a href="#leave-now-cannot-leave">${esc(WILDFIRE_WORDS.top_box.button_cannot_leave)}</a>
+    <a href="#leave-now-caught-outside">${esc(WILDFIRE_WORDS.top_box.button_caught_outside)}</a>
+    <a href="#official-help">${esc(WILDFIRE_WORDS.top_box.button_official_help)}</a>
   </div>
 </section>
 
 ${wildfireUrgentPathHtml(WILDFIRE_LEAVE_NOW)}
 
 <header class="wildfire-hero">
-  <p class="wildfire-kicker">Reviewed emergency guide · English</p>
+  <p class="wildfire-kicker">${esc(WILDFIRE_WORDS.labels.greeting_above)}</p>
   <h2>${esc(WILDFIRE.source.title)}</h2>
   <p class="wildfire-care"><strong>${esc(WILDFIRE.source.care.title)}</strong><br>${esc(
     WILDFIRE.source.care.message
@@ -1684,17 +1663,19 @@ ${wildfireUrgentPathHtml(WILDFIRE_LEAVE_NOW)}
 </header>
 
 <aside class="wildfire-boundary" aria-labelledby="wildfire-boundary-title">
-  <h2 id="wildfire-boundary-title">What this page knows—and does not know</h2>
+  <h2 id="wildfire-boundary-title">${esc(WILDFIRE_WORDS.labels.limits_heading)}</h2>
   <p><strong>${esc(WILDFIRE.source.boundary.live_status)}</strong></p>
   <p>${esc(WILDFIRE.source.boundary.authority)}</p>
   <p>${esc(WILDFIRE.source.boundary.emergency)}</p>
   <p>${esc(WILDFIRE.source.boundary.privacy)}</p>
-  <p><strong>Wildfire exception:</strong> When wildfire or an evacuation order threatens you,
-  this page replaces the general lost-person stay-put and signal-fire advice in the civilisation guide.</p>
+  <p><strong>${esc(WILDFIRE_WORDS.limits.exception)}</strong> ${wildfireLines(
+    WILDFIRE_WORDS.limits.lost_person,
+    'this page replaces'
+  )}</p>
 </aside>
 
-<nav class="wildfire-choices" aria-label="Choose what is true now">
-  <h2>What is true now?</h2>
+<nav class="wildfire-choices" aria-label="${esc(WILDFIRE_WORDS.labels.choices_spoken)}">
+  <h2>${esc(WILDFIRE_WORDS.labels.choices_heading)}</h2>
   <div>${WILDFIRE.source.paths
     .map(
       (path) => `<a${path.urgent ? ' class="urgent"' : ''} href="#${esc(path.id)}">
@@ -1707,8 +1688,8 @@ ${wildfireUrgentPathHtml(WILDFIRE_LEAVE_NOW)}
 ${WILDFIRE.source.paths.slice(1).map(wildfirePathHtml).join('\n')}
 
 <section class="wildfire-needs" id="practical-help">
-  <h2>Ask for one practical need</h2>
-  <p>You can read or copy these words. A local authority or service may ask for more detail.</p>
+  <h2>${esc(WILDFIRE_WORDS.labels.needs_heading)}</h2>
+  <p>${esc(WILDFIRE_WORDS.labels.needs_note)}</p>
   <div>${WILDFIRE.source.support_needs
     .map(
       (need) => `<section><h3>${esc(need.title)}</h3><p>${esc(
@@ -1719,37 +1700,46 @@ ${WILDFIRE.source.paths.slice(1).map(wildfirePathHtml).join('\n')}
 </section>
 
 <section class="wildfire-official" id="official-help">
-  <h2>Official help where you are</h2>
-  <p><strong>Choose your country or region yourself.</strong> Mindicraft does not detect or store it.
-  These links leave Mindicraft only when you open them. Reopen the official site for current orders,
-  roads, shelter availability, return clearance, aid deadlines, and eligibility.</p>
+  <h2>${esc(WILDFIRE_WORDS.labels.official_heading)}</h2>
+  <p><strong>${esc(WILDFIRE_WORDS.limits.choose_region)}</strong> ${wildfireLines(
+    WILDFIRE_WORDS.limits.reopen,
+    'These links leave',
+    'roads, shelter'
+  )}</p>
   ${WILDFIRE.source.regions.map(wildfireRegionHtml).join('\n')}
 </section>
 
 <section class="wildfire-sources" id="sources">
-  <h2>Sources and review</h2>
-  <p>This edition was checked on <strong>${esc(
-    WILDFIRE.source.reviewed_at
-  )}</strong>. It must be reviewed again by <strong>${esc(
-    WILDFIRE.source.next_review_due
-  )}</strong>. Every numbered link below goes to the named official or recognized humanitarian source.</p>
+  <h2>${esc(WILDFIRE_WORDS.labels.review_heading)}</h2>
+  <p>${wildfireFill(
+    esc(WILDFIRE_WORDS.labels.review_dates),
+    (date) => `<strong>${esc(date)}</strong>`
+  )}</p>
   <ol>${WILDFIRE.source.sources
     .map(
       (source) => `<li id="source-${esc(source.id)}"><a href="${esc(
         source.url
       )}"><strong>${esc(source.title)}</strong></a><span>${esc(
         source.publisher
-      )} · ${esc(source.region)} · checked ${esc(source.observed_at)}</span></li>`
+      )} · ${esc(source.region)} · ${esc(WILDFIRE_WORDS.labels.checked)} ${esc(
+        source.observed_at
+      )}</span></li>`
     )
     .join('')}</ol>
 </section>
 
 <aside class="wildfire-carry">
-  <h2>Carry or share this guide</h2>
-  <p><a href="/wildfire/leave-now.txt">Small leave-now text card</a> ·
-  <a href="/wildfire/quick.txt">Full plain text for saving or printing</a> ·
-  <a href="/api/wildfire/index.json">Reviewed JSON for tools and agents</a> ·
-  <a href="${esc(WILDFIRE.source.correction)}">Report a correction</a></p>
+  <h2>${esc(WILDFIRE_WORDS.labels.carry_heading)}</h2>
+  <p><a href="${esc(WILDFIRE_WORDS.tool_links.leave_now_text)}">${esc(
+    WILDFIRE_WORDS.labels.carry_card
+  )}</a> ·
+  <a href="${esc(WILDFIRE_WORDS.tool_links.full_offline_text)}">${esc(
+    WILDFIRE_WORDS.labels.carry_full
+  )}</a> ·
+  <a href="/api/wildfire/index.json">${esc(WILDFIRE_WORDS.labels.carry_json)}</a> ·
+  <a href="${esc(WILDFIRE.source.correction)}">${esc(
+    WILDFIRE_WORDS.labels.carry_correction
+  )}</a></p>
   <p>${esc(WILDFIRE.source.rights.reuse)}</p>
   <p><code>${esc(WILDFIRE.sourceDigest)}</code></p>
 </aside>
@@ -4603,6 +4593,23 @@ cpSync(join(ROOT, 'xenia-worker.js'), join(DIST, '_worker.js'));
 // would watch their change do nothing and have no way to know why.
 // The live CORS and cache-control headers come from decorated() in
 // xenia-worker.js. That is the one place they exist.
+
+// ---------- the wildfire files, read back ----------
+// Last, so that nothing above can change them afterwards.
+
+assertWildfireReading(WILDFIRE, {
+  html: readFileSync(join(WILDFIRE_PAGE_DIR, 'index.html'), 'utf8'),
+  leaveNow: readFileSync(join(WILDFIRE_PAGE_DIR, 'leave-now.txt'), 'utf8'),
+  quick: readFileSync(join(WILDFIRE_PAGE_DIR, 'quick.txt'), 'utf8'),
+});
+// The lost-person guide tells a reader to stay put. In a wildfire that can kill, so
+// its first words, in every language, are the warning in the signed file.
+for (const lang of langs) {
+  const warning = `> ${WILDFIRE_WORDS.get_found_page[lang.code]}\n`;
+  if (!content[lang.code]['get-found']?.body.trimStart().startsWith(warning)) {
+    throw new Error(`wildfire: ${lang.code}/begin/get-found.md must open with its signed warning`);
+  }
+}
 
 // Everything is written: now it is the site.
 const SITE_FOLDER = finishDist(ROOT);
