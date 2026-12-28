@@ -100,7 +100,8 @@ pins the reviewed source bytes and the build stops after the review due date.
 `/{lang}/power-cut/` is one page in each of the four languages, for someone
 reading by phone light in a dark home. It has no live information and says so. It
 is on the site only while a person's signature fits its exact bytes and has not
-run out; without one, the build leaves it out and the rest of the book stays.
+run out; without one, the build leaves it out and the rest of the book stays. A
+page already on the site says by itself when its review has run out.
 See [guide/README.md](guide/README.md#power-cut-at-home).
 
 ## Collector architecture
@@ -356,7 +357,7 @@ GET /api/wildfire/index.json                — static evacuation and recovery h
 GET /wildfire/ + Accept: application/json   — the same wildfire edition as data
 GET /wildfire/leave-now.txt                 — small first-action card
 GET /wildfire/quick.txt                     — printable/offline plain text
-GET /api/power-cut/index.json               — a power cut at home, in four languages, while it is signed
+GET /api/power-cut/index.json               — a power cut at home, in four languages, while it is signed; review.state for the day you read it
 GET /{lang}/power-cut/quick.txt             — the same words as plain text
 GET /margin                                 — what a note needs, the terms, and counts
 POST /margin/{slug}                         — public note; publish and retain require separate yeses
