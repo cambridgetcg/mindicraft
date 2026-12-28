@@ -158,6 +158,24 @@ test('the schema is closed and unsafe fields or active markup fail before public
   assert.throws(() => prepare(activeUri), /active URI/u);
 });
 
+test('signs that a reader cannot see, or would take for another letter or number, fail', () => {
+  for (const [name, code] of [
+    ['zero width space', 0x200b],
+    ['soft hyphen', 0xad],
+    ['right-to-left mark, which turns the parts of a number round', 0x200f],
+    ['no-break space', 0xa0],
+    ['Cyrillic o', 0x43e],
+    ['fullwidth nine', 0xff19],
+    ['combining line through a letter', 0x336],
+  ]) {
+    const changed = copy();
+    const step = stepOf(changed, 'leave-now', 'official-route');
+    step.text = step.text.replace('Do not', `Do n${String.fromCodePoint(code)}ot`);
+    const expected = `steps\\[1\\]\\.text holds U\\+${code.toString(16).toUpperCase().padStart(4, '0')}`;
+    assert.throws(() => prepare(changed), new RegExp(expected, 'u'), name);
+  }
+});
+
 test('review, next-review, and source-observation dates are explicit and bounded', () => {
   assert.throws(
     () => prepareWildfireHelp(copy(), { sourceBytes }),

@@ -47,7 +47,7 @@ const PAGE_WORDS = {
 };
 
 /** One group as name and words, with the numbers and dates a reader sees. */
-function pageWords(edition, group) {
+function pageWords(edition, group, fill = fillWildfireWords) {
   const words = edition?.page_words;
   if (!words) return null;
   const byRegion = (id, sourceId) => {
@@ -60,7 +60,7 @@ function pageWords(edition, group) {
   return Object.fromEntries(
     Object.entries(words[group]).map(([key, value]) => [
       key.replaceAll(/[-_]/gu, ' '),
-      group === 'card_links' ? byRegion(key, value) : fillWildfireWords(edition, value),
+      group === 'card_links' ? byRegion(key, value) : fill(edition, value),
     ])
   );
 }
@@ -119,8 +119,12 @@ export function wildfireChanges(before, after) {
       continue;
     }
     const show = section(title);
+    // A date or a step number may be typed out now, where it was filled in before.
+    const asWritten = (edition) => pageWords(edition, group, (_, words) => words);
+    const [oldWritten, nowWritten] = [asWritten(before), asWritten(after)];
     for (const key of new Set([...Object.keys(now), ...Object.keys(old)])) {
       show(key, old[key], now[key]);
+      if (old[key] === now[key]) show(`${key}, as the file writes it`, oldWritten[key], nowWritten[key]);
     }
   }
 
@@ -199,6 +203,14 @@ export function wildfireChanges(before, after) {
     pages(id, page(byId(before?.sources, id)), page(byId(after.sources, id)));
   }
   order(pages, 'order, and so the numbers in brackets', before?.sources, after.sources, 'id', 'id');
+  // Nobody is asked about a page whose date is new, so the new dates are listed.
+  const dates = after.sources.flatMap(({ id, observed_at: now }) => {
+    const old = byId(before?.sources, id)?.observed_at;
+    return old === now ? [] : [`${id}: ${old ?? '(new)'} -> ${now}`];
+  });
+  if (dates.length) {
+    parts.push({ title: 'New dates for "last opened", as the file gives them', lines: [dates.join('\n')] });
+  }
   return parts.filter(({ lines }) => lines.length > 0);
 }
 
@@ -252,8 +264,12 @@ const reviewerName = (value) => {
 };
 
 /** The whole conversation. Files, terminal, and day are handed in by the caller. */
-export async function signWildfire({ text, before, today, ask, say, save }) {
+export async function signWildfire({ text, before, receiptFrom, today, ask, say, save }) {
   const after = JSON.parse(text);
+  const waiting = pagesToOpen(after, today);
+  // First, so that nobody reads to the end of an edition that cannot be published, and
+  // so that no hidden terminal code in it reaches the screen.
+  const signed = signedWildfire(text, { today, opened: waiting.map(({ id }) => id) });
   const changes = wildfireChanges(before, after);
   say(
     before
@@ -262,6 +278,9 @@ export async function signWildfire({ text, before, today, ask, say, save }) {
         }`
       : 'The last signed edition was not found in the history, so everything is shown as new.'
   );
+  if (before && receiptFrom) {
+    say(`Only the receipt says that it was signed: ${receiptFrom}\nIf that was not a person who had read it, stop: what changed before it is not shown here.`);
+  }
   if (before && !before.page_words) {
     say(
       'The signed file now also holds the short words of the page itself: headings, buttons, first lines. They are listed here once in full. Many were on the page before, but no signature covered them.'
@@ -274,14 +293,13 @@ export async function signWildfire({ text, before, today, ask, say, save }) {
     if (next) stop('stopped; nothing was written');
   }
 
-  const waiting = pagesToOpen(after, today);
-  if (waiting.length) {
-    say(
-      `\n${waiting.length} source pages were last opened more than ${WILDFIRE_SOURCE_AGE_DAYS} days ago. Open each one in a browser and compare it with the guide. The other ${
-        after.sources.length - waiting.length
-      } have a later date in the file, and you are not asked about them: open any that you doubt.`
-    );
-  }
+  say(
+    `\n${waiting.length} source pages were last opened more than ${WILDFIRE_SOURCE_AGE_DAYS} days ago.${
+      waiting.length ? ' Open each one in a browser and compare it with the guide.' : ''
+    } The other ${
+      after.sources.length - waiting.length
+    } have a later date in the file, and you are not asked about them: open any that you doubt.`
+  );
   for (const source of waiting) {
     say(`\n${source.title}, ${source.publisher}\n${source.url}\nlast opened ${source.observed_at}`);
     const answer = await ask('Did you open it today, and does it still say what the guide says? (yes/no) ');
@@ -290,7 +308,6 @@ export async function signWildfire({ text, before, today, ask, say, save }) {
     }
   }
 
-  const signed = signedWildfire(text, { today, opened: waiting.map(({ id }) => id) });
   const name = reviewerName(
     await ask('\nYour name, as it should stand in the commit message: ')
   );
@@ -305,10 +322,27 @@ export async function signWildfire({ text, before, today, ask, say, save }) {
   return name;
 }
 
+const gitIn = (guide) => (...args) =>
+  execFileSync('git', ['-C', guide, ...args], { maxBuffer: 1 << 26, stdio: ['ignore', 'pipe', 'ignore'] });
+
+/** Who wrote the receipt. A program can write one too, so the reader is told. */
+function receiptOrigin(guide) {
+  const git = gitIn(guide);
+  try {
+    if (git('status', '--porcelain', '--', 'wildfire-review.json').length) {
+      return 'it was changed in this folder and is not committed.';
+    }
+    return git('log', '-1', '--format=commit %h, %as, by %an, "%s".', '--', 'wildfire-review.json')
+      .toString()
+      .replaceAll(/\p{C}/gu, '');
+  } catch {
+    return null;
+  }
+}
+
 /** The newest edition in the history whose exact bytes the receipt names. */
 function lastSignedEdition(guide, pinned) {
-  const git = (...args) =>
-    execFileSync('git', ['-C', guide, ...args], { maxBuffer: 1 << 26, stdio: ['ignore', 'pipe', 'ignore'] });
+  const git = gitIn(guide);
   try {
     for (const commit of git('log', '--format=%H', '--', 'wildfire.json').toString().split('\n')) {
       if (!commit) continue;
@@ -340,6 +374,7 @@ async function main() {
     await signWildfire({
       text,
       before: lastSignedEdition(guide, pinned),
+      receiptFrom: receiptOrigin(guide),
       today: new Date().toISOString().slice(0, 10),
       ask: (question) => Promise.race([terminal.question(question), closed]),
       say: (line) => console.log(line),

@@ -187,8 +187,10 @@ the repository root:
 npm --prefix guide run wildfire:sign
 ```
 
-It shows every sentence, link, source page, and order that changed since the last
-signed edition, old beside new. It names each page that was last opened more than 31
+It stops at once if the edition could not be published. Then it says in which commit,
+and by whom, the last receipt was written: if that was not a person who had read it,
+stop. It shows every sentence, link, source page, date, and order that changed since
+that edition, old beside new. It names each page that was last opened more than 31
 days ago and asks whether you opened it today. Then it asks for your name, as it
 should stand in the commit message, and for one typed sentence. Only then does it
 set the review dates and write `wildfire-review.json`. The next review is due 31

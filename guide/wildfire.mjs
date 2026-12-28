@@ -8,6 +8,9 @@ const MAX_DEPTH = 32;
 const MAX_NODES = 8192;
 const MAX_SOURCE_AGE_DAYS = 31;
 const MAX_REVIEW_WINDOW_DAYS = 62;
+// The edition is English. A sign outside this set may be invisible, may turn the digits
+// of a number round, or may look like a letter that it is not.
+const OTHER_SIGN = /[^ -~\u00c0-\u024f\u00b0·–—‘’“”…]/u;
 
 const PATH_ORDER = Object.freeze([
   'leave-now',
@@ -454,6 +457,12 @@ function assertSafeTree(root, label) {
         /(?:javascript\s*:|vbscript\s*:|data\s*:\s*text\/html)/iu.test(value)
       ) {
         fail(`${path} contains active HTML or an active URI`);
+      }
+      // The four warnings in other languages have exact locks instead.
+      const [other] = path.includes('.get_found_page.') ? [] : (value.match(OTHER_SIGN) ?? []);
+      if (other) {
+        const code = other.codePointAt(0).toString(16).toUpperCase().padStart(4, '0');
+        fail(`${path} holds U+${code}, a sign that a reader may not see or may take for another`);
       }
       for (let index = 0; index < value.length; index += 1) {
         const unit = value.charCodeAt(index);

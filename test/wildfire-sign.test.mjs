@@ -5,7 +5,11 @@ import { dirname, join } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 
-import { WILDFIRE_SOURCE_AGE_DAYS, prepareWildfireHelp } from '../guide/wildfire.mjs';
+import {
+  WILDFIRE_SOURCE_AGE_DAYS,
+  fillWildfireWords,
+  prepareWildfireHelp,
+} from '../guide/wildfire.mjs';
 import { assertWildfireReview } from '../guide/wildfire-review.mjs';
 import {
   CONFIRMATION,
@@ -38,17 +42,18 @@ const waitingText = `${JSON.stringify(
   null,
   2
 )}\n`;
-const before = structuredClone(edition);
+const before = JSON.parse(waitingText);
 before.paths[0].steps[0].text = 'The sentence as it was.';
 
 // A reader who answers from a list, and a disk that remembers what was saved.
-const reader = async (answers, { from = waitingText, last = before } = {}) => {
+const reader = async (answers, { from = waitingText, last = before, receiptFrom } = {}) => {
   const said = [];
   const saved = [];
   const queue = [...answers];
   const outcome = await signWildfire({
     text: from,
     before: last,
+    receiptFrom,
     today,
     ask: async (question) => {
       said.push(question);
@@ -112,6 +117,33 @@ test('an unsafe edition cannot be signed, even by a person', async () => {
   });
   assert.match(result.error, /immediate evacuation over property/u);
   assert.deepEqual(result.saved, []);
+  assert.equal(result.said, '', 'it stops before a person reads an edition that cannot be published');
+
+  unsafe.paths[0].steps = JSON.parse(waitingText).paths[0].steps;
+  unsafe.paths[0].steps[1].text = 'Take any road.\u001b[2K';
+  const hidden = await reader([], { from: JSON.stringify(unsafe, null, 2) });
+  assert.match(hidden.error, /unsafe control text/u);
+  assert.equal(hidden.said, '', 'no terminal code reaches the screen');
+});
+
+test('the reader hears who wrote the last receipt, and how many pages nobody asks about', async () => {
+  const receiptFrom = 'commit 0123abc, 2026-08-03, by Some Program, "tidy".';
+  const { said } = await reader(['no'], { receiptFrom });
+  assert.ok(said.includes(receiptFrom));
+  assert.match(said, /If that was not a person who had read it, stop/u);
+
+  // Every date set to today by hand: nobody is asked, so the new dates are listed.
+  const fresh = JSON.parse(waitingText);
+  for (const source of fresh.sources) source.observed_at = today;
+  const result = await reader(['', 'A reader', CONFIRMATION], {
+    from: JSON.stringify(fresh, null, 2),
+    last: JSON.parse(waitingText),
+  });
+  assert.equal(result.saved.length, 1);
+  assert.match(result.said, /New dates for "last opened", as the file gives them/u);
+  assert.ok(result.said.includes(`${first.id}: ${seen} -> ${today}`));
+  assert.ok(result.said.includes(`${second.id}: ${seen} -> ${today}`));
+  assert.match(result.said, /The other 63 have a later date in the file, and you are not asked/u);
 });
 
 test('signing changes only the dates it was told about', () => {
@@ -166,9 +198,9 @@ test('the list of changes misses no kind of change', () => {
 });
 
 test('no word, address, or order can change without being shown', () => {
-  // Not shown on purpose: the dates, which signing sets or asks about, and the schema
-  // name, of which the validator allows only one.
-  const quiet = new Set(['schema_version', 'reviewed_at', 'next_review_due', 'observed_at']);
+  // Not shown on purpose: the two review dates, which signing sets, and the schema name,
+  // of which the validator allows only one.
+  const quiet = new Set(['schema_version', 'reviewed_at', 'next_review_due']);
   const places = [];
   const visit = (value, path) => {
     if (typeof value === 'string' && !quiet.has(path.at(-1))) places.push(path);
@@ -222,12 +254,17 @@ test('the page a number comes from, a new order, and a new kind of source have n
   });
   assert.match(steps, /before: Told to take shelter, or too late to leave\? Go to step 5\./u);
   assert.match(steps, /now: {4}Told to take shelter, or too late to leave\? Go to step 6\./u);
+  // A date typed out reads the same today and is wrong after the next review.
+  const typed = shown((value) => {
+    value.page_words.labels.text_dates = fillWildfireWords(edition, value.page_words.labels.text_dates);
+  });
+  assert.match(typed, /text dates, as the file writes it.*\{reviewed_at\}/u);
 });
 
 test('words that the last signed file did not hold are listed once, in groups, with a reason', async () => {
-  const last = structuredClone(edition);
+  const last = JSON.parse(waitingText);
   delete last.page_words;
-  const changes = wildfireChanges(last, edition);
+  const changes = wildfireChanges(last, JSON.parse(waitingText));
   assert.equal(changes.length, 8);
   assert.ok(changes.every(({ title }) => title.endsWith(', listed for the first time')));
   const shown = changes.flatMap(({ lines }) => lines).join('\n');
