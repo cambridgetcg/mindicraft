@@ -11,8 +11,8 @@ changes what the book says without the review the book already asks for.
 
 ## Before any stage ships
 
-The public build has been stopped since 2026-09-03, because the wildfire
-review expired (`guide/wildfire-review.json`). A person has to re-review the
+The public build has been stopped since 2026-09-04, the day after the wildfire
+review was due (`guide/wildfire-review.json`). A person has to re-review the
 wildfire shelf and re-pin it. Moving the date to get a build through would
 make the receipt say something untrue, so that is not an option.
 

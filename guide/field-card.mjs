@@ -44,7 +44,7 @@ export const countItems = (markdown) =>
   markdown.split('\n').filter((line) => ITEM.test(line)).length;
 
 // A step's lead is the bold text the step opens with, as the page renders it.
-const LEAD = /^(?:<p>)?<strong>([\s\S]*?)<\/strong>(.?)/u;
+const LEAD = /^(?:<p>)?<strong>([\s\S]*?)<\/strong>([^<]?)/u;
 // A lead is whole when the author ended a sentence or a clause with it:
 // "Stop moving." is; "Dig roots in autumn and winter," is not.
 const ENDS = /[.!?。！？…:：]["'”’」』)）]*$/u;

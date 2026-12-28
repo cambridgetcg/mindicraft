@@ -110,6 +110,12 @@ test('a glance lists step leads only when every step opens with bold, and marks 
     { html: 'Dig a pit', whole: false },
     { html: '秋冬掘根', whole: false },
   ]);
+  // A whole sentence followed straight away by a list inside the step is still
+  // whole: the next tag is not a character of the author's.
+  assert.deepEqual(leadsOf('1. **Wash your hands.**\n   - Soap first.\n2. **Dig a pit**\n   - Knee deep.\n'), [
+    { html: 'Wash your hands.', whole: true },
+    { html: 'Dig a pit', whole: false },
+  ]);
   // A step without bold leaves the glance without leads.
   assert.equal(leadsOf('1. **Light it.** Then wait.\n2. Feed it.\n'), null);
   // Bold that closes after CJK punctuation does not render as bold, so the

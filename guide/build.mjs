@@ -442,7 +442,8 @@ function fieldCardHtml(lang, bodyLang, doc, path, slug) {
       : `<section class="card-section">\n${html}</section>`;
   };
   // The edition names the reviewed words themselves, so paper, page and data can
-  // be compared: the same code means the same guide.
+  // be compared: the same code means the same guide text. The title, summary,
+  // time and difficulty above it are not counted.
   const edition = editionOf(doc.body);
   const evidenceWords = evidenceOf(slug) === 'hand-tested' ? S.evidenceTested : S.evidenceAsserted;
   return `<p class="card-colophon">${esc(
@@ -3938,7 +3939,8 @@ warnings.</li>
 <code>teach()</code> puts both at the end of the lesson.</li>
 </ol>
 <p><code>card.edition</code> is the code on the printed card: the first eight hex digits of the
-SHA-256 of <code>body_markdown</code>. The same code means the same words. If someone reads you a
+SHA-256 of <code>body_markdown</code>. The same code means the same guide text; the title,
+summary, time and difficulty printed above it are not counted. If someone reads you a
 different code from their paper, the guide has changed since they printed it.</p>
 
 <h2>Carry practical wildfire help</h2>
@@ -3946,15 +3948,16 @@ different code from their paper, the guide has changed since they printed it.</p
 <a href="/api/wildfire/index.json">versioned JSON envelope</a>,
 <a href="/wildfire/leave-now.txt">small leave-now card</a>, and
 <a href="/wildfire/quick.txt">full plain-text copy</a> carry the same sourced edition. It begins with
-leaving, then covers shelter and urgent needs, smoke, explicit return clearance, recovery,
+leaving, unless officials order people to take shelter or stay inside. Then it covers places to
+stay and urgent needs, smoke, explicit return clearance, recovery,
 rebuilding, and helping another person. Regional links go to named government or recognized
 humanitarian services.</p>
 <p>This shelf is deliberately outside the learning System and margin: no game mechanics, account,
 form, location request, tracking, diagnosis, dispatch, donation, or public survivor post. It has no
 live fire, road, evacuation-zone, shelter-space, return-clearance, deadline, or eligibility state.
 ${esc(reviewLine(WILDFIRE.source))} Agents must
-preserve these dates, the source links, the no-live-data warning, and the rule that current
-local authorities override it. It is discoverable here and in the API index but remains outside
+preserve these dates, the source links, the no-live-data warning, the shelter exception beside the
+leave instruction, and the rule that current local authorities override it. It is discoverable here and in the API index but remains outside
 Surface 0.1's bounded eight-resource probe set.</p>
 
 <h2>The shape of knowledge here</h2>
