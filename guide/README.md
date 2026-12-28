@@ -62,6 +62,10 @@ the whole thing — content, builder, and site.
   the public margin.
 - `build.mjs` — turns all of the above into a static site in `dist/`.
 - `style.css` — the one stylesheet.
+- `emblems.mjs` — the drawn emblem of each shelf and of the rooms that had an
+  emoji: one grid, one line, one accent, written into the pages. A new shelf
+  needs a drawing here before the build will run. `tree.json` keeps its emoji
+  for agents and older clients; `brand/CREDITS.md` names the maker.
 - `../index/castle-*.json` — generated map cards for the Castle shelf. They
   contain titles, short descriptions, links, and pinned provenance, never full
   room or word-brick bodies.
