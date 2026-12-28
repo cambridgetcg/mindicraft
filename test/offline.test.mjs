@@ -83,13 +83,25 @@ test('a guide in the text has its needs, its state and its code above it', () =>
 // ---------- the copy ----------
 
 test('the edition code follows the words, not the day', () => {
-  const copy = (built) => ({ lang: 'en', built, marks: { edition: `of ${built}` }, shelves: [{ key: 'wildfire', due: '2027-01-27' }] });
-  const pack = (built, page = 'a', due = '2027-01-27') =>
-    packCopy({ files: { '/en/': page, '/en/offline/': `made ${built}` }, copy: { ...copy(built), shelves: [{ key: 'wildfire', due }] }, dated: { '/en/offline/': built } });
+  // The shelf was reviewed on the 28th, and its page gives that day beside the
+  // day of the build. On the 28th itself the two are the same.
+  const pack = (built, page = 'a', due = '2027-01-27', more = {}) =>
+    packCopy({
+      files: { '/en/': page, '/en/offline/': `made ${built}, reviewed 2026-12-28` },
+      copy: { lang: 'en', built, marks: { edition: `of ${built}`, live: 'live', ...more }, shelves: [{ key: 'wildfire', due }] },
+      dated: { '/en/offline/': [`made ${built}`, 'made '] },
+    });
   const first = pack('2026-12-28');
   assert.equal(pack('2027-01-03').manifest.edition, first.manifest.edition);
   assert.notEqual(pack('2026-12-28', 'b').manifest.edition, first.manifest.edition);
   assert.notEqual(pack('2026-12-28', 'a', '2027-02-27').manifest.edition, first.manifest.edition, 'a new review is a new edition');
+  assert.notEqual(pack('2026-12-28', 'a', '2027-01-27', { live: 'the live page' }).manifest.edition, first.manifest.edition, 'and so are other words on the saved pages');
+  assert.throws(() => packCopy({ files: { '/en/': 'one day, and one day' }, copy: { marks: {} }, dated: { '/en/': ['one day', 'one '] } }), /give the day of the build once/u);
+  for (const code of codes) {
+    const day = dayIn(source.languages[code].locale, '2026-12-28');
+    assert.equal(editionLine(source.languages[code], day).split(day).length, 2, code);
+    assert.ok(!editionLine(source.languages[code], '').includes(day), code);
+  }
   assert.equal(first.manifest.bytes, Buffer.byteLength(first.bundle));
   assert.equal(JSON.parse(first.bundle).copy.edition, first.manifest.edition);
 });

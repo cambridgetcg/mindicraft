@@ -212,15 +212,19 @@ export const megabytes = (bytes) => Math.ceil((gzipSync(bytes, { level: 6 }).len
 // One language of the book as one file, and the small file that names it. The
 // edition code follows the words: building the same words on another day gives
 // the same code, so nobody is asked to renew for nothing. dated names the files
-// that carry the day of the build, and how they write it.
+// that carry the day of the build: the words that hold it, and the same without
+// the day. The same date can stand beside it for another reason, as when a shelf
+// was reviewed on the day of the build, and that one counts.
 export function packCopy({ files, copy, dated }) {
   const size = Object.values(files).reduce((n, text) => n + Buffer.byteLength(text), 0);
-  const { built, marks, ...lasting } = copy;
-  const timeless = Object.entries(files).map(([address, text]) => [
-    address,
-    dated[address] ? text.replaceAll(dated[address], '') : text,
-  ]);
-  const edition = sha256(JSON.stringify([lasting, timeless])).slice(0, 8);
+  const { built, marks: { edition: day, ...marks }, ...lasting } = copy;
+  const timeless = Object.entries(files).map(([address, text]) => {
+    if (!dated[address]) return [address, text];
+    const [said, without] = dated[address];
+    if (text.split(said).length !== 2) throw new Error(`offline copy: ${address} has to give the day of the build once, as "${said}"`);
+    return [address, text.replace(said, () => without)];
+  });
+  const edition = sha256(JSON.stringify([{ ...lasting, marks }, timeless])).slice(0, 8);
   const bundle = JSON.stringify({
     schema_version: 'mindicraft.offline-copy/1',
     copy: { ...copy, edition, files: Object.keys(files).length, bytes: size },
@@ -356,7 +360,7 @@ ${listOf([
 ])}
 <p>${esc(P.out)}</p>
 <h2 id="dates">${esc(P.dates_title)}</h2>
-<p>${esc(fill(P.dates, { date }))}</p>
+<p>${editionLine(words, date)}</p>
 ${listOf([
   ...shelves.map(({ name, reviewed, due }) =>
     esc(fill(P.date_review, { shelf: name, reviewed: on(reviewed), due: on(due) }))

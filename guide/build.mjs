@@ -4416,7 +4416,10 @@ for (const lang of langs) {
     files['/offline/missing/'] = missingHtml;
     return offline.packCopy({
       files,
-      dated: { [`/${code}/offline/`]: date, '/api/tree.json': BUILD_DATE },
+      dated: {
+        [`/${code}/offline/`]: [date, ''].map((day) => offline.editionLine(words, day)),
+        '/api/tree.json': [BUILD_DATE, ''].map((day) => `"built":"${day}"`),
+      },
       copy: {
         lang: code,
         language: lang.name,
