@@ -142,6 +142,25 @@ test('help-a-birth never has the womb rubbed while a baby is still inside', () =
   }
 });
 
+test('help-a-birth has one rule for rubbing: no baby left inside, whether the afterbirth is out or not', () => {
+  const steps = {
+    en: [/never rub or press her belly while a baby is still inside her/, /Once no baby is left inside, this changes\. If she bleeds heavily then, rubbing her belly is what can save her life/, /If no baby is left inside and she bleeds heavily, rub her womb at once, as shown below, even if the afterbirth is not out yet/],
+    zh: [/孩子还在她肚子里的时候，绝不能揉她的肚子，也绝不能压/, /肚子里确实没有孩子了，就不一样了。那时候她要是大出血，揉她的肚子就是能救她命的事/, /要是里面确实没有孩子了，她又在大出血，就马上照下面说的揉子宫，胎盘还没出来也要揉/],
+    yue: [/千祈唔好喺BB仲喺佢身體入面嗰陣揉佢個肚，亦都唔好㩒/, /入面真係冇BB喇，就唔同講法。嗰陣佢如果流血好犀利，揉佢個肚就係可以救佢命嗰樣嘢/, /如果入面真係冇BB，而佢流血好犀利，就即刻照下面講嘅揉個子宮，胎盤未出都要揉/],
+    es: [/nunca le frotes ni le aprietes la barriga mientras todavía haya un bebé adentro/, /Cuando ya no quede ningún bebé adentro, esto cambia\. Si entonces tiene un sangrado abundante, frotarle la barriga es lo que puede salvarle la vida/, /Si ya no queda ningún bebé adentro y tiene un sangrado abundante, frótale el útero de inmediato, como se explica abajo, aunque la placenta no haya salido todavía/],
+  };
+  const watch = { en: /rubbing the womb to stop the bleeding \*\*once no baby is left inside\*\*/, zh: /\*\*肚子里确实没有孩子了\*\*之后，为了止血去揉子宫/, yue: /\*\*入面真係冇BB\*\*之後，為咗止血揉個子宮/, es: /frotar el útero para parar el sangrado \*\*cuando ya no queda ningún bebé adentro\*\*/ };
+  // The older rule, that rubbing has to wait until the womb is empty.
+  const older = { en: /empty\*{0,2} womb|womb is empty/, zh: /子宫(是不是空|确实空)|空了的/, yue: /子宮(係咪|真係)空|空咗嘅/, es: /útero (ya esté |está |\*\*)vac[ií]o/ };
+  for (const language of languages) {
+    const text = front(language, 'staying-well/help-a-birth', 'steps');
+    for (const words of steps[language.code]) assert.match(text, words, language.code);
+    const warnings = front(language, 'staying-well/help-a-birth', 'watch');
+    assert.match(warnings, watch[language.code], language.code);
+    assert.doesNotMatch(text + warnings, older[language.code], `${language.code}: rubbing does not wait for the afterbirth`);
+  }
+});
+
 test('any one sign is enough to take a burn to a doctor', () => {
   const any = { en: /a burn with any one of these:/, zh: /烧伤，下面只要占一条：/, yue: /燒傷，下面有一樣就算：/, es: /una quemadura con cualquiera de estas cosas:/ };
   for (const language of languages)
