@@ -56,7 +56,7 @@ if (!shelf.open) {
     const box = home(code).match(/<div class="season-co"[\s\S]*?<\/div>/u)?.[0];
     if (box) assert.ok(box.includes(`<a href="/${code}/power-cut/">${strings.rooms.powerCut.open}`), `${code}: the season's power-cut box leads here`);
     const [, words] = home(code).match(new RegExp(`<a class="room" href="/${code}/power-cut/" hreflang="${code}" data-search="([^"]+)">`, 'u'));
-    for (const word of { en: ['power', 'blackout', 'outage'], zh: ['停电', '没电'], yue: ['停電', '冇電'], es: ['apagon', 'luz'] }[code]) assert.ok(words.includes(word), `${code}: search finds it by ${word}`);
+    for (const word of { en: ['power', 'blackout', 'outage'], zh: ['停电', '没电', '家里停电了', '突然停电'], yue: ['停電', '冇電', '突然停電'], es: ['apagon', 'luz'] }[code]) assert.ok(words.includes(word), `${code}: search finds it by ${word}`);
   }
   assert.ok(read('index.html').includes('<a href="/en/power-cut/">'), 'the cover');
   assert.ok(read('agents', 'index.html').includes('<a href="/api/power-cut/index.json">'), 'the page for agents');
