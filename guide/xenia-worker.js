@@ -267,6 +267,14 @@ const NO_STORE = Object.freeze({ 'cache-control': 'no-store' });
 const LEGACY_REMOVAL =
   'https://github.com/cambridgetcg/mindicraft/issues/new?title=Margin%20removal%20request';
 
+// The numbers the privacy pages say, from the constants the code uses.
+export const MARGIN_KEEPS = Object.freeze({
+  writes: MAX_WRITES_PER_IP_DAY,
+  rate: RATE_KEY_TTL_SECONDS / 3600, // hours after the last write
+  receipt: WITHDRAWAL_RECEIPT_TTL_SECONDS / 86400, // days
+  lost: LEGACY_REMOVAL,
+});
+
 export const MARGIN_TERMS = Object.freeze({
   schema_version: 'mindicraft.margin-terms/1',
   submission: {
@@ -1098,7 +1106,8 @@ async function seasonAnswer(request, env, url) {
 // robots.txt keeps no one out of the data: it would turn away the agents this
 // house invites in. This header keeps the raw data and the notes out of search
 // results instead. Pages stay findable, whichever shape they were asked for in.
-const NOT_FOR_SEARCH = /^\/(?:api|margin)(?:\/|$)/;
+// The files behind the saved copy, and the book as one long text, are the same.
+const NOT_FOR_SEARCH = /^\/(?:api|margin|offline)(?:\/|$)|^\/(?:en|zh|yue|es)\/mindicraft-[a-z]+\.txt$/;
 function offSearch(response) {
   const headers = new Headers(response.headers);
   headers.set('x-robots-tag', 'noindex');
@@ -1245,6 +1254,9 @@ function decorated(response, path, extra = {}) {
     h.set('access-control-allow-origin', '*');
     h.set('cache-control', 'public, max-age=3600');
   }
+  // The saved copy's worker, and the file that names the newest edition, are
+  // asked for afresh each time: an old one would hide a newer book.
+  if (path === '/sw.mjs' || path.startsWith('/offline/')) h.set('cache-control', 'no-cache');
   for (const [k, v] of Object.entries(extra)) h.set(k, v);
   return new Response(response.body, { status: response.status, statusText: response.statusText, headers: h });
 }
