@@ -73,9 +73,10 @@ for (const { code, strings } of languages) {
   assert.match(home, /<nav class="hall-plan" id="plan"/u, `${code}: the plan needs no script`);
 }
 
-// Every page but the cover and the 404s starts with a way past its header.
+// Every page but the cover, the 404s and the door to the privacy page (which,
+// like the cover, only asks for a language) starts with a way past its header.
 const front = new Map(pages);
-const own = (path) => path === 'index.html' || path.endsWith('404.html');
+const own = (path) => ['index.html', 'privacy/index.html'].includes(path) || path.endsWith('404.html');
 const english = languages.find(({ code }) => code === 'en').strings;
 const speaks = (code) => `lang="${code}" hreflang="${code}" href="`;
 for (const [path, html] of pages) {

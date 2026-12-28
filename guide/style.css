@@ -1060,6 +1060,48 @@ html[lang="zh"] .lede, html[lang="yue"] .lede { font-style: normal; }
   .pattern-plain > ol > li { break-inside: avoid; margin-bottom: 0.4rem; }
 }
 
+/* The saved copy: the box that saves it, the page about it, and the lines a
+   page carries when it was read from it. */
+.keep-book {
+  margin: 1.6rem 0; padding: 0.9rem 1.1rem 1rem; background: var(--label);
+  border: 1px solid var(--line); border-left: 4px solid var(--gilt); border-radius: var(--corner);
+}
+.keep-book h2 { margin: 0 0 0.3rem; padding: 0; border: 0; font-size: 1.15rem; }
+.keep-book p { max-width: 42rem; margin: 0.35rem 0; font-size: 0.95rem; }
+.keep-book .keep-more { color: var(--muted); font-size: 0.88rem; }
+.keep-more a { display: inline-block; margin-right: 1.3rem; padding: 0.3rem 0; }
+.keep-state { font-weight: 650; }
+.keep-button {
+  min-height: 2.75rem; margin: 0.35rem 0; padding: 0.5rem 1rem; color: var(--panel); background: var(--ink);
+  border: 1px solid var(--ink); border-radius: var(--corner); font: inherit; font-weight: 700; text-align: left; cursor: pointer;
+}
+.keep-button:hover { background: var(--ember); border-color: var(--ember); }
+.keep-list .keep-button { color: var(--ink); background: transparent; border-color: var(--muted); font-size: 0.9rem; font-weight: 400; }
+.keep-list .keep-button:hover { color: var(--ember); border-color: var(--ember); }
+.keep-meter { display: block; width: 100%; max-width: 42rem; height: 0.7rem; margin: 0.5rem 0; accent-color: var(--leaf); }
+.keep-list { margin: 0.6rem 0; padding: 0; list-style: none; }
+.keep-list li { margin: 0; padding: 0.5rem 0; border-top: 1px dotted var(--muted); }
+.is-searching .keep-book { display: none; }
+.kept-names dt { margin-top: 0.9rem; }
+.kept-names dt code { overflow-wrap: anywhere; }
+.kept-names dd { margin: 0.15rem 0 0; }
+.foot-doors { display: block; margin-top: 0.35rem; }
+.foot-doors a { display: inline-block; padding: 0.35rem 0.2rem; color: inherit; text-decoration: underline; text-underline-offset: 0.2rem; }
+.privacy-door h1 { margin: 1.5rem 0 1rem; }
+.privacy-door .root-languages { grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+.privacy-door .root-languages span:lang(zh), .privacy-door .root-languages span:lang(yue) { word-break: normal; }
+/* one quiet line on every page that came from the copy; a shelf past its review
+   says so above it, and nothing below is hidden or changed */
+.copy-line { margin: 0 0 0.8rem; color: var(--muted); font-size: 0.8rem; line-height: 1.5; }
+.copy-line a { color: inherit; text-decoration: underline; text-underline-offset: 0.15rem; }
+.copy-past {
+  margin: 0 0 0.5rem; padding: 0.5rem 0.75rem; color: var(--ink); background: var(--panel);
+  border: 2px solid var(--ember); border-radius: var(--corner); font-size: 0.95rem; font-weight: 650; line-height: 1.4;
+}
+@media print {
+  .keep-book, .foot-doors, .copy-doors, html.print-card .copy-line { display: none; }
+}
+
 /* The Mindicraft System — private progress as a lens over real study.
    No leaderboard, streak, timer, loss, content gate, or automatic tracking. */
 .learning-strip, .system-window {

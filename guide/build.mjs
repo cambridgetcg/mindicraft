@@ -32,13 +32,14 @@ import { prepareHealingArts } from './healing-arts.mjs';
 import { systemDoor } from './learning-door.mjs';
 import { LEARNING_SYSTEM, createLearningEngine } from './learning-system.mjs';
 import { assertMedicalReview } from './medical-review.mjs';
+import * as offline from './offline.mjs';
 import { PATTERN_CARE_GUIDES, preparePatterns } from './patterns.mjs';
 import { prepareRemedies } from './remedies.mjs';
 import { SEARCH_SOURCE, foldText } from './search.mjs';
 import { prepareSeason, seasonWords } from './season.mjs';
 import { prepareWildfireHelp } from './wildfire.mjs';
 import { assertWildfireReview } from './wildfire-review.mjs';
-import { MARGIN_TERMS } from './xenia-worker.js';
+import { MARGIN_KEEPS, MARGIN_TERMS } from './xenia-worker.js';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const DIST = join(ROOT, 'dist');
@@ -91,6 +92,12 @@ const PATTERNS = preparePatterns(tree, {
 });
 const langs = JSON.parse(readFileSync(join(ROOT, 'langs.json'), 'utf8')).languages;
 const ENGLISH = langs.find((l) => l.code === 'en');
+// The words of the saved copy and the privacy page: OFFLINE[lang code].
+const OFFLINE_WORDS = offline.prepareOfflineWords(
+  JSON.parse(readFileSync(join(ROOT, 'offline-words.json'), 'utf8')),
+  langs.map((l) => l.code)
+);
+const OFFLINE = OFFLINE_WORDS.languages;
 // evidence.json: slug -> { state: 'hand-tested', evidence: [...] } — filled as
 // margin notes from real hands are verified. Absent slug = tradition-asserted.
 const evidence = JSON.parse(readFileSync(join(ROOT, 'evidence.json'), 'utf8'));
@@ -406,7 +413,9 @@ ${themeHead}${head}
 <main id="main">
 ${hasLanguages ? '' : `${greetings()}\n`}${englishOnly ? `${englishNote()}\n` : ''}${layCode(body)}
 </main>
-<footer class="foot">${esc(S.footer)}</footer>
+<footer class="foot">${esc(S.footer)}<span class="foot-doors"><a href="/${lang.code}/offline/">${esc(
+    OFFLINE[lang.code].foot.offline
+  )}</a> · <a href="/${lang.code}/privacy/">${esc(OFFLINE[lang.code].foot.privacy)}</a></span></footer>
 ${themeClient}${learningClient}
 </body>
 </html>`;
@@ -798,6 +807,17 @@ addEventListener('pageshow', show);
 if (location.hash === '#catalogue') addEventListener('load', () => q.focus({ preventScroll: true }));
 })();`;
 
+// ---------- the shelves with a review that runs out ----------
+// Read from the receipts, so a shelf joins by being signed. Which of them this
+// build has a page for is known only at its end; see "the book without a
+// connection" below.
+const REVIEWED = offline.reviewedShelves(ROOT);
+const reviewedIn = (lang) =>
+  REVIEWED.flatMap((shelf) => (lang.strings.rooms[shelf.key] ? [{ ...shelf, name: lang.strings.rooms[shelf.key].name }] : []));
+// Like the stylesheet, the part that saves the book is addressed by its contents.
+const OFFLINE_UI_BYTES = readFileSync(join(ROOT, 'offline-ui.mjs'));
+const OFFLINE_UI_HREF = `/offline-ui.mjs?v=${createHash('sha256').update(OFFLINE_UI_BYTES).digest('hex').slice(0, 8)}`;
+
 // ---------- build every language ----------
 
 for (const lang of langs) {
@@ -873,6 +893,7 @@ ${seasonPin(lang)}
   <script>document.querySelector('.search').hidden = false;</script>
   ${planHtml}
 </section>
+${offline.copyBox({ words: OFFLINE[lang.code], code: lang.code, ui: OFFLINE_UI_HREF, shelves: reviewedIn(lang) })}
 ${seasonHtml(lang)}
 ${craftLawHtml(S)}
 <div class="book-contents hall" id="contents">${domainsHtml}</div>
@@ -1200,7 +1221,7 @@ ${
   </div>
 </nav>
 </main>
-<footer class="foot">Plain words. Free to read. No account, no hidden entrance, no gate.</footer>
+<footer class="foot">Plain words. Free to read. No account, no hidden entrance, no gate.<span class="foot-doors"><a href="/privacy/">Privacy</a></span></footer>
 </body>
 </html>`
 );
@@ -2433,6 +2454,13 @@ const BROWSER_KEYS = {
     'the optional learning System: one chosen goal and the guides the reader marked',
   'mindicraft.learning-mode/1': 'the optional learning System: "play" or "quiet"',
 };
+// The saved copy is kept in the browser's cache storage, under names that begin
+// with this, and opened by one service worker. Both come only with a press.
+const BROWSER_COPY = {
+  cache: 'mindicraft-offline/',
+  worker: '/sw.mjs',
+  what: 'one language of the book, kept once the reader presses save on a home page or on /{lang}/offline/, and removed there',
+};
 
 // /api/index.json — the front door for agents
 writeJson(join(DIST, 'api', 'index.json'), {
@@ -2464,6 +2492,7 @@ writeJson(join(DIST, 'api', 'index.json'), {
     path: '/api/path/{lang}/{slug}.json — every guide from zero to that one, in learning order, named in that language; /api/path/{slug}.json is the same in English',
     tree: '/api/tree.json — every domain and guide, with needs, unlocks, shelf marks and available languages',
     corpus: '/api/corpus/{lang}.json — the whole book in one language, for embedding or bulk reading; about 1 MB',
+    text: '/{lang}/mindicraft-{lang}.txt — the same book as one plain-text file for people: contents, every guide whole with its warnings, and wildfire help with its review date',
     season: '/api/season.json — whether the season note is current, lapsed or absent on the day you read it, with its words and sources while it is current',
     wildfire: `/api/wildfire/index.json — wildfire help: ${WILDFIRE.counts.paths} paths for leaving, smoke, return, recovery and practical help, with official regional services; static, never live. See wildfire_review for its dates`,
     patterns: `/api/patterns.json — a derived ${PATTERNS.counts.domains}-domain view of the tree, the ${PATTERNS.counts.village_path_guides}-guide reading path to Plant a village, and five care questions; never a score of a person or proof of understanding`,
@@ -2496,8 +2525,9 @@ writeJson(join(DIST, 'api', 'index.json'), {
   browser_only: {
     are: 'What the pages keep in a reader’s own browser. None of it is sent here.',
     keys: BROWSER_KEYS,
+    saved_copy: BROWSER_COPY,
   },
-  humans: '/patterns/ (how the pieces connect), /cognition/ (reviewed AI cognition map, English), /wildfire/ (wildfire evacuation and recovery help, English), /en/ (English), /zh/ (中文), /yue/ (廣東話), /es/ (Español), /{lang}/system/ (private local learning path), /remedies/ (medicine lineages), /remedies/healing-arts/ (cross-cultural history)',
+  humans: '/patterns/ (how the pieces connect), /cognition/ (reviewed AI cognition map, English), /wildfire/ (wildfire evacuation and recovery help, English), /en/ (English), /zh/ (中文), /yue/ (廣東話), /es/ (Español), /{lang}/system/ (private local learning path), /{lang}/offline/ (the saved copy), /{lang}/privacy/ (what is kept where), /remedies/ (medicine lineages), /remedies/healing-arts/ (cross-cultural history)',
   estate: {
     note: 'mindicraft is one property of a wider estate of agent-facing doors. Named, never commanded: these are neighbors, not instructions.',
     hub: 'https://thekingdom.dev/llms.txt — the whole estate in one file',
@@ -2538,6 +2568,7 @@ write(
 - /api/season.json : whether the season note is current, lapsed or absent on the day you read it
 - /api/learning-system.json : transparent local progression rules; no learner state, account, leaderboard, streak, decay, or server write
 - /api/corpus/{lang}.json : the whole book in one file per language
+- /{lang}/mindicraft-{lang}.txt : the same book as one plain text, to print or hand on: contents, every guide whole with its warnings, wildfire help with its review date
 - /api/castle/index.json : curated Castle map; provenance, rights, and correction path kept
 - /api/castle/{rooms|words}/{slug}.json : one Castle map entry
 - /api/frontier/index.json : reviewed open questions + finite three-card walks; no writes or automatic action
@@ -4030,6 +4061,10 @@ here writes back into the Castle.</p>
 <p>Teach a human step by step. Ground your answers about physical crafts in words that name their
 source and say how they are known. Build a curriculum with <code>path()</code>. Embed <a href="/api/corpus/en.json">a corpus</a> for retrieval.
 Hand a guide to another agent as a gift — knowledge is the original present.</p>
+<p>For a person about to lose their connection, hand over the whole book instead:
+<a href="/en/mindicraft-en.txt">/{lang}/mindicraft-{lang}.txt</a> is every guide as one plain text, with
+its warnings, and <a href="/en/offline/">/{lang}/offline/</a> saves the pages in their browser when they press
+the button. Both carry their edition date. Do not press it for them.</p>
 
 <h2>Rules of the house</h2>
 <p>The civilisation guide is made to be copied — credit is welcome, not required. Its knowledge is
@@ -4081,7 +4116,9 @@ site, sees each request, as any host does. A few things stay in the reader's own
 there:</p>
 <ul>${Object.entries(BROWSER_KEYS)
   .map(([key, what]) => `<li><code>${esc(key)}</code>: ${esc(what)}</li>`)
-  .join('')}</ul>
+  .join('')}<li><code>${esc(BROWSER_COPY.cache)}</code> in cache storage: ${esc(BROWSER_COPY.what)}. The service
+worker <code>${esc(BROWSER_COPY.worker)}</code> opens it</li></ul>
+<p>The same in plain words, in four languages: <a href="/privacy/">/privacy/</a>.</p>
 
 <h2 id="problems">How this house meets an agent</h2>
 <p>mindicraft is built to <a href="https://github.com/cambridgetcg/xenia/tree/surface-v0.1.0-rc.1/surface/0.1">XENIA
@@ -4100,6 +4137,227 @@ list them, so that people searching land on the pages.</p>
 word. <a href="https://sinovai.com/xenia">More about XENIA</a>.</p>
 </article>`,
   })
+);
+
+// ---------- the book without a connection ----------
+// Last of the pages, because it is made from the finished ones: whatever stands
+// under /{lang}/ joins the saved copy by itself, and so does every shelf whose
+// signed review has a page in this build. The parts are in offline.mjs.
+rmSync(join(DIST, 'offline'), { recursive: true, force: true });
+write(join(DIST, 'sw.mjs'), readFileSync(join(ROOT, 'sw.mjs')));
+write(join(DIST, 'offline-ui.mjs'), OFFLINE_UI_BYTES);
+
+for (const lang of langs) {
+  const { code, strings: S } = lang;
+  const words = OFFLINE[code];
+  const at = (address) => join(DIST, address, address.endsWith('/') ? 'index.html' : '');
+  const date = offline.dayIn(words.locale, BUILD_DATE);
+  const shelves = REVIEWED.flatMap((shelf) => {
+    const place = offline.shelfPlace(DIST, code, shelf.key);
+    if (!place) return [];
+    const title = readFileSync(at(place.at), 'utf8').match(/<title>([^<]*?)(?: · [^·<]*)?<\/title>/u)[1];
+    return [{ ...shelf, ...place, name: S.rooms[shelf.key]?.name ?? title }];
+  });
+  const plan = tree.domains.map((domain) => ({
+    at: `/${code}/${domain.key}/`,
+    numeral: shelfOf.get(domain.key),
+    title: domainTitle(lang, domain),
+    intro: (code !== 'en' && domain.i18n?.[code]?.intro) || domain.intro,
+  }));
+
+  write(
+    at(`/${code}/privacy/`),
+    page({
+      lang,
+      title: words.privacy.title,
+      description: words.privacy.description,
+      path: 'privacy/',
+      bodyClass: 'hall-room',
+      learning: { kind: 'page' },
+      body: offline.privacyPage({
+        words,
+        code,
+        home: S.home,
+        keys: [...Object.keys(BROWSER_KEYS), BROWSER_COPY.cache],
+        facts: { ...MARGIN_KEEPS, as_of: OFFLINE_WORDS.as_of },
+      }),
+    })
+  );
+  write(
+    at(`/${code}/offline/`),
+    page({
+      lang,
+      title: words.page.title,
+      description: words.page.description,
+      path: 'offline/',
+      bodyClass: 'hall-room',
+      learning: { kind: 'page' },
+      body: offline.copyPage({
+        words,
+        code,
+        home: S.home,
+        box: offline.copyBox({ words, code, ui: OFFLINE_UI_HREF, shelves, full: true }),
+        date,
+        counts: { guides: TOTAL, shelves: tree.domains.length },
+        shelves,
+        season: SEASON.current ? SEASON.check_by : null,
+      }),
+    })
+  );
+
+  // the whole book as one plain text
+  const textAddress = `/${code}/mindicraft-${code}.txt`;
+  const inText = shelves.flatMap((shelf) => {
+    const file = at(`${shelf.at}quick.txt`);
+    if (existsSync(file)) {
+      return [{
+        ...shelf,
+        name: offline.shelfName(words, shelf),
+        reviewed: offline.dayIn(words.locale, shelf.reviewed),
+        due: offline.dayIn(words.locale, shelf.due),
+        text: readFileSync(file, 'utf8'),
+      }];
+    }
+    console.log(`text download: ${shelf.at} has no quick.txt, so ${textAddress} leaves that shelf out`);
+    return [];
+  });
+  const markOf = (slug) => {
+    const { domain, guide } = bySlug.get(slug);
+    return shelfMark(domain, domain.guides.indexOf(guide));
+  };
+  const textLink = (text, href) => {
+    const shelf = inText.find((entry) => entry.at === href);
+    if (shelf) return `${text} (${words.text.above})`;
+    const slug = href.match(/^\/[a-z]+\/[a-z-]+\/([a-z-]+)\/$/u)?.[1];
+    return `${text} (${bySlug.has(slug) ? markOf(slug) : new URL(href, 'https://mindicraft.com')})`;
+  };
+  const text = offline.bookText({
+    words,
+    strings: S,
+    language: lang.name,
+    date,
+    url: `https://mindicraft.com${textAddress}`,
+    reviewed: inText,
+    shelves: plan.map((shelf, i) => ({
+      ...shelf,
+      guides: tree.domains[i].guides.map((guide) => {
+        const doc = content[code][guide.slug] || content.en[guide.slug];
+        return {
+          mark: markOf(guide.slug),
+          title: titleIn(code, guide.slug),
+          summary: doc.meta.summary || guide.summary,
+          difficulty: S.difficultyWords[guide.difficulty] || guide.difficulty,
+          time: doc.meta.time || guide.time || '',
+          needs: (guide.needs || []).map((slug) => `${markOf(slug)} ${titleIn(code, slug)}`),
+          known: evidenceOf(guide.slug) === 'hand-tested' ? S.evidenceTested : S.evidenceAsserted,
+          edition: editionOf(doc.body),
+          url: `mindicraft.com${shelf.at}${guide.slug}/`,
+          colon: labelSep(lang),
+          body: offline.plainText(doc.body, textLink),
+        };
+      }),
+    })),
+  });
+  write(join(DIST, textAddress), text);
+
+  // The saved copy, by address. Two pages in it say how large it is, so they
+  // are packed once to be weighed, and once more with their sizes filled in.
+  const filesUnder = (address) =>
+    readdirSync(join(DIST, address), { withFileTypes: true }).flatMap((entry) => {
+      if (entry.isDirectory()) return filesUnder(`${address}${entry.name}/`);
+      if (entry.name === 'index.html') return [address];
+      return entry.name.endsWith('.txt') && `${address}${entry.name}` !== textAddress ? [`${address}${entry.name}`] : [];
+    });
+  const missingHtml = page({
+    lang,
+    title: words.missing.title,
+    path: '',
+    bodyClass: 'hall-room',
+    learning: { kind: 'page' },
+    body: offline.missingPage({
+      words,
+      code,
+      plan: S.hall.plan,
+      shelves: plan,
+      rooms: shelves.map((shelf) => ({ ...shelf, at: shelf.own ? shelf.at : `${shelf.at}${fromHere(lang)}` })),
+    }),
+  }).replace('href="/style.css"', `href="${STYLE_HREF}"`);
+  const pack = () => {
+    const addresses = [
+      ...new Set([`/${code}/`, ...shelves.map((shelf) => shelf.at)].flatMap(filesUnder)),
+      '/learning-ui.mjs',
+      '/learning-system.mjs',
+      `/learning-words/${code}.json`,
+      '/api/tree.json',
+    ];
+    const files = Object.fromEntries(addresses.sort().map((address) => [address, readFileSync(at(address), 'utf8')]));
+    files[STYLE_HREF] = STYLE_BYTES.toString('utf8');
+    files[OFFLINE_UI_HREF] = OFFLINE_UI_BYTES.toString('utf8');
+    files['/offline/missing/'] = missingHtml;
+    return offline.packCopy({
+      files,
+      dated: { [`/${code}/offline/`]: date, '/api/tree.json': BUILD_DATE },
+      copy: {
+        lang: code,
+        language: lang.name,
+        built: BUILD_DATE,
+        marks: offline.copyMarks(words, date),
+        shelves: shelves.map((shelf) => ({
+          key: shelf.key,
+          name: shelf.name,
+          at: shelf.at,
+          due: shelf.due,
+          ...offline.shelfMarks(words, shelf),
+        })),
+      },
+    });
+  };
+  const weighed = pack();
+  const mb = (n) => new Intl.NumberFormat(words.locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(n);
+  const sizes = {
+    [offline.SIZES.size]: mb(weighed.manifest.megabytes),
+    [offline.SIZES.text]: mb(offline.megabytes(text)),
+    [offline.SIZES.disk]: String(Math.ceil(weighed.manifest.bytes / 1e6)),
+  };
+  for (const address of [`/${code}/`, `/${code}/offline/`]) {
+    const html = readFileSync(at(address), 'utf8');
+    write(at(address), Object.entries(sizes).reduce((all, [slot, size]) => all.replaceAll(slot, size), html));
+  }
+  const { bundle, manifest } = pack();
+  write(join(DIST, manifest.bundle), bundle);
+  writeJson(join(DIST, 'offline', `${code}.json`), manifest);
+}
+
+// /privacy/ asks for a language, like the cover.
+write(
+  join(DIST, 'privacy', 'index.html'),
+  `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(OFFLINE.en.privacy.title)} · mindicraft</title>
+<meta name="description" content="${esc(OFFLINE.en.privacy.description)}">
+<link rel="canonical" href="https://mindicraft.com/privacy/">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔥</text></svg>">
+</head>
+<body class="root-page">
+<header class="top root-top"><a class="brand" href="/">mindicraft</a></header>
+<main class="root-main privacy-door">
+<h1>${esc(OFFLINE.en.privacy.title)}</h1>
+<nav class="root-languages" aria-label="${esc(OFFLINE.en.privacy.choose)}">
+${langs
+  .map(
+    (l) => `<a ${speaks(l)} href="/${l.code}/privacy/"><strong>${esc(l.name)} · ${esc(
+      OFFLINE[l.code].privacy.title
+    )}</strong><span>${esc(OFFLINE[l.code].privacy.lede)}</span></a>`
+  )
+  .join('\n')}
+</nav>
+</main>
+</body>
+</html>`
 );
 
 // ---------- public search discovery ----------
@@ -4192,6 +4450,7 @@ guide:  https://mindicraft.com/{lang}/{domain}/{slug}/ — the page people read;
         and needs links to the warnings in the guides before it
 path:   https://mindicraft.com/api/path/{lang}/{slug}.json — every guide on the way, from zero
 tree:   https://mindicraft.com/api/tree.json
+text:   https://mindicraft.com/{lang}/mindicraft-{lang}.txt — the whole book as one plain text, to print or hand on
 season: https://mindicraft.com/api/season.json — current, lapsed or absent, on the day you read it
 patterns: https://mindicraft.com/api/patterns.json — the same tree at domain scale;
           human view at /patterns/, no score, authority, learner state, or automatic action
