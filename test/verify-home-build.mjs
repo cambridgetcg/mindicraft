@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import worker, { SEASON_MARKS } from '../guide/xenia-worker.js';
 import './verify-pages-build.mjs';
 import './verify-look-build.mjs';
 import './verify-offline-build.mjs';
@@ -79,6 +80,36 @@ for (const language of languages) {
   // The stale check runs only after the leaf it reads, and takes the pin down.
   assert.match(home.slice(at), /<\/section>\n<script>\(\(\) => \{\n  const leaf = document\.getElementById\('season'\);/u);
   assert.match(home.slice(at), /const pin = document\.querySelector\('\.season-pin'\);\n  if \(pin\) pin\.hidden = true;/u);
+}
+
+// The day after its check date the worker sends the same files without the
+// forecast. Asked here of the finished pages, with only the clock moved on.
+if (current) {
+  const files = { fetch: async (request) => new Response(read(join(DIST, new URL(request.url).pathname.replace(/\/$/u, '/index.html')))) };
+  const Today = globalThis.Date;
+  const on = async (day, path) => {
+    globalThis.Date = class extends Today {
+      constructor(...args) { super(...(args.length ? args : [`${day}T00:00:00Z`])); }
+    };
+    try {
+      return await (await worker.fetch(new Request(`https://mindicraft.com${path}`, { headers: { accept: 'text/html' } }), { ASSETS: files }, {})).text();
+    } finally {
+      globalThis.Date = Today;
+    }
+  };
+  const next = new Date(Date.parse(`${season.check_by}T00:00:00Z`) + 86_400_000).toISOString().slice(0, 10);
+  for (const [path, code] of [['/', 'en'], ...languages.map((language) => [`/${language.code}/`, language.code])]) {
+    const built = files.fetch({ url: `https://mindicraft.com${path}` }).then((page) => page.text());
+    assert.equal(await on(season.check_by, path), await built, `${path}: whole through ${season.check_by}`);
+    const later = (await on(next, path)).replaceAll('\u00a0', ' ');
+    const words = season.languages[code];
+    for (const trace of [...SEASON_MARKS, 'class="season', 'id="season"', '#season"', season.outlook.url, esc(words.kicker), esc(words.title), esc(words.lede)])
+      assert.ok(!later.includes(trace), `${path} on ${next}: ${trace} is still there`);
+    // Nothing else goes with it: the page without its marked pieces is the rest.
+    assert.ok(later.endsWith('</html>') && later.length > (await built).length / 4, `${path}: the page is still whole`);
+    for (const part of path === '/' ? ['class="wildfire-entry"', 'class="root-languages"', 'class="root-how"'] : ['class="wildfire-home-door"', 'class="hero book-hero"', 'data-copy=', 'class="craft-law"', 'id="contents"', 'makeSearch('])
+      assert.ok(later.includes(part), `${path} keeps ${part}`);
+  }
 }
 
 // The contents: every guide once per home, as a row the search and the

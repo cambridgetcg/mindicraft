@@ -3,10 +3,10 @@ import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'n
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
-import vm from 'node:vm';
 
 import { bookText, copyDoor, dayIn, packCopy, plainText, prepareOfflineWords, privacyPage, reviewedShelves } from '../guide/offline.mjs';
 import worker, { MARGIN_KEEPS } from '../guide/xenia-worker.js';
+import { SITE, browser } from './stand-in-browser.mjs';
 
 const read = (name) => readFileSync(new URL(`../guide/${name}`, import.meta.url), 'utf8');
 const source = JSON.parse(read('offline-words.json'));
@@ -177,7 +177,6 @@ test('the door stands on its own, so its source can be written into a page', asy
 
 // ---------- the service worker, with the browser around it played by hand ----------
 
-const SITE = 'https://mindicraft.com';
 const copyOf = (lang, built, shelf = {}) => ({
   lang,
   language: lang,
@@ -199,51 +198,6 @@ const filesOf = (label, more = {}) => ({
   ...more,
 });
 
-function browser({ copies = {}, site, today = '2026-12-29', timers = 'real' }) {
-  const stores = new Map(Object.entries(copies).map(([name, { record, files }]) => [`mindicraft-offline/${name}`, { ...files, ...(record ? { '/offline/record.json': ['application/json', JSON.stringify(record)] } : {}) }]));
-  const heard = {};
-  const asked = [];
-  class Today extends Date {
-    constructor(...args) { super(...(args.length ? args : [`${today}T12:00:00Z`])); }
-  }
-  const context = {
-    self: { addEventListener: (event, hear) => { heard[event] = hear; }, location: { origin: SITE } },
-    caches: {
-      keys: async () => ['someone-else', ...stores.keys()],
-      match: async (address, { cacheName }) => {
-        const file = stores.get(cacheName)?.[address];
-        return file && new Response(file[1], { headers: { 'content-type': file[0] } });
-      },
-    },
-    fetch: async (input, init = {}) => {
-      const url = new URL(input.url ?? input);
-      asked.push([url.pathname, init]);
-      const answer = await site(url.pathname + url.search, init);
-      if (!answer) throw new TypeError('Failed to fetch');
-      return answer;
-    },
-    Date: Today, URL, AbortController, clearTimeout,
-    setTimeout: timers === 'now' ? (work) => setTimeout(work, 0) : setTimeout,
-    Response: class extends Response {
-      static redirect(to, status) { return new Response(null, { status, headers: { location: to } }); }
-    },
-  };
-  vm.runInNewContext(read('sw.mjs'), context);
-  let windows = 0;
-  const ask = async (address, { method = 'GET', mode = 'navigate', referrer = '', clientId = '' } = {}) => {
-    let answer = null;
-    const resultingClientId = mode === 'navigate' ? `w${(windows += 1)}` : '';
-    heard.fetch({
-      request: { url: address.startsWith('http') ? address : SITE + address, method, mode, referrer, headers: new Headers({ accept: 'text/html' }) },
-      clientId, resultingClientId,
-      respondWith: (given) => { answer = given; },
-    });
-    if (!answer) return null; // the worker let it pass
-    const response = await answer;
-    return { status: response.status, text: await response.text(), to: response.headers.get('location'), window: resultingClientId };
-  };
-  return { ask, asked, stores };
-}
 const down = async () => null;
 const live = (label = 'live') => async (address) => new Response(`<main id="main">${label} ${address}</main>`, { headers: { 'content-type': 'text/html' } });
 const one = { 'en/e/1': { record: copyOf('en', '2026-12-28'), files: filesOf('A') } };
@@ -293,6 +247,23 @@ test('past its review date a shelf says so above its words, on every page of it'
   assert.equal((await on('2027-01-28', '/wildfire/quick.txt')).text, '[past & gone]\n[copy en 2026-12-28]\n\nLEAVE A');
   assert.doesNotMatch((await on('2027-01-28', '/en/')).text, /copy-past/u, 'only that shelf');
   assert.match((await on('2001-01-01')).text, /\[unsure\]/u, 'a clock before the copy was made proves nothing');
+});
+
+test('a forecast past its check date is never shown as current, whatever the page script does', async () => {
+  const home = `${page('home')[1]}<a class="season-pin" href="#season">rain</a>
+<section class="season" id="season" aria-labelledby="season-title" data-check-by="2027-01-21">
+<p class="season-stale" role="note" hidden>may be out of date</p>storms</section>`;
+  const copies = { 'en/e/1': { record: copyOf('en', '2026-12-28'), files: filesOf('A', { '/en/': ['text/html', home] }) } };
+  const on = async (today, site = down) => (await browser({ copies, site, today }).ask('/en/')).text;
+  assert.ok((await on('2027-01-21')).endsWith(home.split('<main id="main">')[1]), 'its last day still counts');
+  for (const today of ['2027-01-22', '2020-01-01']) {
+    const text = await on(today);
+    assert.match(text, /<a hidden class="season-pin"/u, today);
+    assert.match(text, /<section class="season is-stale" id="season"/u, today);
+    assert.match(text, /<p class="season-stale" role="note">may be out of date/u, today);
+    assert.ok(text.includes('storms'), 'the words themselves stay');
+  }
+  assert.match(await on('2027-01-22', live()), /^<main id="main">live/u, 'a live page is left as it came');
 });
 
 test('an address that is not in the copy says what is', async () => {

@@ -50,7 +50,7 @@ the whole thing — content, builder, and site.
 - `review-sign.mjs` — what the two signing commands share.
 - `season.json` + `season.mjs` — the season ahead: one dated, sourced outlook
   at the top of each home page, with a check date no more than 45 days after
-  the official outlook it rests on. After that date the build leaves it out.
+  the official outlook it rests on. After that date it comes down by itself.
 - `learning-system.mjs` — the pure, deterministic learning rules: local state,
   E–S craft ranks, levels, XP receipts, chosen quests, ready guides, and strict
   import validation. It performs no browser, file, clock, or network work.
@@ -544,12 +544,20 @@ happened on the other. On a phone and on paper it is one column in the same
 order. The folds are plain `details`, so they work without script, and on
 paper every place prints whole.
 
-A forecast goes stale in weeks, so the edition carries `check_by`. Until then
-the build shows it. After that date the build leaves it out of every page and
-says so in its log. A copy saved or printed earlier marks itself out of date
-when opened with script, and the pin at the door comes down. To renew it, read the newest official outlook,
-re-check every place and source in all four languages, and then move `as_of`
-and `check_by` on. Never move only the dates. The tests in
+A forecast goes stale in weeks, so the edition carries `check_by`. From the day
+after it (in UTC) the worker sends the cover and the four homes without the
+forecast, to everyone, with or without script. Nobody has to build or deploy for
+that. The build puts the two marks in `SEASON_MARKS` around every piece of the
+forecast, and the worker cuts what stands between them, so a new piece needs the
+marks too. Browsers ask for these five pages again each time, and after the date
+the worker never answers "not changed", so no kept page outlives the forecast.
+A later build leaves the forecast out as well and says so in its log. In a copy
+saved for offline the leaf stays, under a notice that it may be out of date, and
+the pin at the door comes down; `sw.mjs` does that. A page kept in another way
+does the same when it is opened with script.
+
+To renew it, read the newest official outlook, re-check every place and source
+in all four languages, and then move `as_of` and `check_by` on. Never move only the dates. The tests in
 `test/season.test.mjs` check the rules, not the edition, so renewing the words
 and dates should leave them passing unchanged.
 
@@ -585,7 +593,8 @@ the files it is drawn with always come from one edition.
 
 **Honest dates.** A page read from the copy says so in one line, with its
 edition date. A shelf past its review date says that above it, and the words
-below stay. The date is the last good day: the notice starts the day after. An
+below stay. The season's forecast does the same after its check date. The date is
+the last good day: the notice starts the day after. An
 address that is not in the copy gets a page that says so and leads to what is.
 
 **A reviewed shelf joins by its receipt.** The build looks for

@@ -6,7 +6,7 @@ import test from 'node:test';
 
 import { cardData, editionOf, lineJson } from '../guide/card-data.mjs';
 import { countItems, splitFieldCard } from '../guide/field-card.mjs';
-import worker, { MARGIN_TERMS, MARGIN_WRITE, seasonNow } from '../guide/xenia-worker.js';
+import worker, { MARGIN_TERMS, MARGIN_WRITE, SEASON_MARKS, seasonNow } from '../guide/xenia-worker.js';
 
 const SITE = 'https://mindicraft.com';
 const KEY = 'test-only-margin-rate-key-32-bytes-long';
@@ -233,6 +233,74 @@ test('the season is worked out on each read, never answered from an old copy', a
   assert.equal(body.state, 'lapsed');
   assert.equal(body.read_on, new Date().toISOString().slice(0, 10));
   assert.equal((await ask('/api/season.json', 'text/html', env)).status, 406);
+});
+
+// The five pages that carry the forecast, in two pieces like a home page.
+const [OPEN, SHUT] = SEASON_MARKS;
+const FORECAST = `<h1>book</h1>\n${OPEN}<a>Rain is likelier</a>${SHUT}\n<p>between</p>\n${OPEN}<section>\nstorms\n</section>${SHUT}\n<p>end</p>`;
+const WITHOUT = '<h1>book</h1>\n<p>between</p>\n<p>end</p>';
+const SEASON_PAGES = ['/', '/en/', '/zh/', '/yue/', '/es/'];
+// Files as the host keeps them: with an ETag, and a 304 for whoever has it.
+const hostOf = (files, seen = []) => ({
+  fetch: async (request) => {
+    const { pathname } = new URL(request.url);
+    seen.push(pathname);
+    if (!(pathname in files)) return new Response('gone', { status: 404 });
+    const headers = { etag: '"built"', 'cache-control': 'public, max-age=0, must-revalidate', 'last-modified': 'Mon, 28 Dec 2026 00:00:00 GMT' };
+    if (request.headers.get('if-none-match') === '"built"') return new Response(null, { status: 304, headers });
+    const body = files[pathname];
+    return new Response(typeof body === 'string' ? body : JSON.stringify(body), { headers: { ...headers, 'content-length': '999' } });
+  },
+});
+
+test('the forecast leaves its pages the day after its check date, with no new build', async (t) => {
+  t.mock.timers.enable({ apis: ['Date'], now: Date.parse('2027-01-21T23:59:59Z') });
+  const files = { '/api/season.json': EDITION, '/en/fire/cook-on-fire/': FORECAST, ...Object.fromEntries(SEASON_PAGES.map((path) => [path, FORECAST])) };
+  const env = { ASSETS: hostOf(files) };
+  for (const path of SEASON_PAGES) {
+    const page = await ask(path, 'text/html', env);
+    assert.equal(await page.text(), FORECAST, `${path}: its last day still counts`);
+    assert.equal(page.headers.get('etag'), '"built"');
+    assert.equal(page.headers.get('cache-control'), 'no-cache', `${path}: asked for again each time`);
+    assert.equal((await ask(path, 'text/html', env, { headers: { 'if-none-match': '"built"' } })).status, 304);
+  }
+
+  t.mock.timers.setTime(Date.parse('2027-01-22T00:00:00Z'));
+  for (const path of SEASON_PAGES) {
+    // The browser that kept yesterday's page is not told to go on using it.
+    const page = await ask(path, 'text/html', env, { headers: { 'if-none-match': '"built"', range: 'bytes=0-9' } });
+    assert.equal(page.status, 200, path);
+    assert.equal(await page.text(), WITHOUT, path);
+    for (const name of ['etag', 'last-modified', 'content-length']) assert.equal(page.headers.get(name), null, `${path}: ${name} was the old page's`);
+    assert.equal(page.headers.get('cache-control'), 'no-cache');
+    assert.equal(page.headers.get('vary'), 'Accept');
+    const head = await ask(path, 'text/html', env, { method: 'HEAD' });
+    assert.deepEqual([head.status, await head.text(), head.headers.get('etag')], [200, '', null]);
+  }
+  assert.equal(await (await ask('/en/fire/cook-on-fire/', 'text/html', env)).text(), FORECAST, 'no other page is touched');
+});
+
+test('the check date costs one read for each deployment, and only its own pages ask', async (t) => {
+  t.mock.timers.enable({ apis: ['Date'], now: Date.parse('2027-01-10T12:00:00Z') });
+  const seen = [];
+  const env = { ASSETS: hostOf({ '/api/season.json': EDITION, '/en/': FORECAST, '/zh/': FORECAST, '/en/begin/': 'shelf' }, seen) };
+  await ask('/en/begin/', 'text/html', env);
+  await ask('/en/', 'application/json', env);
+  assert.ok(!seen.includes('/api/season.json'), 'a shelf, or data, does not ask');
+  for (const path of ['/en/', '/zh/', '/en/']) await ask(path, 'text/html', env);
+  assert.equal(seen.filter((path) => path === '/api/season.json').length, 1);
+});
+
+test('without a readable check date the forecast stays off; without a season nothing changes', async () => {
+  const at = async (season) => (await ask('/en/', 'text/html', { ASSETS: hostOf({ '/en/': FORECAST, ...season }) })).text();
+  assert.equal(await at({ '/api/season.json': '{"cut off' }), WITHOUT);
+  assert.equal(await at({}), FORECAST);
+  let ok = false;
+  const files = hostOf({ '/en/': FORECAST, '/api/season.json': { ...EDITION, check_by: '2999-01-01' } });
+  const env = { ASSETS: { fetch: async (request) => (!ok && request.url.endsWith('season.json') ? new Response('{}', { status: 500 }) : files.fetch(request)) } };
+  assert.equal(await (await ask('/en/', 'text/html', env)).text(), WITHOUT);
+  ok = true;
+  assert.equal(await (await ask('/en/', 'text/html', env)).text(), FORECAST, 'a read that failed is tried again');
 });
 
 // ---------- what a note needs ----------

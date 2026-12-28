@@ -11,6 +11,7 @@ import { gzipSync } from 'node:zlib';
 
 import { dayIn, reviewedShelves, shelfPlace } from '../guide/offline.mjs';
 import { MARGIN_KEEPS, MARGIN_TERMS } from '../guide/xenia-worker.js';
+import { browser } from './stand-in-browser.mjs';
 
 const GUIDE = join(dirname(dirname(fileURLToPath(import.meta.url))), 'guide');
 const DIST = join(GUIDE, 'dist');
@@ -125,6 +126,16 @@ for (const { code, name, strings } of languages) {
   assert.deepEqual(bundle.copy.shelves.map(({ key, at, due: day }) => [key, at, day]), shelves.map(({ key, at, due: day }) => [key, at, day]));
   for (const shelf of bundle.copy.shelves) {
     for (const sentence of [shelf.past, shelf.unsure]) assert.ok(sentence.includes(dayIn(W.locale, shelf.due)) && sentence.includes(shelf.name), sentence);
+  }
+  // Opened after the forecast's check date, the saved home page says so itself.
+  const last = bundle.files[`/${code}/`].match(/<section class="season"[^>]* data-check-by="([^"]+)"/u)?.[1];
+  if (last) {
+    const saved = Object.fromEntries(Object.entries(bundle.files).map(([address, text]) => [address, ['text/html; charset=utf-8', text]]));
+    const opened = async (today) =>
+      (await browser({ copies: { [`${code}/e/1`]: { record: { ...bundle.copy, saved_at: bundle.copy.built }, files: saved } }, site: async () => null, today }).ask(`/${code}/`)).text;
+    assert.match(await opened(last), /<a class="season-pin"[\s\S]*<p class="season-stale" role="note" hidden>/u, `${code}: in date in the copy`);
+    const next = new Date(Date.parse(`${last}T00:00:00Z`) + 86_400_000).toISOString().slice(0, 10);
+    assert.match(await opened(next), /<a hidden class="season-pin"[\s\S]*<section class="season is-stale"[^>]*>\n<p class="season-stale" role="note">/u, `${code}: past its check date in the copy`);
   }
   const missing = bundle.files['/offline/missing/'];
   for (const address of [`/${code}/`, `/${code}/offline/`, ...tree.domains.map(({ key }) => `/${code}/${key}/`)])

@@ -41,7 +41,7 @@ import { SEARCH_SOURCE, foldText } from './search.mjs';
 import { prepareSeason, seasonWords } from './season.mjs';
 import { prepareWildfireHelp } from './wildfire.mjs';
 import { assertWildfireReview } from './wildfire-review.mjs';
-import { MARGIN_KEEPS, MARGIN_TERMS } from './xenia-worker.js';
+import { MARGIN_KEEPS, MARGIN_TERMS, SEASON_MARKS } from './xenia-worker.js';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const DIST = join(ROOT, 'dist');
@@ -624,7 +624,10 @@ const tocRow = (lang, domain, guide, gi) => {
 };
 
 // ---------- the season ahead ----------
-// Rules and dates live in season.mjs; this only lays the leaf out.
+// Rules and dates live in season.mjs; this only lays the leaf out. Every piece
+// of the forecast on a page stands between two marks, so that the worker can
+// take it down on the day after its check date without a new build.
+const forecast = (html) => (SEASON.current ? `${SEASON_MARKS[0]}${html}${SEASON_MARKS[1]}` : '');
 
 const titleIn = (code, slug) =>
   content[code][slug]?.meta?.title || content.en[slug]?.meta?.title || bySlug.get(slug)?.guide.title || slug;
@@ -656,7 +659,6 @@ const seasonSvg = (d, anomaly) => `<svg viewBox="0 0 440 212" role="img" aria-la
 </svg>`;
 
 function seasonHtml(lang) {
-  if (!SEASON.current) return '';
   const { words: W, anomaly, relative, month, published, nextUpdate, checkBy } = seasonWords(SEASON, lang.code);
   const code = lang.code;
   // The dot stays with the words before it, so no line starts with one.
@@ -745,7 +747,6 @@ addEventListener('beforeprint', () => {
 
 // The notice pinned at the door: one line that leads to the season's leaf.
 function seasonPin(lang) {
-  if (!SEASON.current) return '';
   const W = SEASON.languages[lang.code];
   return `<a class="season-pin" href="#season"><span>${esc(W.kicker)}</span> <strong>${esc(
     W.title
@@ -894,7 +895,7 @@ for (const lang of langs) {
         S.rooms.wildfire.open
       )} <span aria-hidden="true">→</span></a>
 </aside>
-${seasonPin(lang)}
+${forecast(seasonPin(lang))}
 <section class="hero book-hero">
   ${hallSvg('hall-mark')}
   <p class="book-kicker">${esc(S.bookKicker)}</p>
@@ -916,7 +917,7 @@ ${seasonPin(lang)}
   ${planHtml}
 </section>
 ${offline.copyBox({ words: OFFLINE[lang.code], code: lang.code, ui: OFFLINE_UI_HREF, shelves: reviewedIn(lang) })}
-${seasonHtml(lang)}
+${forecast(seasonHtml(lang))}
 ${craftLawHtml(S)}
 <div class="book-contents hall" id="contents">${domainsHtml}</div>
 <nav class="home-shelves" aria-labelledby="home-shelves-title">
@@ -1202,9 +1203,8 @@ ${dataLink('/api/index.json')}
     </p>
   </section>
 </article>
-${
-  SEASON.current
-    ? `<nav class="season-entry" aria-labelledby="season-entry-title">
+${forecast(
+  `<nav class="season-entry" aria-labelledby="season-entry-title">
   <p><strong id="season-entry-title">${esc(SEASON.languages.en.kicker)}: ${esc(
         SEASON.languages.en.title
       )}</strong><span>${esc(SEASON.languages.en.where)}, and the cards to print first. Forecast of ${esc(
@@ -1213,10 +1213,9 @@ ${
   <p class="season-entry-langs">${langs
     .map((language) => `<a ${speaks(language)} href="/${language.code}/#season">${esc(language.name)}</a>`)
     .join('')}</p>
-</nav>
-`
-    : ''
-}<section class="root-how" aria-labelledby="how-it-works">
+</nav>`
+)}
+<section class="root-how" aria-labelledby="how-it-works">
   <h2 id="how-it-works">How the book works</h2>
   <p>The practical chapters do not ask you to trust magic. Materials, conditions,
   and process lead to an expected result. Each chapter shows what you need, what
