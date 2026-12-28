@@ -1794,6 +1794,10 @@ html[data-learning-mode="quiet"] .learning-card-mark { display: none !important;
 }
 .power-cut-box:first-child h2 { font-size: 1.2rem; }
 .power-cut-ring { display: inline-block; padding: 0.1rem 0; color: var(--ink); font-weight: 700; text-decoration: underline; text-decoration-color: var(--ember); }
+.power-cut-past {
+  margin-bottom: 0.6rem !important; padding: 0.35rem 0.7rem; font-size: 0.9rem; line-height: 1.4;
+  background: var(--panel); border: 1px dashed var(--muted); border-radius: var(--corner);
+}
 .power-cut-call { margin-top: 0.9rem; }
 .power-cut-call :is(h2, h3) { margin: 0 0 0.4rem; font-size: 1.05rem; }
 .power-cut-call h3 { margin-top: 0.7rem; }

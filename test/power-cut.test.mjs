@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 import { POWER_CUT_FILES, POWER_CUT_LANGUAGES, checkPowerCut, digestOf, openPowerCut } from '../guide/power-cut.mjs';
 import { signedPowerCut } from '../guide/power-cut-sign.mjs';
+import worker, { POWER_CUT_MARK, powerCutNow } from '../guide/xenia-worker.js';
 
 const GUIDE = join(dirname(dirname(fileURLToPath(import.meta.url))), 'guide');
 const committed = { source: readFileSync(join(GUIDE, POWER_CUT_FILES.source), 'utf8'), receipt: readFileSync(join(GUIDE, POWER_CUT_FILES.receipt), 'utf8') };
@@ -137,6 +138,18 @@ test('every box leads to the emergency numbers, and gas has numbers of its own',
   );
 });
 
+test('the page keeps one place for the notice that its review ran out, and the data brings the words', () => {
+  assert.deepEqual([open.api.review.reviewed_at, open.api.review.next_review_due], [today, due]);
+  for (const code of POWER_CUT_LANGUAGES) {
+    const { body } = open.pages[code];
+    assert.equal(body.split(POWER_CUT_MARK).length, 2, code);
+    assert.match(body, new RegExp(`</h1>\\n${POWER_CUT_MARK}\\n<div class="power-cut-boxes">`, 'u'), code);
+    assert.doesNotMatch(open.api.review.past[code], /[{}]/u, code);
+    assert.match(open.api.review.past[code], /28/u, `${code}: the day it ran out`);
+    assert.ok(!body.includes(open.api.review.past[code]), `${code}: not before that day`);
+  }
+});
+
 test('every line, number and source stands on the page and in the plain text, without script', () => {
   const calls = edition.places.flatMap(({ numbers }) => numbers.map(({ call }) => call).filter(Boolean));
   for (const code of POWER_CUT_LANGUAGES) {
@@ -213,4 +226,103 @@ test('an edit that takes the safety out of a line is refused', () => {
     change(copy);
     assert.throws(() => checkPowerCut(copy), reason, name);
   }
+});
+
+// ---------- on the day it is read ----------
+// The same pages behind the site's own worker, kept as the host keeps files:
+// with an ETag, and a 304 for whoever already has it.
+
+const DATA = '/api/power-cut/index.json';
+const built = Object.fromEntries([
+  [DATA, JSON.stringify(open.api)],
+  ...POWER_CUT_LANGUAGES.flatMap((code) => [
+    [`/${code}/power-cut/`, `<main>\n${open.pages[code].body}\n</main>`],
+    [`/${code}/power-cut/quick.txt`, open.pages[code].text],
+  ]),
+  ['/en/', '<h1>home</h1>'],
+]);
+const host = (files = built, seen = []) => ({
+  fetch: async (request) => {
+    const { pathname } = new URL(request.url);
+    seen.push(pathname);
+    if (!(pathname in files)) return new Response('gone', { status: 404 });
+    const headers = { etag: '"built"', 'cache-control': 'public, max-age=0, must-revalidate', 'last-modified': 'Mon, 28 Dec 2026 00:00:00 GMT' };
+    if (request.headers.get('if-none-match') === '"built"') return new Response(null, { status: 304, headers });
+    return new Response(files[pathname], { headers: { ...headers, 'content-length': '999' } });
+  },
+});
+const ask = (path, ASSETS, { accept = 'text/html', ...init } = {}) =>
+  worker.fetch(new Request(`https://mindicraft.com${path}`, { ...init, headers: { accept, ...init.headers } }), { ASSETS }, {});
+const KEPT = { headers: { 'if-none-match': '"built"', range: 'bytes=0-9' } };
+
+test('until its last day the page goes out as it was built; the day after, it says at the top that its review ran out', async (t) => {
+  t.mock.timers.enable({ apis: ['Date'], now: Date.parse(`${due}T23:59:59Z`) });
+  const files = host();
+  for (const code of POWER_CUT_LANGUAGES)
+    for (const [path, accept] of [[`/${code}/power-cut/`, 'text/html'], [`/${code}/power-cut/quick.txt`, 'text/plain']]) {
+      const page = await ask(path, files, { accept });
+      assert.equal(await page.text(), built[path], `${path}: its last day still counts`);
+      assert.deepEqual([page.headers.get('etag'), page.headers.get('cache-control')], ['"built"', 'no-cache'], `${path}: asked for again each time`);
+      assert.equal((await ask(path, files, { accept, ...KEPT })).status, 304, path);
+    }
+
+  t.mock.timers.setTime(Date.parse(`${dayFrom(due, 1)}T00:00:00Z`));
+  for (const code of POWER_CUT_LANGUAGES) {
+    const notice = open.api.review.past[code];
+    const page = `/${code}/power-cut/`;
+    // A browser that kept yesterday's page is not told to go on using it.
+    const now = await ask(page, files, KEPT);
+    const html = await now.text();
+    assert.equal(now.status, 200, code);
+    assert.ok(html.includes(`</h1>\n<p class="power-cut-past" role="note">${escaped(notice)}</p>\n<div class="power-cut-boxes">`), code);
+    assert.equal(html.replace(/<p class="power-cut-past".*?<\/p>/u, POWER_CUT_MARK), built[page], `${code}: nothing else changed`);
+    const plain = await ask(`${page}quick.txt`, files, { accept: 'text/plain', ...KEPT });
+    assert.equal(await plain.text(), `${notice}\n\n${built[`${page}quick.txt`]}`, code);
+    for (const answer of [now, plain]) {
+      for (const name of ['etag', 'last-modified', 'content-length']) assert.equal(answer.headers.get(name), null, `${code}: ${name} was the old page's`);
+      assert.equal(answer.headers.get('cache-control'), 'no-cache', code);
+    }
+    const head = await ask(page, files, { method: 'HEAD' });
+    assert.deepEqual([head.status, await head.text(), head.headers.get('etag')], [200, '', null]);
+  }
+  assert.equal(await (await ask('/en/', files)).text(), built['/en/'], 'no other page is touched');
+});
+
+test('the data says on each read whether the review has run out, and keeps every word', async (t) => {
+  for (const day of [today, due]) assert.equal(powerCutNow(open.api, day).review.state, 'current', day);
+  const past = powerCutNow(open.api, dayFrom(due, 1));
+  assert.equal(past.review.state, 'past_review');
+  assert.match(past.review.means, new RegExp(`ran out on ${due}`, 'u'));
+  assert.deepEqual(past.edition, open.api.edition);
+
+  t.mock.timers.enable({ apis: ['Date'], now: Date.parse(`${dayFrom(due, 40)}T08:00:00Z`) });
+  for (const path of [DATA, '/es/power-cut/']) {
+    const answer = await ask(path, host(), { accept: 'application/json', ...KEPT });
+    assert.deepEqual([answer.status, answer.headers.get('etag'), answer.headers.get('cache-control'), answer.headers.get('vary')], [200, null, 'no-cache', 'Accept'], path);
+    const { review, ...rest } = await answer.json();
+    assert.deepEqual([review.state, review.read_on], ['past_review', dayFrom(due, 40)], path);
+    assert.deepEqual({ ...rest, review: open.api.review }, JSON.parse(built[DATA]), path);
+  }
+  assert.equal((await ask(DATA, host())).status, 406);
+});
+
+test('unsigned is absent and unreadable is not; the page itself goes out either way it can', async (t) => {
+  t.mock.timers.enable({ apis: ['Date'], now: Date.parse(`${dayFrom(due, 1)}T08:00:00Z`) });
+  for (const path of [DATA, '/en/power-cut/', '/en/power-cut/quick.txt'])
+    for (const accept of ['application/json', '*/*']) assert.equal((await ask(path, host({}), { accept })).status, 404, path);
+
+  for (const cut of ['{"cut off', '{}']) {
+    const broken = await ask(DATA, host({ ...built, [DATA]: cut }), { accept: 'application/json' });
+    assert.deepEqual([broken.status, (await broken.json()).code], [503, 'power_cut_unreadable'], cut);
+  }
+
+  // Without its date the page still goes out, and a read that failed is tried again.
+  let ok = false;
+  const seen = [];
+  const files = host(built, seen);
+  const shaky = { fetch: async (request) => (!ok && request.url.endsWith(DATA) ? new Response('{}', { status: 500 }) : files.fetch(request)) };
+  assert.equal(await (await ask('/zh/power-cut/', shaky)).text(), built['/zh/power-cut/']);
+  ok = true;
+  for (const code of ['zh', 'en', 'zh']) assert.match(await (await ask(`/${code}/power-cut/`, shaky)).text(), /class="power-cut-past"/u);
+  assert.equal(seen.filter((path) => path === DATA).length, 1, 'the date costs one read for each deployment');
 });

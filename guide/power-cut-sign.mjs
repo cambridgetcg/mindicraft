@@ -197,7 +197,7 @@ export async function signPowerCut({ text, before, today, ask, say, save }) {
   await askSentence({ ask, say });
   save(signed);
   say(
-    `\nSigned. Review again by ${addDays(today, POWER_CUT_REVIEW_DAYS)}: after that day the page leaves the site at the next build. Commit guide/${POWER_CUT_FILES.source} and guide/${POWER_CUT_FILES.receipt} together, with a message such as:\n\npower-cut: reviewed edition of ${today}\n\nReviewed by ${by}`
+    `\nSigned. Review again by ${addDays(today, POWER_CUT_REVIEW_DAYS)}: from the day after, the page itself says that its review ran out, and the next build leaves it out. Commit guide/${POWER_CUT_FILES.source} and guide/${POWER_CUT_FILES.receipt} together, with a message such as:\n\npower-cut: reviewed edition of ${today}\n\nReviewed by ${by}`
   );
   return by;
 }

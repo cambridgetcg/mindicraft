@@ -10,6 +10,8 @@
 //      reader notes into the MARGINS KV, guarded against floods and giants
 //   5. the season on the day it is read, because a forecast goes stale between
 //      builds: /api/season.json says so, and the pages give the forecast up
+//   6. power cut at home on the day it is read: once its review has run out, the
+//      page, its plain text and its data say so
 // Everything not special-cased falls through to the static assets untouched.
 // Reviewed by a three-lens adversarial panel on 2026-07-13; the guards below
 // (body cap, rate caps, slug cache, allSettled, sanitization) are its findings.
@@ -57,6 +59,8 @@ const OPEN_PAGES = {
 const GUIDE_PAGE = /^\/(en|zh|yue|es)\/([a-z0-9-]+)\/([a-z0-9-]+)\/$/;
 const LANGUAGE_HOME = /^\/(en|zh|yue|es)\/$/;
 const POWER_CUT_PAGE = /^\/(en|zh|yue|es)\/power-cut\/$/;
+const POWER_CUT_TEXT = /^\/(en|zh|yue|es)\/power-cut\/quick\.txt$/;
+const POWER_CUT_DATA = '/api/power-cut/index.json';
 const LEARNING_SYSTEM_PAGE = /^\/(en|zh|yue|es)\/system\/$/;
 export const FRONTIER_TRAIL_IDS = new Set([
   'hands-words-learners',
@@ -79,7 +83,8 @@ function resourceFor(path) {
   const home = path.match(LANGUAGE_HOME);
   if (home) return openPage(`/api/search/${home[1]}.json`);
   // One edition holds all four languages. Without a signature neither is there.
-  if (POWER_CUT_PAGE.test(path)) return openPage('/api/power-cut/index.json');
+  if (POWER_CUT_PAGE.test(path)) return openPage(POWER_CUT_DATA);
+  if (path === POWER_CUT_DATA) return { reps: ['application/json'], def: 'application/json' };
   if (LEARNING_SYSTEM_PAGE.test(path)) {
     return {
       reps: ['text/html', 'application/json'],
@@ -1141,12 +1146,110 @@ async function seasonIsOver(env, url) {
   return checkBy !== null && today() > checkBy;
 }
 
-async function withoutSeason(page) {
+// The same page with other words in it.
+async function rewritten(page, change) {
   if (!page.ok) return page;
   const headers = new Headers(page.headers);
-  // These describe the page with the forecast still on it.
+  // These describe the page as it was built.
   for (const name of ['etag', 'last-modified', 'content-length', 'content-encoding']) headers.delete(name);
-  return new Response((await page.text()).replace(SEASON_PIECE, ''), { headers });
+  return new Response(change(await page.text()), { headers });
+}
+const withoutSeason = (text) => text.replace(SEASON_PIECE, '');
+
+// ---- power cut at home, on the day it is read ----
+// A person signed this page until a date. The next build after it leaves the
+// page out, but there may be no next build. So from the day after, the page and
+// its plain text open with a notice, and the data has a state. The words, and
+// the links to them, stay: in the dark, an old page that says it is old is
+// better than none.
+
+// Where power-cut.mjs leaves room for the notice, under the first heading.
+export const POWER_CUT_MARK = '<!--power-cut-review-->';
+
+export function powerCutNow({ schema_version, review, ...rest }, today) {
+  const { next_review_due: due } = review;
+  const current = today <= due;
+  return {
+    schema_version,
+    review: {
+      state: current ? 'current' : 'past_review',
+      read_on: today,
+      means: current
+        ? `A person has signed this page until ${due}. It is static: it does not know when the power will come back.`
+        : `The review of this page ran out on ${due}. If you repeat it, say so, and go by the official pages it links to.`,
+      ...review,
+    },
+    ...rest,
+  };
+}
+
+// The signed edition this deployment was built with, or null when it has none.
+async function readPowerCut(env, url) {
+  const asset = await env.ASSETS.fetch(new Request(url.origin + POWER_CUT_DATA, { method: 'GET' }));
+  if (asset.status === 404) return null;
+  if (!asset.ok) throw new Error('the power-cut data could not be read');
+  return asset.json();
+}
+
+async function powerCutAnswer(env, url, path) {
+  let data;
+  try {
+    data = await readPowerCut(env, url);
+    data &&= powerCutNow(data, today());
+  } catch {
+    return problem({
+      status: 503,
+      code: 'power_cut_unreadable',
+      title: 'Help for a power cut could not be read',
+      retryable: true,
+      detail: 'Nothing is known about its review date either. In danger, call the local emergency number.',
+      next_actions: [{ rel: 'retry', href: ORIGIN + path, method: 'GET', accept: 'application/json', description: 'Try again shortly.' }],
+    });
+  }
+  if (!data) return routeNotFound(path);
+  return new Response(JSON.stringify(data, null, 1), {
+    status: 200,
+    headers: {
+      'content-type': 'application/json; charset=utf-8',
+      'access-control-allow-origin': '*',
+      'cache-control': 'no-cache',
+      vary: 'Accept',
+    },
+  });
+}
+
+// The notice for one language from the day after the last day, else null. The
+// date cannot change within a deployment, so it is read once. When it cannot be
+// read the page goes out as it is: its footer carries the date.
+const powerCutReviews = new WeakMap();
+async function powerCutNotice(env, url, lang) {
+  try {
+    if (!powerCutReviews.has(env.ASSETS)) powerCutReviews.set(env.ASSETS, (await readPowerCut(env, url))?.review ?? null);
+  } catch {
+    return null;
+  }
+  const review = powerCutReviews.get(env.ASSETS);
+  return review && today() > review.next_review_due ? review.past[lang] : null;
+}
+const escapeHtml = (text) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const noticeOnPage = (notice) => (text) =>
+  text.replace(POWER_CUT_MARK, () => `<p class="power-cut-past" role="note">${escapeHtml(notice)}</p>`);
+const noticeOnText = (notice) => (text) => `${notice}\n\n${text}`;
+
+// What has to change today in a page that carries a date, or null.
+async function changeFor(env, url, path) {
+  if (SEASON_PAGE.test(path)) return (await seasonIsOver(env, url)) ? withoutSeason : null;
+  const [, page] = path.match(POWER_CUT_PAGE) ?? [];
+  const [, plain] = path.match(POWER_CUT_TEXT) ?? [];
+  const notice = page || plain ? await powerCutNotice(env, url, page ?? plain) : null;
+  return notice && (page ? noticeOnPage(notice) : noticeOnText(notice));
+}
+
+// Once something has to change, the page is read whole, whatever the reader
+// already has: a 304 would tell a browser to go on showing the old one.
+async function readToday(env, url, path, plain) {
+  const change = await changeFor(env, url, path);
+  return change ? rewritten(await env.ASSETS.fetch(new Request(url.origin + path, { method: 'GET' })), change) : env.ASSETS.fetch(plain);
 }
 
 // ---- search engines ----
@@ -1244,14 +1347,10 @@ const house = {
       if (!chosen) return forRequest(request, notAcceptable(ORIGIN + path));
       if (path === '/api/season.json') return forRequest(request, await seasonAnswer(env, url));
       const assetPath = chosen === 'application/json' ? (res.jsonAsset || path) : path;
-      const seasonPage = chosen === 'text/html' && SEASON_PAGE.test(path);
-      const over = seasonPage && (await seasonIsOver(env, url));
-      // Once the season is over the page is read whole, whatever the reader
-      // already has: a 304 would tell a browser to go on showing the forecast.
-      const found = await env.ASSETS.fetch(
-        new Request(url.origin + assetPath, over ? {} : { method: request.method, headers: request.headers })
-      );
-      const asset = over ? await withoutSeason(found) : found;
+      if (assetPath === POWER_CUT_DATA) return forRequest(request, await powerCutAnswer(env, url, path));
+      const dated = chosen === 'text/html' && (SEASON_PAGE.test(path) || POWER_CUT_PAGE.test(path));
+      const plain = new Request(url.origin + assetPath, { method: request.method, headers: request.headers });
+      const asset = dated ? await readToday(env, url, path, plain) : await env.ASSETS.fetch(plain);
       if (asset.status === 404 && chosen === 'application/json') {
         return forRequest(request, routeNotFound(path));
       }
@@ -1264,14 +1363,15 @@ const house = {
               ? 'application/json; charset=utf-8'
               : 'text/html; charset=utf-8',
           'access-control-allow-origin': '*',
-          // Asked for again each time, so no kept page outlives the forecast.
-          ...(seasonPage ? { 'cache-control': 'no-cache' } : {}),
+          // Asked for again each time, so no kept page outlives its date.
+          ...(dated ? { 'cache-control': 'no-cache' } : {}),
         })
       );
     }
 
     // everything else: static assets, with dignity on the way out
-    const asset = await env.ASSETS.fetch(request);
+    const dated = POWER_CUT_TEXT.test(path);
+    const asset = dated ? await readToday(env, url, path, request) : await env.ASSETS.fetch(request);
     if (asset.status === 404) {
       // An advertised API route stays machine-readable even when the named
       // resource is absent. Normal fetch clients send */*, so relying only on
@@ -1290,7 +1390,7 @@ const house = {
       }
       return forRequest(request, decorated(asset, path, { vary: 'Accept' }));
     }
-    return forRequest(request, decorated(asset, path));
+    return forRequest(request, decorated(asset, path, dated ? { 'cache-control': 'no-cache' } : {}));
   },
 };
 

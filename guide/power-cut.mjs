@@ -9,6 +9,8 @@
 
 import { createHash } from 'node:crypto';
 
+import { POWER_CUT_MARK } from './xenia-worker.js';
+
 export const POWER_CUT_FILES = Object.freeze({ source: 'power-cut.json', receipt: 'power-cut-review.json' });
 export const POWER_CUT_LANGUAGES = Object.freeze(['en', 'zh', 'yue', 'es']);
 export const POWER_CUT_SOURCE_AGE_DAYS = 31;
@@ -57,10 +59,10 @@ const PLACES = [
 ];
 const WORDS = [
   'call', 'elsewhere', 'all_numbers', 'on_this_page', 'say', 'numbers', 'numbers_note', 'danger', 'power', 'gas',
-  'poison', 'read_on', 'sources_here', 'step', 'sources', 'opened', 'page_date', 'no_page_date', 'by_tool', 'reviewed',
+  'poison', 'read_on', 'sources_here', 'step', 'sources', 'opened', 'page_date', 'no_page_date', 'by_tool', 'reviewed', 'past',
   'carry', 'plain_text', 'data', 'mistake',
 ];
-const SLOTS = { step: ['{n}'], opened: ['{date}'], page_date: ['{date}'], reviewed: ['{reviewed}', '{due}'] };
+const SLOTS = { step: ['{n}'], opened: ['{date}'], page_date: ['{date}'], reviewed: ['{reviewed}', '{due}'], past: ['{due}'] };
 const USES = ['danger', 'power', 'gas', 'poison'];
 const READ = ['page', 'page-lines-joined', 'reading-tool', 'person'];
 const DATED_BY = ['page', 'review-line', 'file', 'address', 'none'];
@@ -350,6 +352,8 @@ const dateIn = (code, date) =>
     timeZone: 'UTC',
   }).format(new Date(`${date}-01-01`.slice(0, 10)));
 
+const pastNotice = (edition, code) => fill(edition.words.past[code], { due: dateIn(code, edition.next_review_due) });
+
 /** The places a language shows first, then all the others. */
 const placesFor = (edition, code) => {
   const first = edition.places_first[code].map((id) => edition.places.find((place) => place.id === id));
@@ -429,6 +433,7 @@ function pageBody(edition, code) {
 
   return `<article class="power-cut">
 <h1>${t(edition.title)}</h1>
+${POWER_CUT_MARK}
 <div class="power-cut-boxes">
 ${edition.boxes
   .map(
@@ -586,14 +591,19 @@ export function openPowerCut({ read, today }) {
       ),
       api: {
         schema_version: 'mindicraft.power-cut-api/1',
+        // The worker reads this on the day the page is opened. After the last day
+        // it puts these words at the top of the page and of the plain text.
+        review: {
+          reviewed_at: edition.reviewed_at,
+          next_review_due: edition.next_review_due,
+          past: Object.fromEntries(POWER_CUT_LANGUAGES.map((code) => [code, pastNotice(edition, code)])),
+        },
         edition,
         counts,
         links: { human: '/{lang}/power-cut/', plain_text: '/{lang}/power-cut/quick.txt', correction: edition.correction },
         provenance: {
           source: `guide/${POWER_CUT_FILES.source}`,
           source_digest: digest,
-          reviewed_at: edition.reviewed_at,
-          next_review_due: edition.next_review_due,
           build_network_requests: 0,
         },
       },

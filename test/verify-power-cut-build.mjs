@@ -7,6 +7,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { POWER_CUT_FILES, POWER_CUT_LANGUAGES, openPowerCut } from '../guide/power-cut.mjs';
+import { POWER_CUT_MARK } from '../guide/xenia-worker.js';
 
 const GUIDE = join(dirname(dirname(fileURLToPath(import.meta.url))), 'guide');
 const DIST = join(GUIDE, 'dist');
@@ -43,8 +44,10 @@ if (!shelf.open) {
     assert.doesNotMatch(page, /<script/u, `${code}: no script at all`);
     assert.ok(page.includes(`<link rel="canonical" href="${address}">`), code);
     for (const other of languages) assert.ok(page.includes(`<link rel="alternate" hreflang="${other.code}" href="https://mindicraft.com/${other.code}/power-cut/">`), code);
-    // The first heading, and then straight into the four boxes.
-    assert.ok(page.includes(`</h1>\n<div class="power-cut-boxes">\n<section class="power-cut-box" id="ill"`), code);
+    // The first heading, a place the worker fills once the review has run out,
+    // and then straight into the four boxes.
+    assert.ok(page.includes(`</h1>\n${POWER_CUT_MARK}\n<div class="power-cut-boxes">\n<section class="power-cut-box" id="ill"`), code);
+    assert.equal(page.split(POWER_CUT_MARK).length, 2, `${code}: one notice at most`);
     assert.deepEqual([...page.matchAll(/<section class="power-cut-box" id="([a-z]+)"/gu)].map(([, id]) => id), ['ill', 'gas', 'machine', 'cable'], code);
     assert.ok(every.every((call) => page.includes(`href="${call}"`)), `${code}: every number`);
     assert.equal(read(code, 'power-cut', 'quick.txt'), shelf.pages[code].text);
@@ -66,6 +69,6 @@ if (!shelf.open) {
   // On paper nothing stays folded, and no number is dropped.
   const style = read('style.css');
   assert.match(style, /@media print \{[^@]*\.power-cut details::details-content \{ content-visibility: visible; display: block; \}/u);
-  assert.doesNotMatch(style, /\.power-cut-(?:box|call|never|numbers)[^{}]*\{[^}]*display: none/u);
+  assert.doesNotMatch(style, /\.power-cut-(?:box|call|never|numbers|past)[^{}]*\{[^}]*display: none/u);
   console.log(`verified power cut at home: ${languages.length} languages, ${shelf.counts.steps} steps, ${shelf.counts.numbers} numbers in ${shelf.counts.places} places, ${shelf.counts.sources} sources, signed until ${edition.next_review_due}`);
 }
