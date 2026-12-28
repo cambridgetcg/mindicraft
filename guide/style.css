@@ -2084,6 +2084,8 @@ html[data-learning-mode="quiet"] .learning-card-mark { display: none !important;
 @media (max-width: 19.5rem) {
   body { overflow-wrap: break-word; }
   .marginbox .mrow input:not([type="checkbox"]) { min-width: 0; }
+  /* a title goes under its shelf mark; only a word wider than the list is broken */
+  .shelf li > a, .shelf li > span { flex-wrap: wrap; row-gap: 0; overflow-wrap: anywhere; }
   .root-languages, .power-cut-numbers dl > div { grid-template-columns: minmax(0, 1fr); }
   .power-cut-numbers dd { grid-column: 1; }
   .wildfire-home-door, .season-places summary, .power-cut-call li a { flex-wrap: wrap; }
