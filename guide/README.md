@@ -531,7 +531,8 @@ Each guide's data carries:
 - `card.edition` — the code on the printed card and at the foot of the page:
   the first eight hex digits of the SHA-256 of `body_markdown`.
 - `needs[].warnings` — the heading, count and address of the warnings in each
-  guide that comes first, because a warning can be written only there.
+  guide one step back, because a warning can be written only there. For the
+  guides before those, `/api/path/{lang}/{slug}.json` lists them all.
 - `provenance.evidence_state` and `evidence_label` — how the guide is known, in
   one word and in the words the page shows. The corpus carries the state for
   every guide, and the client's `teach()` ends a lesson with its source,
