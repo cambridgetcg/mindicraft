@@ -5,7 +5,7 @@
 export function disasterPages(DISASTERS, { esc, fill, page, oneMark, longDate, guideLink, signature }) {
   const { source } = DISASTERS;
   const cites = (sources, numberOf) =>
-    `<span class="help-cites">${sources.map(({ work }) => `<a href="#source-${esc(work)}">${numberOf(work)}</a>`).join(' ')}</span>`;
+    `<span class="help-cites">${[...new Set(sources.map(({ work }) => work))].map((work) => `<a href="#source-${esc(work)}">${numberOf(work)}</a>`).join(' ')}</span>`;
 
   const hazardPage = (lang, hazard) => {
     const W = lang.strings.disasters;

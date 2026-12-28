@@ -1030,29 +1030,6 @@ for (const lang of langs) {
   );
 }
 
-// ---------- help for disasters ----------
-rmSync(join(DIST, 'api', 'disasters'), { recursive: true, force: true });
-for (const lang of langs) rmSync(join(DIST, lang.code, 'disasters'), { recursive: true, force: true });
-if (DISASTERS) {
-  const { hazardPage, indexPage, card } = disasterPages(DISASTERS, {
-    esc, fill, page, oneMark, longDate, guideLink: seasonGuide, signature: DISASTERS.signature,
-  });
-  for (const lang of langs) {
-    write(join(DIST, lang.code, 'disasters', 'index.html'), indexPage(lang));
-    for (const hazard of DISASTERS.source.hazards) {
-      write(join(DIST, lang.code, 'disasters', hazard.id, 'index.html'), hazardPage(lang, hazard));
-      write(join(DIST, lang.code, 'disasters', hazard.id, 'card.txt'), card(lang, hazard));
-    }
-  }
-  writeJson(join(DIST, 'api', 'disasters', 'index.json'), {
-    this_is: 'help for natural disasters in four languages, every step resting on a quoted official source; written in advance, never live information',
-    boundary: 'Local authorities override it. It knows no current warning, road, shelter, or water level. Show the steps whole and in order, with their sources.',
-    counts: DISASTERS.counts,
-    signature: DISASTERS.signature,
-    ...DISASTERS.source,
-  });
-}
-
 // ---------- the library behind the book ----------
 const KIND_TITLES = {
   book: 'Books', manual: 'Manuals', paper: 'Papers', guidance: 'Official guidance', reference: 'References',
@@ -1252,6 +1229,31 @@ const PROVENANCE = {
 };
 
 const writeJson = (path, obj) => write(path, JSON.stringify(obj, null, 1));
+
+// ---------- help for disasters ----------
+rmSync(join(DIST, 'api', 'disasters'), { recursive: true, force: true });
+for (const lang of langs) rmSync(join(DIST, lang.code, 'disasters'), { recursive: true, force: true });
+if (DISASTERS) {
+  const { hazardPage, indexPage, card } = disasterPages(DISASTERS, {
+    esc, fill, page, oneMark, longDate, guideLink: seasonGuide, signature: DISASTERS.signature,
+  });
+  for (const lang of langs) {
+    write(join(DIST, lang.code, 'disasters', 'index.html'), indexPage(lang));
+    for (const hazard of DISASTERS.source.hazards) {
+      write(join(DIST, lang.code, 'disasters', hazard.id, 'index.html'), hazardPage(lang, hazard));
+      write(join(DIST, lang.code, 'disasters', hazard.id, 'card.txt'), card(lang, hazard));
+    }
+  }
+  writeJson(join(DIST, 'api', 'disasters', 'index.json'), {
+    this_is: 'help for natural disasters in four languages, every step resting on a quoted official source; written in advance, never live information',
+    boundary: 'Local authorities override it. It knows no current warning, road, shelter, or water level. Show the steps whole and in order, with their sources.',
+    counts: DISASTERS.counts,
+    signature: DISASTERS.signature,
+    ...DISASTERS.source,
+  });
+}
+
+
 
 // A reviewed, append-only cognition map. It is separate from the human craft
 // tree and private learning System, and has no aggregate intelligence score.

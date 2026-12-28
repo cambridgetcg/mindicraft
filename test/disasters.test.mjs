@@ -34,7 +34,7 @@ test('a whole edition is accepted and counted', () => {
 });
 
 test('no step stands without an official sentence, and none for the trapped or the helper may be missing', () => {
-  refuses((s) => { s.hazards[0].now[0].sources = []; }, /needs 1 to 5/u);
+  refuses((s) => { s.hazards[0].now[0].sources = []; }, /needs 1 to 8/u);
   refuses((s) => { s.hazards[0].trapped = []; }, /trapped needs 1 to 4/u);
   refuses((s) => { s.hazards[0].helping = []; }, /helping needs 1 to 3/u);
   refuses((s) => { s.hazards[0].now[0].sources[0] = { work: 'rumour', at: 'x', quote: 'y' }; }, /unknown work/u);

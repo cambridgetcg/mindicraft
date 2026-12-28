@@ -407,6 +407,15 @@ def volcano():
     return U(cone, lava, plume, C(28, 44, 2.8), C(94, 46, 2.8), C(20, 60, 2.4), C(102, 62, 2.4))
 
 
+def volcanic_ash():
+    # ash falling on a house, not the mountain itself
+    roof = cut(P((60, 44), (96, 64), (24, 64)), [(60, 40), (60, 68)], w=2.6)
+    wall = cut(P((30, 68), (90, 68), (90, 100), (30, 100)), P((50, 78), (70, 78), (70, 100), (50, 100)), w=2.6)
+    ash = U(*[C(x, y, r) for x, y, r in [(18, 14, 2.4), (34, 8, 1.8), (48, 18, 2.2), (62, 6, 1.6), (76, 14, 2), (90, 8, 2.2),
+        (102, 18, 1.8), (26, 24, 1.6), (44, 28, 1.8), (58, 22, 2), (72, 28, 1.6), (84, 24, 2.2), (96, 30, 1.8), (14, 34, 1.8), (106, 36, 1.6)]])
+    return U(roof, wall, ash)
+
+
 def heat():
     # the sun, and a thermometer near its end
     sun = U(cut(C(44, 46, 19), curve((22, 40), (44, 46), (66, 40)), w=2.6), *[affinity.rotate(leaf((44, 21), (44, 5), 4.4), a, origin=(44, 46)) for a in range(0, 360, 45)])
@@ -586,7 +595,7 @@ MARKS = {
 # kept out of marks.svg: only the disaster pages show these, whole and inline
 HELP_MARKS = {
     "disasters": disasters, "flood": flood, "tropical-cyclone": tropical_cyclone, "thunderstorm": thunderstorm,
-    "earthquake": earthquake, "tsunami": tsunami, "landslide": landslide, "volcano": volcano, "heat": heat, "cold": cold,
+    "earthquake": earthquake, "tsunami": tsunami, "landslide": landslide, "volcano": volcano, "volcanic-ash": volcanic_ash, "heat": heat, "cold": cold,
     "drought": drought, "without-power-and-water": without_power_and_water, "el-nino": el_nino,
 }
 

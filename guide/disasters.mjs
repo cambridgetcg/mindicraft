@@ -13,7 +13,7 @@ export const HELP_PARTS = Object.freeze({
   now: [3, 6], trapped: [1, 4], helping: [1, 3], signs: [1, 4], never: [1, 4], before: [2, 6], after: [2, 6],
 });
 export const HAZARD_ORDER = Object.freeze([
-  'flood', 'tropical-cyclone', 'thunderstorm', 'landslide', 'earthquake', 'tsunami', 'volcano',
+  'flood', 'tropical-cyclone', 'thunderstorm', 'landslide', 'earthquake', 'tsunami', 'volcano', 'volcanic-ash',
   'heat', 'cold', 'drought', 'without-power-and-water',
 ]);
 
@@ -25,7 +25,7 @@ const keys = (value, required, optional, label) => {
   for (const key of required) if (!(key in value)) fail(`${label} is missing ${key}`);
   for (const key of Object.keys(value)) if (!required.includes(key) && !optional.includes(key)) fail(`${label} has unknown field ${key}`);
 };
-const text = (value, label, max = 420) => {
+const text = (value, label, max = 550) => {
   if (typeof value !== 'string' || !value.trim() || value !== value.trim()) fail(`${label} must be trimmed text`);
   if (value.length > max) fail(`${label} is ${value.length} characters, over ${max}`);
   if (/<[/!a-z]/iu.test(value)) fail(`${label} must be plain text`);
@@ -62,7 +62,7 @@ export function prepareDisasters(source, { slugs }) {
   }
   // Nothing stands without an official sentence behind it.
   const sources = (value, label) => {
-    for (const [i, item] of list(value, label, [1, 5]).entries()) {
+    for (const [i, item] of list(value, label, [1, 8]).entries()) {
       keys(item, ['work', 'at', 'quote'], [], `${label}[${i}]`);
       if (!source.works[item.work]) fail(`${label}[${i}] names an unknown work ${item.work}`);
       text(item.at, `${label}[${i}].at`);
@@ -81,30 +81,31 @@ export function prepareDisasters(source, { slugs }) {
   let steps = 0;
   for (const hazard of source.hazards) {
     keys(hazard, ['id', 'title', 'first', 'guides', 'differs', ...Object.keys(HELP_PARTS)], [], hazard.id);
-    four(hazard.title, `${hazard.id}.title`, 80);
-    four(hazard.first, `${hazard.id}.first`, 200);
+    four(hazard.title, `${hazard.id}.title`, 100);
+    four(hazard.first, `${hazard.id}.first`, 180);
     for (const [part, bounds] of Object.entries(HELP_PARTS)) {
       list(hazard[part], `${hazard.id}.${part}`, bounds).forEach((item, i) => step(item, `${hazard.id}.${part}[${i}]`));
       steps += hazard[part].length;
     }
-    list(hazard.differs, `${hazard.id}.differs`, [0, 6]).forEach((item, i) => four(item, `${hazard.id}.differs[${i}]`, 600));
+    list(hazard.differs, `${hazard.id}.differs`, [0, 12]).forEach((item, i) => four(item, `${hazard.id}.differs[${i}]`, 600));
     for (const slug of list(hazard.guides, `${hazard.id}.guides`, [0, 6])) if (!slugs.has(slug)) fail(`${hazard.id} names an unknown guide ${slug}`);
   }
 
   const places = new Set();
   for (const region of source.regions) {
     const label = `region ${region.id}`;
-    keys(region, ['id', 'name', 'emergency', 'text_or_deaf', 'warnings', 'official'], [], label);
+    keys(region, ['id', 'name', 'emergency', 'text_or_deaf', 'warnings', 'official'], ['text_or_deaf_sources'], label);
     if (!SLUG.test(region.id) || places.has(region.id)) fail(`${label} needs its own kebab-case id`);
     places.add(region.id);
     four(region.name, `${label}.name`, 80);
-    for (const [i, line] of list(region.emergency, `${label}.emergency`, [0, 8]).entries()) {
+    for (const [i, line] of list(region.emergency, `${label}.emergency`, [0, 14]).entries()) {
       keys(line, ['number', 'for', 'sources'], [], `${label}.emergency[${i}]`);
       if (!/^\+?[0-9][0-9 ]{1,14}$/u.test(line.number)) fail(`${label}.emergency[${i}].number is not a phone number`);
       four(line.for, `${label}.emergency[${i}].for`, 200);
       sources(line.sources, `${label}.emergency[${i}].sources`);
     }
     if (region.text_or_deaf) four(region.text_or_deaf, `${label}.text_or_deaf`, 500);
+    if (region.text_or_deaf_sources) sources(region.text_or_deaf_sources, `${label}.text_or_deaf_sources`);
     for (const [i, warning] of list(region.warnings, `${label}.warnings`, [0, 14]).entries()) {
       keys(warning, ['name', 'means', 'do', 'sources'], [], `${label}.warnings[${i}]`);
       text(warning.name, `${label}.warnings[${i}].name`, 160);
