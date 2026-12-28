@@ -32,7 +32,7 @@ Prepárate para fallar. Casi todas las primeras fundiciones producen solo escori
 
 ## Cuidado
 
-- **Monóxido de carbono.** El horno exhala un gas venenoso invisible y sin olor. Trabaja solo al aire libre, párate del lado desde donde sopla el viento y nunca te inclines sobre la boca respirando los humos.
+- **Monóxido de carbono.** El horno exhala un gas venenoso invisible y sin olor. Trabaja solo al aire libre, párate del lado desde donde sopla el viento y nunca te inclines sobre la boca respirando los humos. Si a alguien le duele la cabeza, se marea o le da sueño, lleva a todos de inmediato al aire fresco y busca atención médica.
 - **Explosiones de vapor.** El agua que toca escoria fundida se convierte en vapor con violencia. El agua es para las personas y los pastos encendidos, nunca para el horno.
 - **Quemaduras y fuego.** La lupia está a unos 1,200 °C: pone a humear hasta las tenazas de madera. Despeja el pasto seco 3 metros a la redonda antes de empezar.
 - **¿Pura escoria y nada de lupia?** Causas comunes: mineral muy pobre (prueba una roca más rica), aire muy débil (fuelle más grande, tubo más ajustado) o mineral cargado muy rápido (inclínate hacia más carbón).

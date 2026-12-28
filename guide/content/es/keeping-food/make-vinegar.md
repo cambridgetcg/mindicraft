@@ -36,7 +36,7 @@ El truco está en que el vinagre se hace en dos pasos, con dos ayudantes invisib
 - **Una tapa sellada puede reventar.** La primera etapa produce gas. Usa siempre trapo, nunca una tapa apretada, hasta que la fermentación termine del todo.
 - **Con frío no pasa nada; con calor se echa a perder.** Mantenlo en ese cuarto tibio. Si una tanda se queda quieta y dulce durante una semana, le falta calor — muévela a un lugar más tibio.
 - **No uses vinagre casero para conservar comida.** Un frasco solo es seguro si el ácido es bastante fuerte, y eso no se puede juzgar por el sabor. Usa tu propio vinagre en la mesa y en la cocina. Para frascos que deban durar, usa vinagre comprado que diga 5% de acidez, o usa sal, como enseña "Fermentar verduras en salmuera".
-- **Las ollas de metal se corroen.** Con el tiempo, el ácido del vinagre se come el hierro y el cobre. Fermenta y guarda en barro, vidrio o madera.
+- **Las ollas de metal se corroen.** Con el tiempo, el ácido del vinagre se come el hierro y el cobre. Fermenta y guarda en vidrio, madera o barro sin esmaltar. Nunca uses una vasija esmaltada vieja, descascarada o de colores vivos: el esmalte puede tener plomo, y lo ácido lo saca.
 
 ## Cómo funciona
 

@@ -29,7 +29,7 @@ Así sobrevivieron los inviernos pueblos enteros: el chucrut, los pepinillos agr
 7. Cubre la boca de la olla sin apretar, con una tela o una tapa apenas apoyada — las burbujas deben poder escapar. No la selles hermética.
 8. Pon la olla en el lugar fresco y sombreado, y espera. A los dos o tres días debería empezar a burbujear bajito y a oler agrio y fresco, algo entre vinagre y manzanas verdes. Ese olor es la señal del éxito.
 9. Revisa cada uno o dos días. Empuja todo de nuevo bajo el líquido. Retira cualquier película blanca de la superficie (mira más abajo).
-10. Prueba después de una semana, y otra vez a las dos. Está listo cuando a ti te guste: agradablemente agrio, todavía crujiente. Entonces lleva la olla a un lugar más frío — el frío casi detiene el cambio — y come de ella todo el invierno, empujando siempre lo que quede bajo la salmuera con las manos limpias.
+10. Si después de una semana no huele limpiamente ácido, tíralo sin probarlo: lo ácido es lo que mantiene a raya a los gérmenes mortales, y algunos no dan ningún mal olor. Si huele bien ácido, pruébalo entonces, y otra vez a las dos semanas. Está listo cuando a ti te guste: agradablemente agrio, todavía crujiente. Entonces lleva la olla a un lugar más frío — el frío casi detiene el cambio — y come de ella todo el invierno, empujando siempre lo que quede bajo la salmuera con las manos limpias.
 
 ## Cuidado
 

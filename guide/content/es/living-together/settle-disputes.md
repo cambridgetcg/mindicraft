@@ -31,6 +31,7 @@ La cura es una forma de terminar las disputas en la que todos confíen, construi
 
 ## Cuidado
 
+- **Este camino no es para la violencia.** Si a alguien lo golpean, lo amenazan, lo obligan o lo tocan contra su voluntad, o si le hacen daño a un niño, pon primero a esa persona a salvo y llama a la policía o a un médico donde los haya. Nunca la obligues a enfrentar en público a quien se lo hizo, ni a prometer que aceptará un arreglo, ni a dejar de hablar de ello.
 - **Juzgar tu propio caso.** Si quien escucha es pariente de alguna de las partes, o tiene algo que ganar, debe hacerse a un lado. Ni la gente más honesta ve derecho por encima de su propia cerca.
 - **Decidir antes de que hable la segunda persona.** Toda historia suena cierta hasta que oyes la otra. Oblígate a no formarte opinión hasta que las dos hayan terminado.
 - **Castigos que abren heridas.** Avergonzar, golpear o arruinar a alguien termina esta disputa y siembra tres más. Repara, no destruyas.

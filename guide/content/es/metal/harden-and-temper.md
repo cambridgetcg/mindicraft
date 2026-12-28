@@ -22,7 +22,7 @@ Primero, una advertencia honesta: solo el acero toma temple. El acero es hierro 
 
 ## Pasos
 
-1. **Prueba tu metal.** Forja una astilla delgada de la misma barra, caliéntala a rojo cereza brillante, témplala y luego quiébrala con los dedos o sobre el borde del yunque. El acero se quiebra limpio, con un grano fino y gris; el hierro blando solo se dobla. Si se dobla, esa barra no puede tomar temple — elige una parte más acerada de la lupia (normalmente el fondo, que es más denso) y vuelve a probar.
+1. **Prueba tu metal.** Forja una astilla delgada de la misma barra, caliéntala a rojo cereza brillante, témplala, envuélvela en una tela gruesa, voltea la cara y quiébrala sobre el borde del yunque. El acero se quiebra limpio, con un grano fino y gris; el hierro blando solo se dobla. Si se dobla, esa barra no puede tomar temple — elige una parte más acerada de la lupia (normalmente el fondo, que es más denso) y vuelve a probar.
 2. **Normaliza la hoja.** Caliéntala pareja hasta rojo cereza, sácala y déjala enfriar al aire quieto hasta que se ponga negra. Hazlo dos o tres veces. Esto relaja las tensiones de la forja, para que la hoja se tuerza y se agriete menos después.
 3. **Templa.**
    - Calienta la hoja despacio y parejo hasta rojo cereza brillante — el punto exacto es cuando el imán deja de pegarse a ella, unos 770 °C. Mantenla en movimiento dentro del fuego para que ningún punto se sobrecaliente.

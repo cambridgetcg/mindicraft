@@ -42,7 +42,7 @@ Un frasco de semillas secas, bien guardado durante el invierno, es un huerto ent
 - **El calor mata las semillas.** Nunca las seques sobre el fuego ni bajo el sol fuerte del mediodía. El calorcito de una mano está bien; lo que quema al sostenerlo, las mata.
 - **Guardar semillas de las peores plantas.** Es tentador comerse las mejores y dejar el resto para semilla. Haz lo contrario, o tu cosecha se irá debilitando cada año.
 - **Algunas plantas tardan dos años en dar semilla.** Las zanahorias, las cebollas, las remolachas y las coles hacen raíz o cabeza el primer año y solo florecen el segundo. Guarda unas cuantas de las mejores durante el invierno y vuelve a plantarlas.
-- **Las vecinas se cruzan.** Dos tipos de calabaza o de maíz que crecen cerca mezclan sus semillas. Si te importa mantenerlas puras, cultiva un solo tipo, o mantén los tipos bien alejados entre sí.
+- **Las vecinas se cruzan.** Dos tipos de calabaza o de maíz que crecen cerca mezclan sus semillas. Si te importa mantenerlas puras, cultiva un solo tipo, o mantén los tipos bien alejados entre sí. Con las calabazas, los zapallos y los calabacines, además, es un peligro: si se cruzan con una calabaza silvestre o de adorno, el fruto puede salir amargo y venenoso, y cocinarlo no ayuda. Prueba un pedacito crudo de cada fruto que nazca de semilla guardada. Si amarga, escúpelo y tira el fruto entero.
 - **A los ratones y a los gorgojos les encanta un frasco de semillas.** Usa tapas bien ajustadas, revisa cada mes, y si ves agujeritos en los frijoles, extiéndelo todo, vuelve a secarlo y separa los dañados.
 
 ## Cómo funciona

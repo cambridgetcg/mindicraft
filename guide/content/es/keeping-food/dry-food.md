@@ -1,6 +1,6 @@
 ---
 title: Secar comida al sol y al viento
-summary: Corta la comida en láminas delgadas y deja que el aire en movimiento se lleve el agua que la podredumbre necesita para vivir.
+summary: Corta la comida en láminas delgadas, hierve antes la carne y deja que el aire en movimiento se lleve el agua que la podredumbre necesita para vivir.
 difficulty: easy
 time: dos días
 needs: [easy-wild-foods]
@@ -8,7 +8,7 @@ needs: [easy-wild-foods]
 
 La podredumbre está viva. El moho y los seres diminutos que echan a perder la comida necesitan agua para crecer. Quítales el agua, y la comida deja de ser un hogar para ellos. Se queda ahí, quieta y segura, a veces durante meses.
 
-Secar es la manera más antigua de conservar comida, y la más simple. Para bayas, fruta, raíces y hojas verdes no necesitas fuego, ni sal, ni olla — solo sol, aire en movimiento y paciencia. La carne necesita antes un hervor corto. Una canasta de bayas se pudre en tres días. Las mismas bayas, secas, te alimentan en pleno invierno.
+Secar es la manera más antigua de conservar comida, y la más simple. Para bayas, fruta, raíces y hojas verdes no necesitas fuego, ni sal, ni olla — solo sol, aire en movimiento y paciencia. La carne necesita antes un hervor corto, y días de calor, secos y con viento. Con tiempo húmedo o fresco se echa a perder antes de secarse: mejor cocínala y cómetela. Una canasta de bayas se pudre en tres días. Las mismas bayas, secas, te alimentan en pleno invierno.
 
 ## Necesitas
 
@@ -25,7 +25,7 @@ Secar es la manera más antigua de conservar comida, y la más simple. Para baya
 3. Corta todo en láminas delgadas — como mucho, del grosor de tu dedo meñique, y más delgado es mejor.
    - Fruta: en rodajas planas, o abre las bayas por la mitad.
    - Raíces: rodajas delgadas.
-   - Carne y pescado: corta a lo largo de la fibra en tiras largas, no más gruesas que un dedo. Quita toda la grasa que veas — la grasa no se seca: se pone rancia (se convierte en una grasa amarga, de olor desagradable). Después hierve las tiras de carne cinco minutos — más si pasan de 6 mm de grosor, más o menos un lápiz — hasta que por dentro no quede nada rosado.
+   - Carne y pescado: corta a lo largo de la fibra en tiras largas, no más gruesas que un dedo. Quita toda la grasa que veas — la grasa no se seca: se pone rancia (se convierte en una grasa amarga, de olor desagradable). Después hierve las tiras de carne cinco minutos — más si pasan de 6 mm de grosor, más o menos un lápiz — hasta que por dentro no quede nada rosado. El pescado se puede secar crudo, pero cocínalo por completo antes de comerlo.
 4. Extiende las láminas dejando espacio entre pieza y pieza, o cuelga las tiras sobre una cuerda. Nada debe tocar nada.
 5. Mantén lejos a las moscas. Cuelga la comida en alto, donde corra la brisa, cúbrela con una tela delgada y suelta si tienes, o pon a un niño a agitar una rama con hojas. Las moscas ponen huevos en la carne que se está secando, y esos huevos se convierten en gusanos.
 6. Voltea las piezas cada pocas horas, para que cada lado reciba el aire.
