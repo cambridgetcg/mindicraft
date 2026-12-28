@@ -34,10 +34,10 @@ Cavar es un día de trabajo duro. Elegir merece antes un día tranquilo.
 
 ## Cuidado
 
-- **Juzgar el sol en invierno o al mediodía.** La sombra se mueve a lo largo del día y del año. Una mirada rápida miente; un día entero de observación, no.
-- **Cavar arcilla empapada** la convierte en ladrillo cuando se seca. Si un puñado apretado gotea, espera a que se seque hasta quedar apenas húmeda.
+- **No juzgues el sol en invierno ni al mediodía.** La sombra se mueve a lo largo del día y del año. Una mirada rápida miente; un día entero de observación, no.
+- **No caves arcilla empapada.** Se vuelve ladrillo cuando se seca. Si un puñado apretado gotea, espera a que se seque hasta quedar apenas húmeda.
 - **Terreno con mal pasado.** Evita los lugares donde se quemó o se tiró basura, o los que quedan junto a estructuras viejas pintadas o aceitadas — el suelo guarda venenos por décadas. Ante la duda, cava en otra parte.
-- **Pisar las camas** aplasta el aire que acabas de meter cavando, y las raíces se frenan en seco al llegar a tierra compactada. Los senderos son para los pies; esta regla es para siempre.
+- **No pises las camas.** Aplastas el aire que acabas de meter cavando, y las raíces se frenan en seco al llegar a tierra compactada. Los senderos son para los pies; esta regla es para siempre.
 - **Camas demasiado anchas para alcanzar el centro** terminan pisadas — mira el punto anterior. 1.2 metros, no más.
 - **Las raíces y la sombra de los árboles** le roban al huerto por igual. Quédate al menos tan lejos de un árbol como alto es el árbol.
 

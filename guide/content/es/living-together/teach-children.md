@@ -35,8 +35,8 @@ La buena noticia: los niños son máquinas de aprender. Copian todo lo que ven, 
 ## Cuidado
 
 - **"Ya lo irán aprendiendo por ahí."** Aprenden lo que ven. Todo lo que se hace fuera de la vista de los niños — o lo que hace una sola persona — muere en silencio con su guardián.
-- **Usar a los niños solo como mano de obra gratis.** Traer y llevar sin fin, sin destrezas nuevas, enseña resentimiento, no oficio. Cada temporada debería sumarles algo que antes no podían hacer.
-- **Enseñar solo el trabajo de manos.** Las reglas, los tratos, contar, las razones detrás de las costumbres — también son destrezas, y son las primeras en desaparecer.
-- **Enseñar con vergüenza.** La burla hace que los niños escondan sus errores, y los errores escondidos alrededor del fuego, el agua y los filos matan. Corrige el trabajo, nunca el valor del niño.
-- **Enseñarles a hijos e hijas mitades distintas.** Entonces cada casa necesita dos adultos perfectos para sobrevivir. Enséñales todo a todos; deja que el gusto, no la ignorancia, reparta el trabajo después.
-- **Esperar a que haya escuela.** El taller, el campo y el fuego de la noche son la escuela. Está abierta hoy.
+- **No uses a los niños solo como mano de obra gratis.** Traer y llevar sin fin, sin destrezas nuevas, enseña resentimiento, no oficio. Cada temporada debería sumarles algo que antes no podían hacer.
+- **No enseñes solo el trabajo de manos.** Las reglas, los tratos, contar, las razones detrás de las costumbres — también son destrezas, y son las primeras en desaparecer.
+- **No enseñes avergonzando.** La burla hace que los niños escondan sus errores, y los errores escondidos alrededor del fuego, el agua y los filos matan. Corrige el trabajo, nunca el valor del niño.
+- **No les enseñes a hijos e hijas mitades distintas.** Si no, cada casa necesita dos adultos perfectos para sobrevivir. Enséñales todo a todos; deja que el gusto, no la ignorancia, reparta el trabajo después.
+- **No esperes a que haya escuela.** El taller, el campo y el fuego de la noche son la escuela. Está abierta hoy.

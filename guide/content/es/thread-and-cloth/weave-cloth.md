@@ -34,7 +34,7 @@ El trabajo es lento y honesto — el ancho de una mano de tela por hora ya es bu
 ## Cuidado
 
 - **La cintura.** Jalar la trama tensa en cada borde va angostando la tela más y más, hasta que parece un reloj de arena. Deja siempre el arco de holgura, y compara tu ancho cada pocas filas contra un palo marcado.
-- **Asentar disparejo** hace franjas de tela densa y tela floja. Misma presión del peine en cada fila, y aprieta derecho, no en ángulo.
+- **No asientes la trama disparejo.** Quedan franjas de tela densa y tela floja. Misma presión del peine en cada fila, y aprieta derecho, no en ángulo.
 - **Un hilo de urdimbre débil que se revienta a media tela.** No urdas con hilo blando, delgado o poco torcido. Si uno se revienta, ata un tramo nuevo a un palo por encima de la tela, bájalo por la muesca correcta y sigue; los cabos sueltos se tejen y se esconden después.
 - **Los hilos saltados** — pasar por encima de dos urdimbres donde querías pasar por una — dejan hilos flotantes, lazadas sueltas sobre la superficie. Revisa cada fila antes de asentarla; destejer una fila es fácil, destejer diez es una miseria.
 - **Un marco que se flexiona** va perdiendo tensión poco a poco y la tela queda floja. Refuerza las esquinas con palos en diagonal si el marco cede aunque sea un poco.

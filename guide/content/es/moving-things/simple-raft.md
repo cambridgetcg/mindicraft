@@ -38,7 +38,7 @@ Pero el agua también es el asesino más rápido de toda esta guía. Una balsa e
 
 - **El agua fría mata en minutos, no en horas.** Por debajo de unos 15 °C, caer al agua te roba el aliento y las fuerzas rápidamente. Si el agua está fría, no cruces — rodea a pie, o espera un plan más cálido.
 - **La corriente.** Si un palo tirado al agua avanza más rápido que una caminata lenta, el río va demasiado rápido. Una balsa no se puede dirigir contra la corriente; va adonde va el río.
-- **Troncos verdes o empapados.** La balsa flota al principio, bebe agua durante una hora, y luego se hunde bajo tus pies a mitad del cruce. Prueba cada tronco por separado antes de que se una a la balsa.
-- **Un solo amarre grande en vez de muchos.** Una sola vuelta alrededor de todo el montón se afloja de inmediato. Amarra cada punto de cruce por separado.
-- **Ponerse de pie.** Una balsa no tiene quilla — ninguna aleta bajo el agua que la estabilice. Párate y se voltea. Arrodíllate bajo, muévete despacio, mantén el peso centrado.
+- **Nada de troncos verdes ni empapados.** La balsa flota al principio, bebe agua durante una hora, y luego se hunde bajo tus pies a mitad del cruce. Prueba cada tronco por separado antes de que se una a la balsa.
+- **No uses un solo amarre grande en vez de muchos.** Una sola vuelta alrededor de todo el montón se afloja de inmediato. Amarra cada punto de cruce por separado.
+- **No te pongas de pie.** Una balsa no tiene quilla — ninguna aleta bajo el agua que la estabilice. Párate y se voltea. Arrodíllate bajo, muévete despacio, mantén el peso centrado.
 - **Nadie que no sepa nadar va solo.** Si no puedes nadar la distancia que vas a cruzar, no la cruces en una balsa recién hecha. Quédate a un largo de cuerda de la orilla hasta que la balsa se haya probado durante días.

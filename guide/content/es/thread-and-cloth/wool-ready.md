@@ -42,7 +42,7 @@ La lana lo vale: abriga incluso húmeda, y una sola oveja da cada año suficient
 
 - **El fieltro es el gran enemigo.** Calor + jabón + frotado traba las fibras de la lana entre sí para siempre. Nunca talles, retuerzas ni revuelvas la lana lavada, ni le des un golpe de cambio de temperatura. Si una tanda se afieltra, ya no se podrá hilar — pero el fieltro es tela útil por sí mismo, así que guárdalo.
 - **El agua demasiado tibia no derrite la grasa** — la lana queda pegajosa y difícil de peinar. Lo correcto es más caliente de lo que aguanta tu mano; hirviendo es demasiado.
-- **Cortar dos veces en el mismo punto al esquilar** produce fibras cortas e inútiles. Pasadas largas, una sola vez.
+- **No cortes dos veces en el mismo punto al esquilar.** Eso produce fibras cortas e inútiles. Pasadas largas, una sola vez.
 - **Las polillas se comen la lana guardada.** Mantenla seca, revísala cada mes y guárdala con hierbas secas de olor fuerte, como lavanda o ajenjo.
 - **Nunca laves un vellón antes de quitárselo al animal** — una oveja mojada se enfría, y la lana mojada se corta mal.
 

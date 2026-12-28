@@ -79,7 +79,7 @@ Prueba con ella de todas formas — un aviso gratis que atrapa al asesino más c
 - **La lluvia detiene el trabajo.** La tierra mojada es más pesada y más débil al mismo tiempo, que es la peor pareja que existe. Nada de cavar en mojado, y nadie baja después de una lluvia fuerte hasta que haya drenado y se hayan leído las paredes desde arriba.
 - **El labio es parte del hoyo.** La tierra sacada, las herramientas, los pies y los animales van bien atrás.
 - **Un pozo cerca de una letrina es un envenenamiento lento de toda la gente que quieres.** No va a saber mal ni verse mal. Va a enfermar a la aldea entera, una y otra vez, y nadie va a saber por qué. Sitúalo cuesta arriba y al menos a 30 metros antes de que entre la primera pala — un pozo se sitúa alto y una letrina abajo, nunca al revés. Esta es la única decisión que no puedes arreglar después sin cavar un pozo entero nuevo.
-- **No profundices un pozo en temporada de lluvias** y creas que ya está. El agua que encuentras entonces es la más alta que va a estar nunca, y el pozo te falla en el verano en que más lo necesitas.
+- **No profundices un pozo en temporada de lluvias** creyendo que con eso ya está. El agua que encuentras entonces es la más alta que va a estar nunca, y el pozo te falla en el verano en que más lo necesitas.
 
 ## Cómo funciona
 

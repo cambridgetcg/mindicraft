@@ -39,8 +39,8 @@ Estas fibras se hilan en hilo más fino y más fuerte que casi cualquier cordel 
 
 ## Cuidado
 
-- **Sacar los tallos demasiado tarde** pudre las fibras mismas — quedan débiles y se desmoronan. Ante la duda, sácalos un día antes: a la fibra que le faltó remojo solo cuesta más limpiarla, no está arruinada.
-- **Sacarlos demasiado pronto** significa que las fibras no sueltan la madera. Puedes devolver el manojo al agua y seguir remojando.
+- **No saques los tallos demasiado tarde.** Se pudren las fibras mismas — quedan débiles y se desmoronan. Ante la duda, sácalos un día antes: a la fibra que le faltó remojo solo cuesta más limpiarla, no está arruinada.
+- **No los saques demasiado pronto.** Las fibras todavía no sueltan la madera. Puedes devolver el manojo al agua y seguir remojando.
 - **El agua del enriado apesta.** No enríes en agua de beber, y no vacíes esa agua maloliente cerca de un pozo ni donde beben los animales. Lávate las manos después de tocarla.
 - **La fibra mojada amontonada se enmohece.** Sécala extendida y aireada, nunca en pila.
 - **La picadura de la ortiga**: las ortigas frescas pican; las enriadas ya no. Si te pica, no te rasques — el agua fresca ayuda, y se pasa en unas horas.

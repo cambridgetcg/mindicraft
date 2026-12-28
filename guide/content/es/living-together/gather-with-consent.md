@@ -41,12 +41,12 @@ La regla es una sola, y es corta: **pregunta primero**. Si no estás seguro de p
 
 ## Cuidado
 
-- **Tomar el silencio por un sí.** "Nunca dijeron que no" no es permiso. Solo un sí claro lo es.
-- **Darle la vuelta a un no.** Preguntarle a otro de la casa a espaldas de quien dijo que no, mandar a un amigo a preguntar sin decir que es para ti, leer su palo de cuenta mientras no están, volver con otro nombre, o copiarlo de alguien que lo tomó sin preguntar. Cada una de estas cosas pasa por encima de su respuesta y le cierra la puerta a todo el que venga a preguntar después de ti. Un portón cerrado o un "ahora no" también son una respuesta. Un no vale hasta que ellos mismos lo cambien.
+- **No tomes el silencio por un sí.** "Nunca dijeron que no" no es permiso. Solo un sí claro lo es.
+- **No le des la vuelta a un no.** Preguntarle a otro de la casa a espaldas de quien dijo que no, mandar a un amigo a preguntar sin decir que es para ti, leer su palo de cuenta mientras no están, volver con otro nombre, o copiarlo de alguien que lo tomó sin preguntar. Cada una de estas cosas pasa por encima de su respuesta y le cierra la puerta a todo el que venga a preguntar después de ti. Un portón cerrado o un "ahora no" también son una respuesta. Un no vale hasta que ellos mismos lo cambien.
 - **La orden de tu propio lado no es su permiso.** Si tu consejo, un anciano o un amigo te dice que lo tomes de todos modos, la respuesta sigue siendo no. Solo quienes guardan una cosa pueden dar permiso para ella, y nadie puede dar permiso para los asuntos privados de otra persona. Dilo sin rodeos, y no tomes nada.
-- **Estirar el permiso de un uso para cubrir otro.** Permiso para planear con ello no es permiso para contarlo en el mercado; permiso para este año no es permiso para siempre. Revisa el acuerdo escrito, no tu recuerdo de él.
-- **Usar lo que tenías antes de que aceptaran.** Su sí cubre lo que tomes desde ese día en adelante. Todo lo que oíste o copiaste antes queda fuera de tu libro y fuera de tus sumas.
-- **Sumar canastas que no son la misma canasta.** La canasta del Vado y la de la aldea del cerro pueden tener distinta capacidad. Suma cuentas solo en la misma medida, o pásalas a una sola medida a la vista de todos y anota cómo lo hiciste.
+- **No estires el permiso de un uso para cubrir otro.** Permiso para planear con ello no es permiso para contarlo en el mercado; permiso para este año no es permiso para siempre. Revisa el acuerdo escrito, no tu recuerdo de él.
+- **No uses lo que tenías antes de que aceptaran.** Su sí cubre lo que tomes desde ese día en adelante. Todo lo que oíste o copiaste antes queda fuera de tu libro y fuera de tus sumas.
+- **No sumes canastas que no son la misma canasta.** La canasta del Vado y la de la aldea del cerro pueden tener distinta capacidad. Suma cuentas solo en la misma medida, o pásalas a una sola medida a la vista de todos y anota cómo lo hiciste.
 - **Una suma que dice más de lo que debe.** Una suma de dos, la parte más grande, o una suma repetida con una casa de menos: cada una delata la cuenta de una casa. Ante la duda, no la digas.
 
 ## Cómo funciona

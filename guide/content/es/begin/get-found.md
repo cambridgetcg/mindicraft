@@ -37,11 +37,11 @@ Los rescatistas llegan por aire y por tierra. Los que buscan desde el aire ven f
 ## Cuidado
 
 - **Caminar "solo un poquito más".** Cada paso agranda el área de búsqueda. Si de verdad tienes que moverte (peligro, falta de agua), deja una flecha de piedras o palos apuntando hacia dónde vas, y una nota si puedes.
-- **Señales bajo los árboles.** Desde el aire, las copas lo tapan todo. Las señales van a campo abierto, aunque tu refugio no lo esté.
-- **Gritar hasta quedarte sin voz.** Gritar sin parar te destroza la voz en menos de una hora. Usa el silbato o los golpes; guarda la voz para cuando la gente esté cerca.
+- **No pongas señales bajo los árboles.** Desde el aire, las copas lo tapan todo. Las señales van a campo abierto, aunque tu refugio no lo esté.
+- **No grites hasta quedarte sin voz.** Gritar sin parar te destroza la voz en menos de una hora. Usa el silbato o los golpes; guarda la voz para cuando la gente esté cerca.
 - **Una fogata de señales que se sale de control.** Despeja el suelo hasta la tierra pelada al menos un metro alrededor, mantenla pequeña y nunca la dejes encendida mientras duermes. Un incendio forestal es un peligro mucho mayor que pasar perdido una noche más.
-- **Esconderse del ruido.** Las personas asustadas, sobre todo los niños, a veces se esconden de los helicópteros o de los gritos de desconocidos. Los rescatistas son ayuda. Sal a lo abierto y hazte grande.
-- **Abandonar las señales después del primer día.** El viento tumba las marcas, las fogatas se apagan, la tela se resbala. Revisa y reconstruye cada mañana.
+- **No te escondas del ruido.** Las personas asustadas, sobre todo los niños, a veces se esconden de los helicópteros o de los gritos de desconocidos. Los rescatistas son ayuda. Sal a lo abierto y hazte grande.
+- **No abandones las señales después del primer día.** El viento tumba las marcas, las fogatas se apagan, la tela se resbala. Revisa y reconstruye cada mañana.
 
 ## Cómo funciona
 

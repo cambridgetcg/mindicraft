@@ -36,9 +36,9 @@ Talla **madera verde**: madera recién cortada de un árbol vivo. Se corta como 
 
 ## Cuidado
 
-- **Cortar hacia tu pulgar** es como ocurren la mayoría de las heridas al tallar — casi siempre en los cortes pequeños del acabado, cuando te relajas. Lejos del cuerpo, en cada pasada, incluso en las diminutas.
+- **Nunca cortes hacia tu pulgar.** De ese corte sale la mayoría de las heridas al tallar — casi siempre en los cortes pequeños del acabado, cuando te relajas. Lejos del cuerpo, en cada pasada, incluso en las diminutas.
 - **Negro carbonizado significa quebradizo.** Si una punta endurecida al fuego o el cuenco de la cuchara se pone negro y agrietado, lo tuviste dentro de la llama en vez de cerca de las brasas. Raspa lo negro y ve más despacio.
-- **Quemar el cuenco de la cuchara de lado a lado.** Cerca de los bordes y del fondo, raspa seguido y usa brasas más pequeñas. La madera sigue ardiendo después de quitar la brasa: mójate el dedo y presiona el punto para apagarla.
+- **No quemes el cuenco de la cuchara hasta atravesarlo.** Cerca de los bordes y del fondo, raspa seguido y usa brasas más pequeñas. La madera sigue ardiendo después de quitar la brasa: mójate el dedo y presiona el punto para apagarla.
 - **La madera podrida se hace pedazos.** Un mazo hecho de madera muerta y esponjosa puede reventar al primer golpe fuerte. Haz la prueba de la uña antes de tallar.
 - **Un palo de cavar con punta de aguja** se quiebra y te deja tallando otra vez mañana. Punta de cincel, siempre.
 

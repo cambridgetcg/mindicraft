@@ -31,10 +31,10 @@ Esta guía es una historia para aprender, no una cosa para construir.
 
 ## Cuidado
 
-- **Creer que el dinero tiene valor "en sí mismo".** No lo tiene — tiene valor porque todos están de acuerdo en que lo tiene. Cuando ese acuerdo se agrieta (un gobernante que acuña monedas de más, un gobierno que imprime billetes a chorros), el dinero compra cada vez menos. Eso es la **inflación**: la promesa que se va adelgazando.
-- **Confiar en el sello sin revisar al guardián.** Una nota vale solo lo que vale la persona o institución que está detrás. Pregunta "¿quién promete, y puede pagar?" antes de aceptar cualquier forma nueva de dinero.
-- **Confundir dinero con riqueza.** La riqueza real es comida, herramientas, habilidades y gente que confía en ti. El dinero es solo un derecho sobre esas cosas. Un sótano lleno de monedas en una aldea hambrienta no compra nada.
-- **Dejar que el dinero desplace la generosidad entre vecinos.** Algunas cosas — la ayuda al enfermo, una fiesta compartida — se agrian cuando se les pone precio. Las comunidades mantienen a propósito algunos intercambios como regalos; la sabiduría está en saber cuáles.
+- **No creas que el dinero tiene valor "en sí mismo".** No lo tiene — tiene valor porque todos están de acuerdo en que lo tiene. Cuando ese acuerdo se agrieta (un gobernante que acuña monedas de más, un gobierno que imprime billetes a chorros), el dinero compra cada vez menos. Eso es la **inflación**: la promesa que se va adelgazando.
+- **No confíes en el sello sin revisar al guardián.** Una nota vale solo lo que vale la persona o institución que está detrás. Pregunta "¿quién promete, y puede pagar?" antes de aceptar cualquier forma nueva de dinero.
+- **No confundas dinero con riqueza.** La riqueza real es comida, herramientas, habilidades y gente que confía en ti. El dinero es solo un derecho sobre esas cosas. Un sótano lleno de monedas en una aldea hambrienta no compra nada.
+- **No dejes que el dinero desplace la generosidad entre vecinos.** Algunas cosas — la ayuda al enfermo, una fiesta compartida — se agrian cuando se les pone precio. Las comunidades mantienen a propósito algunos intercambios como regalos; la sabiduría está en saber cuáles.
 
 ## Cómo funciona
 

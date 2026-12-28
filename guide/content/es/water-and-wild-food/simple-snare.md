@@ -32,11 +32,11 @@ Esta herramienta trae dos deberes, y no son opcionales. Primero: revisa cada laz
 
 ## Cuidado
 
-- **Lazos sin revisar.** Este es el único fallo imperdonable: significa sufrimiento lento y carne desperdiciada. Si no puedes revisar dos veces al día, no coloques lazos y punto.
-- **Caminos que usan personas o perros.** Nunca pongas un lazo donde pueda pasar una mascota, un animal de granja o una persona. Elige túneles entre los matorrales demasiado bajos y estrechos para cualquier cosa que no sea un animal pequeño.
+- **Nunca dejes lazos sin revisar.** Este es el único fallo imperdonable: significa sufrimiento lento y carne desperdiciada. Si no puedes revisar dos veces al día, no coloques lazos y punto.
+- **No pongas lazos en caminos que usan personas o perros.** Nunca pongas uno donde pueda pasar una mascota, un animal de granja o una persona. Elige túneles entre los matorrales demasiado bajos y estrechos para cualquier cosa que no sea un animal pequeño.
 - **Cuerda débil o anclaje flojo.** Un animal atrapado jala con una fuerza sorprendente; una cuerda mala significa un animal que escapa arrastrando un aro cruel. Prueba cada parte con fuerza antes de dejarla.
 - **Aro del tamaño o la altura equivocados.** Demasiado grande o demasiado bajo atrapa una pata en vez del cuello — un resultado peor para el animal y para ti. Del tamaño del puño, a una mano del suelo, para conejos.
-- **Animales de aspecto enfermo.** Si lo que atrapaste estaba lento, flaco o cubierto de llagas, no lo comas. Los conejos en particular pueden cargar tularemia, una enfermedad que la gente contrae por la piel — cubre cualquier corte en tus manos al despellejar, lávate después, y cocina la carne por completo.
+- **No comas animales de aspecto enfermo.** Si lo que atrapaste estaba lento, flaco o cubierto de llagas, no es comida. Los conejos en particular pueden cargar tularemia, una enfermedad que la gente contrae por la piel — cubre cualquier corte en tus manos al despellejar, lávate después, y cocina la carne por completo.
 - **Senderos de tierra pelada sin excrementos frescos.** Los senderos viejos desperdician días. Rastro fresco, o sigue adelante.
 
 ## Cómo funciona

@@ -38,7 +38,7 @@ Es simple, pero devora tiempo y material. La mayor parte de las tres horas se va
 - **Demasiado delgada.** Un abrigo de hojas que se ve a través deja pasar la lluvia y el frío directo. Haz siempre la prueba del brazo en cada lado, incluido el extremo lejano, el de tus pies.
 - **Piso desnudo.** Se te drena más calor hacia el suelo que hacia el aire. Nunca te saltes la cama gruesa de hojas del interior.
 - **Hojarasca húmeda.** Las hojas mojadas roban calor. Busca bolsones secos bajo los árboles perennes, dentro de troncos huecos y en laderas protegidas.
-- **Quedarte sin luz.** Recolectar toma unas dos terceras partes del tiempo total. Si la oscuridad se acerca, deja de construir y usa el montón de hojas tal cual: entiérrate en él como en Mantente abrigado sin fuego.
+- **No te quedes sin luz.** Recolectar toma unas dos terceras partes del tiempo total. Si la oscuridad se acerca, deja de construir y usa el montón de hojas tal cual: entiérrate en él como en Mantente abrigado sin fuego.
 
 ## Cómo funciona
 

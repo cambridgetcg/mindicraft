@@ -40,7 +40,7 @@ La buena noticia: todavía no tienes que construir nada. El terreno ya construy�
 - **El fondo de los valles es una trampa de frío.** El aire frío baja de noche y se acumula en las partes bajas; un punto a media ladera puede estar varios grados más cálido. Apunta a la mitad de una pendiente, fuera del viento.
 - **Las cuevas y los salientes profundos pueden estar ocupados.** Quédate cerca de la entrada, haz algo de ruido antes de entrar y retrocede si hueles a animal.
 - **Con truenos, aléjate de los árboles altos y solitarios, de los salientes de roca y de las bocas de las cuevas.** El rayo cae en el árbol, y puede saltar por el hueco que queda bajo la roca. Lo más seguro es una casa sólida o un auto cerrado. Si no tienes ninguno de los dos, elige un bosque bajo y denso.
-- **Caminar de noche** provoca tobillos torcidos y pérdida del rumbo. Un refugio pobre alcanzado con luz vale más que uno bueno que sales a buscar a oscuras.
+- **No camines de noche.** Provoca tobillos torcidos y pérdida del rumbo. Un refugio pobre alcanzado con luz vale más que uno bueno que sales a buscar a oscuras.
 
 ## Cómo funciona
 

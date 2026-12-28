@@ -51,7 +51,7 @@ Mantén la calma y habla con calma. Una persona herida imita la voz más tranqui
 - **Nunca muevas a alguien que pueda haberse lastimado el cuello o la espalda** — tras una caída desde altura o un golpe en la cabeza o la columna — a menos que el fuego, el agua o un derrumbe te obliguen. Moverlo puede dejarlo paralizado. Mantén la cabeza quieta, mantenlo abrigado, y lleva la ayuda hasta él.
 - **Los amarres siempre se sienten bien al principio, y luego la hinchazón los vuelve apretados.** Revisa las tablillas, vendajes y cabestrillos cada hora el primer día. Afloja temprano.
 - **El shock es el asesino silencioso después de las lesiones grandes** — piel pálida, fría y sudorosa, pulso rápido y débil, confusión. Acuesta a la persona, levántale las piernas salvo que sean lo lesionado, mantenla abrigada, y trata el viaje hacia atención de verdad como urgente.
-- **"Aguantar caminando" una fractura o una torcedura fuerte** convierte una lesión de seis semanas en una cojera permanente. Quieto y en reposo sana; usado y sacudido, no.
+- **No "aguantes caminando" una fractura ni una torcedura fuerte.** Eso convierte una lesión de seis semanas en una cojera permanente. Quieto y en reposo sana; usado y sacudido, no.
 
 ## Cómo funciona
 

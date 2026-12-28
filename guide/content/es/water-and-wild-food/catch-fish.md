@@ -34,13 +34,13 @@ Dos herramientas, dos días. Día uno: el anzuelo y la línea de mano. Día dos:
 
 ## Cuidado
 
-- **Jalar demasiado pronto la línea de mano.** Un anzuelo de aguja solo funciona después de que la carnada fue tragada. Los mordisqueos significan espera; un jalón constante significa actúa.
-- **Pescado de agua dulce crudo o a medio cocer.** Los parásitos del pescado crudo pueden vivir en ti durante años. Cocina hasta que se deshaga en láminas; sin excepciones.
+- **No jales demasiado pronto la línea de mano.** Un anzuelo de aguja solo funciona después de que la carnada fue tragada. Los mordisqueos significan espera; un jalón constante significa actúa.
+- **Nunca comas pescado de agua dulce crudo o a medio cocer.** Los parásitos del pescado crudo pueden vivir en ti durante años. Cocina hasta que se deshaga en láminas; sin excepciones.
 - **Algunos peces son venenosos, y cocinarlos no ayuda.** Come solo un pez que sepas nombrar. Nunca comas uno que se infle como una pelota: el pez globo puede cortarte la respiración en pocas horas. En mares cálidos nunca comas barracuda ni morena, y deja los peces grandes de arrecife, porque pueden llevar un veneno que no se ve, no huele ni sabe a nada. Si después de comer pescado sientes un hormigueo en los labios o la lengua, busca atención médica de inmediato.
 - **Espinas y agallas.** Muchos peces tienen espinas defensivas afiladas. Sujeta con firmeza el cuerpo por detrás de la cabeza, y trata cualquier pinchazo como una herida sucia: lávala bien.
-- **Agua profunda o rápida.** Ningún pez vale que te arrastre la corriente, y el agua fría te roba las fuerzas en minutos. Coloca las trampas donde el agua te llegue por debajo de las rodillas.
+- **Aléjate del agua profunda o rápida.** Ningún pez vale que te arrastre la corriente, y el agua fría te roba las fuerzas en minutos. Coloca las trampas donde el agua te llegue por debajo de las rodillas.
 - **Una trampa con huecos.** Los peces escapan por cualquier agujero más ancho que dos dedos. Teje apretado, y cuando una trampa con carnada salga vacía, revisa primero la unión entre el embudo y la canasta.
-- **Abandonar una trampa.** Una trampa abandonada sigue matando para nadie. Llévatela o rómpela y ábrela cuando te vayas.
+- **Nunca abandones una trampa.** Una trampa abandonada sigue matando para nadie. Llévatela o rómpela y ábrela cuando te vayas.
 
 ## Cómo funciona
 

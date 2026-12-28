@@ -37,7 +37,7 @@ Todo el truco está en la escala: cada distancia en el terreno se convierte en l
 - Las pendientes. Subir una cuesta empinada contando pasos mide la pendiente, no la distancia plana que el mapa necesita. En terreno empinado, sostén una cuerda nivelada en tramos cortos y medidos, o al menos escribe «empinado» ahí y confía menos en ese dato.
 - La zancada que se desvía. Cuesta arriba, cuesta abajo, el lodo y el cansancio te cambian el paso. Mide las líneas importantes dos veces, una en cada dirección, y promedia.
 - Que falte la escala, el norte o la fecha. Sin ellos, el mapa es un dibujo bonito que nadie puede usar ni creer. Escribe los tres antes que cualquier otra cosa.
-- Dibujar la importancia en vez del tamaño — la casa enorme, el campo lejano diminuto. La importancia va en las etiquetas; los tamaños obedecen a la escala.
+- No dibujes la importancia en vez del tamaño — la casa enorme, el campo lejano diminuto. La importancia va en las etiquetas; los tamaños obedecen a la escala.
 - Una sola copia maestra. A los mapas les llueve encima y se los llevan prestados. Cuando ya esté comprobado, haz una segunda copia y guárdala en otro lugar.
 
 ## Cómo funciona

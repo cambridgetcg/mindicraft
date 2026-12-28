@@ -32,11 +32,11 @@ Un buen consejo no es cuestión de talento — es un puñado de hábitos que cua
 ## Cuidado
 
 - **La voz más fuerte se convierte en la decisión.** La primera ronda en silencio, el objeto y el "¿quién no ha hablado?" existen para evitarlo. Si aun así una persona domina, el facilitador debe decirlo sin rodeos: "Ya tenemos tu opinión — quiero escuchar otras tres."
-- **Decidir sin la gente a la que afecta.** Se negará en silencio a cumplirlo. Espera un día a la persona que falta antes que decidir a sus espaldas.
-- **Hablar sin fin y no decidir nada.** Pon un límite de tiempo al comienzo — "decidimos antes de que esta vela se consuma" — y deja que el voto de respaldo atrape lo que el consenso no pueda. Una decisión decente tomada vale más que una perfecta eternamente pendiente.
+- **No decidas sin la gente a la que afecta.** Se negará en silencio a cumplirlo. Espera un día a la persona que falta antes que decidir a sus espaldas.
+- **No dejes que se hable sin fin y no se decida nada.** Pon un límite de tiempo al comienzo — "decidimos antes de que esta vela se consuma" — y deja que el voto de respaldo atrape lo que el consenso no pueda. Una decisión decente tomada vale más que una perfecta eternamente pendiente.
 - **Nada por escrito.** En un mes, cinco personas recordarán cinco decisiones distintas, y pelearán la misma pelea otra vez.
-- **Castigar la discrepancia honesta.** Si a quienes no estuvieron de acuerdo luego se les hace el vacío, dejarán de hablar con honestidad y el consejo se quedará ciego. Elogia la buena objeción en voz alta, sobre todo cuando pierde.
-- **Reabrir cada semana lo ya decidido.** Una vez tomada, la decisión se mantiene hasta la fecha de revisión, salvo que aparezca algo de verdad nuevo. Si no, los tercos acaban ganándoles a los cansados.
+- **No castigues la discrepancia honesta.** Si a quienes no estuvieron de acuerdo luego se les hace el vacío, dejarán de hablar con honestidad y el consejo se quedará ciego. Elogia la buena objeción en voz alta, sobre todo cuando pierde.
+- **No reabras cada semana lo ya decidido.** Una vez tomada, la decisión se mantiene hasta la fecha de revisión, salvo que aparezca algo de verdad nuevo. Si no, los tercos acaban ganándoles a los cansados.
 
 ## Cómo funciona
 

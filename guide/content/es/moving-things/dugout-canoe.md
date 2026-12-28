@@ -34,8 +34,8 @@ El secreto es que el fuego hace el trabajo de excavar. No tallas un tronco hasta
 
 ## Cuidado
 
-- **Que el fuego se te escape.** Una hora sin vigilancia puede atravesar una pared y arruinar dos semanas de trabajo — o iniciar un incendio forestal. Nunca dejes la quema sola; ten agua y arcilla al alcance de la mano; apaga el fuego por completo cada noche.
-- **Quemar demasiado caliente.** Las llamas grandes abren grietas profundas y van adonde quieren. Si las llamas se alzan más que tu mano, está demasiado caliente — retira combustible.
+- **Que el fuego no se te escape.** Una hora sin vigilancia puede atravesar una pared y arruinar dos semanas de trabajo — o iniciar un incendio forestal. Nunca dejes la quema sola; ten agua y arcilla al alcance de la mano; apaga el fuego por completo cada noche.
+- **No quemes con demasiado calor.** Las llamas grandes abren grietas profundas y van adonde quieren. Si las llamas se alzan más que tu mano, está demasiado caliente — retira combustible.
 - **Paredes demasiado delgadas.** Una pared de 3 centímetros se parte con la primera roca. Ante la duda, deja de quemar antes de tiempo; siempre puedes raspar más, pero nunca devolver la madera.
 - **Podredumbre y nudos escondidos.** Un parche blando y podrido se convierte en un agujero bajo el agua. Sondea cada punto sospechoso con un cuchillo antes de comprometerte con el tronco.
 - **Agua fría o en movimiento.** Una canoa de tronco es más inestable que una balsa. Agua tranquila y cálida, cerca de la orilla, hasta que conozcas de verdad el bote. Nunca te ates a él.

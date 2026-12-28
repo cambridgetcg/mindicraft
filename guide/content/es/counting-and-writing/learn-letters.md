@@ -33,10 +33,10 @@ Una regla antes que nada: si alguien cerca de ti ya escribe, aprende su sistema 
 
 - Un signo por palabra en vez de por sonido. Ese camino exige miles de señales y años de estudio. Los signos representan sonidos, no cosas.
 - Signos que se parecen. Los pares en espejo causan confusiones sin fin. Revisa la tabla a un brazo de distancia y con poca luz; rediseña cualquiera que te haga dudar.
-- Saltarte las vocales — los sonidos abiertos que se pueden cantar, como «aa» y «ee». Sin ellas, leer se vuelve adivinar. Dale a cada vocal su propio signo.
-- Cambiar signos a mitad de camino. Cada cambio vuelve ilegibles tus páginas viejas. Congela pronto y convive con los defectos pequeños.
-- Practicar la escritura pero nunca la lectura. Releer es la mitad de la habilidad, y la mitad más difícil. Lee en voz alta todos los días.
-- Trabajar solo. Sin la prueba del compañero, creerás que tu escritura es clara cuando no lo es.
+- No te saltes las vocales — los sonidos abiertos que se pueden cantar, como «aa» y «ee». Sin ellas, leer se vuelve adivinar. Dale a cada vocal su propio signo.
+- No cambies signos a mitad de camino. Cada cambio vuelve ilegibles tus páginas viejas. Congela pronto y convive con los defectos pequeños.
+- No practiques la escritura sin practicar la lectura. Releer es la mitad de la habilidad, y la mitad más difícil. Lee en voz alta todos los días.
+- No trabajes solo. Sin la prueba del compañero, creerás que tu escritura es clara cuando no lo es.
 
 ## Cómo funciona
 

@@ -33,8 +33,8 @@ Aprende esto una vez y todas las herramientas que llegues a tener, de piedra o d
 
 ## Cuidado
 
-- **Afilar en seco** tapa la piedra con polvo y la deja lisa como vidrio, y en herramientas de metal recalienta el filo. El agua no es opcional.
-- **Probar el filo con el pulgar** es una tradición de cicatrices. Prueba en un palo.
+- **No afiles en seco.** El polvo tapa la piedra y la deja lisa como vidrio, y en herramientas de metal el filo se recalienta. El agua no es opcional.
+- **No pruebes el filo con el pulgar.** Es una tradición de cicatrices. Prueba en un palo.
 - **Un filo desgastado hasta quedar demasiado delgado** se ve impresionantemente agudo y se mella al primer golpe. Los filos de piedra, sobre todo, piden un ángulo un poco más romo y robusto de lo que imaginarías: ante la duda, más empinado.
 - **El suelo húmedo destruye herramientas en silencio.** La madera dejada sobre la tierra se pudre y la cuerda cría moho en cuestión de semanas. Elevado del suelo, siempre, aunque sea por una noche.
 - **El secado rápido raja la madera.** Un mango empapado puesto justo al lado de las llamas amanecerá agrietado. Sombra y aire en movimiento, despacio.

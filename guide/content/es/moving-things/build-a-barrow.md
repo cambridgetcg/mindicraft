@@ -37,8 +37,8 @@ Una carretilla de una rueda es mejor que un carro de dos para terreno irregular.
 
 - **Rueda demasiado pequeña.** Una rueda de menos de 30 centímetros se atasca en cada surco. Si tus caminos son irregulares, haz la rueda más grande, no la carretilla más ligera.
 - **Eje seco y apretado.** Si la rueda chirría y se arrastra, detente y engrásala. Un cojinete seco se come a sí mismo en un día de trabajo.
-- **Solo amarres, sin muescas.** La cuerda sola se estira y el armazón se tuerce bajo la carga. Siempre haz la muesca primero, y luego amarra o clavija.
-- **Sobrecargar cuesta abajo.** Una carretilla cargada bajando una pendiente te empuja a ti. Baja las cuestas en zigzag, y nunca cargues más de lo que puedas retener.
+- **No armes la carretilla solo con amarres, sin muescas.** La cuerda sola se estira y el armazón se tuerce bajo la carga. Siempre haz la muesca primero, y luego amarra o clavija.
+- **No sobrecargues la carretilla cuesta abajo.** Una carretilla cargada bajando una pendiente te empuja a ti. Baja las cuestas en zigzag, y nunca cargues más de lo que puedas retener.
 - **Mangos demasiado bajos o demasiado altos.** Tus brazos deberían colgar casi rectos al levantar las empuñaduras. Si tienes que doblar la espalda para levantarla, los mangos están mal — recórtalos de nuevo, no arruines tu columna.
 
 ## Cómo funciona

@@ -31,10 +31,10 @@ Eso importa porque, cuando no tienes nada, lo más peligroso que puedes hacer es
 
 ## Cuidado
 
-- **Saltarte la lista de needs.** Intentar una página cuyas bases te faltan desperdicia horas y puede ser peligroso: es construir un techo con nudos que no sabes atar. Mejor baja una rama; al final es más rápido.
-- **Leerlo todo y no hacer nada.** Diez páginas leídas valen menos que una página hecha. Si notas que llevas una hora leyendo, detente y ve a hacer el paso más fácil de la página más cercana.
-- **Empezar por lo que te emociona en vez de lo que necesitas.** Forjar metal es emocionante; el refugio de esta noche es aburrido. La siguiente página, "Qué importa primero", te da el orden que te mantiene con vida. Confía en ella más que en tu entusiasmo.
-- **Confiar en la memoria bajo estrés.** La gente asustada olvida pasos y se salta advertencias. Si puedes, lleva la página contigo. Si no puedes, relee la sección Cuidado dos veces antes de salir.
+- **No te saltes la lista de needs.** Intentar una página cuyas bases te faltan desperdicia horas y puede ser peligroso: es construir un techo con nudos que no sabes atar. Mejor baja una rama; al final es más rápido.
+- **No lo leas todo sin hacer nada.** Diez páginas leídas valen menos que una página hecha. Si notas que llevas una hora leyendo, detente y ve a hacer el paso más fácil de la página más cercana.
+- **No empieces por lo que te emociona, sino por lo que necesitas.** Forjar metal es emocionante; el refugio de esta noche es aburrido. La siguiente página, "Qué importa primero", te da el orden que te mantiene con vida. Confía en ella más que en tu entusiasmo.
+- **No confíes en tu memoria bajo estrés.** La gente asustada olvida pasos y se salta advertencias. Si puedes, lleva la página contigo. Si no puedes, relee la sección Cuidado dos veces antes de salir.
 
 ## Cómo funciona
 

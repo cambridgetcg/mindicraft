@@ -42,10 +42,10 @@ El secreto que a los principiantes se les escapa: la mayor parte del color veget
 ## Cuidado
 
 - **El color se sale al lavar.** Te saltaste o apuraste el mordiente. Vuelve a mordentar y a teñir; la tela no está arruinada.
-- **Hervir la lana a borbotones.** Un hervor fuerte, o meter lana caliente en agua fría, la afieltra y la encoge. Mantén todo en un hervor perezoso y enfríala despacio.
+- **No hiervas la lana a borbotones.** Un hervor fuerte, o meter lana caliente en agua fría, la afieltra y la encoge. Mantén todo en un hervor perezoso y enfríala despacio.
 - **Color en manchones.** La tela estaba grasosa, seca o apretujada en una olla demasiado chica. Lava bien, moja primero, usa una olla más grande y no dejes de revolver.
 - **Te pasaste con el agua de hierro.** Más que un chorrito enturbia los colores y debilita la lana. Agrega gotas, no tazas.
-- **Usar la olla de teñir para comida.** La corteza, el hierro y las plantas desconocidas dejan residuos. Una olla para la cena y otra para el tinte, para siempre.
+- **Nunca uses la olla de teñir para comida.** La corteza, el hierro y las plantas desconocidas dejan residuos. Una olla para la cena y otra para el tinte, para siempre.
 - **Plantas desconocidas.** Prueba primero con un retazo, y nunca hiervas plantas que sospeches venenosas — ni el vapor ni el manejo valen el riesgo. Quédate con los tintes bien conocidos de arriba.
 
 ## Cómo funciona

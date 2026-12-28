@@ -32,11 +32,11 @@ Esta es la semilla de todo el conteo, de los registros y de las matemáticas. Un
 
 ## Cuidado
 
-- **Contar en la cabeza "para ir más rápido" y marcar después.** Así es como mueren las cuentas. Marca en el momento en que pasa cada cosa — el punto es justamente dejar de confiar en la memoria.
+- **No cuentes en la cabeza "para ir más rápido" ni dejes las marcas para después.** Así es como mueren las cuentas. Marca en el momento en que pasa cada cosa — el punto es justamente dejar de confiar en la memoria.
 - **Dos personas contando el mismo rebaño en palos distintos.** Las cuentas no van a coincidir y nadie sabrá cuál es la buena. Una cuenta, un palo, una persona que cuenta — los demás pueden mirar y comprobar.
 - **Marcas demasiado superficiales o demasiado juntas.** La lluvia, el manoseo y el tiempo las borran. Corta lo bastante hondo para sentirlas con la yema del dedo, y deja el ancho de un dedo entre grupo y grupo.
-- **Perder el palo.** Una cuenta perdida es un número perdido para siempre. Guarda los palos de contar en un solo lugar conocido y, para lo importante, ten un segundo palo como copia.
-- **Olvidar si hoy ya marcaste.** Amarra la marca a un hábito fijo: muesca en el palo de los días antes de comer por la mañana, todas las mañanas, sin excepción.
+- **No pierdas el palo.** Una cuenta perdida es un número perdido para siempre. Guarda los palos de contar en un solo lugar conocido y, para lo importante, ten un segundo palo como copia.
+- **Que no se te olvide si hoy ya marcaste.** Amarra la marca a un hábito fijo: muesca en el palo de los días antes de comer por la mañana, todas las mañanas, sin excepción.
 
 ## Cómo funciona
 

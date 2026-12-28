@@ -39,7 +39,7 @@ Una fogata gasta su calor en el cielo. Un horno de fundición es una chimenea de
 - **Reventones de vapor.** El agua atrapada en la arcilla se vuelve vapor cuando se calienta rápido, y el vapor puede hacer saltar esquirlas calientes de la pared — o volarle un pedazo entero. Seca despacio; empieza siempre suave cualquier fuego. Esta es la única regla que duele si te la saltas.
 - **Van a aparecer grietas.** Las grietas finas como un cabello son normales: párchalas con arcilla blanda con desgrasante. Una grieta ancha que atraviesa la pared significa poco desgrasante o demasiada prisa: párchala, y mezcla más paja la próxima vez.
 - **La altura de la tobera importa.** Muy baja, y se ahoga en ceniza y escoria; muy alta, y el fondo se queda frío y tu metal se congela entre los desechos. Mantenla a 15–20 cm sobre el piso.
-- **Construir demasiado rápido** hace que la pared húmeda se desplome bajo su propio peso. Quince centímetros por día se siente lento. Es más rápido que reconstruir.
+- **No construyas demasiado rápido.** La pared húmeda se desploma bajo su propio peso. Quince centímetros por día se siente lento. Es más rápido que reconstruir.
 - **Fuego sobre tu cabeza.** La boca de la chimenea escupe chispas. Despeja las ramas y los techos que queden encima, ten agua y un montón de arena al alcance, y nunca te inclines sobre la boca de un horno en marcha: puede eructar llamas.
 
 ## Cómo funciona

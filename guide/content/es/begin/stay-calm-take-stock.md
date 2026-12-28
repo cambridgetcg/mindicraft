@@ -29,10 +29,10 @@ La buena noticia: la calma no es un rasgo de personalidad. Es un procedimiento, 
 
 ## Cuidado
 
-- **Caminar antes de pensar.** Las ganas de *hacer algo* — normalmente caminar rápido en una dirección adivinada — son el error más común y el más caro. Quema energía, causa caídas y te aleja del lugar que revisarán quienes te busquen. Siéntate primero. Diez minutos de quietud nunca han matado a nadie; diez minutos de carrera, sí.
-- **Ignorar los problemas pequeños.** Una piedrita en el zapato se vuelve una ampolla, y la ampolla, un pie con el que no puedes caminar. Un calcetín húmedo se vuelve dedos entumecidos. Arregla lo pequeño ahora, mientras es pequeño.
-- **Hacer un plan de diez partes.** Los planes grandes se derrumban y se llevan tu ánimo con ellos. Una frase, una o dos metas, y vuelve a planear cuando estén cumplidas.
-- **Hacer esto una vez y nunca más.** Vuelve a hacer inventario cada vez que algo cambie: el clima gira, alguien se lastima, llegas a un lugar nuevo. El procedimiento se puede reusar para siempre.
+- **No camines antes de pensar.** Las ganas de *hacer algo* — normalmente caminar rápido en una dirección adivinada — son el error más común y el más caro. Quema energía, causa caídas y te aleja del lugar que revisarán quienes te busquen. Siéntate primero. Diez minutos de quietud nunca han matado a nadie; diez minutos de carrera, sí.
+- **No ignores los problemas pequeños.** Una piedrita en el zapato se vuelve una ampolla, y la ampolla, un pie con el que no puedes caminar. Un calcetín húmedo se vuelve dedos entumecidos. Arregla lo pequeño ahora, mientras es pequeño.
+- **No hagas un plan de diez partes.** Los planes grandes se derrumban y se llevan tu ánimo con ellos. Una frase, una o dos metas, y vuelve a planear cuando estén cumplidas.
+- **No hagas esto una sola vez.** Vuelve a hacer inventario cada vez que algo cambie: el clima gira, alguien se lastima, llegas a un lugar nuevo. El procedimiento se puede reusar para siempre.
 
 ## Cómo funciona
 

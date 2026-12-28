@@ -43,7 +43,7 @@ La tinta de hollín vale el esfuerzo: el hollín es carbono puro, que no se dest
 - **"Tinta" de carbón y agua sin aglutinante.** Escribe, y luego se sacude como polvo una vez seca. El aglutinante no es opcional.
 - **Tinta líquida que se enmohece.** Los aglutinantes son comida para el moho. Mezcla solo lo que vayas a usar en unos días; guarda el resto como pastillas secas.
 - **Tablillas cuarteadas, plumas partidas.** El secado rápido cuartea la arcilla — sécala despacio, a la sombra. Una caña verde o una pluma fresca se corta blanda y se parte — sécala o endurécela en arena primero.
-- **Tallar la punta hacia tu propia mano.** El corte en diagonal exige fuerza de verdad y la hoja se resbala. Corta sobre una superficie firme, con la hoja alejándose de todos tus dedos.
+- **No talles la punta hacia tu propia mano.** El corte en diagonal exige fuerza de verdad y la hoja se resbala. Corta sobre una superficie firme, con la hoja alejándose de todos tus dedos.
 - **Humo en los pulmones.** Junta el hollín al aire libre o junto a una corriente de aire fuerte, párate fuera de la columna de humo y toma descansos. Nunca quemes nada bajo techo sin ventilación generosa.
 
 ## Cómo funciona

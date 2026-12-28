@@ -34,11 +34,11 @@ Hazlo bien y tendrás la cosa más tranquilizadora que una persona puede poseer:
 ## Cuidado
 
 - **La lluvia sobre el grano cortado es la gran destructora.** Las gavillas mojadas se enmohecen, y el grano maduro que queda mojado germina en días. Vigila el cielo; mete las gavillas bajo techo a la primera amenaza.
-- **Esperar demasiado para cortar.** El grano pasado de maduro se "desgrana" — los granos se caen con solo tocarlos y alimentan a los pájaros. Corta cuando esté duro, pero antes de que las espigas empiecen a soltar semilla.
-- **Guardar el grano aunque sea un poco húmedo.** Se calienta, se enmohece y puede echar a perder el recipiente entero. El grano con moho puede llevar venenos que no se ven ni se van hirviendo — cuando un lote huele a humedad o se ve azul verdoso o rosado, no es comida ni es semilla. Nunca lo "cocines de todos modos".
+- **No esperes demasiado para cortar.** El grano pasado de maduro se "desgrana" — los granos se caen con solo tocarlos y alimentan a los pájaros. Corta cuando esté duro, pero antes de que las espigas empiecen a soltar semilla.
+- **Nunca guardes grano húmedo, ni siquiera un poco.** Se calienta, se enmohece y puede echar a perder el recipiente entero. El grano con moho puede llevar venenos que no se ven ni se van hirviendo — cuando un lote huele a humedad o se ve azul verdoso o rosado, no es comida ni es semilla. Nunca lo "cocines de todos modos".
 - **El cornezuelo** (paso 6) ha envenenado pueblos enteros a lo largo de la historia, sobre todo en el centeno, pero también en el trigo y la cebada. Sacarlo a ojo funciona — hazlo con buena luz, en cada cosecha.
 - **Ratones e insectos.** Las tapas apretadas les ganan a los ratones; el frío y la sequedad frenan a los insectos. Si aparecen gorgojitos, extiende el grano al sol un día y sácalos con un cedazo; usa ese lote primero.
-- **Comerte tu grano de semilla.** Antes de guardar, aparta la semilla del próximo año de entre los granos más llenos y limpios — sellada, marcada, intocable.
+- **No te comas tu grano de semilla.** Antes de guardar, aparta la semilla del próximo año de entre los granos más llenos y limpios — sellada, marcada, intocable.
 
 ## Cómo funciona
 
