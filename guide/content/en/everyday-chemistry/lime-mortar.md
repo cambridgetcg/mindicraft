@@ -34,7 +34,7 @@ This is also why the craft forgives you: a lime wall heals its own hairline crac
 ## Watch out
 
 - **Lime burns.** Wet lime on skin feels like nothing at first, then burns hours later. The save is water, promptly and plenty: rinse as soon as you notice, for about an hour, and get medical help if the skin is burned. In an eye it is an emergency — flush gently with clean water for at least **thirty minutes**, keep rinsing on the way, and get real medical care when you can.
-- **Never pour water onto a pile of quicklime.** The heat can flash the first splash to steam and throw boiling caustic paste. Always lime into water, eyes covered, long stick.
+- **Never pour water onto a pile of quicklime.** The heat can flash the first splash to steam and throw boiling caustic paste. Always lime into water, eyes shielded, long stick.
 - **Frost kills fresh lime.** Water freezing inside uncured mortar bursts it from within; one cold night turns a week's work to crumbs. Work in mild weather; if a surprise frost threatens, pile dry mats or straw over it.
 - **Drying too fast kills it more slowly.** Sun and wind pull the water out before the cure happens, leaving a chalky surface that powders under your thumb. Caught early, mist it damp and shade it. Truly dried-out mortar cannot be revived — rake the powdery joint out and refill it fresh.
 - **Too much sand makes crumbly mortar; too little makes it crack.** Starved of glue, the grains fall apart; drowned in glue, the mix shrinks and splits into a net of fine cracks (crazing). Stay near 1 to 3. A crazed first plaster coat can be scratched and covered; a crazed finish coat must be redone.

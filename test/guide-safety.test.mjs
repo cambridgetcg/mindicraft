@@ -69,8 +69,16 @@ test('lye and lime get the same rinse in every guide that can splash them', () =
     }
 });
 
-test('guides that keep a hot fire going warn of its gas on the front of the card', () => {
+test('guides that keep a hot fire going warn of its gas, and say what to do, on the front of the card', () => {
   const gas = { en: /carbon monoxide/i, zh: /一氧化碳/, yue: /一氧化碳/, es: /monóxido de carbono/i };
+  // Out into clean air, everyone, and then a doctor: a gas nobody can smell is
+  // no use as a warning without what to do about it.
+  const act = {
+    en: /everyone (into fresh air at once|outside now).*medical help/,
+    zh: /所有人马上(到空气新鲜的地方去|出屋).*看医生/,
+    yue: /全部人(行去空氣新鮮嘅地方|出晒屋).*睇醫生/,
+    es: /todos (salgan )?.*(aire fresco|afuera).*atención médica/,
+  };
   for (const path of [
     'a-home-that-lasts/indoor-hearth',
     'metal/forge-basics',
@@ -81,6 +89,43 @@ test('guides that keep a hot fire going warn of its gas on the front of the card
     'clay-and-kilns/make-bricks',
     'clay-and-kilns/pit-fire-pottery',
   ])
-    for (const language of languages)
-      assert.match(front(language, path, 'watch'), gas[language.code], `${language.code} ${path}`);
+    for (const language of languages) {
+      const line = front(language, path, 'watch').split('\n').find((text) => gas[language.code].test(text));
+      assert.ok(line, `${language.code} ${path}`);
+      assert.match(line, act[language.code], `${language.code} ${path}: says what to do`);
+    }
+});
+
+test('help-a-birth never has the womb rubbed while a baby is still inside', () => {
+  const order = {
+    en: [/heavy bleeding, before or after/, /While a baby is still inside, never rub or press her belly/, /on her left side/, /Once no baby is left inside/, /rub the womb hard/, /baby to the breast/],
+    zh: [/大出血，产前产后都算/, /肚子里还有孩子，绝不能揉她的肚子，也绝不能压/, /朝左侧躺/, /肚子里确实没有孩子了/, /把子宫用力揉硬/, /让孩子吸奶/],
+    yue: [/流血好犀利，生之前生之後都算/, /入面仲有BB，千祈唔好揉佢個肚，亦都唔好㩒/, /向左邊側身/, /入面真係冇BB喇/, /大力揉個子宮/, /BB擺上胸食奶/],
+    es: [/sangrado abundante, antes o después/, /Si todavía hay un bebé adentro, nunca le frotes ni le aprietes la barriga/, /sobre su lado izquierdo/, /Cuando ya no quede ningún bebé adentro/, /frótale fuerte el útero/, /pon al bebé al pecho/],
+  };
+  const second = { en: /second baby is still inside, do not rub/, zh: /里面还有一个孩子，绝不要揉/, yue: /仲有第二個BB，就唔好揉/, es: /segundo bebé adentro, no frotes/ };
+  for (const language of languages) {
+    const line = front(language, 'staying-well/help-a-birth', 'watch').split('\n').find((text) => order[language.code][0].test(text));
+    const places = order[language.code].map((words) => line.search(words));
+    assert.ok(places.every((place) => place >= 0), `${language.code}: a part is missing (${places})`);
+    assert.deepEqual(places, [...places].sort((a, b) => a - b), `${language.code}: the warning comes before the rubbing`);
+    assert.match(front(language, 'staying-well/help-a-birth', 'steps'), second[language.code], `${language.code}: step 12 checks for a second baby`);
+  }
+});
+
+test('any one sign is enough to take a burn to a doctor', () => {
+  const any = { en: /a burn with any one of these:/, zh: /烧伤，下面只要占一条：/, yue: /燒傷，下面有一樣就算：/, es: /una quemadura con cualquiera de estas cosas:/ };
+  for (const language of languages)
+    assert.match(front(language, 'staying-well/when-to-get-help', 'steps'), any[language.code], language.code);
+});
+
+test('the tight band goes 5 to 7 cm from the wound, on the side nearer the body, never on a joint', () => {
+  const band = {
+    en: /5 to 7 centimeters above the wound, on the side nearer the body, and never over a joint/,
+    zh: /伤口靠近身体的那一边，离伤口 5 到 7 厘米，绝不能缠在关节上/,
+    yue: /離傷口 5 至 7 厘米、近身體嗰邊，千祈唔好紮喺關節上面/,
+    es: /de 5 a 7 centímetros más arriba de la herida, del lado del cuerpo, y nunca sobre una articulación/,
+  };
+  for (const language of languages)
+    assert.match(front(language, 'staying-well/treat-cuts', 'steps'), band[language.code], language.code);
 });
