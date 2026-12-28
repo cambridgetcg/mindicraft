@@ -248,7 +248,10 @@ for (const lang of langs) {
     `${lang.code} words on the door`
   );
 }
-assert.ok(root.includes('<span>Leave safely · find official help · return and rebuild</span>'));
+assert.ok(
+  root.includes('<span>Leave safely · find official help · return and rebuild</span>'),
+  'words on the door of the front page'
+);
 
 assert.equal(apiIndex.counts.wildfire_paths, 6);
 assert.equal(apiIndex.counts.wildfire_regions, 7);
