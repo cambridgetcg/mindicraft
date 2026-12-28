@@ -2116,7 +2116,7 @@
       "es": "Una persona leyó y firmó esta página el {reviewed}. Hay que revisarla otra vez antes del {due}. Después de esa fecha, fíate más de las páginas oficiales que enlaza que de esta."
     },
     "past": {
-      "en": "The review of this page ran out on {due}. Trust the official pages it links to more.",
+      "en": "The review of this page ran out on {due}. Go by the official pages it links to.",
       "zh": "本页的审核期到{due}为止，已经过期。请更相信本页链接的官方网页。",
       "yue": "呢頁嘅檢查期限到 {due}，已經過咗。本頁連去嘅官方網頁更加信得過。",
       "es": "La revisión de esta página venció el {due}. Fíate más de las páginas oficiales que enlaza."
