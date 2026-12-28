@@ -29,7 +29,7 @@ let wait = WAIT;
 
 // The files a page is drawn with. Everything else on the site passes by.
 const PARTS =
-  /^\/(?:style\.css|offline-ui\.mjs|learning-ui\.mjs|learning-system\.mjs|learning-words\/[a-z]+\.json|api\/tree\.json)$/;
+  /^\/(?:style\.css|offline-ui\.mjs|learning-ui\.mjs|learning-system\.mjs|learning-words\/[a-z]+\.json|api\/tree\.json|api\/search\/[a-z]+\.json)$/;
 // The whole book as text is for keeping, not for opening from here.
 const DOWNLOAD = /^\/[a-z]+\/mindicraft-[a-z]+\.txt$/;
 
@@ -38,13 +38,18 @@ const readers = new Map();
 
 const kept = (copy, address) => caches.match(address, { cacheName: copy.name });
 
-// Every whole copy, newest edition first.
+// Every whole copy, newest edition first. When the browser cannot open its own
+// storage there is none, and the site is asked as if this worker were not here.
 async function copies() {
   const found = [];
-  for (const name of await caches.keys()) {
-    if (!name.startsWith(PREFIX)) continue;
-    const record = await caches.match(RECORD, { cacheName: name });
-    if (record) found.push({ ...(await record.json()), name });
+  try {
+    for (const name of await caches.keys()) {
+      if (!name.startsWith(PREFIX)) continue;
+      const record = await caches.match(RECORD, { cacheName: name });
+      if (record) found.push({ ...(await record.json()), name });
+    }
+  } catch {
+    return [];
   }
   const newest = (a, b) =>
     a.built === b.built ? (a.saved_at < b.saved_at ? 1 : -1) : a.built < b.built ? 1 : -1;

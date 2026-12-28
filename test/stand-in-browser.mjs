@@ -8,7 +8,7 @@ const WORKER = readFileSync(new URL('../guide/sw.mjs', import.meta.url), 'utf8')
 export const SITE = 'https://mindicraft.com';
 
 // copies: { 'en/edition/when': { record, files: { address: [type, text] } } }
-export function browser({ copies = {}, site, today = '2026-12-29', timers = 'real' }) {
+export function browser({ copies = {}, site, today = '2026-12-29', timers = 'real', broken = false }) {
   const stores = new Map(Object.entries(copies).map(([name, { record, files }]) => [`mindicraft-offline/${name}`, { ...files, ...(record ? { '/offline/record.json': ['application/json', JSON.stringify(record)] } : {}) }]));
   const heard = {};
   const asked = [];
@@ -18,7 +18,10 @@ export function browser({ copies = {}, site, today = '2026-12-29', timers = 'rea
   const context = {
     self: { addEventListener: (event, hear) => { heard[event] = hear; }, location: { origin: SITE } },
     caches: {
-      keys: async () => ['someone-else', ...stores.keys()],
+      keys: async () => {
+        if (broken) throw new Error('UnknownError: the storage could not be opened');
+        return ['someone-else', ...stores.keys()];
+      },
       match: async (address, { cacheName }) => {
         const file = stores.get(cacheName)?.[address];
         return file && new Response(file[1], { headers: { 'content-type': file[0] } });

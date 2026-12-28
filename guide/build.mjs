@@ -4384,6 +4384,7 @@ for (const lang of langs) {
       '/learning-system.mjs',
       `/learning-words/${code}.json`,
       '/api/tree.json',
+      `/api/search/${code}.json`, // the guides' names in this language, for the System
     ];
     const files = Object.fromEntries(addresses.sort().map((address) => [address, readFileSync(at(address), 'utf8')]));
     files[STYLE_HREF] = STYLE_BYTES.toString('utf8');

@@ -284,6 +284,12 @@ test('a copy without its record is never opened', async () => {
   assert.match((await both.ask('/en/')).text, /home A/u);
 });
 
+test('when the browser cannot open its own storage, the site is still there', async () => {
+  const { ask } = browser({ copies: one, site: live(), broken: true });
+  assert.match((await ask('/en/')).text, /live \/en\//u);
+  assert.match((await ask('/style.css?v=1', { mode: 'no-cors' })).text, /live/u);
+});
+
 test('one page and its parts come from one edition', async () => {
   const copies = {
     'en/a/1': { record: copyOf('en', '2026-12-28'), files: filesOf('OLD') },

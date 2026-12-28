@@ -109,6 +109,10 @@ for (const { code, name, strings } of languages) {
     }
     for (const [, file] of html.matchAll(/import\('([^']+)'\)/gu)) assert.ok(bundle.files[file], `${code}: ${address} loads ${file}`);
   }
+  // And what the System asks for: without it, a Chinese copy names its guides in English.
+  const asks = [...read('learning-ui.mjs').matchAll(/getJson\(([`'])(.+?)\1\)/gu)].map(([, , path]) => path.replace('${encodeURIComponent(lang)}', code));
+  assert.equal(asks.length, 3);
+  for (const file of asks) assert.ok(bundle.files[file], `${code}: the System asks for ${file}`);
   for (const shelf of shelves) assert.ok(![...elsewhere].some((href) => href.startsWith(shelf.at)), shelf.at);
 
   // Each page is a shelf, a guide, one of the book's own four, or a reviewed
