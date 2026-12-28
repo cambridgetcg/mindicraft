@@ -1,0 +1,176 @@
+// A person signs the power-cut edition here, after reading it.
+//
+//   npm --prefix guide run power-cut:sign
+//
+// It shows every line that changed since the last signed edition, in all four
+// languages, asks whether the people who have to confirm those lines have done
+// so, asks about the source pages, and writes the dates, the exact-byte receipt
+// and the reader's name. It writes nothing unless a person at a terminal types
+// the last sentence, and it takes no options: no script or agent can answer.
+
+import { POWER_CUT_CONFIRMERS, POWER_CUT_FILES, POWER_CUT_LANGUAGES, POWER_CUT_REVIEW, POWER_CUT_SOURCE_AGE_DAYS, checkPowerCut, openPowerCut } from './power-cut.mjs';
+import { CONFIRMATION, addDays, digest, runCommand, signingSteps } from './review-sign.mjs';
+
+export { CONFIRMATION };
+export const POWER_CUT_REVIEW_DAYS = 31;
+const { stop, withDates, readThrough, mustBeYes, askName, askSentence, atTerminal } = signingSteps('power-cut-sign');
+
+const TONGUES = { en: 'English', zh: '中文', yue: '廣東話', es: 'Español' };
+const PEOPLE = { clinician: 'a clinician', electrician: 'an electrician', 'gas-engineer': 'a gas engineer' };
+
+/** The edition as one list: every line, the pages it rests on, and who has to confirm it. */
+export function powerCutLines(edition) {
+  const lines = [];
+  const pages = (ids) => ids.map((id) => edition.sources.find((source) => source.id === id)?.url ?? id);
+  const add = (part, id, words, { source_ids: ids = [], confirm_by: confirm = [] } = {}) => lines.push({ part, id, words, pages: pages(ids), confirm });
+  for (const box of edition.boxes)
+    for (const field of ['title', 'now', 'more']) add('The three boxes at the top', `${box.id}, ${field}`, box[field], field === 'title' ? {} : box);
+  add('Never indoors, and what the page does not know', 'never indoors', edition.never_indoors.text, edition.never_indoors);
+  add('Never indoors, and what the page does not know', 'does not know', edition.boundary);
+  for (const section of edition.sections) {
+    add(section.title.en, 'heading', section.title);
+    for (const step of section.steps) add(section.title.en, step.id, step.text, step);
+  }
+  for (const entry of edition.say) add('Words to say on the phone', entry.id, entry.text);
+  for (const place of edition.places) {
+    add('Numbers by place', `${place.id}, name`, place.name);
+    add('Numbers by place', `${place.id}, short name`, place.short);
+    place.numbers.forEach((number) => {
+      const shown = `${number.display ?? 'no number'}, the link calls ${number.call ?? 'nothing'}`;
+      const label = number.label ?? Object.fromEntries(POWER_CUT_LANGUAGES.map((code) => [code, '']));
+      add(
+        'Numbers by place',
+        `${place.id}, ${number.use}${number.display ? ` ${number.display}` : ''}`,
+        Object.fromEntries(POWER_CUT_LANGUAGES.map((code) => [code, [shown, label[code]].filter(Boolean).join(' — ')])),
+        number
+      );
+    });
+  }
+  for (const code of POWER_CUT_LANGUAGES) add('Numbers by place', `shown first in ${TONGUES[code]}`, edition.places_first[code].join(', '));
+  for (const field of ['title', 'description']) add('Small words around the page', field, edition[field]);
+  for (const [field, words] of Object.entries(edition.words)) add('Small words around the page', field, words);
+  for (const field of ['rights', 'correction']) add('Small words around the page', field, edition[field]);
+  for (const source of edition.sources) add('Source pages', source.id, `${source.title}, ${source.publisher} — ${source.url} — page date: ${source.page_date ?? 'none'}`);
+  return lines;
+}
+
+const wordsIn = (line, code) => (typeof line.words === 'string' ? line.words : line.words[code]);
+const shown = (line) =>
+  typeof line.words === 'string' ? ` ${line.words}` : `\n${POWER_CUT_LANGUAGES.map((code) => `    ${TONGUES[code]}: ${line.words[code]}`).join('\n')}`;
+
+/** Every line that differs between two editions, in the order of the page. */
+export function powerCutChanges(before, after) {
+  const key = ({ part, id }) => `${part}/${id}`;
+  const old = new Map(before ? powerCutLines(before).map((line) => [key(line), line]) : []);
+  const changed = [];
+  for (const line of powerCutLines(after)) {
+    const was = old.get(key(line));
+    old.delete(key(line));
+    if (was && JSON.stringify([was.words, was.pages, was.confirm]) === JSON.stringify([line.words, line.pages, line.confirm])) continue;
+    changed.push({ ...line, was });
+  }
+  for (const was of old.values()) changed.push({ part: was.part, id: was.id, words: null, pages: [], confirm: was.confirm, was });
+  return changed;
+}
+
+const partsOf = (changes) => {
+  const parts = new Map();
+  for (const line of changes) {
+    if (!parts.has(line.part)) parts.set(line.part, []);
+    parts.get(line.part).push(
+      [
+        line.id,
+        `  before:${line.was ? shown(line.was) : ' (nothing: this is new)'}`,
+        `  now:${line.words === null ? ' (taken out)' : shown(line)}`,
+        ...line.pages.map((page) => `  source: ${page}`),
+        ...(line.confirm.length ? [`  to be confirmed by: ${line.confirm.map((who) => PEOPLE[who]).join(', ')}`] : []),
+      ].join('\n')
+    );
+  }
+  return [...parts].map(([title, lines]) => ({ title, lines }));
+};
+
+/** Pages opened too long ago, and pages that no eye has seen yet, only a tool. */
+export const pagesToOpen = (edition, today) =>
+  edition.sources.filter(({ observed_at: seen, read }) => read === 'reading-tool' || addDays(seen, POWER_CUT_SOURCE_AGE_DAYS) < today);
+
+/** The same file with only its dates and opened pages changed, and the receipt for it. */
+export function signedPowerCut(text, { today, by, opened = [] }) {
+  const due = addDays(today, POWER_CUT_REVIEW_DAYS);
+  const signed = withDates(text, { file: POWER_CUT_FILES.source, today, due, opened, seen: { read: 'person', observed_at: today } });
+  const receipt = `${JSON.stringify(
+    {
+      schema_version: POWER_CUT_REVIEW.schema_version,
+      reviewed_at: today,
+      next_review_due: due,
+      reviewed_by: by,
+      scope: POWER_CUT_REVIEW.scope,
+      sources: { [POWER_CUT_FILES.source]: digest(signed) },
+    },
+    null,
+    2
+  )}\n`;
+  // The same check that decides, at every build, whether the page may be there.
+  const files = { [POWER_CUT_FILES.source]: signed, [POWER_CUT_FILES.receipt]: receipt };
+  const shelf = openPowerCut({ read: (name) => Buffer.from(files[name]), today });
+  if (!shelf.open) stop(`this edition cannot be signed: ${shelf.reason}`);
+  return { text: signed, receipt };
+}
+
+/** The whole conversation. Files, terminal, and day are handed in by the caller. */
+export async function signPowerCut({ text, before, today, ask, say, save }) {
+  const after = JSON.parse(text);
+  // An edition with a fault in it is not worth an hour of anyone's reading.
+  try {
+    checkPowerCut(after);
+  } catch (error) {
+    stop(`this edition cannot be signed: ${error.message}`);
+  }
+  const changes = powerCutChanges(before, after);
+  say(
+    before
+      ? `The last signed edition is from ${before.reviewed_at}. ${changes.length ? 'This is what changed since then.' : 'No words changed since then.'}`
+      : 'No signed edition was found in the history, so everything is shown as new.'
+  );
+  say('Someone may read this in the dark, with a person beside them who needs a machine. Stop at any point with Ctrl-C: nothing is written before the end.');
+  await readThrough(partsOf(changes), { ask, say });
+
+  // Whoever signs vouches for the people who know. Only changed lines are asked about.
+  for (const who of POWER_CUT_CONFIRMERS) {
+    const theirs = changes.filter(({ confirm }) => confirm.includes(who));
+    if (!theirs.length) continue;
+    say(`\n${theirs.length} lines need ${PEOPLE[who]}:\n${theirs.map((line) => `  ${line.part}, ${line.id}: ${line.words ? wordsIn(line, 'en') : '(taken out)'}`).join('\n')}`);
+    await mustBeYes(`Has ${PEOPLE[who]} read these lines and confirmed each one? (yes/no) `, who, { ask });
+  }
+  for (const code of POWER_CUT_LANGUAGES.filter((code) => code !== 'en')) {
+    const theirs = changes.filter((line) => line.words && typeof line.words === 'object' && line.was?.words?.[code] !== line.words[code]);
+    if (!theirs.length) continue;
+    await mustBeYes(`\nHas someone who speaks ${TONGUES[code]} read its ${theirs.length} changed lines against the English? (yes/no) `, TONGUES[code], { ask });
+  }
+
+  const waiting = pagesToOpen(after, today);
+  if (waiting.length) {
+    say(`\n${waiting.length} source pages were last opened more than ${POWER_CUT_SOURCE_AGE_DAYS} days ago, or were read through a tool only. Open each one in a browser and compare it with the lines that rest on it.`);
+  }
+  const lines = powerCutLines(after);
+  for (const source of waiting) {
+    const resting = lines.filter(({ part, pages }) => part !== 'Source pages' && pages.includes(source.url));
+    say(
+      `\n${source.title}, ${source.publisher}\n${source.url}\nlast opened ${source.observed_at}${source.read === 'reading-tool' ? ', through a reading tool' : ''}\n${resting
+        .map((line) => `  ${line.id}: ${wordsIn(line, 'en')}`)
+        .join('\n')}`
+    );
+    await mustBeYes('Did you open it today, and does it still bear out these lines? (yes/no) ', source.id, { ask });
+  }
+
+  const by = await askName(`\nYour name. It is written into guide/${POWER_CUT_FILES.receipt}, which anyone can read: `, { ask });
+  const signed = signedPowerCut(text, { today, by, opened: waiting.map(({ id }) => id) });
+  await askSentence({ ask, say });
+  save(signed);
+  say(
+    `\nSigned. Review again by ${addDays(today, POWER_CUT_REVIEW_DAYS)}: after that day the page leaves the site at the next build. Commit guide/${POWER_CUT_FILES.source} and guide/${POWER_CUT_FILES.receipt} together, with a message such as:\n\npower-cut: reviewed edition of ${today}\n\nReviewed by ${by}`
+  );
+  return by;
+}
+
+runCommand(import.meta.url, () => atTerminal({ ...POWER_CUT_FILES, sign: signPowerCut }));
