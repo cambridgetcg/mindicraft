@@ -1,0 +1,147 @@
+// Help for natural disasters: written in advance, quoted step by step, and
+// published only after a person has read it. Pure rules: no file, clock or
+// network work. disasters-review.mjs decides whether this edition was signed.
+
+const SCHEMA_VERSION = 'mindicraft.disasters/1';
+const LANGUAGES = ['en', 'zh', 'yue', 'es'];
+const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/u;
+const DATE = /^\d{4}-\d{2}-\d{2}$/u;
+const MAX_REVIEW_WINDOW_DAYS = 184;
+const KINDS = ['guidance', 'reference', 'paper', 'manual'];
+// part -> [least, most] steps. "now" is what a person needs with the danger there.
+export const HELP_PARTS = Object.freeze({
+  now: [3, 6], trapped: [1, 4], helping: [1, 3], signs: [1, 4], never: [1, 4], before: [2, 6], after: [2, 6],
+});
+export const HAZARD_ORDER = Object.freeze([
+  'flood', 'tropical-cyclone', 'thunderstorm', 'landslide', 'earthquake', 'tsunami', 'volcano',
+  'heat', 'cold', 'drought', 'without-power-and-water',
+]);
+
+const fail = (message) => {
+  throw new Error(`disasters: ${message}`);
+};
+const keys = (value, required, optional, label) => {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) fail(`${label} must be an object`);
+  for (const key of required) if (!(key in value)) fail(`${label} is missing ${key}`);
+  for (const key of Object.keys(value)) if (!required.includes(key) && !optional.includes(key)) fail(`${label} has unknown field ${key}`);
+};
+const text = (value, label, max = 420) => {
+  if (typeof value !== 'string' || !value.trim() || value !== value.trim()) fail(`${label} must be trimmed text`);
+  if (value.length > max) fail(`${label} is ${value.length} characters, over ${max}`);
+  if (/<[/!a-z]/iu.test(value)) fail(`${label} must be plain text`);
+};
+const four = (value, label, max) => {
+  keys(value, LANGUAGES, [], label);
+  for (const code of LANGUAGES) text(value[code], `${label}.${code}`, max);
+};
+const address = (value, label) => {
+  text(value, label, 600);
+  if (!/^https:\/\/[^\s@]+$/u.test(value)) fail(`${label} must be plain https`);
+};
+const list = (value, label, [least, most]) => {
+  if (!Array.isArray(value) || value.length < least || value.length > most) fail(`${label} needs ${least} to ${most} entries`);
+  return value;
+};
+
+export function prepareDisasters(source, { slugs }) {
+  keys(source, ['schema_version', 'checked_at', 'reviewed_at', 'next_review_due', 'works', 'hazards', 'regions'], [], 'source');
+  if (source.schema_version !== SCHEMA_VERSION) fail('unsupported schema_version');
+  for (const key of ['checked_at', 'reviewed_at', 'next_review_due']) if (!DATE.test(source[key])) fail(`${key} must be YYYY-MM-DD`);
+  const window = (Date.parse(source.next_review_due) - Date.parse(source.reviewed_at)) / 86_400_000;
+  if (!(window > 0 && window <= MAX_REVIEW_WINDOW_DAYS)) fail(`the next review must fall within ${MAX_REVIEW_WINDOW_DAYS} days`);
+
+  const used = new Set();
+  for (const [id, work] of Object.entries(source.works)) {
+    const label = `work ${id}`;
+    if (!SLUG.test(id)) fail(`${label} needs a kebab-case id`);
+    keys(work, ['title', 'creator', 'year', 'kind', 'language', 'rights', 'rights_basis', 'page_url', 'text_url'], ['title_en'], label);
+    for (const key of ['title', 'creator', 'year', 'language', 'rights', 'rights_basis']) text(work[key], `${label}.${key}`, 700);
+    if (!KINDS.includes(work.kind)) fail(`${label} has unknown kind ${work.kind}`);
+    address(work.page_url, `${label}.page_url`);
+    address(work.text_url, `${label}.text_url`);
+  }
+  // Nothing stands without an official sentence behind it.
+  const sources = (value, label) => {
+    for (const [i, item] of list(value, label, [1, 5]).entries()) {
+      keys(item, ['work', 'at', 'quote'], [], `${label}[${i}]`);
+      if (!source.works[item.work]) fail(`${label}[${i}] names an unknown work ${item.work}`);
+      text(item.at, `${label}[${i}].at`);
+      text(item.quote, `${label}[${i}].quote`, 480);
+      used.add(item.work);
+    }
+  };
+  const step = (item, label) => {
+    keys(item, ['text', 'sources'], [], label);
+    four(item.text, `${label}.text`);
+    sources(item.sources, `${label}.sources`);
+  };
+
+  const ids = source.hazards.map((hazard) => hazard.id);
+  if (JSON.stringify(ids) !== JSON.stringify(HAZARD_ORDER)) fail(`hazards must be, in order, ${HAZARD_ORDER.join(', ')}`);
+  let steps = 0;
+  for (const hazard of source.hazards) {
+    keys(hazard, ['id', 'title', 'first', 'guides', 'differs', ...Object.keys(HELP_PARTS)], [], hazard.id);
+    four(hazard.title, `${hazard.id}.title`, 80);
+    four(hazard.first, `${hazard.id}.first`, 200);
+    for (const [part, bounds] of Object.entries(HELP_PARTS)) {
+      list(hazard[part], `${hazard.id}.${part}`, bounds).forEach((item, i) => step(item, `${hazard.id}.${part}[${i}]`));
+      steps += hazard[part].length;
+    }
+    list(hazard.differs, `${hazard.id}.differs`, [0, 6]).forEach((item, i) => four(item, `${hazard.id}.differs[${i}]`, 600));
+    for (const slug of list(hazard.guides, `${hazard.id}.guides`, [0, 6])) if (!slugs.has(slug)) fail(`${hazard.id} names an unknown guide ${slug}`);
+  }
+
+  const places = new Set();
+  for (const region of source.regions) {
+    const label = `region ${region.id}`;
+    keys(region, ['id', 'name', 'emergency', 'text_or_deaf', 'warnings', 'official'], [], label);
+    if (!SLUG.test(region.id) || places.has(region.id)) fail(`${label} needs its own kebab-case id`);
+    places.add(region.id);
+    four(region.name, `${label}.name`, 80);
+    for (const [i, line] of list(region.emergency, `${label}.emergency`, [0, 8]).entries()) {
+      keys(line, ['number', 'for', 'sources'], [], `${label}.emergency[${i}]`);
+      if (!/^\+?[0-9][0-9 ]{1,14}$/u.test(line.number)) fail(`${label}.emergency[${i}].number is not a phone number`);
+      four(line.for, `${label}.emergency[${i}].for`, 200);
+      sources(line.sources, `${label}.emergency[${i}].sources`);
+    }
+    if (region.text_or_deaf) four(region.text_or_deaf, `${label}.text_or_deaf`, 500);
+    for (const [i, warning] of list(region.warnings, `${label}.warnings`, [0, 14]).entries()) {
+      keys(warning, ['name', 'means', 'do', 'sources'], [], `${label}.warnings[${i}]`);
+      text(warning.name, `${label}.warnings[${i}].name`, 160);
+      four(warning.means, `${label}.warnings[${i}].means`, 500);
+      four(warning.do, `${label}.warnings[${i}].do`, 500);
+      sources(warning.sources, `${label}.warnings[${i}].sources`);
+    }
+    for (const [i, door] of list(region.official, `${label}.official`, [0, 6]).entries()) {
+      keys(door, ['label', 'url', 'purpose'], [], `${label}.official[${i}]`);
+      text(door.label, `${label}.official[${i}].label`, 160);
+      address(door.url, `${label}.official[${i}].url`);
+      four(door.purpose, `${label}.official[${i}].purpose`, 300);
+    }
+  }
+  for (const id of Object.keys(source.works)) if (!used.has(id)) fail(`work ${id} is used nowhere`);
+
+  return Object.freeze({
+    schemaVersion: SCHEMA_VERSION,
+    source,
+    counts: Object.freeze({ hazards: ids.length, steps, regions: source.regions.length, works: used.size }),
+  });
+}
+
+// ---------- the signature ----------
+
+export const HELP_REVIEW_SCOPE =
+  'A person read these exact words and accepted them for publication. Any change to disasters.json must be read and signed again.';
+
+// null: not signed, so the pages stay out of the site. A signed edition that
+// was changed afterwards, or whose review has run out, stops the build.
+export function readSignature(receipt, { digest, source, today }) {
+  if (!receipt) return null;
+  keys(receipt, ['schema_version', 'reviewed_at', 'next_review_due', 'scope', 'sha256'], [], 'receipt');
+  if (receipt.schema_version !== 'mindicraft.disasters-review/1') fail('unsupported receipt');
+  if (receipt.scope !== HELP_REVIEW_SCOPE) fail('the receipt must keep its scope');
+  if (receipt.sha256 !== digest) fail('disasters.json changed after it was signed; a person must read and sign it again');
+  if (receipt.reviewed_at !== source.reviewed_at || receipt.next_review_due !== source.next_review_due) fail('the receipt and the edition must carry the same dates');
+  if (today > receipt.next_review_due) fail(`review expired on ${receipt.next_review_due}; read it again and sign`);
+  return Object.freeze({ reviewed_at: receipt.reviewed_at, next_review_due: receipt.next_review_due });
+}

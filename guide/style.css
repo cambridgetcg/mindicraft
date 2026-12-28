@@ -1134,6 +1134,70 @@ html[data-learning-mode="quiet"] .learning-card-mark { display: none !important;
   }
 }
 
+/* Disaster help — the wildfire page's rules: the reader's own plain face,
+   nothing to fetch, nothing folded, what to do now before anything else. */
+.help-body {
+  --text: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --display: var(--text);
+  font-size: 1rem;
+}
+html[lang="yue"] .help-body { --text: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "PingFang HK", "Microsoft JhengHei", sans-serif; }
+.help-page :is(h1, h2) { font-weight: 800; line-height: 1.2; }
+.help-first { display: grid; grid-template-columns: 5rem minmax(0, 1fr); column-gap: 1.1rem; align-items: center; margin: 1rem 0 0; padding: 1.1rem 1.2rem; color: var(--panel); background: var(--ember); }
+.help-first .mark { grid-row: 1 / span 2; width: 5rem; height: 5rem; color: inherit; }
+.help-first h1 { margin: 0; font-size: clamp(1.7rem, 5.5vw, 2.5rem); }
+.help-first p { margin: 0.2rem 0 0; font-size: 1.15rem; font-weight: 700; line-height: 1.35; }
+.help-limit { margin: 0.9rem 0 1.6rem; color: var(--muted); }
+.help-page h2 { margin: 2.2rem 0 0.6rem; font-size: 1.45rem; }
+.help-page :is(ol, ul) { padding-left: 0; list-style: none; }
+.help-page section:not(#numbers) > :is(ol, ul) > li { position: relative; padding: 0.7rem 0 0.7rem 1.5rem; border-top: 1px solid var(--line); }
+.help-page section > ul > li::before { content: ""; position: absolute; left: 0.1rem; top: 1.18rem; width: 0.6rem; height: 0.6rem; background: var(--dye); transform: rotate(45deg); }
+.help-page section > ol > li::before { content: counter(list-item); position: absolute; left: 0; top: 0.5rem; color: var(--dye); font-size: 1.5rem; font-weight: 800; line-height: 1.3; }
+.help-page section > ol > li { padding-left: 2.4rem !important; }
+.help-now { padding: 0 1.2rem 0.4rem; border: 4px solid var(--ember); background: var(--panel); }
+.help-now h2 { margin-top: 1rem; color: var(--ember); }
+.help-now > ol > li { font-size: 1.12rem; }
+.help-page .help-now > ol > li::before { color: var(--ember); }
+.help-trapped { margin-top: 1.4rem; padding: 0 1.2rem 0.4rem; border: 2px solid var(--ember); background: var(--panel); }
+.help-trapped h2 { margin-top: 1rem; }
+.help-page .help-never > ul > li::before { background: var(--ember); }
+.help-never h2 { color: var(--ember); }
+.help-cites { font-size: 0.82rem; white-space: nowrap; }
+.help-cites a { display: inline-block; min-width: 1.5rem; padding: 0.15rem 0.2rem; text-align: center; }
+.help-guides { margin: 2rem 0 0; }
+.help-sources ol > li { overflow-wrap: anywhere; }
+.help-page .help-sources > ol > li::before { font-size: 1rem; top: 0.75rem; }
+.help-sources q { display: block; margin-top: 0.25rem; color: var(--muted); font-size: 0.95rem; }
+.help-sources cite { font-style: normal; font-weight: 700; }
+.help-signed { margin-top: 2rem; padding-top: 0.9rem; border-top: 1px solid var(--line); color: var(--muted); }
+.help-plan ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.6rem, 1fr)); gap: 1px; margin: 1.2rem 0; background: var(--line); border: 1px solid var(--line); }
+.help-plan a { display: grid; justify-items: center; align-content: start; gap: 0.5rem; height: 100%; padding: 1rem 0.5rem; color: var(--ink); background: var(--bg); font-weight: 700; line-height: 1.25; text-align: center; text-decoration: none; }
+.help-plan .mark { width: 4.6rem; height: 4.6rem; }
+.help-plan a:hover { color: var(--cloth); background: var(--vat); }
+.help-plan a:hover .mark { color: inherit; }
+.help-region { border: 1px solid var(--line); border-bottom-width: 0; background: var(--panel); }
+.help-region:last-of-type { border-bottom-width: 1px; }
+.help-region > summary { min-height: 3.1rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.6rem 1rem; cursor: pointer; font-weight: 800; }
+.help-region > summary b { color: var(--ember); font-size: 1.2rem; }
+.help-region > div { padding: 0 1rem 0.9rem; }
+.help-numbers li { padding: 0.35rem 0; }
+.help-numbers a { display: inline-block; min-width: 3.6rem; font-size: 1.25rem; font-weight: 800; }
+.help-region dl { margin: 0.6rem 0; }
+.help-region dl > div { padding: 0.6rem 0; border-top: 1px solid var(--line); }
+.help-region dt { font-weight: 800; }
+.help-region dd { margin: 0.15rem 0 0; }
+.help-official li { padding: 0.3rem 0; }
+.disaster-door { display: flex; flex-wrap: wrap; gap: 0.1rem 0.9rem; margin: 0; padding: 0.55rem var(--gut); color: var(--ink); background: color-mix(in srgb, var(--ember) 5%, var(--panel)); text-decoration: none; }
+.disaster-door strong { color: var(--ember); }
+a.disaster-door:hover strong { text-decoration: underline; }
+.disaster-door a { color: var(--ember); }
+@media print {
+  .help-region:not([open]) > :not(summary) { display: block !important; }
+  .help-region::details-content { content-visibility: visible; display: block; height: auto; }
+  .help-first { color: #000; background: none; border: 3pt solid #000; }
+  .help-page li { break-inside: avoid; }
+}
+
 /* AI cognition — many local rulers, never one intelligence score. */
 .cognition-body main { max-width: calc(var(--measure) + 2.2rem); }
 .cognition-hero { max-width: 58rem; }

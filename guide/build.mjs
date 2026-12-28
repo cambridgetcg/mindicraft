@@ -35,6 +35,8 @@ import { prepareRemedies } from './remedies.mjs';
 import { prepareSeason, seasonWords } from './season.mjs';
 import { prepareWildfireHelp } from './wildfire.mjs';
 import { prepareSources } from './sources.mjs';
+import { prepareDisasters, readSignature } from './disasters.mjs';
+import { disasterPages } from './disasters-pages.mjs';
 import { assertWildfireReview } from './wildfire-review.mjs';
 import { MARGIN_TERMS } from './xenia-worker.js';
 
@@ -195,6 +197,24 @@ const WILDFIRE = prepareWildfireHelp(
 const SOURCES = prepareSources(JSON.parse(readFileSync(join(ROOT, 'sources.json'), 'utf8')), {
   slugs: new Set(bySlug.keys()),
 });
+// Disaster help is published only when a person has read and signed this exact
+// edition; until then it is left out, and nothing on the site points to it.
+const DISASTERS = (() => {
+  const path = join(ROOT, 'disasters.json');
+  if (!existsSync(path)) return null;
+  const bytes = readFileSync(path);
+  const source = JSON.parse(bytes.toString('utf8'));
+  const receiptPath = join(ROOT, 'disasters-review.json');
+  const signature = readSignature(existsSync(receiptPath) ? JSON.parse(readFileSync(receiptPath, 'utf8')) : null, {
+    digest: `sha256:${createHash('sha256').update(bytes).digest('hex')}`, source, today: BUILD_DATE,
+  });
+  const prepared = prepareDisasters(source, { slugs: new Set(bySlug.keys()) });
+  if (!signature && process.env.MINDICRAFT_DRAFT !== 'show') {
+    console.log(`disasters: ${prepared.counts.hazards} pages are written but not signed, so they are left out`);
+    return null;
+  }
+  return { ...prepared, signature };
+})();
 const SEASON = prepareSeason(
   JSON.parse(readFileSync(join(ROOT, 'season.json'), 'utf8')),
   { slugs: new Set(bySlug.keys()), languages: langs.map((l) => l.code), today: BUILD_DATE }
@@ -257,7 +277,7 @@ const markSvg = (name, className = '') =>
   `<svg class="mark${className ? ` ${className}` : ''}" aria-hidden="true" focusable="false"><use href="${MARKS_HREF}#${name}"/></svg>`;
 // A page that shows one mark carries it whole: one small drawing, not the sheet.
 const MARK_PATHS = new Map(
-  [...readFileSync(join(ROOT, 'marks.svg'), 'utf8').matchAll(/<symbol id="([^"]+)"[^>]*>(.*?)<\/symbol>/gu)].map((m) => [m[1], m[2]])
+  [...(readFileSync(join(ROOT, 'marks.svg'), 'utf8') + readFileSync(join(ROOT, 'marks-help.svg'), 'utf8')).matchAll(/<symbol id="([^"]+)"[^>]*>(.*?)<\/symbol>/gu)].map((m) => [m[1], m[2]])
 );
 const oneMark = (name, className = '') =>
   `<svg class="mark${className ? ` ${className}` : ''}" viewBox="0 0 120 120" aria-hidden="true" focusable="false">${MARK_PATHS.get(name)}</svg>`;
@@ -734,7 +754,11 @@ for (const lang of langs) {
     <span>Leave safely, find official help, return and rebuild.</span>
   </div>
   <a href="/wildfire/">Open now <span aria-hidden="true">→</span></a>
-</aside>
+</aside>${
+  DISASTERS
+    ? `\n<a class="disaster-door" href="/${lang.code}/disasters/"><strong>${esc(S.disasters.title)}</strong> <span>${esc(S.disasters.door)}</span></a>`
+    : ''
+}
 ${seasonPin(lang)}
 <section class="hero book-hero">
   <p class="book-kicker">${esc(S.bookKicker)}</p>
@@ -1006,6 +1030,29 @@ for (const lang of langs) {
   );
 }
 
+// ---------- help for disasters ----------
+rmSync(join(DIST, 'api', 'disasters'), { recursive: true, force: true });
+for (const lang of langs) rmSync(join(DIST, lang.code, 'disasters'), { recursive: true, force: true });
+if (DISASTERS) {
+  const { hazardPage, indexPage, card } = disasterPages(DISASTERS, {
+    esc, fill, page, oneMark, longDate, guideLink: seasonGuide, signature: DISASTERS.signature,
+  });
+  for (const lang of langs) {
+    write(join(DIST, lang.code, 'disasters', 'index.html'), indexPage(lang));
+    for (const hazard of DISASTERS.source.hazards) {
+      write(join(DIST, lang.code, 'disasters', hazard.id, 'index.html'), hazardPage(lang, hazard));
+      write(join(DIST, lang.code, 'disasters', hazard.id, 'card.txt'), card(lang, hazard));
+    }
+  }
+  writeJson(join(DIST, 'api', 'disasters', 'index.json'), {
+    this_is: 'help for natural disasters in four languages, every step resting on a quoted official source; written in advance, never live information',
+    boundary: 'Local authorities override it. It knows no current warning, road, shelter, or water level. Show the steps whole and in order, with their sources.',
+    counts: DISASTERS.counts,
+    signature: DISASTERS.signature,
+    ...DISASTERS.source,
+  });
+}
+
 // ---------- the library behind the book ----------
 const KIND_TITLES = {
   book: 'Books', manual: 'Manuals', paper: 'Papers', guidance: 'Official guidance', reference: 'References',
@@ -1088,7 +1135,13 @@ ${CARD_HEAD}
 <main class="root-main">
 <a class="wildfire-entry" href="/wildfire/">
   <span><strong>Wildfire help</strong><span>Leave safely · find official help · return and rebuild</span></span>
-</a>
+</a>${
+  DISASTERS
+    ? `\n<p class="disaster-door"><strong>Other disasters</strong> ${langs
+        .map((l) => `<a href="/${l.code}/disasters/" lang="${esc(l.code)}">${esc(l.strings.disasters.title)}</a>`)
+        .join(' ')}</p>`
+    : ''
+}
 ${
   SEASON.current
     ? `<nav class="season-entry" aria-labelledby="season-entry-title">

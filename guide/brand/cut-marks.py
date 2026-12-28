@@ -340,6 +340,128 @@ def living_together():
     return U(ring, heart, C(60, 60, 3.2))
 
 
+# ---------- the disasters: read at a glance, by anyone ----------
+
+
+def flood():
+    # a house up to its windows
+    roof = cut(P((60, 10), (104, 46), (16, 46)), [(60, 6), (60, 50)], [(60, 12), (38, 50)], [(60, 12), (82, 50)], w=2.6)
+    wall = cut(P((26, 50), (94, 50), (94, 76), (26, 76)), P((38, 57), (52, 57), (52, 76), (38, 76)), P((68, 57), (82, 57), (82, 76), (68, 76)), [(60, 46), (60, 80)], w=2.6)
+    wall = wall.difference(U(wave(-4, 36, 77, w=13), wave(32, 72, 77, w=13), wave(68, 108, 77, w=13)))
+    water = U(wave(4, 38, 80, w=5), wave(43, 77, 80, w=5), wave(82, 116, 80, w=5), wave(-2, 21, 94, w=5), wave(26, 60, 94, w=5), wave(65, 99, 94, w=5), wave(12, 46, 108, w=5), wave(51, 85, 108, w=5))
+    return U(roof, wall, water)
+
+
+def tropical_cyclone():
+    # the eye, and the two arms that turn around it
+    ring = cut(C(60, 60, 34), C(60, 60, 15), curve((30, 34), (44, 52), (46, 70)), curve((90, 86), (76, 68), (74, 50)), w=3)
+    tail = S((52, 27), (68, 20), (90, 20), (108, 32), (114, 50), (100, 42), (88, 40), (78, 36))
+    tail = cut(tail.difference(C(60, 60, 37)), [(92, 14), (86, 46)], w=2.8)
+    return U(ring, tail, affinity.rotate(tail, 180, origin=(60, 60)), C(60, 60, 5), *[C(*polar(60, 60, 50, k), 2.6) for k in (28, 48, 68, 208, 228, 248)])
+
+
+def thunderstorm():
+    cloud = U(C(38, 42, 19), C(62, 32, 24), C(86, 44, 17), P((26, 42), (98, 42), (98, 58), (26, 58)), C(28, 48, 11), C(96, 49, 10))
+    cloud = cut(cloud, curve((20, 47), (44, 52), (62, 46), (80, 52), (108, 47)), w=2.8)
+    bolt = P((66, 50), (46, 80), (59, 80), (50, 112), (80, 72), (66, 72), (76, 50))
+    cloud = cloud.difference(bolt.buffer(3))
+    rain = U(*[leaf((x, y), (x - 7, y + 16), 2.4) for x, y in ((34, 68), (24, 86), (40, 90), (98, 68), (90, 84), (104, 90))])
+    return U(cloud, bolt, rain)
+
+
+def earthquake():
+    # the ground breaks and the house with it
+    left = affinity.rotate(P((24, 40), (56, 16), (52, 34), (60, 46), (50, 58), (58, 78), (24, 78)), -7, origin=(30, 78))
+    right = affinity.rotate(P((62, 16), (96, 42), (96, 78), (64, 78), (56, 59), (66, 47), (58, 35)), 6, origin=(92, 78))
+    left = cut(left, affinity.rotate(P((32, 54), (42, 54), (42, 66), (32, 66)), -7, origin=(30, 78)))
+    right = cut(right, affinity.rotate(P((76, 54), (87, 54), (87, 66), (76, 66)), 6, origin=(92, 78)))
+    ground = P((4, 86), (56, 86), (50, 94), (60, 101), (54, 112), (4, 112))
+    ground2 = P((62, 86), (116, 86), (116, 112), (60, 112), (66, 101), (56, 94))
+    return U(left, right, cut(ground, [(22, 82), (30, 98), (20, 116)], w=2.6), cut(ground2, [(96, 82), (88, 97), (100, 116)], w=2.6), C(60, 8, 2.4), C(14, 28, 2.4), C(106, 28, 2.4))
+
+
+def tsunami():
+    # the great wave, and a hill to run to
+    back = S((4, 100), (10, 70), (24, 42), (46, 22), (72, 18), (92, 30), (98, 46), (92, 54), (84, 46), (70, 40), (58, 48), (56, 64), (66, 80), (84, 92), (96, 100))
+    back = back.intersection(P((0, 0), (120, 0), (120, 96), (0, 96)))
+    back = cut(back, curve((14, 100), (22, 68), (38, 44), (62, 28), (90, 36)), curve((32, 100), (36, 76), (46, 54), (60, 40)), curve((52, 100), (48, 82), (50, 66)), w=2.8)
+    foam = U(C(98, 60, 3.4), C(88, 62, 2.6), C(78, 54, 2.6), C(106, 50, 2.6), C(106, 38, 2.2), C(98, 74, 2.2))
+    sea = U(wave(4, 38, 104, w=5), wave(43, 77, 104, w=5), wave(82, 116, 104, w=5))
+    return U(back, foam, sea)
+
+
+def landslide():
+    slope = P((6, 22), (26, 26), (52, 58), (84, 80), (114, 92), (114, 112), (6, 112))
+    slope = cut(slope, curve((2, 46), (24, 52), (50, 80), (84, 98), (118, 106)), [(20, 60), (16, 114)], [(48, 84), (44, 114)], [(80, 98), (78, 114)], w=2.8)
+    rocks = U(P((50, 34), (62, 30), (70, 40), (62, 50), (52, 46)), P((74, 56), (86, 52), (92, 62), (84, 70), (74, 66)), P((98, 72), (108, 70), (112, 78), (104, 84), (97, 80)), C(80, 40, 3), C(96, 54, 2.6), C(44, 22, 2.6))
+    tree = affinity.rotate(U(L((30, 22), (30, 12), w=3.6), leaf((30, 14), (30, -8), 6.4), leaf((28, 14), (16, 2), 4.6), leaf((32, 14), (44, 2), 4.6)), 26, origin=(30, 22))
+    return U(slope, rocks, affinity.translate(affinity.scale(tree, 0.9, 0.9, origin=(30, 22)), -6, 6))
+
+
+def volcano():
+    cone = P((44, 56), (50, 60), (60, 56), (70, 60), (76, 56), (112, 110), (8, 110))
+    lava = S((56, 58), (64, 58), (64, 70), (70, 80), (66, 92), (70, 104), (62, 100), (58, 86), (54, 72))
+    cone = cut(cone, lava.buffer(2.8), [(44, 58), (28, 112)], [(76, 58), (92, 112)], w=2.8)
+    plume = U(C(60, 38, 10), C(47, 29, 11), C(73, 27, 12), C(60, 17, 13), C(40, 15, 8), C(82, 13, 8))
+    plume = cut(plume, curve((34, 26), (52, 34), (60, 26), (76, 32), (90, 22)), w=2.8)
+    return U(cone, lava, plume, C(28, 44, 2.8), C(94, 46, 2.8), C(20, 60, 2.4), C(102, 62, 2.4))
+
+
+def heat():
+    # the sun, and a thermometer near its end
+    sun = U(cut(C(44, 46, 19), curve((22, 40), (44, 46), (66, 40)), w=2.6), *[affinity.rotate(leaf((44, 21), (44, 5), 4.4), a, origin=(44, 46)) for a in range(0, 360, 45)])
+    tube = LineString([(94, 22), (94, 88)]).buffer(9)
+    bulb = C(94, 96, 15)
+    outside = U(tube, bulb)
+    glass = cut(outside, outside.buffer(-4.2))
+    inside = U(LineString([(94, 34), (94, 90)]).buffer(2.9), C(94, 96, 8.4))
+    sun = sun.difference(outside.buffer(3))
+    air = U(wave(8, 38, 86, w=4.4), wave(43, 73, 86, w=4.4), wave(8, 38, 100, w=4.4), wave(43, 73, 100, w=4.4))
+    return U(sun, glass, inside, air, *[L((108, y), (114, y), w=3) for y in (32, 46, 60, 74)])
+
+
+def cold():
+    arm = U(leaf((60, 52), (60, 6), 4.4), leaf((57, 26), (45, 14), 3), leaf((63, 26), (75, 14), 3), leaf((57.4, 40), (46, 30), 2.8), leaf((62.6, 40), (74, 30), 2.8))
+    return U(spin(arm, 6), C(60, 60, 5), *[C(*polar(60, 60, 47, 30 + 60 * i - 90), 2.6) for i in range(6)])
+
+
+def drought():
+    # earth in plates, and a plant that has given up
+    ground = P((4, 74), (116, 74), (116, 112), (4, 112))
+    ground = cut(ground, [(26, 70), (34, 90), (20, 116)], [(34, 90), (56, 94)], [(60, 70), (56, 94), (66, 116)], [(56, 94), (84, 88)], [(92, 70), (84, 88), (98, 100), (120, 96)], [(98, 100), (92, 116)], [(34, 90), (2, 94)], w=3)
+    stem = cut(W((60, 72), (60, 50), (64, 34), (76, 26), (86, 32), w=4.4), [(54, 52), (68, 50)], w=2.6)
+    leaves = U(leaf((86, 34), (88, 54), 5), leaf((57, 52), (40, 68), 4.4), leaf((60, 40), (42, 44), 3.8))
+    sun = U(C(26, 24, 10), *[affinity.rotate(leaf((26, 11), (26, 2), 2.8), a, origin=(26, 24)) for a in range(0, 360, 45)])
+    return U(ground, stem, leaves, sun, leaf((96, 70), (110, 66), 3))
+
+
+def without_power_and_water():
+    # a tap with one drop left
+    pipe = U(P((6, 34), (34, 34), (34, 50), (6, 50)), L((40, 26), (40, 58), w=7))
+    body = S((46, 34), (64, 32), (84, 36), (96, 50), (98, 68), (80, 68), (78, 58), (70, 52), (46, 52))
+    valve = U(L((58, 14), (78, 14), w=7), L((68, 19), (68, 29), w=5, cap="flat"))
+    mouth = L((79, 75), (99, 75), w=6)
+    return U(pipe, cut(body, [(66, 28), (66, 56)], w=2.8), cut(valve, [(68, 8), (68, 19)], w=2.6), mouth, drop((89, 86), (89, 104), 7.6), C(20, 76, 2.6), C(36, 92, 2.6), C(56, 78, 2.6))
+
+
+def el_nino():
+    # warm water leaning east, the sun low over it, the rain moved
+    sun = U(cut(C(60, 38, 17), curve((40, 34), (60, 40), (80, 34)), w=2.6), *[affinity.rotate(leaf((60, 16), (60, 3), 4), a, origin=(60, 38)) for a in (-90, -60, -30, 0, 30, 60, 90)])
+    sun = sun.intersection(P((0, 0), (120, 0), (120, 50), (0, 50)))
+    sea = U(wave(4, 38, 62, w=5.4), wave(43, 77, 62, w=5.4), wave(82, 116, 62, w=5.4))
+    arrow = U(L((10, 80), (40, 80), w=7), L((46, 80), (76, 80), w=7), P((82, 68), (112, 80), (82, 92)))
+    deep = U(wave(20, 54, 100, w=5.4), wave(59, 93, 100, w=5.4), wave(4, 38, 113, w=5.4), wave(43, 77, 113, w=5.4), wave(82, 116, 113, w=5.4))
+    return U(sun, sea, arrow, deep)
+
+
+def disasters():
+    # a bell: wake up, and wake the others
+    bell = S((60, 18), (74, 22), (82, 36), (84, 56), (92, 74), (98, 82), (60, 86), (22, 82), (28, 74), (36, 56), (38, 36), (46, 22))
+    bell = cut(bell, curve((28, 66), (60, 71), (92, 66)), curve((36, 36), (60, 40), (84, 36)), [(60, 71), (60, 90)], w=2.8)
+    return U(bell, cut(L((18, 91), (102, 91), w=6.4), [(60, 84), (60, 98)], w=2.8), C(60, 103, 7.4), cut(C(60, 9, 6.4), C(60, 9, 2.6)),
+             arc(60, 50, 50, 196, 226, 4.6), arc(60, 50, 50, 314, 344, 4.6), arc(60, 50, 58, 200, 220, 4), arc(60, 50, 58, 320, 340, 4))
+
+
 # ---------- the other shelves, and the hand on the cover ----------
 
 
@@ -461,6 +583,12 @@ MARKS = {
     "remedies": remedies, "healing-arts": healing_arts, "frontier": frontier,
     "cognition": cognition, "castle": castle, "patterns": patterns, "sources": sources,
 }
+# kept out of marks.svg: only the disaster pages show these, whole and inline
+HELP_MARKS = {
+    "disasters": disasters, "flood": flood, "tropical-cyclone": tropical_cyclone, "thunderstorm": thunderstorm,
+    "earthquake": earthquake, "tsunami": tsunami, "landslide": landslide, "volcano": volcano, "heat": heat, "cold": cold,
+    "drought": drought, "without-power-and-water": without_power_and_water, "el-nino": el_nino,
+}
 
 # ---------- from shapes to path data ----------
 
@@ -498,10 +626,10 @@ def path(shape, tolerance=0.13):
     return "".join(d)
 
 
-def sheet():
+def sheet(marks=None):
     out = ['<svg xmlns="http://www.w3.org/2000/svg">',
            "<!-- mindicraft's marks. Cut by guide/brand/cut-marks.py; change them there, not here. -->"]
-    for name, draw in MARKS.items():
+    for name, draw in (marks or MARKS).items():
         out.append(f'<symbol id="{name}" viewBox="0 0 120 120"><path fill="currentColor" fill-rule="evenodd" d="{path(draw())}"/></symbol>')
     out.append("</svg>\n")
     return "\n".join(out)
@@ -535,6 +663,6 @@ def icon_sheet():
 
 if __name__ == "__main__":
     guide = Path(__file__).resolve().parent.parent
-    for name, text in (("marks.svg", sheet()), ("cover.svg", cover_sheet()), ("band.svg", band_sheet()), ("icon.svg", icon_sheet())):
+    for name, text in (("marks.svg", sheet()), ("marks-help.svg", sheet(HELP_MARKS)), ("cover.svg", cover_sheet()), ("band.svg", band_sheet()), ("icon.svg", icon_sheet())):
         (guide / name).write_text(text, encoding="utf-8")
         print(f"cut {name}: {len(text) / 1024:.0f} KB")
