@@ -170,8 +170,12 @@ four languages.
 
 This covers the whole page file, with its title, its descriptions, and the site's own
 line above and below it. So a new site name or English footer needs a new signature
-too. It does not cover the look of the page: the build cannot see a line that
-`style.css` hides or paints over, so open the page after every change of style.
+too. What other pages say about wildfire is not signed; a check after the build holds
+the words of the doors to this page.
+
+The look of the page is not covered. A check stops words and numbers that `style.css`
+would print, but it cannot see a line that a style hides or paints over. So open the
+page, and print it, after every change of style.
 
 ### Reviewing a changed edition
 
