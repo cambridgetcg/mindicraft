@@ -42,6 +42,13 @@ the whole thing — content, builder, and site.
 - `season.json` + `season.mjs` — the season ahead: one dated, sourced outlook
   at the top of each home page, with a check date no more than 45 days after
   the official outlook it rests on. After that date the build leaves it out.
+- `sources.json` + `sources.mjs` + `plates/` — for each guide: what older books,
+  official pages and papers say, quoted word for word with the place; one
+  picture where a free one was found; and one untested idea from a model,
+  marked as that. See "Sources and pictures".
+- `disasters.json` + `disasters.mjs` + `disasters-pages.mjs` — help for twelve
+  natural disasters, every step with an official sentence behind it. Left out
+  of the site until a person signs it. See "Disaster help".
 - `learning-system.mjs` — the pure, deterministic learning rules: local state,
   E–S craft ranks, levels, XP receipts, chosen quests, ready guides, and strict
   import validation. It performs no browser, file, clock, or network work.
@@ -396,6 +403,39 @@ Song face for Chinese, cut down to the characters headings use and sliced by
 shelf, so a page fetches only a few (`test/verify-look-build.mjs` fails when a
 heading uses a character that was never cut). Body text is Alegreya Sans, and Chinese body text
 is the reader's own system face. Wildfire help fetches no typeface at all.
+
+## Sources and pictures
+
+Each entry in `sources.json` names a work, the place in it, the words quoted,
+and how they stand to the guide: `supports`, `history`, `deeper` or `differs`.
+The line under a quote (`says`) may state only what the quote states. A model's
+own idea goes in `note`, never beside a quote, and the page prints that nobody
+has tried it. `/sources/` lists every work; `/api/sources/index.json` carries
+the same for tools.
+
+`python3 tools/check-sources.py` fetches every cited page and looks for each
+quote in it. It needs the network, so the build does not run it; run it before
+a release that changes sources. It shows that the words are where the entry
+says they are, not that they are true.
+
+A plate's caption describes the picture as printed here, not the page it came
+from. Pictures are public domain or openly licensed, and `rights_basis` says
+how that is known.
+
+## Disaster help
+
+`/<lang>/disasters/` has a page for each of twelve disasters, and the emergency
+numbers and warning names of the places it knows. What to do now comes first;
+nothing folds away; there is no script and no typeface to fetch.
+
+Where official advice differs, each place reads its own authority first. The
+site never asks where anyone is, so the order follows the language edition
+(`HOME_PLACES` in `disasters.mjs`), every row carries its place's name, and
+"Anywhere else" follows for everyone who is not listed.
+
+The pages stay out of the site until `disasters-review.json` holds the hash of
+the exact words a person read. After that, a changed or expired edition stops
+the build, as with Wildfire help.
 
 ## The shelves
 

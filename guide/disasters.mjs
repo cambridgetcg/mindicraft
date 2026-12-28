@@ -16,6 +16,21 @@ export const HAZARD_ORDER = Object.freeze([
   'flood', 'tropical-cyclone', 'thunderstorm', 'landslide', 'earthquake', 'tsunami', 'volcano', 'volcanic-ash',
   'heat', 'cold', 'drought', 'without-power-and-water',
 ]);
+// Where official advice differs, each place reads its own authority first
+// (Yu, 28 December 2026). The site never asks where anyone is, so an edition
+// starts with the places that read it, and every row carries its place's name.
+export const HOME_PLACES = Object.freeze({
+  en: ['united-kingdom', 'united-states', 'hong-kong', 'canada', 'australia', 'new-zealand', 'india', 'philippines', 'south-africa'],
+  zh: ['mainland-china', 'taiwan', 'hong-kong'],
+  yue: ['hong-kong'],
+  es: ['spain', 'mexico', 'central-america', 'colombia', 'peru', 'chile'],
+});
+// Home places first, in the order above; the others keep the order they came in.
+export function homeFirst(code, items, placeOf) {
+  const home = HOME_PLACES[code] ?? [];
+  const own = items.filter((item) => home.includes(placeOf(item))).sort((a, b) => home.indexOf(placeOf(a)) - home.indexOf(placeOf(b)));
+  return { own, others: items.filter((item) => !home.includes(placeOf(item))) };
+}
 
 const fail = (message) => {
   throw new Error(`disasters: ${message}`);
@@ -78,14 +93,38 @@ export function prepareDisasters(source, { slugs }) {
 
   const ids = source.hazards.map((hazard) => hazard.id);
   if (JSON.stringify(ids) !== JSON.stringify(HAZARD_ORDER)) fail(`hazards must be, in order, ${HAZARD_ORDER.join(', ')}`);
+  const regionIds = new Set(source.regions.map(({ id }) => id));
   let steps = 0;
+  let choices = 0;
   for (const hazard of source.hazards) {
-    keys(hazard, ['id', 'title', 'first', 'guides', 'differs', ...Object.keys(HELP_PARTS)], [], hazard.id);
+    keys(hazard, ['id', 'title', 'first', 'guides', 'by_place', 'differs', ...Object.keys(HELP_PARTS)], [], hazard.id);
     four(hazard.title, `${hazard.id}.title`, 100);
     four(hazard.first, `${hazard.id}.first`, 180);
     for (const [part, bounds] of Object.entries(HELP_PARTS)) {
       list(hazard[part], `${hazard.id}.${part}`, bounds).forEach((item, i) => step(item, `${hazard.id}.${part}[${i}]`));
       steps += hazard[part].length;
+    }
+    const asked = new Set();
+    for (const [i, choice] of list(hazard.by_place, `${hazard.id}.by_place`, [0, 6]).entries()) {
+      const label = `${hazard.id}.by_place[${i}]`;
+      keys(choice, ['part', 'step', 'rows', 'elsewhere'], [], label);
+      if (!(choice.part in HELP_PARTS) || !hazard[choice.part][choice.step]) fail(`${label} belongs to no step`);
+      if (asked.has(`${choice.part} ${choice.step}`)) fail(`${label} is the second choice on one step`);
+      asked.add(`${choice.part} ${choice.step}`);
+      const places = new Set();
+      for (const [j, row] of list(choice.rows, `${label}.rows`, [2, 18]).entries()) {
+        keys(row, ['place', 'who', 'says', 'sources'], [], `${label}.rows[${j}]`);
+        if (!regionIds.has(row.place) || row.place === 'elsewhere') fail(`${label}.rows[${j}] names an unknown place ${row.place}`);
+        if (places.has(row.place)) fail(`${label} names ${row.place} twice`);
+        places.add(row.place);
+        four(row.who, `${label}.rows[${j}].who`, 120);
+        four(row.says, `${label}.rows[${j}].says`, 320);
+        sources(row.sources, `${label}.rows[${j}].sources`);
+      }
+      keys(choice.elsewhere, ['says', 'sources'], [], `${label}.elsewhere`);
+      four(choice.elsewhere.says, `${label}.elsewhere.says`, 320);
+      sources(choice.elsewhere.sources, `${label}.elsewhere.sources`);
+      choices += 1;
     }
     list(hazard.differs, `${hazard.id}.differs`, [0, 12]).forEach((item, i) => four(item, `${hazard.id}.differs[${i}]`, 600));
     for (const slug of list(hazard.guides, `${hazard.id}.guides`, [0, 6])) if (!slugs.has(slug)) fail(`${hazard.id} names an unknown guide ${slug}`);
@@ -125,7 +164,7 @@ export function prepareDisasters(source, { slugs }) {
   return Object.freeze({
     schemaVersion: SCHEMA_VERSION,
     source,
-    counts: Object.freeze({ hazards: ids.length, steps, regions: source.regions.length, works: used.size }),
+    counts: Object.freeze({ hazards: ids.length, steps, choices, regions: source.regions.length, works: used.size }),
   });
 }
 

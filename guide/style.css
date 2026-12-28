@@ -509,6 +509,7 @@ html:is([lang="zh"], [lang="yue"]) .guide h1 { line-height: 1.22; }
 .field-card { margin: 1.4rem 0 0; }
 .card-kicker { margin: 0 0 0.5rem; font: 700 1.3rem/1.25 var(--display); }
 .card-glance { padding: 1.2rem 1.3rem 1.3rem; color: var(--cloth); background: var(--vat); }
+.guide .card-before { margin: 0 0 0.5rem; color: var(--ember); font-size: 1.12rem; }
 .card-leads { margin: 0; padding: 0; list-style: none; }
 .guide .card-leads { padding: 0; }
 .guide .card-leads li { position: relative; margin: 0; padding-left: 2.2rem; }
@@ -1164,6 +1165,16 @@ html[lang="yue"] .help-body { --text: -apple-system, "Segoe UI", Roboto, "Helvet
 .help-never h2 { color: var(--ember); }
 .help-cites { font-size: 0.82rem; white-space: nowrap; }
 .help-cites a { display: inline-block; min-width: 1.5rem; padding: 0.15rem 0.2rem; text-align: center; }
+/* Where official advice differs: the reader's own places first, the rest quieter. */
+.help-place { margin: 0.6rem 0 0.3rem; padding: 0.1rem 0 0.1rem 0.9rem; border-left: 4px solid var(--dye); }
+.help-place dl { margin: 0; }
+.help-place dl > div { padding: 0.45rem 0; }
+.help-place dl > div + div, .help-place p, .help-place-others { border-top: 1px solid var(--line); }
+.help-place dt { font-weight: 800; }
+.help-place dt small { color: var(--muted); font-weight: 400; }
+.help-place dd { margin: 0.1rem 0 0; }
+.help-place p { margin: 0; padding: 0.45rem 0; }
+.help-place-others { font-size: 0.98rem; }
 .help-guides { margin: 2rem 0 0; }
 .help-sources ol > li { overflow-wrap: anywhere; }
 .help-page .help-sources > ol > li::before { font-size: 1rem; top: 0.75rem; }
@@ -1350,7 +1361,7 @@ a.disaster-door:hover strong { text-decoration: underline; }
   .system-receipt strong { color: #111; }
 
   /* the field card */
-  .card-glance .card-kicker, .card-leads, .card-print, .card-edition, .marginbox, .prevnext, .learning-strip, .learning-checkpoint { display: none !important; }
+  .card-glance .card-kicker, .card-before, .card-leads, .card-print, .card-edition, .marginbox, .prevnext, .learning-strip, .learning-checkpoint { display: none !important; }
   /* the glance keeps one line on paper: how much, and read the warnings first */
   .card-glance { column-span: all; margin: 0; padding: 0 0 0.3rem; border-bottom: 1px solid #999; }
   .card-glance a, .card-glance .card-watch-jump { color: #000; text-decoration: none; }

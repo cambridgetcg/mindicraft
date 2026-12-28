@@ -1,11 +1,14 @@
 // The disaster pages, laid out for someone who is frightened, in the dark, or on
 // one bar of signal: what to do now comes first, nothing folds away, no script,
 // no typeface to fetch. Words come from disasters.json and langs.json only.
+import { homeFirst } from './disasters.mjs';
 
 export function disasterPages(DISASTERS, { esc, fill, page, oneMark, longDate, guideLink, signature }) {
   const { source } = DISASTERS;
   const cites = (sources, numberOf) =>
     `<span class="help-cites">${[...new Set(sources.map(({ work }) => work))].map((work) => `<a href="#source-${esc(work)}">${numberOf(work)}</a>`).join(' ')}</span>`;
+
+  const placeName = (id, code) => source.regions.find((region) => region.id === id).name[code];
 
   const hazardPage = (lang, hazard) => {
     const W = lang.strings.disasters;
@@ -15,17 +18,30 @@ export function disasterPages(DISASTERS, { esc, fill, page, oneMark, longDate, g
       if (!quotes.has(work)) quotes.set(work, { number: quotes.size + 1, lines: [] });
       return quotes.get(work).number;
     };
-    const step = (item) => {
-      for (const { work, at, quote } of item.sources) {
+    const cite = (sources) => {
+      for (const { work, at, quote } of sources) {
         numberOf(work);
         const { lines } = quotes.get(work);
         if (!lines.some((line) => line.quote === quote)) lines.push({ at, quote });
       }
-      return `<li>${esc(item.text[code])} ${cites(item.sources, numberOf)}</li>`;
+      return cites(sources, numberOf);
     };
+    const placeRow = (row) =>
+      `<div><dt>${esc(placeName(row.place, code))} <small>${esc(row.who[code])}</small></dt><dd>${esc(row.says[code])} ${cite(row.sources)}</dd></div>`;
+    const choice = (found) => {
+      if (!found) return '';
+      const { own, others } = homeFirst(code, found.rows, ({ place }) => place);
+      return `<div class="help-place">
+${own.length ? `<dl>${own.map(placeRow).join('\n')}</dl>` : ''}
+<p><strong>${esc(W.otherwise)}</strong> ${esc(found.elsewhere.says[code])} ${cite(found.elsewhere.sources)}</p>
+${others.length ? `<dl class="help-place-others">${others.map(placeRow).join('\n')}</dl>` : ''}
+</div>`;
+    };
+    const step = (item, key, i) =>
+      `<li>${esc(item.text[code])} ${cite(item.sources)}${choice(hazard.by_place.find(({ part, step }) => part === key && step === i))}</li>`;
     const part = (key, tag = 'ul') => `<section class="help-${key}" id="${key}">
 <h2>${esc(W[key])}</h2>
-<${tag}>${hazard[key].map(step).join('\n')}</${tag}>
+<${tag}>${hazard[key].map((item, i) => step(item, key, i)).join('\n')}</${tag}>
 </section>`;
     const body = `<article class="help-page">
 <p class="crumb"><a href="/${code}/">${esc(lang.strings.home)}</a> / <a href="/${code}/disasters/">${esc(W.title)}</a></p>
@@ -75,7 +91,14 @@ ${lines.map((line) => `<q lang="${esc(work.language)}">${esc(line.quote)}</q>`).
   const card = (lang, hazard) => {
     const W = lang.strings.disasters;
     const code = lang.code;
-    const part = (key) => `${W[key].toUpperCase()}\n${hazard[key].map((item, i) => `${i + 1}. ${item.text[code]}`).join('\n')}\n`;
+    const choice = (key, i) => {
+      const found = hazard.by_place.find(({ part, step }) => part === key && step === i);
+      if (!found) return '';
+      const { own, others } = homeFirst(code, found.rows, ({ place }) => place);
+      const row = ({ place, who, says }) => `\n   - ${placeName(place, code)} (${who[code]}): ${says[code]}`;
+      return `${own.map(row).join('')}\n   - ${W.otherwise} ${found.elsewhere.says[code]}${others.map(row).join('')}`;
+    };
+    const part = (key) => `${W[key].toUpperCase()}\n${hazard[key].map((item, i) => `${i + 1}. ${item.text[code]}${choice(key, i)}`).join('\n')}\n`;
     return `${hazard.title[code]}\n${hazard.first[code]}\n\n${W.limit}\n\n${['now', 'trapped', 'helping', 'never', 'signs', 'before', 'after'].map(part).join('\n')}
 https://mindicraft.com/${code}/disasters/${hazard.id}/
 ${signature ? fill(W.signed, { date: longDate(code, signature.reviewed_at), due: longDate(code, signature.next_review_due) }) : W.unsigned}\n`;
@@ -130,7 +153,7 @@ ${tile('/wildfire/', oneMark('fire'), W.wildfire)}
 <section id="numbers">
 <h2>${esc(W.numbers)}</h2>
 <p>${esc(W.numbersLede)}</p>
-${source.regions.map((region) => regionHtml(lang, region)).join('\n')}
+${Object.values(homeFirst(code, source.regions, ({ id }) => id)).flat().map((region) => regionHtml(lang, region)).join('\n')}
 </section>
 </article>`,
     });
