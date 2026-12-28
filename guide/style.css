@@ -1693,6 +1693,131 @@ html[data-learning-mode="quiet"] .learning-card-mark { display: none !important;
   .wildfire-page .wildfire-citations a::after { content: none; }
 }
 
+/* Power cut at home: read by phone light, tired or frightened. A plain sans
+   like wildfire help, one column, big numbers to press, and nothing that has to
+   be opened before the three boxes can be read. */
+@media screen {
+  .power-cut {
+    font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC",
+      "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  }
+  .power-cut:lang(yue) {
+    font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "PingFang HK",
+      "PingFang TC", "Microsoft JhengHei", sans-serif;
+  }
+  .power-cut :is(h1, h2, h3) { font-family: inherit; }
+}
+.power-cut { max-width: 42rem; margin: 0 auto; overflow-wrap: break-word; }
+.power-cut :is(h1, h2, h3) { text-wrap: wrap; }
+.power-cut h1 { margin: 0.9rem 0 0.6rem; font-size: 1.5rem; }
+.power-cut p { margin: 0; }
+.power-cut :is(ul, ol) { margin: 0; padding: 0; list-style: none; }
+.power-cut [id] { scroll-margin-top: 1rem; }
+.power-cut-boxes { display: grid; gap: 0.6rem; }
+.power-cut-box {
+  padding: 0.7rem 0.9rem 0.8rem; background: var(--panel);
+  border: 1px solid var(--line); border-left: 5px solid var(--ember); border-radius: var(--corner);
+}
+.power-cut-box h2 { margin: 0 0 0.2rem; font-size: 1.1rem; }
+.power-cut-box p { line-height: 1.5; }
+.power-cut-box p + p { margin-top: 0.35rem; font-size: 0.95rem; }
+/* the first box is the one that kills people indoors: it is the loudest */
+.power-cut-box:first-child {
+  background: color-mix(in srgb, var(--ember) 9%, var(--panel));
+  border-color: var(--ember); border-width: 2px 2px 2px 8px;
+}
+.power-cut-box:first-child h2 { font-size: 1.2rem; }
+.power-cut-call { margin-top: 0.9rem; }
+.power-cut-call h2 { margin: 0 0 0.4rem; font-size: 1.05rem; }
+.power-cut-call ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(max(8rem, 30%), 1fr)); gap: 0.4rem; }
+.power-cut-call li a {
+  display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; min-height: 2.9rem;
+  padding: 0.25rem 0.8rem; color: var(--ink); background: var(--panel);
+  border: 1px solid var(--line); border-radius: var(--corner); font-size: 0.95rem; line-height: 1.3;
+}
+.power-cut-call li a:hover { border-color: var(--ember); text-decoration: none; }
+.power-cut-call li small { color: var(--muted); font-size: 0.85rem; }
+.power-cut-call li strong, .power-cut-numbers dd strong { font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+.power-cut-call li strong { font-size: 1.25rem; }
+.power-cut-call p { margin-top: 0.5rem; font-size: 0.95rem; }
+.power-cut-never {
+  margin-top: 1rem !important; padding: 0.7rem 0.9rem; font-weight: 650; line-height: 1.5;
+  border: 1px solid var(--ember); border-radius: var(--corner);
+}
+.power-cut-boundary { margin-top: 0.9rem !important; color: var(--muted); font-size: 0.95rem; line-height: 1.5; }
+.power-cut-from { margin-top: 0.5rem; color: var(--muted); font-size: 0.85rem; }
+.power-cut-from summary, .power-cut-sources summary { display: inline-block; padding: 0.45rem 0; cursor: pointer; }
+.power-cut-from summary::before, .power-cut-sources summary::before { content: "+ "; }
+.power-cut-from[open] summary::before, .power-cut-sources[open] summary::before { content: "− "; }
+.power-cut-from li { padding: 0.35rem 0; border-top: 1px solid var(--line); line-height: 1.5; }
+.power-cut-from li a { display: inline-block; min-width: 1.9rem; padding: 0.25rem 0.1rem; }
+.power-cut-parts { margin-top: 1.1rem; padding: 0.5rem 0; border-block: 1px solid var(--line); }
+.power-cut-parts ul { display: flex; flex-wrap: wrap; gap: 0 1.1rem; }
+.power-cut-parts a { display: inline-flex; align-items: center; min-height: 2.6rem; }
+.power-cut-part { margin-top: 1.8rem; }
+.power-cut-part > h2 { margin: 0 0 0.5rem; padding-bottom: 0.3rem; border-bottom: 2px solid var(--line); font-size: 1.3rem; }
+.power-cut-part > ol { counter-reset: power-cut-step; }
+.power-cut-part > ol > li { position: relative; padding: 0.45rem 0 0.45rem 2.1rem; counter-increment: power-cut-step; line-height: 1.55; }
+.power-cut-part > ol > li::before {
+  content: counter(power-cut-step); content: counter(power-cut-step) / "";
+  position: absolute; left: 0; top: 0.45rem; min-width: 1.4rem; color: var(--muted); font-weight: 700;
+  font-variant-numeric: lining-nums tabular-nums; text-align: center;
+}
+.power-cut-say p { margin-top: 0.6rem; padding: 0.6rem 0.9rem; line-height: 1.55; background: var(--panel); border-left: 3px solid var(--sea); }
+.power-cut-numbers > ul { margin-top: 0.8rem; }
+.power-cut-numbers > ul > li { padding: 0.75rem 0 0.85rem; border-top: 1px solid var(--line); }
+.power-cut-numbers h3 { margin: 0 0 0.25rem; font-size: 1.1rem; }
+.power-cut-numbers dl { margin: 0; }
+.power-cut-numbers dl > div { display: grid; grid-template-columns: 6.6rem minmax(0, 1fr); column-gap: 0.7rem; }
+.power-cut-numbers dt { grid-column: 1; padding-top: 0.42rem; color: var(--muted); font-size: 0.9rem; line-height: 1.4; }
+.power-cut-numbers dd { grid-column: 2; margin: 0; line-height: 1.4; }
+.power-cut-numbers dd a { display: inline-flex; align-items: center; min-height: 2.3rem; }
+.power-cut-numbers dd strong { font-size: 1.1rem; }
+.power-cut-numbers dd span { font-size: 0.9rem; }
+.power-cut-numbers dd > span:only-child { display: block; padding-top: 0.42rem; }
+.power-cut-read { margin-top: 0.4rem !important; color: var(--muted); font-size: 0.8rem; line-height: 1.6; }
+.power-cut-read span { white-space: normal; }
+.power-cut-end { margin-top: 1.8rem; padding-top: 1rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--line); }
+.power-cut-end h2 { margin: 1rem 0 0.2rem; color: var(--ink); font-size: 1.05rem; }
+.power-cut-end > ul a { display: inline-flex; align-items: center; min-height: 2.4rem; }
+.power-cut-sources { margin-top: 0.6rem; }
+.power-cut-sources ol { padding-left: 2.3rem; list-style: decimal; font-size: 0.8rem; line-height: 1.5; }
+.power-cut-sources li { margin: 0.45rem 0; }
+.power-cut-sources li span { display: block; }
+.season-co .season-co-go { margin-top: 0.45rem; }
+.season-co-go a { display: inline-block; padding: 0.45rem 0; font-weight: 700; }
+@media (min-width: 48rem) {
+  .power-cut h1 { font-size: 1.9rem; }
+}
+@media print {
+  .power-cut { max-width: none; font-size: 10.5pt; line-height: 1.4; }
+  .power-cut h1 { margin-top: 0; font-size: 17pt; }
+  .power-cut-box p { font-size: 11.5pt; }
+  .power-cut-box p + p, .power-cut-call p, .power-cut-boundary { font-size: 10.5pt; }
+  .power-cut-box, .power-cut-never, .power-cut-call, .power-cut-part > ol > li,
+  .power-cut-say p, .power-cut-numbers > ul > li, .power-cut-from li { break-inside: avoid; }
+  .power-cut :is(h2, h3, summary) { break-after: avoid; }
+  .power-cut-call ul { grid-template-columns: repeat(3, 1fr); }
+  .power-cut-call li a { min-height: 0; }
+  /* paper cannot be tapped open, and the list to jump from is no use on it */
+  .power-cut details::details-content { content-visibility: visible; display: block; }
+  .power-cut details:not([open]) > :not(summary) { display: block !important; }
+  .power-cut-parts, .power-cut-end > :is(h2, ul) { display: none; }
+  .power-cut-from { font-size: 8pt; }
+  .power-cut-from li { display: inline; padding: 0; border: 0; }
+  .power-cut-from li + li::before { content: " · "; }
+  .power-cut-from li a { min-width: 0; padding: 0; }
+  .power-cut-from summary, .power-cut-sources summary { padding: 0; }
+  .power-cut :is(.power-cut-from, .power-cut-sources) summary::before { content: none; }
+  .power-cut-part > ol > li { padding-block: 0.2rem; }
+  .power-cut-part > ol > li::before { top: 0.2rem; }
+  .power-cut-numbers > ul { columns: 2; column-gap: 1.6rem; }
+  .power-cut-numbers dl > div { grid-template-columns: 6rem minmax(0, 1fr); }
+  .power-cut-numbers dd a { min-height: 0; }
+  .power-cut-numbers dt, .power-cut-numbers dd > span:only-child { padding-top: 0; }
+  .power-cut-sources li > a::after { content: " " attr(href); color: #333; overflow-wrap: anywhere; }
+}
+
 /* AI cognition — many local rulers, never one intelligence score. */
 .cognition-body { --room: var(--plum); }
 .cognition-hero h1 { margin-top: 0.1rem; }

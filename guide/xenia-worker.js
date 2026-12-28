@@ -56,6 +56,7 @@ const OPEN_PAGES = {
 };
 const GUIDE_PAGE = /^\/(en|zh|yue|es)\/([a-z0-9-]+)\/([a-z0-9-]+)\/$/;
 const LANGUAGE_HOME = /^\/(en|zh|yue|es)\/$/;
+const POWER_CUT_PAGE = /^\/(en|zh|yue|es)\/power-cut\/$/;
 const LEARNING_SYSTEM_PAGE = /^\/(en|zh|yue|es)\/system\/$/;
 export const FRONTIER_TRAIL_IDS = new Set([
   'hands-words-learners',
@@ -77,6 +78,8 @@ function resourceFor(path) {
   if (guide) return openPage(`/api/guides/${guide[1]}/${guide[2]}/${guide[3]}.json`);
   const home = path.match(LANGUAGE_HOME);
   if (home) return openPage(`/api/search/${home[1]}.json`);
+  // One edition holds all four languages. Without a signature neither is there.
+  if (POWER_CUT_PAGE.test(path)) return openPage('/api/power-cut/index.json');
   if (LEARNING_SYSTEM_PAGE.test(path)) {
     return {
       reps: ['text/html', 'application/json'],

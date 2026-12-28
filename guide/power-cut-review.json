@@ -1,0 +1,10 @@
+{
+  "schema_version": "mindicraft.power-cut-review/1",
+  "reviewed_at": null,
+  "next_review_due": null,
+  "reviewed_by": null,
+  "scope": "A person read these exact power-cut source bytes and signed them. Without a signature that fits and has not run out, the book is built without this page, its data and every link to it.",
+  "sources": {
+    "power-cut.json": null
+  }
+}

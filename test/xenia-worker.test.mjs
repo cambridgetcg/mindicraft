@@ -465,6 +465,27 @@ test('wildfire HEAD negotiates the JSON asset and returns no body', async () => 
   assert.equal(await response.text(), '');
 });
 
+test('the power-cut page answers with the page, with its data when asked, and with 404 while it is not signed', async () => {
+  const env = (signed) => ({
+    ASSETS: {
+      async fetch(request) {
+        const { pathname } = new URL(request.url);
+        if (!signed) return new Response('not found', { status: 404 });
+        if (pathname === '/api/power-cut/index.json') return Response.json({ schema_version: 'mindicraft.power-cut-api/1' });
+        return new Response('<h1>屋企停電點算好</h1>', { headers: { 'content-type': 'text/html' } });
+      },
+    },
+  });
+  const ask = (accept, signed = true) =>
+    worker.fetch(new Request('https://mindicraft.com/yue/power-cut/', accept ? { headers: { Accept: accept } } : {}), env(signed));
+  assert.match(await (await ask()).text(), /屋企停電/u);
+  assert.match(await (await ask('text/html,application/xhtml+xml')).text(), /屋企停電/u);
+  const data = await ask('application/json');
+  assert.match(data.headers.get('content-type'), /^application\/json/u);
+  assert.equal((await data.json()).schema_version, 'mindicraft.power-cut-api/1');
+  for (const accept of [undefined, 'application/json']) assert.equal((await ask(accept, false)).status, 404);
+});
+
 test('the wildfire JSON endpoint returns a typed 406 without touching assets', async () => {
   let assetCalled = false;
   const response = await worker.fetch(

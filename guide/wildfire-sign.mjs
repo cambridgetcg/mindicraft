@@ -7,26 +7,13 @@
 // It writes nothing unless a person at a terminal types the last sentence.
 // It takes no options, so that no script or agent can answer for the reader.
 
-import { execFileSync } from 'node:child_process';
-import { createHash } from 'node:crypto';
-import { readFileSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
-import { createInterface } from 'node:readline/promises';
-import { fileURLToPath } from 'node:url';
-
+import { CONFIRMATION, addDays, digest, runCommand, signingSteps } from './review-sign.mjs';
 import { WILDFIRE_SOURCE_AGE_DAYS, prepareWildfireHelp } from './wildfire.mjs';
 import { WILDFIRE_REVIEW, assertWildfireReview } from './wildfire-review.mjs';
 
-export const CONFIRMATION = 'I have read this edition and it is safe to publish';
+export { CONFIRMATION };
 const REVIEW_DAYS = 31;
-const DAY = 86_400_000;
-
-const stop = (message) => {
-  throw new Error(`wildfire-sign: ${message}`);
-};
-const digest = (bytes) => `sha256:${createHash('sha256').update(bytes).digest('hex')}`;
-const addDays = (date, days) =>
-  new Date(Date.parse(`${date}T00:00:00.000Z`) + days * DAY).toISOString().slice(0, 10);
+const { withDates, readThrough, mustBeYes, askName, askSentence, atTerminal } = signingSteps('wildfire-sign');
 
 /** Every sentence, link, and source page that differs between two editions. */
 export function wildfireChanges(before, after) {
@@ -134,26 +121,8 @@ export const pagesToOpen = (edition, today) =>
 
 /** The same file with only its review dates changed, and the receipt for it. */
 export function signedWildfire(text, { today, opened = [] }) {
-  const edition = JSON.parse(text);
   const nextReviewDue = addDays(today, REVIEW_DAYS);
-  const expected = { ...structuredClone(edition), reviewed_at: today, next_review_due: nextReviewDue };
-  let signed = text
-    .replace(/("reviewed_at":\s*)"[^"]*"/u, `$1"${today}"`)
-    .replace(/("next_review_due":\s*)"[^"]*"/u, `$1"${nextReviewDue}"`);
-  for (const id of opened) {
-    const source = expected.sources.find((entry) => entry.id === id);
-    if (!source) stop(`no source page is called ${id}`);
-    source.observed_at = today;
-    const list = signed.indexOf('"sources":');
-    const start = signed.indexOf(`"id": "${id}"`, list);
-    if (list < 0 || start < 0) stop(`cannot find ${id} in wildfire.json`);
-    signed =
-      signed.slice(0, start) +
-      signed.slice(start).replace(/("observed_at":\s*)"[^"]*"/u, `$1"${today}"`);
-  }
-  if (JSON.stringify(JSON.parse(signed)) !== JSON.stringify(expected)) {
-    stop('setting the dates would have changed something else');
-  }
+  const signed = withDates(text, { file: 'wildfire.json', today, due: nextReviewDue, opened, seen: { observed_at: today } });
   const receipt = {
     schema_version: WILDFIRE_REVIEW.schema_version,
     reviewed_at: today,
@@ -167,14 +136,6 @@ export function signedWildfire(text, { today, opened = [] }) {
   return { text: signed, receipt: `${JSON.stringify(receipt, null, 2)}\n` };
 }
 
-const reviewerName = (value) => {
-  const name = value.trim();
-  if (!name || name.length > 80 || /[\p{Cc}\p{Zl}\p{Zp}]/u.test(name)) {
-    stop('a name of 1 to 80 characters is needed');
-  }
-  return name;
-};
-
 /** The whole conversation. Files, terminal, and day are handed in by the caller. */
 export async function signWildfire({ text, before, today, ask, say, save }) {
   const after = JSON.parse(text);
@@ -187,11 +148,7 @@ export async function signWildfire({ text, before, today, ask, say, save }) {
       : 'The last signed edition was not found in the history, so everything is shown as new.'
   );
   say('Someone may read this with a fire nearby. Stop at any point with Ctrl-C: nothing is written before the end.');
-  for (const [index, { title, lines }] of changes.entries()) {
-    say(`\n== ${title} (${index + 1} of ${changes.length})\n\n${lines.join('\n\n')}`);
-    const next = (await ask('\nEnter for the next part, or no to stop: ')).trim();
-    if (next) stop('stopped; nothing was written');
-  }
+  await readThrough(changes, { ask, say });
 
   const waiting = pagesToOpen(after, today);
   if (waiting.length) {
@@ -201,20 +158,12 @@ export async function signWildfire({ text, before, today, ask, say, save }) {
   }
   for (const source of waiting) {
     say(`\n${source.title}, ${source.publisher}\n${source.url}\nlast opened ${source.observed_at}`);
-    const answer = await ask('Did you open it today, and does it still say what the guide says? (yes/no) ');
-    if (answer.trim().toLowerCase() !== 'yes') {
-      stop(`stopped at ${source.id}; nothing was written`);
-    }
+    await mustBeYes('Did you open it today, and does it still say what the guide says? (yes/no) ', source.id, { ask });
   }
 
   const signed = signedWildfire(text, { today, opened: waiting.map(({ id }) => id) });
-  const name = reviewerName(
-    await ask('\nYour name, as it should stand in the commit message: ')
-  );
-  say(`\nTo sign, type this sentence exactly:\n${CONFIRMATION}`);
-  if ((await ask('> ')).trim() !== CONFIRMATION) {
-    stop('the sentence did not match; nothing was written');
-  }
+  const name = await askName('\nYour name, as it should stand in the commit message: ', { ask });
+  await askSentence({ ask, say });
   save(signed);
   say(
     `\nSigned. Review again by ${addDays(today, REVIEW_DAYS)}. Commit guide/wildfire.json and guide/wildfire-review.json together, with a message such as:\n\nwildfire: reviewed edition of ${today}\n\nReviewed by ${name}`
@@ -222,61 +171,6 @@ export async function signWildfire({ text, before, today, ask, say, save }) {
   return name;
 }
 
-/** The newest edition in the history whose exact bytes the receipt names. */
-function lastSignedEdition(guide, pinned) {
-  const git = (...args) =>
-    execFileSync('git', ['-C', guide, ...args], { maxBuffer: 1 << 26, stdio: ['ignore', 'pipe', 'ignore'] });
-  try {
-    for (const commit of git('log', '--format=%H', '--', 'wildfire.json').toString().split('\n')) {
-      if (!commit) continue;
-      const bytes = git('show', `${commit}:./wildfire.json`);
-      if (digest(bytes) === pinned) return JSON.parse(bytes);
-    }
-  } catch {
-    // No history here, as in a downloaded copy. The caller then shows everything.
-  }
-  return null;
-}
-
-async function main() {
-  if (process.argv.length > 2) stop('this command takes no options; a person answers its questions');
-  if (!process.stdin.isTTY || !process.stdout.isTTY) {
-    stop('a person has to run this at a terminal; nothing was written');
-  }
-  const guide = dirname(fileURLToPath(import.meta.url));
-  const sourcePath = join(guide, 'wildfire.json');
-  const receiptPath = join(guide, 'wildfire-review.json');
-  const text = readFileSync(sourcePath, 'utf8');
-  const pinned = JSON.parse(readFileSync(receiptPath, 'utf8')).sources['wildfire.json'];
-  const terminal = createInterface({ input: process.stdin, output: process.stdout });
-  const closed = new Promise((_, reject) => {
-    terminal.once('close', () => reject(new Error('wildfire-sign: stopped; nothing was written')));
-  });
-  closed.catch(() => {});
-  try {
-    await signWildfire({
-      text,
-      before: lastSignedEdition(guide, pinned),
-      today: new Date().toISOString().slice(0, 10),
-      ask: (question) => Promise.race([terminal.question(question), closed]),
-      say: (line) => console.log(line),
-      save: (signed) => {
-        if (readFileSync(sourcePath, 'utf8') !== text) {
-          stop('wildfire.json changed while you were reading; nothing was written');
-        }
-        // Edition first: if the second write fails, the build still stops.
-        writeFileSync(sourcePath, signed.text);
-        writeFileSync(receiptPath, signed.receipt);
-      },
-    });
-  } finally {
-    terminal.close();
-  }
-}
-
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  main().catch((error) => {
-    console.error(error.message);
-    process.exitCode = 1;
-  });
-}
+runCommand(import.meta.url, () =>
+  atTerminal({ source: 'wildfire.json', receipt: 'wildfire-review.json', sign: signWildfire })
+);

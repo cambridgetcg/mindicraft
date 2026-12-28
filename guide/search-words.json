@@ -1,5 +1,5 @@
 {
-"about": "Everyday words that lead to a guide although its title and summary do not use them. Search reads them; no page shows them and no API carries them. One line per guide, words set apart by spaces. Add a word only when the guide itself deals with it.",
+"about": "Everyday words that lead to a guide although its title and summary do not use them. Search reads them; no page shows them and no API carries them. One line per guide, words set apart by spaces; \"rooms\" does the same for a room. Add a word only when the guide itself deals with it.",
 "guides": {
 "read-this-guide": {"en": "beginner start first new instructions", "zh": "新手 入门 怎么读 从哪开始", "yue": "新手 入門 點睇 由邊開始", "es": "principiante empezar comenzar instrucciones"},
 "rule-of-threes": {"en": "survival survive priorities emergency lost", "zh": "求生 生存 优先 先后", "yue": "求生 生存 優先 先後", "es": "supervivencia sobrevivir prioridades emergencia"},
@@ -137,5 +137,8 @@
 "stories-and-feasts": {"en": "party dance festival fun", "zh": "聚会 唱歌 跳舞 节日", "yue": "聚會 唱歌 跳舞 節日 派對", "es": "bailar festival"},
 "common-works": {"en": "community public", "zh": "公共 合作 社区", "yue": "公共 合作 社區", "es": "comunidad público minga faena"},
 "plant-a-village": {"en": "community settlement town", "zh": "社区 村子 定居", "yue": "社區 定居 村莊", "es": "comunidad pueblo asentamiento"}
+},
+"rooms": {
+"powerCut": {"en": "power cut outage blackout electricity electric lights out no power black out brownout generator carbon monoxide freezer fridge", "zh": "停电 断电 没电 跳闸 电力中断 停电了 发电机 一氧化碳 煤气中毒 冰箱 应急", "yue": "停電 冇電 斷電 跳掣 電力中斷 發電機 一氧化碳 煤氣中毒 雪櫃 應急", "es": "apagón corte de luz corte de electricidad se fue la luz sin luz sin electricidad generador monóxido de carbono nevera refrigerador"}
 }
 }

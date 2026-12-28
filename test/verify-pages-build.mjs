@@ -3,7 +3,7 @@
 // sight until there is a script to answer them. verify-home-build runs this.
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -40,9 +40,12 @@ for (const { code, name } of languages)
   assert.ok(cover.includes(`<a lang="${code}" hreflang="${code}" href="/${code}/"><strong>${name}</strong>`), `cover: ${code}`);
 
 // Every home page leads to every room outside the tree, in its own language,
-// and says once that the rooms are in English.
+// and says once that the rooms are in English. Power cut at home has a page in
+// each language, and is there only while its signature is good.
+const powerCut = existsSync(join(DIST, 'api', 'power-cut', 'index.json'));
 const ROOMS = {
   wildfire: '/wildfire/',
+  ...(powerCut && { powerCut: '/power-cut/' }),
   remedies: '/remedies/',
   healing: '/remedies/healing-arts/',
   patterns: '/patterns/',
@@ -60,10 +63,12 @@ for (const { code, strings } of languages) {
   const list = home.slice(home.indexOf('<nav class="home-shelves"'), home.indexOf('</nav>', home.indexOf('<nav class="home-shelves"')));
   assert.ok(list.includes(`<h2 id="home-shelves-title">${strings.moreShelves}</h2>`), `${code}: the rooms have a name`);
   const from = code === 'en' ? '' : `#from-${code}`;
-  const doors = [...list.matchAll(/<a class="room" href="([^"]+)" hreflang="en" data-search="[^"]+"><strong>([^<]+)<\/strong> <span>([^<{]+)<\/span><\/a>/gu)];
+  const doors = [...list.matchAll(/<a class="room" href="([^"]+)" hreflang="([a-z]+)" data-search="[^"]+"><strong>([^<]+)<\/strong> <span>([^<{]+)<\/span><\/a>/gu)];
   assert.deepEqual(
-    doors.map(([, href, name]) => [href, name]),
-    Object.entries(ROOMS).map(([key, href]) => [href + from, strings.rooms[key].name]),
+    doors.map(([, href, language, name]) => [href, language, name]),
+    Object.entries(ROOMS).map(([key, href]) =>
+      key === 'powerCut' ? [`/${code}${href}`, code, strings.rooms[key].name] : [href + from, 'en', strings.rooms[key].name]
+    ),
     `${code}: every room, in order`
   );
 
@@ -139,7 +144,10 @@ for (const language of languages) {
     assert.ok(lost.includes(words), `404.html, ${language.code}: ${words}`);
   }
   if (language.code !== 'en') assert.ok(lost.includes(`<section lang="${language.code}">`), `404.html marks its ${language.code}`);
-  for (const href of Object.values(ROOMS)) assert.ok(page.includes(`<a href="${href}`), `${language.code}/404.html: ${href}`);
+  for (const [key, path] of Object.entries(ROOMS)) {
+    const href = key === 'powerCut' ? `/${language.code}${path}` : path;
+    assert.ok(page.includes(`<a href="${href}`), `${language.code}/404.html: ${href}`);
+  }
   assert.doesNotMatch(page, /<script\b/u);
 }
 

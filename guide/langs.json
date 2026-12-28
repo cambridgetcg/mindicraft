@@ -56,6 +56,7 @@
         "moreShelves": "Other rooms",
         "rooms": {
           "wildfire": {"name": "Wildfire help", "text": "Leave safely, find official help, return and rebuild.", "open": "Open now", "words": "bushfire forest fire evacuation evacuate smoke emergency"},
+          "powerCut": {"name": "Power cut at home", "text": "What to do first, then food, cold and heat, medicine, and the numbers to call.", "open": "What to do in a power cut, step by step"},
           "remedies": {"name": "Roots to remedies", "text": "Where {n} medicines came from, what the evidence shows, and their risks.", "words": "medicine medication drug aspirin painkiller penicillin antibiotic insulin herb herbal plant pharmacy"},
           "healing": {"name": "Healing histories", "text": "How different cultures cared for the sick. History, not treatment.", "words": "medicine history herbal herbs ayurveda chinese alchemy traditional"},
           "patterns": {"name": "How the pieces connect", "text": "One map of how the shelves lean on each other, and five questions about living together.", "words": "map tree graph overview"},
@@ -245,6 +246,7 @@
         "moreShelves": "其他内容（英文页面）",
         "rooms": {
           "wildfire": {"name": "山火帮助", "text": "安全撤离，找到官方帮助，再回家、重建。", "open": "打开", "words": "森林火灾 野火 火灾 着火 撤离 疏散 浓烟 紧急"},
+          "powerCut": {"name": "在家停电了怎么办", "text": "先做什么，食物、冷热、药品怎么办，该打什么电话。这一页是中文。", "open": "停电时一步一步怎么做"},
           "remedies": {"name": "药从哪里来", "text": "{n} 种药物的来历、证据和风险。", "words": "药品 吃药 中药 草药 西药 阿司匹林 青蒿素 青霉素 抗生素 胰岛素 止痛药"},
           "healing": {"name": "各地医术的历史", "text": "不同文化怎样照顾病人。只讲历史，不教治病。", "words": "中医 本草 草药 炼丹 传统医学"},
           "patterns": {"name": "各个书架怎样相连", "text": "一张图看清书架之间谁靠着谁，还有五个关于共同生活的问题。", "words": "地图 总览 关系图"},
@@ -434,6 +436,7 @@
         "moreShelves": "其他內容（英文頁）",
         "rooms": {
           "wildfire": {"name": "山火幫助", "text": "安全撤離，搵官方幫手，之後返屋企、重建。", "open": "打開", "words": "火災 火燭 着火 疏散 濃煙 緊急"},
+          "powerCut": {"name": "屋企停電點算好", "text": "先做乜，食物、凍熱、藥物點處理，打邊個電話。呢頁係廣東話。", "open": "停電嗰陣一步一步點做"},
           "remedies": {"name": "啲藥由邊度嚟", "text": "{n} 種藥嘅來歷、證據同風險。", "words": "藥物 食藥 中藥 草藥 西藥 阿士匹靈 青蒿素 盤尼西林 抗生素 胰島素 止痛藥"},
           "healing": {"name": "各地醫術嘅歷史", "text": "唔同文化點樣照顧病人。淨係講歷史，唔教醫病。", "words": "中醫 本草 草藥 煉丹 傳統醫學"},
           "patterns": {"name": "啲書架點樣相連", "text": "一張圖睇清書架之間邊個靠住邊個，仲有五條關於一齊生活嘅問題。", "words": "地圖 總覽 關係圖"},
@@ -623,6 +626,7 @@
         "moreShelves": "Otras salas (en inglés)",
         "rooms": {
           "wildfire": {"name": "Ayuda para incendios forestales", "text": "Ponte a salvo, busca ayuda oficial, vuelve y reconstruye.", "open": "Abrir", "words": "fuego incendio bosque evacuación evacuar humo emergencia"},
+          "powerCut": {"name": "Apagón en casa", "text": "Qué hacer primero, y luego comida, frío y calor, medicinas y a quién llamar. En español.", "open": "Qué hacer en un apagón, paso a paso"},
           "remedies": {"name": "De las raíces a los remedios", "text": "De dónde vienen {n} medicinas, qué muestra la evidencia y qué riesgos tienen.", "words": "medicamento medicina fármaco pastilla aspirina penicilina antibiótico insulina hierbas farmacia"},
           "healing": {"name": "Historias de la curación", "text": "Cómo distintas culturas cuidaron a los enfermos. Es historia, no tratamiento.", "words": "medicina hierbas náhuatl ayurveda alquimia tradicional"},
           "patterns": {"name": "Cómo se conectan las piezas", "text": "Un mapa de qué estante se apoya en cuál, y cinco preguntas sobre vivir juntos.", "words": "mapa árbol esquema"},

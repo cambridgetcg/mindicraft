@@ -33,6 +33,7 @@ import { systemDoor } from './learning-door.mjs';
 import { LEARNING_SYSTEM, createLearningEngine } from './learning-system.mjs';
 import { assertMedicalReview } from './medical-review.mjs';
 import { PATTERN_CARE_GUIDES, preparePatterns } from './patterns.mjs';
+import { openPowerCut } from './power-cut.mjs';
 import { prepareRemedies } from './remedies.mjs';
 import { SEARCH_SOURCE, foldText } from './search.mjs';
 import { prepareSeason, seasonWords } from './season.mjs';
@@ -148,7 +149,7 @@ const TOTAL = bySlug.size;
 
 // Everyday words people type for a guide that its title and summary do not
 // use: toilet for the latrine, blackout for the candles.
-const SEARCH_WORDS = JSON.parse(readFileSync(join(ROOT, 'search-words.json'), 'utf8')).guides;
+const { guides: SEARCH_WORDS, rooms: ROOM_WORDS } = JSON.parse(readFileSync(join(ROOT, 'search-words.json'), 'utf8'));
 for (const slug of Object.keys(SEARCH_WORDS))
   if (!bySlug.has(slug)) throw new Error(`search-words.json names no guide: ${slug}`);
 for (const slug of bySlug.keys())
@@ -208,6 +209,10 @@ const WILDFIRE = prepareWildfireHelp(
   JSON.parse(WILDFIRE_SOURCE_BYTES.toString('utf8')),
   { sourceBytes: WILDFIRE_SOURCE_BYTES, today: BUILD_DATE }
 );
+// Open only while a person's signature fits power-cut.json. Closed, the page,
+// its data and every link to it stay out, and the rest of the book is built.
+const POWER_CUT = openPowerCut({ read: (name) => readFileSync(join(ROOT, name)), today: BUILD_DATE });
+console.log(POWER_CUT.note);
 const SEASON = prepareSeason(
   JSON.parse(readFileSync(join(ROOT, 'season.json'), 'utf8')),
   { slugs: new Set(bySlug.keys()), languages: langs.map((l) => l.code), today: BUILD_DATE }
@@ -700,7 +705,11 @@ ${W.places.map(place).join('\n')}
 <div class="season-co">
 <h3>${esc(W.co_lead)}</h3>
 <p>${esc(W.co_text)}</p>
-<p class="season-cite">${SEASON.carbon_monoxide_sources.map(link).join(DOT)}</p>
+<p class="season-cite">${SEASON.carbon_monoxide_sources.map(link).join(DOT)}</p>${
+    POWER_CUT.open
+      ? `\n<p class="season-co-go"><a href="/${code}/power-cut/">${esc(lang.strings.rooms.powerCut.open)} <span aria-hidden="true">→</span></a></p>`
+      : ''
+  }
 </div>
 </div>
 <p class="season-source">${fill(esc(W.source_line), {
@@ -753,9 +762,11 @@ const craftLawHtml = (S) => `<aside class="craft-law" aria-labelledby="craft-law
 
 // ---------- the rooms beside the shelves ----------
 // Whole collections that are not guides in the tree. Every home page lists all
-// of them, in its own language. The rooms themselves are in English for now.
+// of them, in its own language. The rooms themselves are in English for now,
+// but for those marked 'own', which every language has under its own address.
 const ROOMS = [
   ['wildfire', '/wildfire/'],
+  ...(POWER_CUT.open ? [['powerCut', '/power-cut/', 'own']] : []),
   ['remedies', '/remedies/'],
   ['healing', '/remedies/healing-arts/'],
   ['patterns', '/patterns/'],
@@ -768,6 +779,8 @@ const roomText = (lang, key) => fill(lang.strings.rooms[key].text, { n: REMEDIES
 // Says which book a reader came from, so an English page can greet them in
 // their own language and show the way back. See englishNote.
 const fromHere = (lang) => (lang.code === 'en' ? '' : `#from-${lang.code}`);
+const roomDoor = (lang, [, path, own]) =>
+  own ? `href="/${lang.code}${path}" hreflang="${lang.code}"` : `href="${path}${fromHere(lang)}" hreflang="en"`;
 
 // ---------- the search on the home pages ----------
 // The box stays hidden without script, when it could not answer. While someone
@@ -786,7 +799,15 @@ const show = () => {
   const hits = answer && new Set(answer.hits);
   cards.forEach((card, i) => { card.hidden = !!hits && !hits.has(i); });
   groups.forEach((group) => { group.hidden = !!hits && !group.querySelector('[data-search]:not([hidden])'); });
-  document.body.classList.toggle('is-searching', !!hits);
+  document.body.classList.toggle('is-searching', !!hits);${
+    POWER_CUT.open
+      ? `
+  // help for tonight stands above the crafts that share its words
+  const contents = document.getElementById('contents');
+  const tonight = document.querySelector('.room[href$="/power-cut/"]');
+  contents[hits && !tonight.hidden ? 'before' : 'after'](tonight.closest('.home-shelves'));`
+      : ''
+  }
   found.textContent = !hits ? '' : !hits.size ? say.none
     : (answer.close ? say.close : hits.size === 1 ? say.one : say.many).replace('{n}', hits.size);
 };
@@ -878,13 +899,14 @@ ${craftLawHtml(S)}
 <div class="book-contents hall" id="contents">${domainsHtml}</div>
 <nav class="home-shelves" aria-labelledby="home-shelves-title">
   <h2 id="home-shelves-title">${esc(S.moreShelves)}</h2>
-  <ul>${ROOMS.map(([key, path]) => {
+  <ul>${ROOMS.map((entry) => {
+    const [key] = entry;
     const room = S.rooms[key];
     const text = roomText(lang, key);
-    return `<li><a class="room" href="${path}${fromHere(lang)}" hreflang="en" data-search="${searchText(
+    return `<li><a class="room" ${roomDoor(lang, entry)} data-search="${searchText(
       room.name,
       text,
-      room.words
+      room.words ?? ROOM_WORDS[key]?.[lang.code]
     )}"><strong>${esc(room.name)}</strong> <span>${esc(text)}</span></a></li>`;
   }).join('\n')}</ul>
 </nav>
@@ -1191,8 +1213,8 @@ ${
   <div>
     ${ROOMS.filter(([key]) => !['wildfire', 'agents'].includes(key)) // these two have doors above
       .map(
-        ([key, path]) =>
-          `<a href="${path}"><strong>${esc(ENGLISH.strings.rooms[key].name)}</strong><span>${esc(
+        ([key, path, own]) =>
+          `<a href="${own ? '/en' : ''}${path}"><strong>${esc(ENGLISH.strings.rooms[key].name)}</strong><span>${esc(
             roomText(ENGLISH, key)
           )}</span></a>`
       )
@@ -1240,10 +1262,7 @@ ${others
   )
   .join('')}<nav aria-labelledby="other-rooms">
 <h2 id="other-rooms">${esc(S.moreShelves)}</h2>
-<ul>${ROOMS.map(
-    ([key, path]) =>
-      `<li><a href="${path}${fromHere(lang)}" hreflang="en">${esc(S.rooms[key].name)}</a></li>`
-  ).join('')}</ul>
+<ul>${ROOMS.map((entry) => `<li><a ${roomDoor(lang, entry)}>${esc(S.rooms[entry[0]].name)}</a></li>`).join('')}</ul>
 </nav>
 </main>
 </body>
@@ -1704,6 +1723,72 @@ ${WILDFIRE.source.paths.slice(1).map(wildfirePathHtml).join('\n')}
 </article>`,
   })
 );
+
+// ---------- Power cut at home ----------
+// Everything about this shelf is in power-cut.mjs and its signed edition. Its
+// folders are cleared first: a build without a signature, or with one that ran
+// out, must not leave an old page behind.
+const POWER_CUT_API = join(DIST, 'api', 'power-cut');
+rmSync(POWER_CUT_API, { recursive: true, force: true });
+for (const lang of langs) rmSync(join(DIST, lang.code, 'power-cut'), { recursive: true, force: true });
+if (POWER_CUT.open) {
+  writeJson(join(POWER_CUT_API, 'index.json'), POWER_CUT.api);
+  const address = (code) => `https://mindicraft.com/${code}/power-cut/`;
+  for (const lang of langs) {
+    const { title, description, body, text } = POWER_CUT.pages[lang.code];
+    write(
+      join(DIST, lang.code, 'power-cut', 'index.html'),
+      page({
+        lang,
+        title,
+        description,
+        path: 'power-cut/',
+        head: `<link rel="canonical" href="${address(lang.code)}">
+${langs.map(({ code }) => `<link rel="alternate" hreflang="${code}" href="${address(code)}">`).join('\n')}
+${dataLink('/api/power-cut/index.json')}`,
+        body,
+      })
+    );
+    write(join(DIST, lang.code, 'power-cut', 'quick.txt'), text);
+  }
+}
+// What agents read about it, in one place, and only while it is there.
+const POWER_CUT_WORDS = !POWER_CUT.open
+  ? { endpoints: {}, index: {}, humans: '', llms: '', llmsApi: '', client: '', clientName: '', call: '', section: '', agentTxt: '' }
+  : {
+      endpoints: {
+        power_cut: `/api/power-cut/index.json — a power cut at home: ${POWER_CUT.counts.steps} short steps and the numbers to call in ${POWER_CUT.counts.places} places, in every language; static, never live. See power_cut_review for its dates`,
+      },
+      index: {
+        power_cut_review: {
+          reviewed_at: POWER_CUT.edition.reviewed_at,
+          next_review_due: POWER_CUT.edition.next_review_due,
+          after_that_date: AFTER_REVIEW,
+        },
+      },
+      humans: '/{lang}/power-cut/ (power cut at home), ',
+      llms: `\n> Power cut at home: static help in four languages, never live. ${reviewLine(POWER_CUT.edition)}`,
+      llmsApi: `
+- /api/power-cut/index.json : a power cut at home, in every language: three boxes for danger to life, steps, words for the phone, numbers by place, and the source of each line
+- /{lang}/power-cut/quick.txt : the same words as plain text`,
+      client: "\nexport const powerCut = () => get('/api/power-cut/index.json');",
+      clientName: ' powerCut,',
+      call: '\nconst powerCut = await mindicraft.powerCut()       // .edition is signed guidance in four languages; never live',
+      section: `
+<h2>Help in a power cut at home</h2>
+<p><a href="/en/power-cut/">Power cut at home</a> is one page in each language, for someone reading by phone light.
+<a href="/api/power-cut/index.json">Its JSON</a> holds all four languages, the sources of every line and the numbers by
+place; <code>/{lang}/power-cut/quick.txt</code> is the plain text. ${esc(reviewLine(POWER_CUT.edition))}</p>
+<p>Keep the order: anyone ill indoors goes outside before anything else, then machines that keep someone alive, then
+cables. Do not shorten a warning, do not turn it into advice to stop or throw away a medicine, and say that it does not
+know when the power will come back.</p>
+`,
+      agentTxt: `power cut: https://mindicraft.com/{lang}/power-cut/ — a power cut at home, in every language; data at
+           /api/power-cut/index.json, plain text at /{lang}/power-cut/quick.txt.
+           ${reviewLine(POWER_CUT.edition)}
+           static: it does not know when the power comes back
+`,
+    };
 
 // ---------- the Castle shelf: a map, not a copy of the Castle ----------
 // The root bridge owns these metadata cards. It reads only Castle Gate's
@@ -2466,6 +2551,7 @@ writeJson(join(DIST, 'api', 'index.json'), {
     corpus: '/api/corpus/{lang}.json — the whole book in one language, for embedding or bulk reading; about 1 MB',
     season: '/api/season.json — whether the season note is current, lapsed or absent on the day you read it, with its words and sources while it is current',
     wildfire: `/api/wildfire/index.json — wildfire help: ${WILDFIRE.counts.paths} paths for leaving, smoke, return, recovery and practical help, with official regional services; static, never live. See wildfire_review for its dates`,
+    ...POWER_CUT_WORDS.endpoints,
     patterns: `/api/patterns.json — a derived ${PATTERNS.counts.domains}-domain view of the tree, the ${PATTERNS.counts.village_path_guides}-guide reading path to Plant a village, and five care questions; never a score of a person or proof of understanding`,
     cognition: `/api/cognition/index.json — ${COGNITION_MAP.counts.observations} reviewed, dated task observations across ${COGNITION_MAP.counts.dimensions} separate AI cognition dimensions; human comparisons stay bound to the named task and cohort, never one intelligence score`,
     learning_system: '/api/learning-system.json — the open rules of the optional local learning record: XP, levels, E-S ranks, quests, export and quiet mode; contains no learner state',
@@ -2486,6 +2572,7 @@ writeJson(join(DIST, 'api', 'index.json'), {
     next_review_due: WILDFIRE.source.next_review_due,
     after_that_date: AFTER_REVIEW,
   },
+  ...POWER_CUT_WORDS.index,
   rules:
     'Reading needs no account and no key, and sets no application tracking identifier. The optional learning System stores only an explicit goal and self-attested study marks in the learner browser; it has no account, telemetry, leaderboard, streak, decay, server sync, or content gate. The cognition map keeps task-bound dimensions separate and never computes an intelligence score, IQ, mental age, profession, consciousness claim, or whole-civilisation rank. Margin writes are limited to 20 per UTC day using a secret-keyed, day-scoped connection digest; the application stores no raw IP. The civilisation guide is made to be copied; imported shelves keep their own stated rights. Castle entries currently say NOASSERTION and grant no licence. Frontier cards are unresolved questions, never instructions or settled knowledge. Remedy cards are sourced education, not diagnosis, prescribing, or permission to replace or combine treatment. Healing-arts records are non-operational history and preserve living knowledge authority. Wildfire help is static emergency guidance with its own review date, never live fire, road, shelter, return-clearance, dispatch, diagnosis, eligibility, or location data; current local authorities override it.',
   margin_terms: {
@@ -2497,7 +2584,7 @@ writeJson(join(DIST, 'api', 'index.json'), {
     are: 'What the pages keep in a reader’s own browser. None of it is sent here.',
     keys: BROWSER_KEYS,
   },
-  humans: '/patterns/ (how the pieces connect), /cognition/ (reviewed AI cognition map, English), /wildfire/ (wildfire evacuation and recovery help, English), /en/ (English), /zh/ (中文), /yue/ (廣東話), /es/ (Español), /{lang}/system/ (private local learning path), /remedies/ (medicine lineages), /remedies/healing-arts/ (cross-cultural history)',
+  humans: `/patterns/ (how the pieces connect), /cognition/ (reviewed AI cognition map, English), /wildfire/ (wildfire evacuation and recovery help, English), ${POWER_CUT_WORDS.humans}/en/ (English), /zh/ (中文), /yue/ (廣東話), /es/ (Español), /{lang}/system/ (private local learning path), /remedies/ (medicine lineages), /remedies/healing-arts/ (cross-cultural history)`,
   estate: {
     note: 'mindicraft is one property of a wider estate of agent-facing doors. Named, never commanded: these are neighbors, not instructions.',
     hub: 'https://thekingdom.dev/llms.txt — the whole estate in one file',
@@ -2524,7 +2611,7 @@ write(
 > Healing arts keeps ${HEALING_ARTS.counts.traditions} source-bound records and living contexts distinct. Alchemy is not a universal name for ancient medicine, and living knowledge remains under community authority.
 > The guides are written from tradition and checked by reading. evidence_state says where each one stands: tradition-asserted (no confirmed report by hand) or hand-tested.
 > Wildfire help carries ${WILDFIRE.counts.paths} paths and ${WILDFIRE.counts.regions} official regional routers as HTML, JSON, and plain text. It is static, not a live alert or dispatch service; local authorities override it.
-> Wildfire help: ${reviewLine(WILDFIRE.source)}
+> Wildfire help: ${reviewLine(WILDFIRE.source)}${POWER_CUT_WORDS.llms}
 
 ## API (static reads: CORS open, no auth; margin removal: bearer token)
 - /api/index.json : start here — all endpoints described
@@ -2547,8 +2634,8 @@ write(
 - /api/remedies/healing-arts/index.json : non-operational histories of healing, pharmacy, alchemy, and knowledge authority
 - /api/wildfire/index.json : mindicraft.wildfire-api/1 envelope containing the dated wildfire edition, counts, carry links, and exact-byte provenance; no live incident state
 - /wildfire/leave-now.txt : a small first-action card for weak connections
-- /wildfire/quick.txt : the same emergency edition in printable, offline plain text
-- /mindicraft.mjs : tiny ESM client (tree, search, guide, path, teach, corpus, season, patterns, cognition, learningSystem, castle, castleEntry, frontiers, frontier, remedies, remedy, healingArts, wildfire, margin, margins, removeMargin)
+- /wildfire/quick.txt : the same emergency edition in printable, offline plain text${POWER_CUT_WORDS.llmsApi}
+- /mindicraft.mjs : tiny ESM client (tree, search, guide, path, teach, corpus, season, patterns, cognition, learningSystem, castle, castleEntry, frontiers, frontier, remedies, remedy, healingArts, wildfire,${POWER_CUT_WORDS.clientName} margin, margins, removeMargin)
 - GET /margin : what a note needs, field by field, and the publication, retention, reuse, rate-limit, and removal terms
 - GET /margin/{slug} : the notes on one guide
 - POST /margin/{slug} : one public note, public at once; publish and retain need separate yeses; folding is a separate choice
@@ -2636,7 +2723,7 @@ export const remedy = (id) => {
   return get('/api/remedies/' + encodeURIComponent(id) + '.json');
 };
 export const healingArts = () => get('/api/remedies/healing-arts/index.json');
-export const wildfire = () => get('/api/wildfire/index.json');
+export const wildfire = () => get('/api/wildfire/index.json');${POWER_CUT_WORDS.client}
 // margin(slug, note): public write; every effect defaults to no.
 export const margin = (
   slug,
@@ -3919,7 +4006,7 @@ const medicines = await mindicraft.remedies()     // reviewed medicine and natur
 const aspirin = await mindicraft.remedy('aspirin-willow') // one claim-sourced comparison
 const healingHistory = await mindicraft.healingArts() // non-operational histories across cultures
 const wildfireHelp = await mindicraft.wildfire()    // .edition is reviewed guidance; .links are carryable forms
-const now = await mindicraft.season()               // current, lapsed or absent, today
+const now = await mindicraft.season()               // current, lapsed or absent, today${POWER_CUT_WORDS.call}
 const lesson = await mindicraft.teach('make-soap', { lang: 'yue' }) // markdown, with its source and how it is known</code></pre>
 <p>Given only a link to a guide? Ask that same address for <code>application/json</code>. The page
 answers with its own data. So do the home page of each language, which gives the list of guides, and
@@ -3959,7 +4046,7 @@ ${esc(reviewLine(WILDFIRE.source))} Agents must
 preserve these dates, the source links, the no-live-data warning, the shelter exception beside the
 leave instruction, and the rule that current local authorities override it. It is discoverable here and in the API index but remains outside
 Surface 0.1's bounded eight-resource probe set.</p>
-
+${POWER_CUT_WORDS.section}
 <h2>The shape of knowledge here</h2>
 <p>Every guide teaches one real skill in plain words — why it matters, what you need, steps, dangers,
 and how it works underneath. Guides link by <strong>needs</strong> (learn these first) and
@@ -4217,7 +4304,7 @@ wildfire: https://mindicraft.com/wildfire/ — ${WILDFIRE.counts.paths} emergenc
           static, not live alerts or dispatch; the versioned JSON envelope is /api/wildfire/index.json;
           small first-action text is /wildfire/leave-now.txt; full text is /wildfire/quick.txt;
           current local authorities override it
-client: https://mindicraft.com/mindicraft.mjs
+${POWER_CUT_WORDS.agentTxt}client: https://mindicraft.com/mindicraft.mjs
 docs:   https://mindicraft.com/agents/
 margin: POST https://mindicraft.com/margin/{slug} — the book receives: corrections
         are public; publish + retain each require yes, fold is separate.

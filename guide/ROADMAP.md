@@ -53,6 +53,11 @@ would want in the drawer.
 
 ## Stage 2: when the power goes out at home
 
+The page is written, in all four languages, with its sources
+(`guide/power-cut.json`). It is not on the site: it waits for a clinician, an
+electrician, a gas engineer, fluent readers, and a person to sign it
+(`npm --prefix guide run power-cut:sign`). What follows is the plan it came from.
+
 Today the book has no page about power cuts. This would be a new shelf, with
 the same discipline as the wildfire shelf: named sources, a review receipt
 with an expiry, and all four languages with bilingual review. Topics a

@@ -86,6 +86,16 @@ Keep these edges honest:
   diagnosis, aid or insurance promises, accounts, location inference,
   telemetry, forms, donations, survivor posts, game mechanics, or timers to
   the wildfire shelf.
+- `guide/power-cut.json` is emergency help for a power cut at home, in all four
+  languages. Keep it outside `tree.json`, the learning client, and the margin.
+  Without a person's signature in `guide/power-cut-review.json` that matches its
+  exact bytes and has not run out, the build leaves out the page, its data and
+  every link to it, says so in one line, and goes on. Never sign it, or move its
+  dates, for a person.
+- Carbon monoxide stays above everything else on that page. It never tells
+  anyone to stop or throw away a medicine, never lets an open window make
+  burning indoors sound safe, and says plainly that it knows no live conditions.
+  Every line keeps its source and the kind of person who has to confirm it.
 - Difficulty XP describes reading load only. It never grants permission to
   attempt a risky craft, and scores never become protection or access gates.
 - Preserve unrelated work, especially the user-owned `next-env.d.ts`.
