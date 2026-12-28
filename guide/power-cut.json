@@ -721,10 +721,10 @@
         {
           "id": "fumes-first",
           "text": {
-            "en": "Confused, weak, sleepy or sick, and a fire, heater, cooker, generator or car engine has been on in or near the home? Think of fumes first: everyone outside now. Call the emergency number from there or from a neighbour’s home, and do not go back in. Cold and fumes can look the same.",
-            "zh": "有人神志不清、没力气、犯困或恶心，而屋里或附近烧过火，或者开过取暖器、炉灶、发电机、汽车发动机？先当作一氧化碳中毒：所有人马上到屋外去。在外面或邻居家打急救电话，不要再进屋。受冻和中毒的样子可能一样。",
-            "yue": "有人神志唔清、冇力、眼瞓或者想嘔，而屋入面或者附近燒過火，或者開過暖爐、煮食爐、發電機、汽車引擎？先當係一氧化碳中毒：所有人即刻出去屋外。喺外面或者鄰居屋企打緊急電話，唔好返入去。凍親同中毒睇落可以一樣。",
-            "es": "¿Alguien está confundido, débil, adormilado o con náuseas, y ha estado encendido un fuego, un calefactor, la cocina o estufa, un generador o el motor de un coche dentro o cerca de la casa? Piensa primero en el monóxido de carbono: todos al aire libre ya. Llama a emergencias desde fuera o desde la casa de un vecino, y no vuelvan a entrar. El frío y el monóxido pueden causar los mismos síntomas."
+            "en": "Confused, weak, sleepy or sick, and a fire, a generator, a car engine, or a heater, boiler or cooker that burns gas, oil, wood, coal or charcoal has been on in or near the home? Think of fumes first: everyone outside now. Call the emergency number from there or from a neighbour’s home, and do not go back in. Cold and fumes can look the same. Electric heaters and cookers make no fumes.",
+            "zh": "有人神志不清、没力气、犯困或恶心，而屋里或附近烧过火，开过发电机、汽车发动机，或者用过烧燃气、煤油、木柴、煤或木炭的取暖炉、炉灶、热水器？先当作一氧化碳中毒：所有人马上到屋外去。在外面或邻居家打急救电话，不要再进屋。受冻和中毒的样子可能一样。电取暖器和电炉灶不会产生一氧化碳。",
+            "yue": "有人神志唔清、冇力、眼瞓或者想嘔，而屋入面或者附近燒過火，開過發電機、汽車引擎，或者用過燒煤氣、石油氣、火水、柴、煤或者炭嘅暖爐、煮食爐、熱水爐？先當係一氧化碳中毒：所有人即刻出去屋外。喺外面或者鄰居屋企打緊急電話，唔好返入去。凍親同中毒睇落可以一樣。電暖爐同電煮食爐唔會產生一氧化碳。",
+            "es": "¿Alguien está confundido, débil, adormilado o con náuseas, y dentro o cerca de la casa ha estado encendido un fuego, un generador, el motor de un coche o un aparato que quema gas, gasóleo, queroseno, leña o carbón (calefactor, caldera, cocina o estufa)? Piensa primero en el monóxido de carbono: todos al aire libre ya. Llama a emergencias desde fuera o desde la casa de un vecino, y no vuelvan a entrar. El frío y el monóxido pueden causar los mismos síntomas. Un aparato que solo usa electricidad no produce monóxido."
           },
           "source_ids": [
             "nhs-carbon-monoxide",
@@ -741,10 +741,10 @@
         {
           "id": "too-cold",
           "text": {
-            "en": "Someone cold who is confused, very sleepy, slurring words or breathing slowly; or a baby who is cold to touch, floppy, very quiet or will not feed: call the emergency number now. But if a fire, heater, cooker or engine has been on in or near the home, get everyone outside first and call from there.",
-            "zh": "有人冻得神志不清、昏昏欲睡、说话含糊或呼吸变慢；婴儿摸上去冰凉、全身发软、特别安静或不肯吃奶：马上打急救电话。但如果屋里或附近烧过火，或者开过取暖器、炉灶、发动机，就让所有人先到屋外，再在那里打电话。",
-            "yue": "有人凍到神志唔清、好眼瞓、講嘢含糊或者呼吸變慢；BB 摸落冰凍、成身軟晒、靜得好奇怪或者唔肯食奶：即刻打緊急電話。但係如果屋入面或者附近燒過火，或者開過暖爐、煮食爐、引擎，就要所有人出去屋外先，去到外面再打電話。",
-            "es": "Llama ya a emergencias si alguien con frío está confundido, muy adormilado, habla con dificultad o respira despacio; o si un bebé está frío al tacto, sin fuerza, muy callado o no quiere comer. Pero si ha estado encendido un fuego, un calefactor, la cocina o estufa o un motor dentro o cerca de la casa, salgan todos primero y llama desde fuera."
+            "en": "Someone cold who is confused, very sleepy, slurring words or breathing slowly; or a baby who is cold to touch, floppy, very quiet or will not feed: call the emergency number now. But if a fire, an engine, or anything that burns gas, oil, wood, coal or charcoal has been on in or near the home, get everyone outside first and call from there or from a neighbour’s home.",
+            "zh": "有人冻得神志不清、昏昏欲睡、说话含糊或呼吸变慢；婴儿摸上去冰凉、全身发软、特别安静或不肯吃奶：马上打急救电话。但如果屋里或附近烧过火、开过发动机，或者用过任何烧燃气、煤油、木柴、煤或木炭的东西，就让所有人先到屋外，再在外面或邻居家打电话。",
+            "yue": "有人凍到神志唔清、好眼瞓、講嘢含糊或者呼吸變慢；BB 摸落冰凍、成身軟晒、靜得好奇怪或者唔肯食奶：即刻打緊急電話。但係如果屋入面或者附近燒過火、開過引擎，或者用過任何燒煤氣、石油氣、火水、柴、煤或者炭嘅嘢，就要所有人出去屋外先，去到外面或者鄰居屋企再打電話。",
+            "es": "Llama ya a emergencias si alguien con frío está confundido, muy adormilado, habla con dificultad o respira despacio; o si un bebé está frío al tacto, sin fuerza, muy callado o no quiere comer. Pero si dentro o cerca de la casa ha estado encendido un fuego, un motor o cualquier cosa que queme gas, gasóleo, queroseno, leña o carbón, salgan todos primero y llama desde fuera o desde la casa de un vecino."
           },
           "source_ids": [
             "nhs-hypothermia",
@@ -847,10 +847,10 @@
         {
           "id": "too-hot",
           "text": {
-            "en": "Hot, dizzy or sick, with no generator, engine or fire nearby: move to a cool place, take off extra clothes, drink water, wet the skin and fan it.",
-            "zh": "觉得很热、头晕或恶心，附近又没有发电机、发动机或明火：到凉快的地方，脱掉多余的衣服，喝水，把皮肤打湿，扇风。",
-            "yue": "覺得好熱、頭暈或者想嘔，附近又冇發電機、引擎或者火：去涼爽嘅地方，除低多餘嘅衫，飲水，整濕啲皮膚，撥扇。",
-            "es": "Si alguien tiene mucho calor, mareo o náuseas, y no hay cerca ningún generador, motor ni fuego: llévalo a un lugar fresco, quítale la ropa que sobre, dale agua, mójale la piel y abanícalo."
+            "en": "Hot, dizzy or sick, with no generator or engine nearby and nothing burning: move to a cool place, take off extra clothes, drink water, wet the skin and fan it.",
+            "zh": "觉得很热、头晕或恶心，附近又没有发电机、发动机，也没有东西在烧：到凉快的地方，脱掉多余的衣服，喝水，把皮肤打湿，扇风。",
+            "yue": "覺得好熱、頭暈或者想嘔，附近又冇發電機、引擎，亦冇嘢燒緊：去涼爽嘅地方，除低多餘嘅衫，飲水，整濕啲皮膚，撥扇。",
+            "es": "Si alguien tiene mucho calor, mareo o náuseas, y no hay cerca ningún generador ni motor, ni nada ardiendo: llévalo a un lugar fresco, quítale la ropa que sobre, dale agua, mójale la piel y abanícalo."
           },
           "source_ids": [
             "nhs-heat-exhaustion",
@@ -1022,7 +1022,7 @@
             "en": "Oxygen at home: change to the backup cylinder, then ring your oxygen supplier. No backup, it is running low, or breathing gets worse: call the emergency number now. No flame anywhere near.",
             "zh": "在家吸氧：换上备用氧气瓶，再打电话给供氧公司。没有备用的、快用完了，或者呼吸更困难了：马上打急救电话。附近不能有任何明火。",
             "yue": "喺屋企吸氧：轉用後備氧氣樽，再打電話俾氧氣供應商。冇後備、就快用完，或者呼吸辛苦咗：即刻打緊急電話。附近唔可以有任何明火。",
-            "es": "Oxígeno en casa: cambia a la botella o tanque de reserva y llama a tu proveedor de oxígeno. Si no hay reserva, queda poco o cuesta más respirar, llama ya a emergencias. Que no haya fuego ni nada encendido cerca."
+            "es": "Oxígeno en casa: cambia a la botella o tanque de reserva y llama a tu proveedor de oxígeno. Si no hay reserva, queda poco o cuesta más respirar, llama ya a emergencias. Que no haya fuego ni llamas cerca."
           },
           "source_ids": [
             "nhs-coventry-home-oxygen",
@@ -1052,10 +1052,10 @@
         {
           "id": "dialysis",
           "text": {
-            "en": "Dialysis: if the power goes during treatment, do only what you have been shown. If you may miss a treatment, ring your kidney unit now. Do not wait until it is missed.",
-            "zh": "做透析的人：透析时停电，只做别人教过你的操作。可能赶不上下一次透析，现在就打电话给透析中心，不要等错过了才打。",
-            "yue": "洗腎（透析）嘅人：洗緊嗰陣停電，淨係做人哋教過你嘅操作。可能洗唔到下一次，而家就打電話俾洗腎中心，唔好等到錯過咗先打。",
-            "es": "Diálisis: si se va la luz durante el tratamiento, haz solo lo que te han enseñado. Si es posible que te pierdas una sesión, llama ya a tu centro de diálisis. No esperes a habértela perdido."
+            "en": "Dialysis: if the power goes during treatment, do only what you have been shown. If you may miss a treatment, ring your kidney unit now. Do not wait until it is missed. Nobody answers? Ring another kidney unit or a hospital.",
+            "zh": "做透析的人：透析时停电，只做别人教过你的操作。可能赶不上下一次透析，现在就打电话给透析中心，不要等错过了才打。没人接，就打给别的透析中心或医院。",
+            "yue": "洗腎（透析）嘅人：洗緊嗰陣停電，淨係做人哋教過你嘅操作。可能洗唔到下一次，而家就打電話俾洗腎中心，唔好等到錯過咗先打。冇人聽，就打俾其他洗腎中心或者醫院。",
+            "es": "Diálisis: si se va la luz durante el tratamiento, haz solo lo que te han enseñado. Si es posible que te pierdas una sesión, llama ya a tu centro de diálisis. No esperes a habértela perdido. Si nadie contesta, llama a otro centro de diálisis o a un hospital."
           },
           "source_ids": [
             "us-cms-dialysis"
@@ -1156,10 +1156,10 @@
         {
           "id": "others-wait",
           "text": {
-            "en": "Wait 10 to 15 minutes before the other appliances. Then switch them on one at a time.",
-            "zh": "其他电器等 10 到 15 分钟再开，一样一样地开。",
-            "yue": "其他電器等 10 至 15 分鐘先好開，逐樣開。",
-            "es": "Para los demás aparatos, espera de 10 a 15 minutos. Luego enciéndelos de uno en uno."
+            "en": "Wait 10 to 15 minutes before other ordinary appliances. Then switch them on one at a time. A medical machine that someone needs does not have to wait.",
+            "zh": "其他普通电器等 10 到 15 分钟再开，一样一样地开。有人要用的医疗设备不用等。",
+            "yue": "其他普通電器等 10 至 15 分鐘先好開，逐樣開。有人要用嘅醫療儀器唔使等。",
+            "es": "Para los demás aparatos comunes, espera de 10 a 15 minutos. Luego enciéndelos de uno en uno. Un aparato médico que alguien necesita no tiene que esperar."
           },
           "source_ids": [
             "taipower-safety",
@@ -2186,16 +2186,16 @@
       "es": "leída con una herramienta, no en la propia página"
     },
     "reviewed": {
-      "en": "A person read and signed this page on {reviewed}. It has to be checked again by {due}. After that date, the boxes still come first in danger. For the rest, go by the official pages it links to.",
-      "zh": "有人在{reviewed}读过并签署了本页。最迟要在{due}再检查一次。过了那天，有危险时仍然先照方框里说的做；其他的，请以本页链接的官方网页为准。",
-      "yue": "有人喺 {reviewed}讀過呢頁，簽咗名。最遲要喺 {due}再檢查一次。過咗嗰日，有危險時仍然照方格入面講嘅做先；其他嘅，請以本頁連去嘅官方網頁為準。",
-      "es": "Una persona leyó y firmó esta página el {reviewed}. Hay que revisarla otra vez antes del {due}. Después de esa fecha, si hay peligro, los recuadros siguen siendo lo primero. Para lo demás, guíate por las páginas oficiales que enlaza."
+      "en": "A person read and signed this page on {reviewed}. It has to be checked again by {due}. After that date, the first four points on this page still come first in danger. For the rest, go by the official pages it links to.",
+      "zh": "有人在{reviewed}读过并签署了本页。最迟要在{due}再检查一次。过了那天，有危险时仍然先照本页开头那四条说的做；其他的，请以本页链接的官方网页为准。",
+      "yue": "有人喺 {reviewed}讀過呢頁，簽咗名。最遲要喺 {due}再檢查一次。過咗嗰日，有危險時仍然照呢頁開頭嗰四點講嘅做先；其他嘅，請以本頁連去嘅官方網頁為準。",
+      "es": "Una persona leyó y firmó esta página el {reviewed}. Hay que revisarla otra vez antes del {due}. Después de esa fecha, si hay peligro, los cuatro primeros puntos de esta página siguen siendo lo primero. Para lo demás, guíate por las páginas oficiales que enlaza."
     },
     "past": {
-      "en": "The review of this page ran out on {due}. In danger, follow the boxes and call. For the rest, go by the official pages it links to.",
-      "zh": "本页的审核期到{due}为止，已经过期。有危险：照下面方框里说的做，打紧急电话。其他的，请以本页链接的官方网页为准。",
-      "yue": "呢頁嘅檢查期限到 {due}，已經過咗。有危險：照下面方格入面講嘅做，打緊急電話。其他嘅，請以本頁連去嘅官方網頁為準。",
-      "es": "La revisión de esta página venció el {due}. Si hay peligro, sigue los recuadros y llama. Para lo demás, guíate por las páginas oficiales que enlaza."
+      "en": "The review of this page ran out on {due}. In danger, follow the first four points on this page and call. For the rest, go by the official pages it links to.",
+      "zh": "本页的审核期到{due}为止，已经过期。有危险：照本页开头那四条说的做，打紧急电话。其他的，请以本页链接的官方网页为准。",
+      "yue": "呢頁嘅檢查期限到 {due}，已經過咗。有危險：照呢頁開頭嗰四點講嘅做，打緊急電話。其他嘅，請以本頁連去嘅官方網頁為準。",
+      "es": "La revisión de esta página venció el {due}. Si hay peligro, sigue los cuatro primeros puntos de esta página y llama. Para lo demás, guíate por las páginas oficiales que enlaza."
     },
     "carry": {
       "en": "Keep or share it",

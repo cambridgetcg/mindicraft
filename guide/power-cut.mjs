@@ -27,6 +27,8 @@ const SAFE_ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/u;
 const DATE = /^\d{4}-\d{2}-\d{2}$/u;
 const PAGE_DATE = /^\d{4}(?:-\d{2}(?:-\d{2})?)?$/u;
 const LOCAL_NAMES = ['zh', 'yue'];
+// The longest line. Spanish needs more letters for the same orders.
+const LONGEST = { en: 420, zh: 420, yue: 420, es: 520 };
 
 const fail = (message) => {
   throw new Error(message);
@@ -45,6 +47,10 @@ const BOXES = {
 };
 // "Never use a barbecue …" is printed after this line of the first box.
 const NEVER_AFTER = 'signs';
+// From the day after the review ran out a notice stands after this box, not above
+// it: getting out, and what never to use indoors, stay on the first screen of a
+// small phone.
+const NOTICE_AFTER = 'ill';
 // Cold, heat and fumes look alike: in both parts the line about fumes comes
 // before every line that would keep an ill person indoors.
 const PARTS = {
@@ -151,17 +157,19 @@ const MUST_SAY = {
   },
   'sections.cold.baby-sofa': { en: ['Never fall asleep'], zh: ['绝对不要'], yue: ['絕對唔好'], es: ['Nunca te quedes dormido'] },
   // An ill person near anything that burns goes out before anything else is done.
+  // The fuels are named, and an electric heater is not one: someone badly chilled
+  // in an all-electric home must not be sent out into the cold.
   'sections.cold.fumes-first': {
-    en: ['fire, heater, cooker, generator or car engine', 'fumes first', 'everyone outside now', 'Call the emergency number from there', 'do not go back in'],
-    zh: ['烧过火', '取暖器、炉灶、发电机、汽车发动机', '先当作一氧化碳中毒', '所有人马上到屋外去', '打急救电话', '不要再进屋'],
-    yue: ['燒過火', '暖爐、煮食爐、發電機、汽車引擎', '先當係一氧化碳中毒', '所有人即刻出去屋外', '打緊急電話', '唔好返入去'],
-    es: ['un fuego, un calefactor, la cocina o estufa, un generador o el motor', 'primero en el monóxido de carbono', 'todos al aire libre ya', 'Llama a emergencias desde fuera', 'no vuelvan a entrar'],
+    en: ['a fire, a generator, a car engine', 'heater, boiler or cooker that burns gas, oil, wood, coal or charcoal', 'fumes first', 'everyone outside now', 'Call the emergency number from there or from a neighbour’s home', 'do not go back in', 'Electric heaters and cookers make no fumes'],
+    zh: ['烧过火，开过发电机、汽车发动机', '烧燃气、煤油、木柴、煤或木炭的取暖炉、炉灶、热水器', '先当作一氧化碳中毒', '所有人马上到屋外去', '在外面或邻居家打急救电话', '不要再进屋', '电取暖器和电炉灶不会产生一氧化碳'],
+    yue: ['燒過火，開過發電機、汽車引擎', '燒煤氣、石油氣、火水、柴、煤或者炭嘅暖爐、煮食爐、熱水爐', '先當係一氧化碳中毒', '所有人即刻出去屋外', '喺外面或者鄰居屋企打緊急電話', '唔好返入去', '電暖爐同電煮食爐唔會產生一氧化碳'],
+    es: ['un fuego, un generador, el motor de un coche', 'un aparato que quema gas, gasóleo, queroseno, leña o carbón (calefactor, caldera, cocina o estufa)', 'primero en el monóxido de carbono', 'todos al aire libre ya', 'Llama a emergencias desde fuera o desde la casa de un vecino', 'no vuelvan a entrar', 'solo usa electricidad no produce monóxido'],
   },
   'sections.cold.too-cold': {
-    en: ['call the emergency number now', 'get everyone outside first and call from there'],
-    zh: ['马上打急救电话', '所有人先到屋外，再在那里打电话'],
-    yue: ['即刻打緊急電話', '所有人出去屋外先，去到外面再打電話'],
-    es: ['Llama ya a emergencias', 'salgan todos primero y llama desde fuera'],
+    en: ['call the emergency number now', 'anything that burns gas, oil, wood, coal or charcoal', 'get everyone outside first and call from there or from a neighbour’s home'],
+    zh: ['马上打急救电话', '任何烧燃气、煤油、木柴、煤或木炭的东西', '所有人先到屋外，再在外面或邻居家打电话'],
+    yue: ['即刻打緊急電話', '任何燒煤氣、石油氣、火水、柴、煤或者炭嘅嘢', '所有人出去屋外先，去到外面或者鄰居屋企再打電話'],
+    es: ['Llama ya a emergencias', 'cualquier cosa que queme gas, gasóleo, queroseno, leña o carbón', 'salgan todos primero y llama desde fuera o desde la casa de un vecino'],
   },
   'sections.cold.too-cold-wait': {
     en: ['not in a home that may have fumes', 'face clear', 'only if fully awake'],
@@ -176,10 +184,10 @@ const MUST_SAY = {
     es: ['un generador, un motor o una barbacoa', 'algo ardiendo', 'primero en el monóxido de carbono', 'todos al aire libre ya', 'Llama a emergencias desde fuera', 'no vuelvan a entrar'],
   },
   'sections.heat.too-hot': {
-    en: ['no generator, engine or fire nearby'],
-    zh: ['附近又没有发电机、发动机或明火'],
-    yue: ['附近又冇發電機、引擎或者火'],
-    es: ['no hay cerca ningún generador, motor ni fuego'],
+    en: ['no generator or engine nearby and nothing burning'],
+    zh: ['附近又没有发电机、发动机，也没有东西在烧'],
+    yue: ['附近又冇發電機、引擎，亦冇嘢燒緊'],
+    es: ['no hay cerca ningún generador ni motor, ni nada ardiendo'],
   },
   'sections.heat.heatstroke-wait': {
     en: ['not in a home that may have fumes', 'Give no drink'],
@@ -225,18 +233,21 @@ const MUST_SAY = {
     yue: ['唔好靠估就唔食藥、唔打針', '唔好靠估就掉咗啲藥', '藥劑師', '又冇人聽電話：打緊急電話'],
     es: ['No te saltes una dosis ni tires la medicina', 'farmacéutico', 'nadie contesta, llama a emergencias'],
   },
+  // Only ordinary appliances wait: nobody may read that an oxygen machine does.
+  'sections.power-back.others-wait': { en: ['ordinary appliances'], zh: ['普通电器'], yue: ['普通電器'], es: ['aparatos comunes'] },
   'sections.power-back.fire': {
     en: ['everyone out, stay out'],
     zh: ['所有人马上到屋外去，不要再进屋'],
     yue: ['所有人出去，唔好返轉頭'],
     es: ['salgan todos, no vuelvan a entrar'],
   },
-  // Once the review has run out, the boxes still come first in danger.
+  // Once the review has run out, the four boxes still come first in danger. The
+  // plain text has no boxes, so they are called the first four points.
   'words.past': {
-    en: ['In danger, follow the boxes and call', 'official pages'],
-    zh: ['有危险：照下面方框里说的做，打紧急电话', '官方网页'],
-    yue: ['有危險：照下面方格入面講嘅做，打緊急電話', '官方網頁'],
-    es: ['Si hay peligro, sigue los recuadros y llama', 'páginas oficiales'],
+    en: ['In danger, follow the first four points on this page and call', 'official pages'],
+    zh: ['有危险：照本页开头那四条说的做，打紧急电话', '官方网页'],
+    yue: ['有危險：照呢頁開頭嗰四點講嘅做，打緊急電話', '官方網頁'],
+    es: ['Si hay peligro, sigue los cuatro primeros puntos de esta página y llama', 'páginas oficiales'],
   },
 };
 // Left out on purpose: bleach doses differ by country and bottle, food outdoors
@@ -284,7 +295,7 @@ const numbersIn = (text) => (text.match(/\d+/gu) ?? []).sort().join(' ');
 const everyLanguage = (value, label, max) => {
   keys(value, POWER_CUT_LANGUAGES, label);
   for (const code of POWER_CUT_LANGUAGES) {
-    plain(value[code], `${label}.${code}`, max);
+    plain(value[code], `${label}.${code}`, max ?? LONGEST[code]);
     if (NEVER_SAY[code].test(value[code])) fail(`${label}.${code} says something this page leaves out on purpose`);
     if (numbersIn(value[code]) !== numbersIn(value.en)) fail(`${label}.${code} does not carry the same numbers as the English`);
     for (const words of MUST_SAY[label]?.[code] ?? []) if (!value[code].includes(words)) fail(`${label}.${code} must say: ${words}`);
@@ -547,7 +558,6 @@ function pageBody(edition, code) {
 
   return `<article class="power-cut">
 <h1>${t(edition.title)}</h1>
-${POWER_CUT_MARK}
 <div class="power-cut-boxes">
 ${edition.boxes
   .map(
@@ -555,7 +565,7 @@ ${edition.boxes
 <h2 id="${box.id}-title">${t(box.title)}</h2>
 <p><strong>${t(box.now)}</strong> <a class="power-cut-ring" href="#call-title">${esc(W.call)}</a></p>
 ${box.more.flatMap(({ id, text }) => [`<p>${t(text)}</p>`, ...(id === NEVER_AFTER ? [never] : [])]).join('\n')}
-</section>`
+</section>${box.id === NOTICE_AFTER ? `\n${POWER_CUT_MARK}` : ''}`
   )
   .join('\n')}
 </div>
@@ -706,7 +716,8 @@ export function openPowerCut({ read, today }) {
       api: {
         schema_version: 'mindicraft.power-cut-api/1',
         // The worker reads this on the day the page is opened. After the last day
-        // it puts these words at the top of the page and of the plain text.
+        // it puts these words under the first box of the page, and at the top of
+        // the plain text.
         review: {
           reviewed_at: edition.reviewed_at,
           next_review_due: edition.next_review_due,

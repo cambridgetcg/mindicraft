@@ -143,7 +143,11 @@ test('the page keeps one place for the notice that its review ran out, and the d
   for (const code of POWER_CUT_LANGUAGES) {
     const { body } = open.pages[code];
     assert.equal(body.split(POWER_CUT_MARK).length, 2, code);
-    assert.match(body, new RegExp(`</h1>\\n${POWER_CUT_MARK}\\n<div class="power-cut-boxes">`, 'u'), code);
+    // Under the whole first box, so that it pushes nothing in there off a small screen.
+    const [first, others] = body.split(POWER_CUT_MARK);
+    assert.match(first, /<\/h1>\n<div class="power-cut-boxes">\n<section class="power-cut-box" id="ill"[\s\S]*<\/section>\n$/u, code);
+    assert.ok(first.includes(escaped(edition.never_indoors.text[code])), code);
+    assert.match(others, /^\n<section class="power-cut-box" id="gas"/u, code);
     assert.doesNotMatch(open.api.review.past[code], /[{}]/u, code);
     assert.match(open.api.review.past[code], /28/u, `${code}: the day it ran out`);
     assert.ok(!body.includes(open.api.review.past[code]), `${code}: not before that day`);
@@ -227,6 +231,11 @@ test('an edit that takes the safety out of a line is refused', () => {
     ['heat first, fumes later', (copy) => after(copy, 'heat', 'fumes-first', 'heatstroke-wait'), /sections\.heat\.steps must stay in this order/u],
     ['fumes that wait indoors', (copy) => (step(copy, 'cold', 'fumes-first').text.zh = '先当作一氧化碳中毒：打开窗，再打急救电话。'), /sections\.cold\.fumes-first\.zh must say/u],
     ['a cold person kept where a fire has been on', (copy) => (step(copy, 'cold', 'too-cold').text.en = step(copy, 'cold', 'too-cold').text.en.replace(/ But if .*/u, '')), /sections\.cold\.too-cold\.en must say/u],
+    ['a chilled person sent out because of an electric heater', (copy) => (step(copy, 'cold', 'fumes-first').text.en = step(copy, 'cold', 'fumes-first').text.en.replace(' that burns gas, oil, wood, coal or charcoal', '')), /must say: heater, boiler or cooker that burns/u],
+    ['the same, in Chinese', (copy) => (step(copy, 'cold', 'too-cold').text.zh = step(copy, 'cold', 'too-cold').text.zh.replace('任何烧燃气、煤油、木柴、煤或木炭的东西', '取暖器')), /sections\.cold\.too-cold\.zh must say/u],
+    ['nobody told that electric heaters are safe', (copy) => (step(copy, 'cold', 'fumes-first').text.es = step(copy, 'cold', 'fumes-first').text.es.replace(/ Un aparato que solo.*/u, '')), /must say: solo usa electricidad/u],
+    ['cooling down beside the charcoal', (copy) => (step(copy, 'heat', 'too-hot').text.yue = step(copy, 'heat', 'too-hot').text.yue.replace('，亦冇嘢燒緊', '')), /sections\.heat\.too-hot\.yue must say/u],
+    ['an oxygen machine that waits', (copy) => (step(copy, 'power-back', 'others-wait').text.en = 'Wait 10 to 15 minutes before the other appliances.'), /must say: ordinary appliances/u],
     ['a covered face', (copy) => (step(copy, 'cold', 'too-cold-wait').text.yue = step(copy, 'cold', 'too-cold-wait').text.yue.replace('塊面要露出嚟', '冚住塊面')), /must say: 塊面要露出嚟/u],
     ['a cot beside the fire', (copy) => (step(copy, 'cold', 'baby-sleep').text.es = step(copy, 'cold', 'baby-sleep').text.es.replace('ni la cuna al lado de', 'y pon la cuna al lado de')), /must say: ni la cuna al lado/u],
     ['only water is forbidden', (copy) => (step(copy, 'heat', 'heatstroke-wait').text.zh = step(copy, 'heat', 'heatstroke-wait').text.zh.replace('什么都不要喂他喝', '不要喂水')), /must say: 什么都不要喂他喝/u],
@@ -235,7 +244,7 @@ test('an edit that takes the safety out of a line is refused', () => {
     ['nobody to ring for insulin', (copy) => (step(copy, 'medicine', 'ask-pharmacist').text.es = step(copy, 'medicine', 'ask-pharmacist').text.es.replace(/ Si no tienes insulina.*/u, '')), /must say: nadie contesta, llama a emergencias/u],
     ['dialysis can wait', (copy) => (step(copy, 'medicine', 'dialysis').text.zh = '做透析的人：等来电再说。'), /sections\.medicine\.dialysis\.zh must say/u],
     ['a fire to go back to', (copy) => (step(copy, 'power-back', 'fire').text.zh = '冒烟或起火：所有人出去，不要回头，打火警电话。'), /sections\.power-back\.fire\.zh must say/u],
-    ['the notice sends a reader away from the boxes', (copy) => (copy.words.past.en = 'The review of this page ran out on {due}. Go by the official pages it links to.'), /words\.past\.en must say: In danger, follow the boxes/u],
+    ['the notice sends a reader away from the boxes', (copy) => (copy.words.past.en = 'The review of this page ran out on {due}. Go by the official pages it links to.'), /words\.past\.en must say: In danger, follow the first four points/u],
     ['a missing language', (copy) => delete copy.say[0].text.yue, /is missing yue/u],
     ['a line without a source', (copy) => (step(copy, 'cold', 'layers').source_ids = []), /must name its sources/u],
     ['a source that is not there', (copy) => step(copy, 'cold', 'layers').source_ids.push('hearsay'), /missing source hearsay/u],
@@ -260,10 +269,10 @@ test('no order of reading keeps someone poisoned indoors', () => {
   // Whichever line of these parts a reader starts at, fumes send them out.
   const parts = Object.fromEntries(edition.sections.map(({ id, steps }) => [id, steps]));
   const OUT = {
-    en: /everyone outside|not in a home that may have fumes|no generator, engine or fire nearby/u,
-    zh: /所有人(?:马上到屋外|先到屋外)|不要在家里等|没有发电机、发动机或明火/u,
-    yue: /所有人(?:即刻)?出去屋外|唔好喺屋企等|冇發電機、引擎或者火/u,
-    es: /todos al aire libre|salgan todos primero|no en una casa donde pueda haber monóxido|ningún generador, motor ni fuego/u,
+    en: /everyone outside|not in a home that may have fumes|no generator or engine nearby and nothing burning/u,
+    zh: /所有人(?:马上到屋外|先到屋外)|不要在家里等|没有发电机、发动机，也没有东西在烧/u,
+    yue: /所有人(?:即刻)?出去屋外|唔好喺屋企等|冇發電機、引擎，亦冇嘢燒緊/u,
+    es: /todos al aire libre|salgan todos primero|no en una casa donde pueda haber monóxido|ningún generador ni motor, ni nada ardiendo/u,
   };
   for (const [part, lines] of [['cold', ['fumes-first', 'too-cold', 'too-cold-wait']], ['heat', ['fumes-first', 'too-hot', 'heatstroke-wait']]]) {
     const order = parts[part].map(({ id }) => id);
@@ -319,7 +328,7 @@ const ask = (path, ASSETS, { accept = 'text/html', ...init } = {}) =>
   worker.fetch(new Request(`https://mindicraft.com${path}`, { ...init, headers: { accept, ...init.headers } }), { ASSETS }, {});
 const KEPT = { headers: { 'if-none-match': '"built"', range: 'bytes=0-9' } };
 
-test('until its last day the page goes out as it was built; the day after, it says at the top that its review ran out', async (t) => {
+test('until its last day the page goes out as it was built; the day after, it says under the first box that its review ran out', async (t) => {
   t.mock.timers.enable({ apis: ['Date'], now: Date.parse(`${due}T23:59:59Z`) });
   const files = host();
   for (const code of POWER_CUT_LANGUAGES)
@@ -338,7 +347,7 @@ test('until its last day the page goes out as it was built; the day after, it sa
     const now = await ask(page, files, KEPT);
     const html = await now.text();
     assert.equal(now.status, 200, code);
-    assert.ok(html.includes(`</h1>\n<p class="power-cut-past" role="note">${escaped(notice)}</p>\n<div class="power-cut-boxes">`), code);
+    assert.ok(html.includes(`</section>\n<p class="power-cut-past" role="note">${escaped(notice)}</p>\n<section class="power-cut-box" id="gas"`), code);
     assert.equal(html.replace(/<p class="power-cut-past".*?<\/p>/u, POWER_CUT_MARK), built[page], `${code}: nothing else changed`);
     const plain = await ask(`${page}quick.txt`, files, { accept: 'text/plain', ...KEPT });
     assert.equal(await plain.text(), `${notice}\n\n${built[`${page}quick.txt`]}`, code);
