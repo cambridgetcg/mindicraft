@@ -956,23 +956,30 @@ async function handleMargin(request, env, url, ctx) {
       );
       if (!chosen) return notAcceptable(ORIGIN + '/margin/' + slug);
       const cursor = url.searchParams.get('cursor');
-      let listed;
-      try {
-        if (cursor !== null && !CURSOR_RE.test(cursor)) throw new Error('not a cursor');
-        listed = await env.MARGINS.list({
-          prefix: `margin:${slug}:`,
-          limit: NOTES_PER_READ,
-          ...(cursor === null ? {} : { cursor }),
-        });
-      } catch (error) {
-        if (cursor === null) throw error;
-        return problem({
+      const strangeCursor = () =>
+        problem({
           status: 400,
           code: 'margin_cursor_unreadable',
           title: 'That place in the notes could not be found',
           detail: 'Use the next address exactly as the last answer gave it, or start again from the first notes.',
           next_actions: [{ rel: 'first', href: ORIGIN + '/margin/' + slug, method: 'GET', accept: 'application/json', description: 'The first notes for this guide.' }],
         });
+      if (cursor !== null && !CURSOR_RE.test(cursor)) return strangeCursor();
+      const prefix = `margin:${slug}:`;
+      let listed;
+      try {
+        listed = await env.MARGINS.list({
+          prefix,
+          limit: NOTES_PER_READ,
+          ...(cursor === null ? {} : { cursor }),
+        });
+      } catch (error) {
+        // The store refuses a cursor and breaks down in the same way. If it can
+        // still list this guide without one, the cursor was at fault. If not,
+        // this throws too, and the answer says the notes cannot be read now.
+        if (cursor === null) throw error;
+        await env.MARGINS.list({ prefix, limit: 1 });
+        return strangeCursor();
       }
       const settled = await Promise.allSettled(listed.keys.map((k) => env.MARGINS.get(k.name, 'json')));
       const notes = settled

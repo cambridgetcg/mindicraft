@@ -420,6 +420,20 @@ test('notes that cannot be read are counted, and every page of notes can be reac
   const problem = await lost.json();
   assert.equal(problem.code, 'margin_cursor_unreadable');
   assert.equal(problem.next_actions[0].href, `${SITE}/margin/read-this-guide`);
+  assert.equal(problem.retryable, false);
+  // One that looks right and that the store does not know.
+  const strange = await ask('/margin/read-this-guide?cursor=abc', 'application/json', env);
+  assert.deepEqual([strange.status, (await strange.json()).code], [400, 'margin_cursor_unreadable']);
+  // The store failing is not the reader's mistake, on any page of the notes.
+  kv.list = async () => { throw new Error('the store is down'); };
+  assert.equal((await ask('/margin/read-this-guide?cursor=%00', 'application/json', env)).status, 400, 'what cannot be a cursor never reaches the store');
+  for (const path of ['/margin/read-this-guide', first.next.slice(SITE.length)]) {
+    const down = await ask(path, 'application/json', env);
+    assert.equal(down.status, 503, path);
+    const said = await down.json();
+    assert.deepEqual([said.code, said.retryable], ['margin_unavailable', true], path);
+    assert.match(said.detail, /does not mean it is empty/u);
+  }
 
   const small = store();
   small.map.set('margin:read-this-guide:a', JSON.stringify({ id: 'a', note: 'only one' }));
