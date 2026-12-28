@@ -107,7 +107,7 @@ test('nothing is written when any answer is missing or different', async () => {
 test('the first signing shows every line in every language and asks for every reader', async () => {
   const result = await reader(Array(40).fill('').concat('stop'), { last: null });
   const parts = [...result.said.matchAll(/^== (.+) \((\d+) of (\d+)\)$/gmu)];
-  assert.equal(parts[0][1], 'The three boxes at the top');
+  assert.equal(parts[0][1], 'The boxes at the top');
   assert.equal(Number(parts.at(-1)[3]), parts.length);
   for (const { words } of powerCutLines(edition))
     for (const said of typeof words === 'string' ? [words] : Object.values(words)) assert.ok(result.said.includes(said), said);
@@ -145,13 +145,13 @@ test('the list of changes misses no kind of change', () => {
   const ids = powerCutLines(edition).map(({ part, id }) => `${part}/${id}`);
   assert.equal(new Set(ids).size, ids.length, 'every line has a name of its own');
   const changed = structuredClone(edition);
-  changed.boxes[1].more.es = 'Otra frase.';
+  changed.boxes[2].more[0].text.es = 'Otra frase.';
   changed.never_indoors.text.yue = '另一句。';
   changed.boundary.zh = '另一句话。';
   changed.sections[2].title.en = 'New heading';
   changed.sections[3].steps[1].source_ids = [first.id];
   changed.sections[4].steps[0].confirm_by = ['electrician'];
-  changed.say[2].text.en = 'New words to say.';
+  changed.say[3].text.en = 'New words to say.';
   changed.places[0].numbers[0].display = '998';
   changed.places[1].name.en = 'New place name';
   changed.places_first.en.reverse();
@@ -159,7 +159,7 @@ test('the list of changes misses no kind of change', () => {
   changed.rights = 'New rights.';
   changed.sources[5].url = 'https://example.org/moved';
   const shown = powerCutChanges(edition, changed);
-  for (const expected of ['machine, more', 'never indoors', 'does not know', 'heading', 'drink', 'save-phone', 'cable', 'great-britain, danger 998', 'northern-ireland, name', 'shown first in English', 'numbers', 'rights', changed.sources[5].id])
+  for (const expected of ['machine, say', 'never indoors', 'does not know', 'heading', 'drink', 'save-phone', 'cable', 'great-britain, danger 998', 'northern-ireland, name', 'shown first in English', 'numbers', 'rights', changed.sources[5].id])
     assert.ok(shown.some(({ id }) => id === expected), expected);
   assert.ok(shown.some(({ words, was }) => words === null && was.id === 'great-britain, danger 999'), 'a number that was taken out is shown too');
 });

@@ -1761,7 +1761,7 @@ html[data-learning-mode="quiet"] .learning-card-mark { display: none !important;
 
 /* Power cut at home: read by phone light, tired or frightened. A plain sans
    like wildfire help, one column, big numbers to press, and nothing that has to
-   be opened before the three boxes can be read. */
+   be opened before the four boxes can be read. */
 @media screen {
   .power-cut {
     font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC",
@@ -1785,7 +1785,7 @@ html[data-learning-mode="quiet"] .learning-card-mark { display: none !important;
   border: 1px solid var(--line); border-left: 5px solid var(--ember); border-radius: var(--corner);
 }
 .power-cut-box h2 { margin: 0 0 0.2rem; font-size: 1.1rem; }
-.power-cut-box p { line-height: 1.5; }
+.power-cut-box p { line-height: 1.45; }
 .power-cut-box p + p { margin-top: 0.35rem; font-size: 0.95rem; }
 /* the first box is the one that kills people indoors: it is the loudest */
 .power-cut-box:first-child {
@@ -1793,9 +1793,13 @@ html[data-learning-mode="quiet"] .learning-card-mark { display: none !important;
   border-color: var(--ember); border-width: 2px 2px 2px 8px;
 }
 .power-cut-box:first-child h2 { font-size: 1.2rem; }
+.power-cut-ring { display: inline-block; padding: 0.1rem 0; color: var(--ink); font-weight: 700; text-decoration: underline; text-decoration-color: var(--ember); }
 .power-cut-call { margin-top: 0.9rem; }
-.power-cut-call h2 { margin: 0 0 0.4rem; font-size: 1.05rem; }
+.power-cut-call :is(h2, h3) { margin: 0 0 0.4rem; font-size: 1.05rem; }
+.power-cut-call h3 { margin-top: 0.7rem; }
 .power-cut-call ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(max(8rem, 30%), 1fr)); gap: 0.4rem; }
+/* the gas numbers are the longest: one to a line on a phone */
+.power-cut-call h3 + ul { grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); }
 .power-cut-call li a {
   display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; min-height: 2.9rem;
   padding: 0.25rem 0.8rem; color: var(--ink); background: var(--panel);
@@ -1806,9 +1810,10 @@ html[data-learning-mode="quiet"] .learning-card-mark { display: none !important;
 .power-cut-call li strong, .power-cut-numbers dd strong { font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
 .power-cut-call li strong { font-size: 1.25rem; }
 .power-cut-call p { margin-top: 0.5rem; font-size: 0.95rem; }
-.power-cut-never {
-  margin-top: 1rem !important; padding: 0.7rem 0.9rem; font-weight: 650; line-height: 1.5;
-  border: 1px solid var(--ember); border-radius: var(--corner);
+/* what not to do, inside the first box: on a small phone still on the first screen */
+.power-cut-box .power-cut-never {
+  margin-top: 0.45rem; padding: 0.4rem 0; font-size: 1em; font-weight: 700; line-height: 1.4;
+  border: solid var(--ember); border-width: 1px 0;
 }
 .power-cut-boundary { margin-top: 0.9rem !important; color: var(--muted); font-size: 0.95rem; line-height: 1.5; }
 .power-cut-from { margin-top: 0.5rem; color: var(--muted); font-size: 0.85rem; }
@@ -1838,7 +1843,7 @@ html[data-learning-mode="quiet"] .learning-card-mark { display: none !important;
 .power-cut-numbers dt { grid-column: 1; padding-top: 0.42rem; color: var(--muted); font-size: 0.9rem; line-height: 1.4; }
 .power-cut-numbers dd { grid-column: 2; margin: 0; line-height: 1.4; }
 .power-cut-numbers dd a { display: inline-flex; align-items: center; min-height: 2.3rem; }
-.power-cut-numbers dd strong { font-size: 1.1rem; }
+.power-cut-numbers dd strong { color: var(--ink); font-size: 1.1rem; }
 .power-cut-numbers dd span { font-size: 0.9rem; }
 .power-cut-numbers dd > span:only-child { display: block; padding-top: 0.42rem; }
 .power-cut-read { margin-top: 0.4rem !important; color: var(--muted); font-size: 0.8rem; line-height: 1.6; }
@@ -1868,7 +1873,7 @@ html[data-learning-mode="quiet"] .learning-card-mark { display: none !important;
   /* paper cannot be tapped open, and the list to jump from is no use on it */
   .power-cut details::details-content { content-visibility: visible; display: block; }
   .power-cut details:not([open]) > :not(summary) { display: block !important; }
-  .power-cut-parts, .power-cut-end > :is(h2, ul) { display: none; }
+  .power-cut-parts, .power-cut-ring, .power-cut-end > :is(h2, ul) { display: none; }
   .power-cut-from { font-size: 8pt; }
   .power-cut-from li { display: inline; padding: 0; border: 0; }
   .power-cut-from li + li::before { content: " · "; }

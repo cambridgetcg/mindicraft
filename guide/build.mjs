@@ -1802,7 +1802,7 @@ const POWER_CUT_WORDS = !POWER_CUT.open
       humans: '/{lang}/power-cut/ (power cut at home), ',
       llms: `\n> Power cut at home: static help in four languages, never live. ${reviewLine(POWER_CUT.edition)}`,
       llmsApi: `
-- /api/power-cut/index.json : a power cut at home, in every language: three boxes for danger to life, steps, words for the phone, numbers by place, and the source of each line
+- /api/power-cut/index.json : a power cut at home, in every language: four boxes for danger to life, steps, words for the phone, numbers by place, and the source of each line
 - /{lang}/power-cut/quick.txt : the same words as plain text`,
       client: "\nexport const powerCut = () => get('/api/power-cut/index.json');",
       clientName: ' powerCut,',
@@ -1812,8 +1812,8 @@ const POWER_CUT_WORDS = !POWER_CUT.open
 <p><a href="/en/power-cut/">Power cut at home</a> is one page in each language, for someone reading by phone light.
 <a href="/api/power-cut/index.json">Its JSON</a> holds all four languages, the sources of every line and the numbers by
 place; <code>/{lang}/power-cut/quick.txt</code> is the plain text. ${esc(reviewLine(POWER_CUT.edition))}</p>
-<p>Keep the order: anyone ill indoors goes outside before anything else, then machines that keep someone alive, then
-cables. Do not shorten a warning, do not turn it into advice to stop or throw away a medicine, and say that it does not
+<p>Keep the order: anyone ill indoors goes outside before anything else, then a smell of gas, then machines that keep
+someone alive, then cables. Do not shorten a warning, do not turn it into advice to stop or throw away a medicine, and say that it does not
 know when the power will come back.</p>
 `,
       agentTxt: `power cut: https://mindicraft.com/{lang}/power-cut/ — a power cut at home, in every language; data at

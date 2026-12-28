@@ -79,16 +79,16 @@ test('any other state closes the page, says why in one line, and never throws', 
   }
 });
 
-test('the three boxes come first in every language, and are never folded', () => {
+test('the four boxes come first in every language, and are never folded', () => {
   for (const code of POWER_CUT_LANGUAGES) {
     const { body, text } = open.pages[code];
     const order = [...body.matchAll(/ id="([a-z-]+)"(?: aria-labelledby| class|>)/gu)].map(([, id]) => id);
     const at = (part) => body.indexOf(part);
     const boxes = edition.boxes.map(({ now }) => at(`<strong>${escaped(now[code])}</strong>`));
-    assert.ok(boxes.every((here, i) => here > (boxes[i - 1] ?? 0)), `${code}: ill, machine, cable`);
-    assert.ok(boxes[2] < at('<details'), `${code}: nothing folded stands before or around the boxes`);
-    assert.ok(boxes[2] < at('<nav'), code);
-    assert.ok(at('href="tel:') > boxes[2] && at('href="tel:') < at('<nav'), `${code}: a number to call right under them`);
+    assert.ok(boxes.every((here, i) => here > (boxes[i - 1] ?? 0)), `${code}: ill, gas, machine, cable`);
+    assert.ok(boxes[3] < at('<details'), `${code}: nothing folded stands before or around the boxes`);
+    assert.ok(boxes[3] < at('<nav'), code);
+    assert.ok(at('href="tel:') > boxes[3] && at('href="tel:') < at('<nav'), `${code}: a number to call right under them`);
     assert.deepEqual(
       order.filter((id) => [...edition.sections.map((section) => section.id), 'say', 'numbers'].includes(id)),
       ['first-minutes', 'first-hours', 'cold', 'heat', 'phone-car', 'medicine', 'power-back', 'say', 'numbers'],
@@ -98,6 +98,43 @@ test('the three boxes come first in every language, and are never folded', () =>
     assert.equal(lines[2], `1. ${edition.boxes[0].title[code]}`, `${code}: the plain text starts the same way`);
     assert.equal(lines[3], edition.boxes[0].now[code]);
   }
+});
+
+test('the first box says to go out, then what it may be, then what never to use indoors', () => {
+  const [ill] = edition.boxes;
+  const [signs, door] = ill.more;
+  for (const code of POWER_CUT_LANGUAGES) {
+    const { body, text } = open.pages[code];
+    const box = body.slice(body.indexOf('id="ill"'), body.indexOf('</section>'));
+    const words = [ill.title, ill.now, signs.text, edition.never_indoors.text, door.text].map((line) => line[code]);
+    for (const [where, whole, write] of [['page', box, escaped], ['plain text', text, String]]) {
+      const places = words.map((line) => whole.indexOf(write(line)));
+      assert.ok(places.every((here, i) => here > (places[i - 1] ?? -1)), `${code}, ${where}: ${places}`);
+    }
+    assert.ok(box.includes(`id="never-indoors">${escaped(edition.never_indoors.text[code])}`), code);
+  }
+});
+
+test('every box leads to the emergency numbers, and gas has numbers of its own', () => {
+  const gas = (place) => place.numbers.filter(({ use }) => use === 'gas');
+  for (const code of POWER_CUT_LANGUAGES) {
+    const { body, text } = open.pages[code];
+    const boxes = body.split('<section class="power-cut-box"').slice(1);
+    assert.equal(boxes.length, 4);
+    for (const box of boxes) assert.ok(box.slice(0, box.indexOf('</section>')).includes(`href="#call-title">${edition.words.call[code]}</a>`), code);
+    const call = body.slice(body.indexOf('class="power-cut-call"'), body.indexOf('class="power-cut-from"'));
+    const top = text.slice(text.indexOf(edition.words.call[code]), text.indexOf(edition.boundary[code]));
+    for (const id of edition.places_first[code])
+      for (const { call: number, display } of gas(edition.places.find((place) => place.id === id))) assert.ok(call.includes(`href="${number}"`) && top.includes(display), `${code}: ${display}`);
+  }
+  // The list above says "UK" for 999. The gas list must not: Northern Ireland has another number.
+  const gasList = open.pages.en.body.match(/<h3>Smell of gas<\/h3>\n(<ul>.*<\/ul>)/u)[1].replace(/<[^>]+>/gu, ' ').replace(/\s+/gu, ' ').trim();
+  assert.equal(gasList, 'Great Britain 0800 111 999 Northern Ireland 0800 002 001 Ireland 1800 20 50 50');
+  // Each of these was read on the page of the gas network or the government.
+  assert.deepEqual(
+    Object.fromEntries(edition.places.filter((place) => gas(place).length).map((place) => [place.id, gas(place).map(({ display }) => display)])),
+    { 'great-britain': ['0800 111 999'], 'northern-ireland': ['0800 002 001'], ireland: ['1800 20 50 50'], singapore: ['1800 752 1800'], 'hong-kong': ['2880 6999'] }
+  );
 });
 
 test('every line, number and source stands on the page and in the plain text, without script', () => {
@@ -146,10 +183,14 @@ test('the data carries the signed edition whole, with its sources and digest', (
 test('an edit that takes the safety out of a line is refused', () => {
   const step = (copy, section, id) => copy.sections.find((entry) => entry.id === section).steps.find((entry) => entry.id === id);
   for (const [name, change, reason] of [
-    ['go back in', (copy) => (copy.boxes[0].now.en = copy.boxes[0].now.en.replace('Do not go back in.', 'Go back in when you feel better.')), /must say: Do not go back in/u],
+    ['go back in', (copy) => (copy.boxes[0].now.en = copy.boxes[0].now.en.replace(/Do not go back in.*/u, 'Go back in when you feel better.')), /must say: Do not go back in/u],
     ['the machine box first', (copy) => copy.boxes.reverse(), /boxes must stay in this order/u],
     ['a window is enough', (copy) => (copy.never_indoors.text.es = 'Nunca uses una barbacoa dentro de casa con la ventana cerrada.'), /never_indoors\.es must say/u],
-    ['two metres', (copy) => (copy.boxes[2].now.zh = copy.boxes[2].now.zh.replace('10', '2')), /same numbers|must say/u],
+    ['two metres', (copy) => (copy.boxes[3].now.zh = copy.boxes[3].now.zh.replace('10', '2')), /same numbers|must say/u],
+    ['out of the car', (copy) => (copy.boxes[3].more[1].text.en = 'Touching your car: get out and walk away.'), /boxes\.cable\.car\.en must say: stay in the car/u],
+    ['a switch in the gas', (copy) => (copy.boxes[1].now.es = 'Apaga la luz y salgan todos.'), /boxes\.gas\.now\.es must say/u],
+    ['the smell of gas left out', (copy) => copy.boxes.splice(1, 1), /boxes must stay in this order: ill, gas, machine, cable/u],
+    ['the signs after the door', (copy) => copy.boxes[0].more.reverse(), /boxes\.ill\.more must stay in this order/u],
     ['another time in translation', (copy) => (step(copy, 'first-hours', 'fridge-food').text.yue = step(copy, 'first-hours', 'fridge-food').text.yue.replace('4', '8')), /same numbers as the English/u],
     ['bleach', (copy) => (step(copy, 'first-hours', 'boil-water').text.en += ' Or add bleach.'), /leaves out on purpose/u],
     ['food on the balcony', (copy) => (step(copy, 'first-hours', 'keep-shut').text.en += ' In winter, keep food outdoors.'), /leaves out on purpose/u],

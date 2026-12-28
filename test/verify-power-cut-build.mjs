@@ -43,8 +43,9 @@ if (!shelf.open) {
     assert.doesNotMatch(page, /<script/u, `${code}: no script at all`);
     assert.ok(page.includes(`<link rel="canonical" href="${address}">`), code);
     for (const other of languages) assert.ok(page.includes(`<link rel="alternate" hreflang="${other.code}" href="https://mindicraft.com/${other.code}/power-cut/">`), code);
-    // The first heading, then straight into the three boxes.
-    assert.match(page, /<h1>[^<]+<\/h1>\n<div class="power-cut-boxes">\n<section class="power-cut-box" id="ill"/u, code);
+    // The first heading, and then straight into the four boxes.
+    assert.ok(page.includes(`</h1>\n<div class="power-cut-boxes">\n<section class="power-cut-box" id="ill"`), code);
+    assert.deepEqual([...page.matchAll(/<section class="power-cut-box" id="([a-z]+)"/gu)].map(([, id]) => id), ['ill', 'gas', 'machine', 'cable'], code);
     assert.ok(every.every((call) => page.includes(`href="${call}"`)), `${code}: every number`);
     assert.equal(read(code, 'power-cut', 'quick.txt'), shelf.pages[code].text);
     assert.ok(sitemap.includes(`<loc>${address}</loc>`), `${code}: in the sitemap`);

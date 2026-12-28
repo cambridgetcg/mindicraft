@@ -19,13 +19,18 @@ const { stop, withDates, readThrough, mustBeYes, askName, askSentence, atTermina
 const TONGUES = { en: 'English', zh: '中文', yue: '廣東話', es: 'Español' };
 const PEOPLE = { clinician: 'a clinician', electrician: 'an electrician', 'gas-engineer': 'a gas engineer' };
 
+const TOP = 'The boxes at the top';
+
 /** The edition as one list: every line, the pages it rests on, and who has to confirm it. */
 export function powerCutLines(edition) {
   const lines = [];
   const pages = (ids) => ids.map((id) => edition.sources.find((source) => source.id === id)?.url ?? id);
   const add = (part, id, words, { source_ids: ids = [], confirm_by: confirm = [] } = {}) => lines.push({ part, id, words, pages: pages(ids), confirm });
-  for (const box of edition.boxes)
-    for (const field of ['title', 'now', 'more']) add('The three boxes at the top', `${box.id}, ${field}`, box[field], field === 'title' ? {} : box);
+  for (const box of edition.boxes) {
+    add(TOP, `${box.id}, title`, box.title);
+    add(TOP, `${box.id}, now`, box.now, box);
+    for (const { id, text } of box.more) add(TOP, `${box.id}, ${id}`, text, box);
+  }
   add('Never indoors, and what the page does not know', 'never indoors', edition.never_indoors.text, edition.never_indoors);
   add('Never indoors, and what the page does not know', 'does not know', edition.boundary);
   for (const section of edition.sections) {
