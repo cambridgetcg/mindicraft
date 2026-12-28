@@ -219,6 +219,13 @@ assert.match(root, /class="root-languages" aria-label="Choose a language"/u);
 for (const lang of langs) assert.match(root, new RegExp(`href="/${lang.code}/"`, 'u'));
 assert.match(root, /Materials, conditions, and process lead to an/u);
 assert.doesNotMatch(root, /<script\b|localStorage|setTimeout|class="spark"|class="sr"/u);
+// The words on the way in are outside the signed file, so they are held here.
+const DOOR_WORDS = {
+  en: 'Leave safely, find official help, return and rebuild.',
+  zh: '安全撤离，找到官方帮助，再回家、重建。',
+  yue: '安全撤離，搵官方幫手，之後返屋企、重建。',
+  es: 'Ponte a salvo, busca ayuda oficial, vuelve y reconstruye.',
+};
 for (const lang of langs) {
   const home = readFileSync(join(DIST, lang.code, 'index.html'), 'utf8');
   assert.match(home, /class="wildfire-home-door"/u, lang.code);
@@ -243,10 +250,8 @@ for (const lang of langs) {
     source.page_words.get_found_page[lang.code].replaceAll(/\*\*|\[([^\]]*)\]\([^)]*\)/gu, '$1'),
     `${lang.code} lost-person warning as a reader sees it`
   );
-  assert.ok(
-    home.includes('<span>Leave safely, find official help, return and rebuild.</span>'),
-    `${lang.code} words on the door`
-  );
+  // Written out here, not read from langs.json: whoever changes them there meets this line.
+  assert.ok(door.includes(`<span>${DOOR_WORDS[lang.code]}</span>`), `${lang.code} words on the door`);
 }
 assert.ok(
   root.includes('<span>Leave safely · find official help · return and rebuild</span>'),
