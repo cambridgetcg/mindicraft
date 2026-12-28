@@ -106,7 +106,7 @@ test('a check that fails after the build leaves nothing to deploy, and the comma
   }
 });
 
-test('a release starts only from committed receipts that no trial build has written', () => {
+test('a release starts only from main as it was committed, with receipts that no trial build has written', () => {
   const { scripts } = JSON.parse(readFileSync(new URL('../guide/package.json', import.meta.url), 'utf8'));
   assert.match(scripts.release, /^node dist-folder\.mjs release && npm run verify && npx wrangler pages deploy dist --project-name=mindicraft --branch=main$/u);
   assert.doesNotMatch(scripts.verify, /release/u, 'a trial build can still be verified');
@@ -120,13 +120,26 @@ test('a release starts only from committed receipts that no trial build has writ
     write('wildfire-review.json', '{"reviewed_at":"2026-12-28"}');
     write('power-cut-review.json', '{"reviewed_by":"A Person"}');
     refuses(/are not committed to git, so it may be a trial copy/u);
-    git('init', '-q');
+    git('init', '-q', '-b', 'main');
     refuses(/are not committed to git/u);
     git('add', '.');
     refuses(/are not committed to git/u);
     git('commit', '-qm', 'signed');
     assert.doesNotThrow(() => assertMayRelease(root));
-    write('something-else.md', 'other work in the same folder is no reason to stop');
+    write('something-else.md', 'a file of your own beside the book is no reason to stop');
+    assert.doesNotThrow(() => assertMayRelease(root));
+
+    // Any other branch, and any open change to the book, would go to the live site too.
+    git('switch', '-qc', 'sophia/lane');
+    refuses(/this folder is on the branch sophia\/lane, not on main\. /u);
+    git('switch', '-q', '--detach', 'main');
+    refuses(/this folder is on no branch, not on main\. /u);
+    git('switch', '-q', 'main');
+    write('elsewhere/en/index.html', 'an open change to a guide');
+    refuses(/not as it was committed: elsewhere\/en\/index\.html\. /u);
+    git('add', 'elsewhere');
+    refuses(/not as it was committed: elsewhere\/en\/index\.html\. /u);
+    git('commit', '-qm', 'the change');
     assert.doesNotThrow(() => assertMayRelease(root));
     write('wildfire-review.json', '{"reviewed_at":"2026-12-29"}');
     refuses(/not as it was committed: wildfire-review\.json\. /u);

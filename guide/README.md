@@ -93,10 +93,18 @@ the whole thing — content, builder, and site.
 
 ```sh
 cd guide
-npm ci               # once — installs pinned `marked` (markdown -> HTML)
-npm run verify       # tests, builds dist/, then checks every shelf in it
-npm run release      # the same, and deploys only if all of that passed
+npm ci
+npm run verify
 ```
+
+`npm ci` is needed once: it installs the pinned `marked` (markdown -> HTML).
+`npm run verify` runs the tests, builds `dist/`, then checks every shelf in it.
+
+```sh
+npm run release
+```
+
+`npm run release` does the same, and deploys only if all of that passed.
 
 Release from `main`, with the signed receipts committed. The name after
 `--branch=` in the `release` script must be the production branch shown in the
@@ -109,8 +117,9 @@ does not change. So look at the live site afterwards.
 
 Release only from a clean checkout of this repository, never from a preview
 folder: previews carry pretend signatures and pass every check. `release` stops
-when a review receipt says `LOCAL PREVIEW`, or is not as it was committed.
-`verify` does not ask, so a preview can still be checked.
+when a review receipt says `LOCAL PREVIEW` or is not committed, when any change to
+a tracked file is not committed, and when the folder is not on `main`. `verify`
+does not ask, so a preview can still be checked.
 
 `verify` and `build` take the last `dist/` away first, and a new one gets that
 name only when it is whole. When a check after the build fails, `verify` takes it

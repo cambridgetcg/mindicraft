@@ -58,7 +58,8 @@ export function finishDist(root) {
 
 // A trial build carries pretend signatures, and passes every check. A receipt that
 // names its signer says LOCAL PREVIEW there; the wildfire receipt has no such place,
-// so every receipt also has to stand in git as it was committed.
+// so every receipt also has to stand in git as it was committed. So does the rest of
+// the book, on main: the upload goes to the live site, whatever this folder holds.
 export function assertMayRelease(root) {
   const refuse = (why) => {
     throw new Error(`Not released: ${why}. Release from a clean checkout of the repository, with the signed receipts committed.`);
@@ -67,15 +68,17 @@ export function assertMayRelease(root) {
   for (const name of receipts)
     if (readFileSync(join(root, name), 'utf8').includes('LOCAL PREVIEW'))
       refuse(`${name} says LOCAL PREVIEW. This is a trial copy, and no person has signed it`);
-  const git = (...args) => execFileSync('git', ['-C', root, ...args, '--', ...receipts], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
-  let changed;
+  const git = (...args) => execFileSync('git', ['-C', root, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+  let changed, branch;
   try {
-    git('ls-files', '--error-unmatch');
-    changed = git('diff', '--name-only', '--relative', 'HEAD').trim().split('\n').filter(Boolean);
+    git('ls-files', '--error-unmatch', '--', ...receipts);
+    changed = git('diff', '--name-only', 'HEAD').split('\n').filter(Boolean);
+    branch = git('branch', '--show-current');
   } catch {
     refuse('the review receipts in this folder are not committed to git, so it may be a trial copy');
   }
   if (changed.length) refuse(`not as it was committed: ${changed.join(', ')}`);
+  if (branch !== 'main') refuse(`this folder is on ${branch ? `the branch ${branch}` : 'no branch'}, not on main`);
 }
 
 if (process.argv[1] && existsSync(process.argv[1]) && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {

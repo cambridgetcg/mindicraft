@@ -195,9 +195,12 @@ and word-brick. It does **not** read the Castle's live working tree or derive
 previews from room or word bodies.
 
 ```sh
-npm --prefix guide run verify       # tests + build + shelf verification
-npm --prefix guide run castle:sync  # deliberately refresh, then verify
+npm --prefix guide run verify
+npm --prefix guide run castle:sync
 ```
+
+`verify` runs the tests, the build and the check of every shelf. `castle:sync`
+deliberately refreshes the cards, then verifies.
 
 `castle:sync` never prunes. If a source entry disappears, inspect the dry run
 and use `node castle-to-mindicraft.mjs --write --prune` explicitly only after
