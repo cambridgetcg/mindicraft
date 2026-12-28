@@ -71,13 +71,26 @@ test('lye and lime get the same rinse in every guide that can splash them', () =
 
 test('guides that keep a hot fire going warn of its gas, and say what to do, on the front of the card', () => {
   const gas = { en: /carbon monoxide/i, zh: /一氧化碳/, yue: /一氧化碳/, es: /monóxido de carbono/i };
-  // Out into clean air, everyone, and then a doctor: a gas nobody can smell is
-  // no use as a warning without what to do about it.
+  // Any one sign is enough. Then somebody moves everyone into clean air, for the
+  // one who is poisoned may not be able to walk, and gets medical help now, not
+  // later: a gas nobody can smell is no use as a warning without what to do.
+  const any = {
+    en: /\bor (dizz|sleepy|strange sleepiness|a strange dullness)|either one/,
+    zh: /或者(犯困|发晕|困得反常|莫名其妙)|恶心或犯困/,
+    yue: /或者(眼瞓|頭暈|莫名其妙)/,
+    es: /\bo (le da sueño|sueño|un sueño raro|un mareo|se marea|una torpeza)|cualquiera de los dos/,
+  };
   const act = {
-    en: /everyone (into fresh air at once|outside now).*medical help/,
-    zh: /所有人马上(到空气新鲜的地方去|出屋).*看医生/,
-    yue: /全部人(行去空氣新鮮嘅地方|出晒屋).*睇醫生/,
-    es: /todos (salgan )?.*(aire fresco|afuera).*atención médica/,
+    en: /(move everyone into (fresh|clean) air at once|everyone into clean air at once|(get )?everyone outside (now|at once)).*medical help/,
+    zh: /(马上把所有人都带(到空气(新鲜|干净)的地方|出屋)|所有人马上到外面去，走不动的就抬出去).*并赶紧就医/,
+    yue: /即刻(帶晒所有人(去(空氣新鮮|有乾淨空氣)嘅地方|出屋)|全部人出去外面，行唔到嘅就抬出去).*盡快求醫/,
+    es: /(lleva a todos de inmediato al aire (fresco|limpio)|todos al aire limpio de inmediato|todos afuera ya|saca a todos afuera de inmediato).*atención médica/,
+  };
+  const weaker = {
+    en: /everyone (moves|walks)/,
+    zh: /再去看医生|所有人(马上|立刻)(到空气|走|出)/,
+    yue: /再去睇醫生|全部人(行|出晒)/,
+    es: /todos (salgan|se van)/,
   };
   for (const path of [
     'a-home-that-lasts/indoor-hearth',
@@ -88,11 +101,27 @@ test('guides that keep a hot fire going warn of its gas, and say what to do, on 
     'clay-and-kilns/clay-oven',
     'clay-and-kilns/make-bricks',
     'clay-and-kilns/pit-fire-pottery',
+    'everyday-chemistry/burn-lime',
+    'everyday-chemistry/melt-glass',
+    'fire/bow-drill',
+    'fire/cook-on-fire',
+    'fire/fire-pit-and-lay',
+    'fire/gather-tinder',
+    'fire/keep-fire-alive',
+    'fire/make-charcoal',
+    'fire/pit-oven',
+    'fire/spark-fire',
+    'metal/bloomery-furnace',
+    'metal/smelt-copper',
+    'metal/smelt-iron',
+    'water-and-wild-food/boil-water',
   ])
     for (const language of languages) {
       const line = front(language, path, 'watch').split('\n').find((text) => gas[language.code].test(text));
       assert.ok(line, `${language.code} ${path}`);
+      assert.match(line, any[language.code], `${language.code} ${path}: one sign is enough`);
       assert.match(line, act[language.code], `${language.code} ${path}: says what to do`);
+      assert.doesNotMatch(line, weaker[language.code], `${language.code} ${path}: nobody is told to walk, or to go later`);
     }
 });
 
