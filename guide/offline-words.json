@@ -1,0 +1,670 @@
+{
+  "about": "The words of the saved copy, the plain-text book and the privacy page. Every language has the same keys; the build stops if one is missing. as_of is the day the privacy words were read against the code and the live site's headers: move it only after reading both again.",
+  "as_of": "2026-12-28",
+  "languages": {
+    "en": {
+      "locale": "en-GB",
+      "gap": " ",
+      "foot": { "offline": "Saved copy", "privacy": "Privacy" },
+      "box": {
+        "title": "Keep this book for when the connection goes",
+        "text": "One press saves the whole book in English in this browser: every guide, the search, and Wildfire help. Nothing is saved until you press.",
+        "save": "Save this book for offline (about {size} MB)",
+        "about": "What a saved copy is",
+        "plain": "The whole book as plain text (about {text} MB)",
+        "cannot": "This browser cannot save the book here. Some private windows and old browsers do not allow it. You can still take the plain text, or print the cards you want."
+      },
+      "ui": {
+        "stop": "Stop",
+        "meter": "How much has been fetched",
+        "fetching": "Fetching the book. Keep this page open.",
+        "writing": "Writing it down. Keep this page open.",
+        "saved": "Done. Now turn on airplane mode and open a guide, to see that it works.",
+        "here": "The book is saved in this browser: edition of {date}.",
+        "none": "No copy is saved in this browser.",
+        "newest": "That is the newest edition.",
+        "newer": "A newer edition is out, of {date}. Your copy stays as it is until you renew it.",
+        "renew": "Renew the copy (about {size} MB)",
+        "unasked": "Whether there is a newer edition could not be checked just now.",
+        "kept": "Your earlier copy, edition of {date}, is still here and still whole.",
+        "row": "{language}: edition of {date} ({edition}), saved on {saved}, about {disk} MB.",
+        "due": "{shelf}: its review runs to {due}.",
+        "past": "{shelf}: past its review date, {due}. Check official sources when you can.",
+        "remove": "Remove this copy ({language})",
+        "sure": "Remove the saved copy ({language})? You need a connection to save it again.",
+        "removed": "Removed.",
+        "lasting": "Your browser has agreed to keep what is saved here when space runs low.",
+        "fleeting": "Your browser may clear what is saved here when space runs low.",
+        "trouble": {
+          "offline": "mindicraft.com did not answer, so nothing was saved.",
+          "cut": "The download stopped before the book was whole, so none of it was saved.",
+          "stopped": "Stopped. Nothing was saved.",
+          "room": "There is not enough free space for the book, which needs about {disk} MB. Nothing was saved. Free some space and try again.",
+          "blocked": "This browser did not allow the book to be saved. That happens in private windows, and where sites may not keep data.",
+          "busy": "Another window is saving the book now."
+        }
+      },
+      "marks": {
+        "edition": "Read from your saved copy, edition of {date}.",
+        "about": "About this copy",
+        "live": "Try the live page",
+        "past": "{shelf} in this copy is past its review date, {due}. Check official sources when you can.",
+        "unsure": "This device's clock shows a day before this copy was made, so the copy cannot tell whether the review of {shelf} has run out. It runs to {due}."
+      },
+      "missing": {
+        "title": "This page is not in your saved copy",
+        "text": "The live page did not come: there is no connection, or it is very slow. This is what you have here.",
+        "home": "First page",
+        "again": "Try the live page again"
+      },
+      "page": {
+        "title": "The saved copy of this book",
+        "description": "What is in the offline copy of Mindicraft, how old it can get, and how to save, renew, keep and remove it.",
+        "lede": "You can keep the whole book in this browser and read it with no connection. This page says what the copy holds and how old it is.",
+        "script": "Saving needs script, and script is off here. The plain text below works without it.",
+        "in_title": "What is in it",
+        "in": [
+          "All {guides} guides on {shelves} shelves, in English, whole, with their warnings.",
+          "The search on the first page, and the learning System.",
+          "This page and the page on privacy."
+        ],
+        "shelf_in": "{shelf}, in English.",
+        "shelf_own": "{shelf}.",
+        "out": "Not in it: the other rooms, the notes readers leave in the margin, and the other languages. Each language is saved from its own first page.",
+        "dates_title": "Which parts have a date",
+        "dates": "This page belongs to the edition of {date}. The guides carry no end date; each shows an edition code, which changes when its words change. These parts do have a date:",
+        "date_review": "{shelf}: reviewed on {reviewed}. The review runs to {due}.",
+        "date_season": "The season ahead, on the first page: the forecast runs to {due}.",
+        "after": "After its date a part can still be read in the copy, with a notice at its top. Check official sources when you can.",
+        "how_title": "When you are reading the copy",
+        "how": [
+          "While there is a connection you get the live page, even with a copy saved.",
+          "When the site does not answer within a few seconds, you get the saved page. A line at its top says so and gives the date of the edition.",
+          "A page that is not in the copy says so, and leads to what is."
+        ],
+        "renew_title": "Renewing and removing",
+        "renew": "The first page and this page tell you when a newer edition is out. Nothing changes until you press, and the old copy stays until the new one is whole. Removing deletes the copy at once. With the last copy goes the small program that opens it.",
+        "keep_title": "Make sure it is there when you need it",
+        "keep": [
+          "Try it now: turn on airplane mode and open the book.",
+          "Put this page on your home screen, so that you can find it without a search. Open it from there once while you are online. If it then says that no copy is saved, save it again from there.",
+          "On an iPhone or iPad, open the book now and then. Safari clears what a site saved [after seven days of use without a visit to it](https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/).",
+          "Do not save it in a private window: it goes when the window closes.",
+          "Paper needs no battery. Every guide has a button that prints its card. Print the ones you would want in the drawer."
+        ],
+        "plain_title": "The book as plain text",
+        "plain": "One file with every guide, whole, for any device and any printer. It can be copied to a memory stick or sent to a neighbour. Fetch it while you are online: it is not part of the saved copy."
+      },
+      "text": {
+        "edition": "Edition of {date}. The newest is at {url}",
+        "whole": "Every guide is here whole, with its warnings. Read the warnings before you begin. Where a guide names others to learn first, their warnings count too.",
+        "known": "The guides are written from tradition and checked by reading, not by hand, unless a guide says so.",
+        "marks": "V·1 means the first guide on shelf V.",
+        "wrap": "Each paragraph is one long line, so that any screen or printer can break it to fit.",
+        "contents": "Contents",
+        "review": "Reviewed on {reviewed}. The review runs to {due}. After that day treat this part as past its review, and check official sources when you can.",
+        "above": "above in this file",
+        "known_label": "How it is known",
+        "end": "The end of the book."
+      },
+      "privacy": {
+        "title": "Privacy",
+        "description": "What Mindicraft keeps, where and for how long: nothing from reading, a few choices in your own browser, and notes that are public.",
+        "lede": "No accounts, no tracking, no analytics. This page says what that means, one thing at a time.",
+        "choose": "This page in four languages",
+        "sections": [
+          {
+            "h": "Reading",
+            "p": [
+              "Reading needs no account and no name. The pages carry no analytics and no advertising. They set no cookies, and they load nothing from another company's server.",
+              "Links to other sites open only when you press them. There, those sites' own rules apply."
+            ]
+          },
+          {
+            "h": "What stays in your own browser",
+            "p": ["A few things are kept in your browser under these names. None of them is sent to us."],
+            "keys": true,
+            "after": ["To clear all of it at once, delete this site's data in your browser's settings. The guides read the same without it."]
+          },
+          {
+            "h": "Saving the book",
+            "p": [
+              "When you press save, the page fetches the book as one file. While a copy is saved, the first page and [the page about the copy](/en/offline/) also fetch one small file, to see whether a newer edition is out. That request shows the language of the book, and nothing about what you read."
+            ]
+          },
+          {
+            "h": "Notes in the margin",
+            "p": [
+              "Under each guide you can leave a note. A note is public the moment you send it, to people and to programs.",
+              "Public with it are the name you gave, if any; whether your own hands have done the craft; the language; the guide; the time; your choices about the note; and a number that belongs to the note.",
+              "It stays until it is worked into the guide, until you or a keeper removes it, or until the service ends. Whether it may be worked into the guide is a separate choice of yours.",
+              "When you send a note you are shown a private removal command, once. Save it: whoever has it can remove the note. The site keeps only a fingerprint of the key in it.",
+              "If you lose the command, the way left is [a request on GitHub]({lost}). That needs a GitHub account and everyone can read it, so put nothing private in it.",
+              "After you remove a note, a short record that is not public stays for {receipt} days: the note's number, the guide, a fingerprint of its words, whether it could be reused, when it was sent and removed, and which terms applied. It can take a while before a removal is seen everywhere. What others have copied, or what already stands in a guide, is not removed with it.",
+              "One connection can send at most {writes} notes a day. To count them, the site makes a code from your IP address, the date and a secret key. It keeps the code and the count for {rate} hours after your last note. It does not write the address itself down.",
+              "The full terms are at [/margin](/margin), in English."
+            ]
+          },
+          {
+            "h": "The company that carries the site",
+            "p": [
+              "Mindicraft is served by Cloudflare. Like any host, Cloudflare handles every request, so it sees your IP address, the page you ask for and what your browser says about itself. What it keeps, and for how long, is for Cloudflare to say: [its privacy policy](https://www.cloudflare.com/privacypolicy/).",
+              "Cloudflare also adds a line to this site's answers that asks browsers to tell Cloudflare when a page here could not be reached. Some browsers do. Such a report names the page. [Cloudflare explains it here](https://developers.cloudflare.com/network-error-logging/)."
+            ]
+          },
+          {
+            "h": "Questions",
+            "p": [
+              "There is no private address to write to yet. [The project's page on GitHub](https://github.com/cambridgetcg/mindicraft/issues) takes questions, and everything written there is public.",
+              "This page was checked against the site's code on {as_of}."
+            ]
+          }
+        ],
+        "keys": {
+          "mindicraft-theme": "“night” or “day”, once you press the Night button.",
+          "mindicraft.learning-state/1": "the guide you chose to work toward and the guides you marked, if you turned the learning System on. You can take them out or erase them on [its page](/en/system/).",
+          "mindicraft.learning-mode/1": "whether the learning System is on or quiet.",
+          "mindicraft-offline/": "the saved copy of the book, once you press save: its pages, language and edition, and when you saved it. A small program, /sw.mjs, opens it. You can remove both on [the page about the copy](/en/offline/)."
+        }
+      }
+    },
+    "zh": {
+      "locale": "zh-CN",
+      "gap": "",
+      "foot": { "offline": "离线副本", "privacy": "隐私" },
+      "box": {
+        "title": "断网的时候，也能读这本书",
+        "text": "按一下，就把整本中文书存进这个浏览器：所有指南、搜索，还有英文的山火帮助。你不按，就什么都不会存。",
+        "save": "把这本书存下来离线读（约 {size} MB）",
+        "about": "离线副本是什么",
+        "plain": "整本书的纯文本（约 {text} MB）",
+        "cannot": "这个浏览器没法把书存在这里，有些隐私窗口和旧浏览器不允许。你仍然可以下载纯文本，或者打印需要的卡片。"
+      },
+      "ui": {
+        "stop": "停止",
+        "meter": "已经下载了多少",
+        "fetching": "正在下载，先别关掉这一页。",
+        "writing": "正在存进浏览器，先别关掉这一页。",
+        "saved": "存好了。现在打开飞行模式，再打开一篇指南，看看能不能读。",
+        "here": "这个浏览器里存有这本书，是{date}的版本。",
+        "none": "这个浏览器里还没有副本。",
+        "newest": "这就是最新的版本。",
+        "newer": "有新版本了，日期是{date}。你不按更新，现有的副本就不会变。",
+        "renew": "更新副本（约 {size} MB）",
+        "unasked": "刚才没能查到有没有新版本。",
+        "kept": "原来的副本（{date}的版本）还在，仍然完整。",
+        "row": "{language}：{date}的版本（{edition}），{saved}存入，约 {disk} MB。",
+        "due": "{shelf}：审核有效到{due}。",
+        "past": "{shelf}：已过审核期限（{due}）。有条件时，请查看官方信息。",
+        "remove": "删除这份副本（{language}）",
+        "sure": "要删除存好的副本（{language}）吗？再存一次需要有网络。",
+        "removed": "已经删除。",
+        "lasting": "浏览器已答应：空间不够时，也会留着存在这里的内容。",
+        "fleeting": "空间不够时，浏览器可能会清掉存在这里的内容。",
+        "trouble": {
+          "offline": "mindicraft.com 没有回应，所以什么都没有存。",
+          "cut": "下载没有完成就断了，所以一点都没有存。",
+          "stopped": "已经停止，什么都没有存。",
+          "room": "空间不够。这本书大约要占 {disk} MB。什么都没有存，请腾出一些空间再试。",
+          "blocked": "这个浏览器不允许把书存下来。隐私窗口，或者不许网站保存数据的设置，都会这样。",
+          "busy": "另一个窗口正在保存这本书。"
+        }
+      },
+      "marks": {
+        "edition": "这一页读自你存下的副本，是{date}的版本。",
+        "about": "关于这份副本",
+        "live": "试试网上的页面",
+        "past": "这份副本里的“{shelf}”已过审核期限（{due}）。有条件时，请查看官方信息。",
+        "unsure": "这台设备的日期比副本的制作日期还早，所以副本没法判断“{shelf}”的审核有没有过期。审核有效到{due}。"
+      },
+      "missing": {
+        "title": "这一页不在你存下的副本里",
+        "text": "网上的页面没有打开：可能断网了，也可能网络很慢。下面是你手上有的内容。",
+        "home": "首页",
+        "again": "再试试网上的页面"
+      },
+      "page": {
+        "title": "这本书的离线副本",
+        "description": "Mindicraft 离线副本里有什么，会不会过时，怎样保存、更新、留住和删除。",
+        "lede": "你可以把整本书存在这个浏览器里，没有网络也能读。这一页说明副本里有什么，是哪天的版本。",
+        "script": "保存副本要用到脚本，而这里的脚本是关着的。下面的纯文本不需要脚本。",
+        "in_title": "里面有什么",
+        "in": [
+          "{shelves} 个书架上的全部 {guides} 篇指南，中文，完整，连同注意事项。",
+          "首页的搜索，还有学习系统。",
+          "这一页，和讲隐私的那一页。"
+        ],
+        "shelf_in": "{shelf}（英文）。",
+        "shelf_own": "{shelf}。",
+        "out": "里面没有：其他英文内容、读者写在页边的批注，以及别的语言。每种语言要到它自己的首页去存。",
+        "dates_title": "哪些部分有期限",
+        "dates": "这一页属于{date}的版本。指南本身没有期限，每篇都标有版本码，文字改了，码就会变。下面这些部分有期限：",
+        "date_review": "{shelf}：{reviewed}审核，有效到{due}。",
+        "date_season": "首页的“未来一季”：预报有效到{due}。",
+        "after": "过了日期，副本里的这一部分仍然能读，最上面会有提示。有条件时，请查看官方信息。",
+        "how_title": "读副本的时候",
+        "how": [
+          "只要有网络，就算存了副本，你看到的也是网上的页面。",
+          "网站几秒钟内没有回应，才会打开存下的页面。页面最上面有一行字说明，并写着版本日期。",
+          "副本里没有的页面，会直接告诉你没有，并带你去看有的内容。"
+        ],
+        "renew_title": "更新和删除",
+        "renew": "有了新版本，首页和这一页会告诉你。你不按，什么都不会变；新副本存完整之前，旧副本一直留着。按删除，副本马上就没了；最后一份删掉时，打开副本的小程序也一起删掉。",
+        "keep_title": "怎样保证用得上",
+        "keep": [
+          "现在就试：打开飞行模式，再打开这本书。",
+          "把这一页加到手机主屏幕，要用时不必再找。趁有网络，从主屏幕打开一次；如果它说还没有副本，就在那里再存一次。",
+          "用 iPhone 或 iPad 的话，隔几天打开一次这本书。Safari 会清掉网站存下的内容，条件是[使用 Safari 七天而没有来过这个网站](https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/)。",
+          "不要存在隐私窗口里：窗口一关就没了。",
+          "纸不用电。每篇指南都有打印卡片的按钮，把想留在抽屉里的先打印出来。"
+        ],
+        "plain_title": "整本书的纯文本",
+        "plain": "一个文件，装着每一篇完整的指南，什么设备、什么打印机都能用，也可以拷进 U 盘，或者发给邻居。请在有网络时下载，它不在离线副本里。"
+      },
+      "text": {
+        "edition": "{date}的版本。最新版本在 {url}",
+        "whole": "每篇指南都完整收在这里，连同注意事项。动手之前，先读注意事项。指南说要先学会别的，那几篇的注意事项也一样要读。",
+        "known": "指南根据传统记载写成，经过阅读核对，没有亲手验证；验证过的，会在那一篇写明。",
+        "marks": "V·1 是指 V 号书架上的第一篇。",
+        "wrap": "每段是一整行，屏幕和打印机可以按自己的宽度折行。",
+        "contents": "目录",
+        "review": "{reviewed}审核，有效到{due}。过了那一天，请当作已过审核期限，有条件时查看官方信息。",
+        "above": "见本文件前面",
+        "known_label": "依据",
+        "end": "全书完。"
+      },
+      "privacy": {
+        "title": "隐私",
+        "description": "Mindicraft 留下什么、留在哪里、留多久：阅读不留记录，几项选择留在你自己的浏览器里，页边批注是公开的。",
+        "lede": "没有账号，没有跟踪，没有统计分析。这一页把它们一项一项说清楚。",
+        "choose": "本页有四种语言",
+        "sections": [
+          {
+            "h": "阅读",
+            "p": [
+              "阅读不需要账号，也不需要名字。页面里没有统计分析，没有广告，不设置 cookie，也不从别家公司的服务器加载任何东西。",
+              "通往其他网站的链接，你按了才会打开。到了那边，就按那边的规矩。"
+            ]
+          },
+          {
+            "h": "留在你自己浏览器里的",
+            "p": ["有几样东西用下面这些名字存在你的浏览器里，都不会发给我们。"],
+            "keys": true,
+            "after": ["想一次清掉，可以在浏览器设置里删除这个网站的数据。清掉以后，指南照样能读。"]
+          },
+          {
+            "h": "保存这本书",
+            "p": [
+              "你按下保存时，页面会把整本书作为一个文件下载。存有副本期间，首页和[关于副本的那一页](/zh/offline/)还会取一个很小的文件，看看有没有新版本。这个请求只看得出是哪种语言的书，看不出你读了什么。"
+            ]
+          },
+          {
+            "h": "页边批注",
+            "p": [
+              "每篇指南下面都可以留批注。批注一发出就公开，人和程序都看得到。",
+              "一起公开的有：你填的名字（可以不填）、你是否亲手做过、语言、哪篇指南、时间、你对这条批注的几项选择，还有批注的编号。",
+              "批注会一直留着，直到它被收进指南、被你或守书人删除，或者服务结束。能不能收进指南，由你另外选择。",
+              "发出批注后，会给你看一次私密删除命令，只有这一次。请存好：谁有它，谁就能删掉这条批注。网站只留下其中密钥的指纹。",
+              "命令丢了，就只能[在 GitHub 上提出请求]({lost})。这需要 GitHub 账号，而且人人都看得到，所以别写私密的内容。",
+              "你删除批注后，会留下一条不公开的简短记录，保存 {receipt} 天：批注编号、哪篇指南、文字的指纹、当初是否允许再使用、发出和删除的时间，以及适用的条款版本。删除要过一阵子才会处处生效。别人已经抄走的，或者已经收进指南的，不会跟着删掉。",
+              "同一个网络连接每天最多发 {writes} 条批注。为了计数，网站用你的 IP 地址、日期和一把密钥算出一个代码，在你最后一条批注之后把代码和次数保存 {rate} 小时。地址本身不会记下来。",
+              "完整条款在 [/margin](/margin)，是英文的。"
+            ]
+          },
+          {
+            "h": "承载这个网站的公司",
+            "p": [
+              "Mindicraft 由 Cloudflare 承载。和任何主机一样，每个请求都经过它，所以它看得到你的 IP 地址、你要看的页面，以及浏览器自报的信息。它留下什么、留多久，由 Cloudflare 自己说明：[它的隐私政策](https://www.cloudflare.com/privacypolicy/)（英文）。",
+              "Cloudflare 还在本站的回应里加了一行，请浏览器在打不开本站页面时告诉 Cloudflare。有些浏览器会照做，报告里写有那一页的地址。[Cloudflare 的说明在这里](https://developers.cloudflare.com/network-error-logging/)（英文）。"
+            ]
+          },
+          {
+            "h": "有问题想问",
+            "p": [
+              "目前还没有可以私下写信的地址。可以到[这个项目的 GitHub 页面](https://github.com/cambridgetcg/mindicraft/issues)提问，那里写的一切都是公开的。",
+              "这一页在{as_of}对照网站代码核对过。"
+            ]
+          }
+        ],
+        "keys": {
+          "mindicraft-theme": "“night”（夜读）或“day”（日间），在你按过夜读按钮以后才有。",
+          "mindicraft.learning-state/1": "打开学习系统后，你选的目标指南，和你标记过的指南。可以在[它的页面](/zh/system/)导出或清除。",
+          "mindicraft.learning-mode/1": "学习系统是打开还是安静。",
+          "mindicraft-offline/": "存下的副本，你按过保存以后才有：书页、语言、版本和保存时间。打开副本的是一个小程序 /sw.mjs。两样都可以在[关于副本的那一页](/zh/offline/)删除。"
+        }
+      }
+    },
+    "yue": {
+      "locale": "zh-HK",
+      "gap": "",
+      "foot": { "offline": "離線副本", "privacy": "私隱" },
+      "box": {
+        "title": "冇網嗰陣，都睇到呢本書",
+        "text": "撳一下，就將成本廣東話書存入呢個瀏覽器：所有指南、搜尋，仲有英文嘅山火幫助。你唔撳，就乜都唔會存。",
+        "save": "將本書存低離線睇（大約 {size} MB）",
+        "about": "離線副本係乜",
+        "plain": "成本書嘅純文字（大約 {text} MB）",
+        "cannot": "呢個瀏覽器冇辦法將本書存喺度，有啲私密視窗同舊瀏覽器係唔准嘅。你仲可以下載純文字，或者印低要用嘅卡。"
+      },
+      "ui": {
+        "stop": "停止",
+        "meter": "已經下載咗幾多",
+        "fetching": "下載緊，唔好閂咗呢頁住。",
+        "writing": "存緊入瀏覽器，唔好閂咗呢頁住。",
+        "saved": "存好喇。而家開飛行模式，再打開一篇指南，試吓睇唔睇到。",
+        "here": "呢個瀏覽器存咗本書，係{date}嘅版本。",
+        "none": "呢個瀏覽器仲未有副本。",
+        "newest": "呢個就係最新嘅版本。",
+        "newer": "有新版本喇，日期係{date}。你唔撳更新，而家份副本就唔會變。",
+        "renew": "更新副本（大約 {size} MB）",
+        "unasked": "頭先查唔到有冇新版本。",
+        "kept": "之前份副本（{date}嘅版本）仲喺度，仲係完整嘅。",
+        "row": "{language}：{date}嘅版本（{edition}），{saved}存入，大約 {disk} MB。",
+        "due": "{shelf}：審核有效到{due}。",
+        "past": "{shelf}：過咗審核期限（{due}）。可以嘅話，睇返官方資訊。",
+        "remove": "刪除呢份副本（{language}）",
+        "sure": "係咪要刪除存低嘅副本（{language}）？要有網先可以再存過。",
+        "removed": "刪除咗喇。",
+        "lasting": "瀏覽器應承咗：就算唔夠位，都會留住存喺度嘅嘢。",
+        "fleeting": "唔夠位嗰陣，瀏覽器可能會清走存喺度嘅嘢。",
+        "trouble": {
+          "offline": "mindicraft.com 冇回應，所以乜都冇存到。",
+          "cut": "未下載完就斷咗，所以一啲都冇存到。",
+          "stopped": "停咗喇，乜都冇存到。",
+          "room": "唔夠位。本書大約要 {disk} MB。乜都冇存到，請騰返啲位再試。",
+          "blocked": "呢個瀏覽器唔准將本書存低。私密視窗，或者唔准網站儲存資料嘅設定，都會咁樣。",
+          "busy": "另一個視窗存緊本書。"
+        }
+      },
+      "marks": {
+        "edition": "呢頁係由你存低嘅副本度攞出嚟嘅，係{date}嘅版本。",
+        "about": "關於呢份副本",
+        "live": "試吓開網上嗰頁",
+        "past": "呢份副本入面嘅「{shelf}」過咗審核期限（{due}）。可以嘅話，睇返官方資訊。",
+        "unsure": "呢部機嘅日期早過份副本整嗰日，所以副本判斷唔到「{shelf}」嘅審核過咗期未。審核有效到{due}。"
+      },
+      "missing": {
+        "title": "呢頁唔喺你存低嘅副本入面",
+        "text": "網上嗰頁開唔到：可能冇網，又或者網絡好慢。下面係你手上有嘅嘢。",
+        "home": "主頁",
+        "again": "再試吓開網上嗰頁"
+      },
+      "page": {
+        "title": "呢本書嘅離線副本",
+        "description": "Mindicraft 離線副本入面有乜、會唔會過時，同埋點樣存低、更新、留住同刪除。",
+        "lede": "你可以將成本書存喺呢個瀏覽器，冇網都睇到。呢頁講副本入面有乜，係邊日嘅版本。",
+        "script": "存副本要用腳本，但呢度嘅腳本熄咗。下面嘅純文字唔使腳本都用到。",
+        "in_title": "入面有乜",
+        "in": [
+          "{shelves} 個書架上面全部 {guides} 篇指南，廣東話，完整，連埋要小心嘅嘢。",
+          "主頁嘅搜尋，同埋學習系統。",
+          "呢頁，同埋講私隱嗰頁。"
+        ],
+        "shelf_in": "{shelf}（英文）。",
+        "shelf_own": "{shelf}。",
+        "out": "入面冇：其他英文內容、讀者喺書邊寫嘅批註，同埋其他語言。每種語言要去佢自己嘅主頁存。",
+        "dates_title": "邊啲部分有期限",
+        "dates": "呢頁屬於{date}嘅版本。指南本身冇期限，每篇都有版本碼，啲字改咗，個碼就會變。下面呢啲部分有期限：",
+        "date_review": "{shelf}：{reviewed}審核，有效到{due}。",
+        "date_season": "主頁嘅「嚟緊呢一季」：預測有效到{due}。",
+        "after": "過咗日子，副本入面嗰部分仲睇到，不過最頂會有提示。可以嘅話，睇返官方資訊。",
+        "how_title": "睇緊副本嗰陣",
+        "how": [
+          "有網嘅時候，就算存咗副本，你睇到嘅都係網上嗰頁。",
+          "個網站幾秒內冇回應，先會打開存低嗰頁。頁頂有行字講明，仲寫住版本日期。",
+          "副本冇嘅頁，會直接話你知冇，再帶你去睇有嘅嘢。"
+        ],
+        "renew_title": "更新同刪除",
+        "renew": "有新版本，主頁同呢頁會話你知。你唔撳，乜都唔會變；新副本未存齊之前，舊副本會一直留住。撳刪除，份副本即刻冇咗；刪到最後一份，用嚟打開副本嘅小程式都會一齊刪走。",
+        "keep_title": "點樣確保用得著",
+        "keep": [
+          "而家就試：開飛行模式，再打開本書。",
+          "將呢頁加落手機主畫面，要用嗰陣唔使再搵。趁有網，由主畫面打開一次；如果佢話仲未有副本，就喺嗰度再存一次。",
+          "用 iPhone 或者 iPad 嘅話，隔幾日就打開吓本書。Safari 會清走網站存低嘅嘢，條件係[用咗 Safari 七日都冇嚟過呢個網站](https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/)。",
+          "唔好存喺私密視窗：一閂視窗就冇咗。",
+          "紙唔使電。每篇指南都有掣印卡，想放喺櫃桶嘅，趁早印定。"
+        ],
+        "plain_title": "成本書嘅純文字",
+        "plain": "一個檔案，裝晒每一篇完整嘅指南，乜機、乜打印機都用到，亦可以抄入 USB 手指，或者傳俾鄰居。請喺有網嗰陣下載，佢唔喺離線副本入面。"
+      },
+      "text": {
+        "edition": "{date}嘅版本。最新版本喺 {url}",
+        "whole": "每篇指南都完整收喺度，連埋要小心嘅嘢。落手之前，睇咗要小心嘅嘢先。指南話要先學識第啲嘅，嗰幾篇要小心嘅嘢都一樣要睇。",
+        "known": "啲指南根據傳統記載寫成，讀過核對過，未經手驗證；驗證過嘅，嗰篇會寫明。",
+        "marks": "V·1 即係 V 號書架第一篇。",
+        "wrap": "每段係一整行，屏幕同打印機可以按自己嘅闊度轉行。",
+        "contents": "目錄",
+        "review": "{reviewed}審核，有效到{due}。過咗嗰日，請當佢過咗審核期限，可以嘅話睇返官方資訊。",
+        "above": "喺呢個檔案前面",
+        "known_label": "根據",
+        "end": "全書完。"
+      },
+      "privacy": {
+        "title": "私隱",
+        "description": "Mindicraft 留低啲乜、留喺邊、留幾耐：睇書唔留紀錄，幾個選擇留喺你自己嘅瀏覽器，書邊批註係公開嘅。",
+        "lede": "冇帳戶，冇追蹤，冇統計分析。呢頁逐樣講清楚係咩意思。",
+        "choose": "呢頁有四種語言",
+        "sections": [
+          {
+            "h": "睇書",
+            "p": [
+              "睇書唔使帳戶，亦唔使名。啲頁冇統計分析，冇廣告，唔設 cookie，亦唔會由第間公司嘅伺服器載入任何嘢。",
+              "去其他網站嘅連結，你撳先會打開。去到嗰邊，就跟嗰邊嘅規矩。"
+            ]
+          },
+          {
+            "h": "留喺你自己瀏覽器嘅嘢",
+            "p": ["有幾樣嘢用下面呢啲名存喺你嘅瀏覽器，全部都唔會傳俾我哋。"],
+            "keys": true,
+            "after": ["想一次過清晒，可以喺瀏覽器設定刪除呢個網站嘅資料。清咗之後，指南照樣睇到。"]
+          },
+          {
+            "h": "將本書存低",
+            "p": [
+              "你撳存低嗰陣，頁面會將成本書當一個檔案下載。有副本嘅時候，主頁同[關於副本嗰頁](/yue/offline/)仲會攞一個好細嘅檔案，睇吓有冇新版本。呢個請求只係睇得出係邊種語言嘅書，睇唔出你讀過乜。"
+            ]
+          },
+          {
+            "h": "書邊批註",
+            "p": [
+              "每篇指南下面都可以留批註。批註一傳出就公開，人同程式都睇到。",
+              "一齊公開嘅有：你填嘅名（可以唔填）、你有冇親手做過、語言、邊篇指南、時間、你對呢條批註嘅幾個選擇，仲有批註嘅編號。",
+              "批註會一直留住，直到佢收入指南、俾你或者守書人刪除，或者服務結束。可唔可以收入指南，由你另外揀。",
+              "傳出批註之後，會俾你睇一次私人刪除命令，淨係得嗰次。請存好：邊個有佢，邊個就可以刪走呢條批註。網站只係留低入面條鎖匙嘅指紋。",
+              "唔見咗條命令，就淨係可以[喺 GitHub 提出要求]({lost})。咁樣要有 GitHub 帳戶，而且人人睇到，所以唔好寫私人嘅嘢。",
+              "你刪除批註之後，會留低一條唔公開嘅簡短紀錄，留 {receipt} 日：批註編號、邊篇指南、啲字嘅指紋、當初准唔准再用、傳出同刪除嘅時間，同埋用緊邊個版本嘅條款。刪除要過一陣先會處處生效。人哋已經抄走嘅，或者已經收入指南嘅，唔會跟住刪走。",
+              "同一個網絡連線每日最多傳 {writes} 條批註。為咗計數，網站用你嘅 IP 位址、日期同一條密鑰計出一個代碼，喺你最後一條批註之後將代碼同次數留 {rate} 個鐘。位址本身唔會記低。",
+              "完整條款喺 [/margin](/margin)，係英文嘅。"
+            ]
+          },
+          {
+            "h": "承載呢個網站嘅公司",
+            "p": [
+              "Mindicraft 由 Cloudflare 承載。同任何主機一樣，每個請求都經過佢，所以佢睇到你嘅 IP 位址、你要睇邊頁，同埋瀏覽器自己報上嘅資料。佢留低乜、留幾耐，由 Cloudflare 自己講明：[佢嘅私隱政策](https://www.cloudflare.com/privacypolicy/)（英文）。",
+              "Cloudflare 仲喺本站嘅回應加咗一行，請瀏覽器喺開唔到本站頁面嗰陣話返俾 Cloudflare 知。有啲瀏覽器會照做，報告入面有嗰頁嘅網址。[Cloudflare 嘅說明喺呢度](https://developers.cloudflare.com/network-error-logging/)（英文）。"
+            ]
+          },
+          {
+            "h": "有嘢想問",
+            "p": [
+              "暫時未有可以私下寫信嘅地址。可以去[呢個項目嘅 GitHub 頁](https://github.com/cambridgetcg/mindicraft/issues)問，嗰度寫嘅一切都係公開嘅。",
+              "呢頁喺{as_of}對照網站嘅程式碼核對過。"
+            ]
+          }
+        ],
+        "keys": {
+          "mindicraft-theme": "「night」（夜讀）或者「day」（日間），你撳過夜讀掣之後先有。",
+          "mindicraft.learning-state/1": "打開學習系統之後，你揀嘅目標指南，同你標記過嘅指南。可以喺[佢嗰頁](/yue/system/)匯出或者清除。",
+          "mindicraft.learning-mode/1": "學習系統係開住定係安靜。",
+          "mindicraft-offline/": "存低嘅副本，你撳過存低之後先有：書頁、語言、版本同存低嘅時間。打開副本嘅係一個小程式 /sw.mjs。兩樣都可以喺[關於副本嗰頁](/yue/offline/)刪除。"
+        }
+      }
+    },
+    "es": {
+      "locale": "es",
+      "gap": " ",
+      "foot": { "offline": "Copia guardada", "privacy": "Privacidad" },
+      "box": {
+        "title": "Ten este libro a mano cuando falle la conexión",
+        "text": "Con un toque guardas en este navegador el libro entero en español: todas las guías, el buscador y la ayuda para incendios forestales, que está en inglés. Nada se guarda hasta que lo pulsas.",
+        "save": "Guardar este libro para leerlo sin conexión (unos {size} MB)",
+        "about": "Qué es una copia guardada",
+        "plain": "El libro entero como texto sin formato (unos {text} MB)",
+        "cannot": "Este navegador no puede guardar el libro aquí. Algunas ventanas privadas y navegadores antiguos no lo permiten. Aun así puedes descargar el texto o imprimir las fichas que quieras."
+      },
+      "ui": {
+        "stop": "Parar",
+        "meter": "Cuánto se ha descargado",
+        "fetching": "Descargando el libro. No cierres esta página.",
+        "writing": "Guardándolo. No cierres esta página.",
+        "saved": "Listo. Ahora activa el modo avión y abre una guía para ver que funciona.",
+        "here": "El libro está guardado en este navegador: edición del {date}.",
+        "none": "No hay ninguna copia guardada en este navegador.",
+        "newest": "Es la edición más reciente.",
+        "newer": "Hay una edición más nueva, del {date}. Tu copia sigue igual hasta que la renueves.",
+        "renew": "Renovar la copia (unos {size} MB)",
+        "unasked": "Ahora no se pudo comprobar si hay una edición más nueva.",
+        "kept": "Tu copia anterior, edición del {date}, sigue aquí y sigue entera.",
+        "row": "{language}: edición del {date} ({edition}), guardada el {saved}, unos {disk} MB.",
+        "due": "{shelf}: su revisión vale hasta el {due}.",
+        "past": "{shelf}: su revisión venció el {due}. Consulta fuentes oficiales cuando puedas.",
+        "remove": "Borrar esta copia ({language})",
+        "sure": "¿Borrar la copia guardada ({language})? Para volver a guardarla necesitas conexión.",
+        "removed": "Borrada.",
+        "lasting": "Tu navegador ha aceptado conservar lo guardado aquí aunque falte espacio.",
+        "fleeting": "Tu navegador puede borrar lo guardado aquí si falta espacio.",
+        "trouble": {
+          "offline": "mindicraft.com no respondió, así que no se guardó nada.",
+          "cut": "La descarga se cortó antes de tener el libro entero, así que no se guardó nada de ella.",
+          "stopped": "Parado. No se guardó nada.",
+          "room": "No hay espacio libre suficiente para el libro, que necesita unos {disk} MB. No se guardó nada. Libera espacio y vuelve a intentarlo.",
+          "blocked": "Este navegador no permitió guardar el libro. Pasa en ventanas privadas y donde los sitios no pueden conservar datos.",
+          "busy": "Otra ventana está guardando el libro ahora."
+        }
+      },
+      "marks": {
+        "edition": "Leído de tu copia guardada, edición del {date}.",
+        "about": "Sobre esta copia",
+        "live": "Probar la página en línea",
+        "past": "{shelf}: la revisión de esta parte de tu copia venció el {due}. Consulta fuentes oficiales cuando puedas.",
+        "unsure": "El reloj de este dispositivo marca un día anterior a esta copia, así que la copia no puede saber si la revisión de «{shelf}» ha vencido. Vale hasta el {due}."
+      },
+      "missing": {
+        "title": "Esta página no está en tu copia guardada",
+        "text": "La página en línea no llegó: no hay conexión o es muy lenta. Esto es lo que tienes aquí.",
+        "home": "Primera página",
+        "again": "Probar otra vez la página en línea"
+      },
+      "page": {
+        "title": "La copia guardada de este libro",
+        "description": "Qué contiene la copia de Mindicraft para leer sin conexión, qué partes caducan y cómo guardarla, renovarla, conservarla y borrarla.",
+        "lede": "Puedes tener el libro entero en este navegador y leerlo sin conexión. Esta página dice qué contiene la copia y de cuándo es.",
+        "script": "Para guardar hace falta script, y aquí está desactivado. El texto sin formato de más abajo funciona sin él.",
+        "in_title": "Qué contiene",
+        "in": [
+          "Las {guides} guías de los {shelves} estantes, en español, enteras, con sus advertencias.",
+          "El buscador de la primera página y el Sistema de aprendizaje.",
+          "Esta página y la página de privacidad."
+        ],
+        "shelf_in": "{shelf}, en inglés.",
+        "shelf_own": "{shelf}.",
+        "out": "No contiene las otras salas, las notas que los lectores dejan en el margen ni los otros idiomas. Cada idioma se guarda desde su propia primera página.",
+        "dates_title": "Qué partes tienen fecha",
+        "dates": "Esta página pertenece a la edición del {date}. Las guías no caducan; cada una muestra un código de edición que cambia cuando cambian sus palabras. Estas partes sí tienen fecha:",
+        "date_review": "{shelf}: revisión del {reviewed}, válida hasta el {due}.",
+        "date_season": "La temporada que viene, en la primera página: el pronóstico vale hasta el {due}.",
+        "after": "Pasada su fecha, esa parte se puede seguir leyendo en la copia, con un aviso arriba. Consulta fuentes oficiales cuando puedas.",
+        "how_title": "Cuando lees la copia",
+        "how": [
+          "Mientras haya conexión verás la página en línea, aunque tengas una copia guardada.",
+          "Si el sitio no responde en unos segundos, verás la página guardada. Una línea arriba lo dice y da la fecha de la edición.",
+          "Si una página no está en la copia, lo dice y te lleva a lo que sí está."
+        ],
+        "renew_title": "Renovar y borrar",
+        "renew": "La primera página y esta te avisan cuando hay una edición más nueva. Nada cambia hasta que lo pulsas, y la copia vieja se queda hasta que la nueva está entera. Borrar elimina la copia al momento. Con la última copia se va también el pequeño programa que la abre.",
+        "keep_title": "Asegúrate de tenerla cuando haga falta",
+        "keep": [
+          "Pruébala ahora: activa el modo avión y abre el libro.",
+          "Pon esta página en la pantalla de inicio para encontrarla sin buscar. Ábrela desde allí una vez mientras tengas conexión. Si entonces dice que no hay ninguna copia, guárdala otra vez desde allí.",
+          "En un iPhone o iPad, abre el libro de vez en cuando. Safari borra lo que guardó un sitio [tras siete días de uso sin visitarlo](https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/).",
+          "No la guardes en una ventana privada: se pierde al cerrarla.",
+          "El papel no necesita batería. Cada guía tiene un botón que imprime su ficha. Imprime las que querrías tener en el cajón."
+        ],
+        "plain_title": "El libro como texto sin formato",
+        "plain": "Un solo archivo con todas las guías, enteras, para cualquier aparato y cualquier impresora. Puedes copiarlo a una memoria USB o enviárselo a un vecino. Descárgalo mientras tengas conexión: no forma parte de la copia guardada."
+      },
+      "text": {
+        "edition": "Edición del {date}. La más reciente está en {url}",
+        "whole": "Aquí está cada guía entera, con sus advertencias. Lee las advertencias antes de empezar. Si una guía nombra otras que hay que aprender primero, sus advertencias también cuentan.",
+        "known": "Las guías se escribieron a partir de la tradición y se comprobaron leyendo, no con las manos, salvo que una guía diga otra cosa.",
+        "marks": "V·1 es la primera guía del estante V.",
+        "wrap": "Cada párrafo es una sola línea larga, para que cualquier pantalla o impresora la parta a su medida.",
+        "contents": "Contenido",
+        "review": "Revisión del {reviewed}, válida hasta el {due}. Pasado ese día, considera vencida la revisión de esta parte y consulta fuentes oficiales cuando puedas.",
+        "above": "más arriba en este archivo",
+        "known_label": "Cómo se sabe",
+        "end": "Fin del libro."
+      },
+      "privacy": {
+        "title": "Privacidad",
+        "description": "Qué guarda Mindicraft, dónde y por cuánto tiempo: nada por leer, unas pocas opciones en tu propio navegador y notas que son públicas.",
+        "lede": "Sin cuentas, sin seguimiento, sin analítica. Esta página explica qué significa eso, punto por punto.",
+        "choose": "Esta página en cuatro idiomas",
+        "sections": [
+          {
+            "h": "Leer",
+            "p": [
+              "Para leer no hace falta cuenta ni nombre. Las páginas no llevan analítica ni publicidad. No ponen cookies y no cargan nada del servidor de otra empresa.",
+              "Los enlaces a otros sitios se abren solo cuando los pulsas. Allí valen las reglas de esos sitios."
+            ]
+          },
+          {
+            "h": "Lo que se queda en tu navegador",
+            "p": ["Unas pocas cosas se guardan en tu navegador con estos nombres. Ninguna se nos envía."],
+            "keys": true,
+            "after": ["Para quitarlo todo de una vez, borra los datos de este sitio en los ajustes del navegador. Las guías se leen igual sin ello."]
+          },
+          {
+            "h": "Guardar el libro",
+            "p": [
+              "Cuando pulsas guardar, la página descarga el libro en un solo archivo. Mientras haya una copia guardada, la primera página y [la página sobre la copia](/es/offline/) piden además un archivo pequeño, para ver si hay una edición más nueva. Esa petición muestra el idioma del libro y nada de lo que lees."
+            ]
+          },
+          {
+            "h": "Notas en el margen",
+            "p": [
+              "Debajo de cada guía puedes dejar una nota. La nota es pública en cuanto la envías, para personas y para programas.",
+              "Con ella son públicos el nombre que diste, si diste alguno; si tus propias manos han hecho ese oficio; el idioma; la guía; la hora; lo que elegiste sobre la nota; y un número que pertenece a la nota.",
+              "Se queda hasta que se integre en la guía, hasta que tú o un guardián la retire, o hasta que el servicio termine. Que pueda integrarse en la guía es otra decisión tuya.",
+              "Al enviar una nota se te muestra una sola vez una orden privada de retirada. Guárdala: quien la tenga puede retirar la nota. El sitio conserva solo una huella de la clave que contiene.",
+              "Si la pierdes, queda [una petición en GitHub]({lost}). Requiere una cuenta de GitHub y todos pueden leerla, así que no pongas nada privado.",
+              "Cuando retiras una nota queda durante {receipt} días un registro breve que no es público: el número de la nota, la guía, una huella de sus palabras, si podía reutilizarse, cuándo se envió y se retiró, y qué condiciones valían. La retirada puede tardar un poco en verse en todas partes. Lo que otros hayan copiado, o lo que ya esté en una guía, no se retira con ella.",
+              "Una misma conexión puede enviar como mucho {writes} notas al día. Para contarlas, el sitio crea un código a partir de tu dirección IP, la fecha y una clave secreta. Conserva el código y la cuenta durante {rate} horas después de tu última nota. La dirección en sí no se anota.",
+              "Las condiciones completas están en [/margin](/margin), en inglés."
+            ]
+          },
+          {
+            "h": "La empresa que aloja el sitio",
+            "p": [
+              "Cloudflare sirve Mindicraft. Como cualquier alojamiento, atiende cada petición, así que ve tu dirección IP, la página que pides y lo que tu navegador dice de sí mismo. Qué conserva, y por cuánto tiempo, le toca decirlo a Cloudflare: [su política de privacidad](https://www.cloudflare.com/privacypolicy/) (en inglés).",
+              "Cloudflare añade además una línea a las respuestas de este sitio que pide a los navegadores que le avisen cuando no se pudo llegar a una página. Algunos lo hacen. Ese aviso nombra la página. [Cloudflare lo explica aquí](https://developers.cloudflare.com/network-error-logging/) (en inglés)."
+            ]
+          },
+          {
+            "h": "Preguntas",
+            "p": [
+              "Todavía no hay una dirección privada a la que escribir. [La página del proyecto en GitHub](https://github.com/cambridgetcg/mindicraft/issues) admite preguntas, y todo lo que se escribe allí es público.",
+              "Esta página se comprobó con el código del sitio el {as_of}."
+            ]
+          }
+        ],
+        "keys": {
+          "mindicraft-theme": "«night» (noche) o «day» (día), una vez que pulsas el botón Noche.",
+          "mindicraft.learning-state/1": "la guía que elegiste como meta y las que marcaste, si activaste el Sistema de aprendizaje. Puedes exportarlas o borrarlas en [su página](/es/system/).",
+          "mindicraft.learning-mode/1": "si el Sistema de aprendizaje está activo o en silencio.",
+          "mindicraft-offline/": "la copia guardada del libro, una vez que pulsas guardar: sus páginas, su idioma, su edición y cuándo la guardaste. La abre un pequeño programa, /sw.mjs. Puedes borrar ambos en [la página sobre la copia](/es/offline/)."
+        }
+      }
+    }
+  }
+}
