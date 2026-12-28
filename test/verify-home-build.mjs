@@ -7,6 +7,7 @@ import './verify-pages-build.mjs';
 import './verify-look-build.mjs';
 import './verify-offline-build.mjs';
 import './verify-emblems-build.mjs';
+import './verify-scripts-build.mjs';
 
 const REPO = dirname(dirname(fileURLToPath(import.meta.url)));
 const GUIDE = join(REPO, 'guide');

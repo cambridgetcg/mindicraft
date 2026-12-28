@@ -109,6 +109,14 @@ Frontier pages load no learning client, the Surface manifest remains within its
 eight-resource bound, and the browser script has no write request, bearer,
 telemetry, timer, notification, or unsafe HTML sink.
 
+It also runs the scripts. `test/verify-scripts-build.mjs` opens every finished
+page in a stand-in for a browser (`test/stand-in-page.mjs`, plain Node, no
+dependency) and uses each control once: the search, the night switch, the
+season's date check, the print button, the margin box and the Castle map. A
+script that does not parse, or that misspells a name, stops the verify. The
+stand-in knows only what the pages use today. When a script asks it something
+new, it stops and says what is missing: add that there.
+
 ## How the pieces connect
 
 `/patterns/` draws the existing prerequisite graph at domain scale and places
