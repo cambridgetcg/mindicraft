@@ -70,6 +70,8 @@ the whole thing — content, builder, and site.
 - `offline-ui.mjs` — saves the book in the browser when the reader presses, and
   renews or removes it.
 - `sw.mjs` — the service worker that opens the saved copy. It writes nothing.
+- `sw-off.mjs` — the worker that takes every saved copy away, and then itself.
+  The build puts it in the place of `sw.mjs` when saving is switched off.
 - `xenia-worker.js` — the thin worker in front of the static files: JSON at a
   page's own address, typed refusals, the season on the day it is read, and
   the public margin.
@@ -639,12 +641,27 @@ the constants in `xenia-worker.js`. What it says about Cloudflare was seen on
 the live site on the day in `as_of` in `offline-words.json`: read the site's
 answers again before moving that day.
 
-**Taking the worker back.** A reader's browser asks for `/sw.mjs` again on
-visits, and the site sends it `no-cache`. It ends in `.mjs` because the live
+**Taking the worker back.** A reader's browser asks for `/sw.mjs` again as they
+open pages, and the site sends it `no-cache`. It ends in `.mjs` because the live
 site was seen to send `.mjs` files to be checked each time and `.css` to be kept
 for four hours. If a bad one ever ships, do not delete the file: a missing file
-leaves the old worker in place. Publish one that calls `self.skipWaiting()` when
-it installs and `self.registration.unregister()` when it activates.
+leaves the old worker in place.
+
+To mend it, publish a mended `sw.mjs`. The readers keep their copies.
+
+To take the whole feature away, copies and all:
+
+1. In `guide/offline.mjs`, change `export const SAVING = true;` to `false`.
+2. From `guide/`: `npm run verify && npx wrangler pages deploy dist --project-name=mindicraft`.
+   This needs its signed reviews, like every build.
+3. `curl https://mindicraft.com/sw.mjs` should now show `sw-off.mjs`.
+
+The save box is then off the pages, `/{lang}/offline/` and the privacy page say
+that saving is switched off, and the plain text stays. A reader's browser removes
+their copy and the worker after the next page they open with a connection. In
+Chrome a broken worker that let no page through was gone by the second page.
+Leave it so: someone may come back after months. Change it to `true` to bring
+the feature back.
 
 After a change here, try it in a real Chrome. It saves, stops the server, cuts a
 download half way, turns the clock past a review date, and more:

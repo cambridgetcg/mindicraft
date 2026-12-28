@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 
-import { bookText, copyDoor, dayIn, packCopy, plainText, prepareOfflineWords, privacyPage, reviewedShelves } from '../guide/offline.mjs';
+import { COPY_NAME, bookText, copyDoor, copyPage, dayIn, editionLine, packCopy, plainText, prepareOfflineWords, privacyPage, reviewedShelves } from '../guide/offline.mjs';
 import worker, { MARGIN_KEEPS } from '../guide/xenia-worker.js';
 import { SITE, browser } from './stand-in-browser.mjs';
 import { standInPage } from './stand-in-page.mjs';
@@ -448,6 +448,36 @@ test('notes, data, downloads and other sites pass by untouched', async () => {
   assert.deepEqual(asked, []);
 });
 
+// ---------- taking it all away ----------
+
+test('the worker that takes the feature away leaves no copy, no worker, and other sites\' caches alone', async () => {
+  const off = browser({ copies: { ...one, 'zh/e/2': { files: filesOf('HALF') } }, site: live(), worker: 'sw-off.mjs' });
+  assert.deepEqual(Object.keys(off.heard).sort(), ['activate', 'install'], 'no page waits for it');
+  await off.start();
+  assert.deepEqual(off.names(), ['someone-else']);
+  assert.deepEqual(off.did, ['took over', 'left']);
+  const stuck = browser({ copies: one, broken: true, worker: 'sw-off.mjs' });
+  await assert.rejects(stuck.start(), /could not be opened/u);
+  assert.deepEqual(stuck.did, ['took over', 'left'], 'it leaves, whatever becomes of the caches');
+  assert.ok(read('sw-off.mjs').includes(`'${COPY_NAME}'`));
+});
+
+test('with saving switched off, the pages say so and offer no box', () => {
+  for (const code of codes) {
+    const words = source.languages[code];
+    const about = { words, code, home: 'Home', box: '<aside data-copy></aside>', date: 'D', counts: {}, shelves: [], season: null };
+    const off = copyPage({ ...about, saving: false });
+    assert.ok(off.includes(words.page.off) && off.includes(`/${code}/mindicraft-${code}.txt`), code);
+    assert.ok(!off.includes('data-copy') && !off.includes(words.page.renew) && !off.includes(words.page.plain_apart), code);
+    const on = copyPage({ ...about, saving: true });
+    assert.ok(on.includes('data-copy') && on.includes(words.page.plain_apart) && !on.includes(words.page.off), code);
+    const keys = Object.keys(words.privacy.keys);
+    const privacy = (saving) => privacyPage({ words, code, home: 'Home', keys, facts: { ...MARGIN_KEEPS, as_of: source.as_of }, saving });
+    assert.ok(privacy(false).includes(words.page.off) && !privacy(false).includes('/sw.mjs'), code);
+    assert.ok(privacy(true).includes('/sw.mjs') && !privacy(true).includes(words.page.off), code);
+  }
+});
+
 // ---------- the headers, and the privacy page ----------
 
 test('the site sends the worker fresh, and keeps the raw files out of search', async () => {
@@ -469,7 +499,7 @@ test('the privacy page names exactly the keys it is given', () => {
   const words = source.languages.es;
   const keys = Object.keys(words.privacy.keys);
   const facts = { ...MARGIN_KEEPS, as_of: source.as_of };
-  const html = privacyPage({ words, code: 'es', home: 'Inicio', keys, facts });
+  const html = privacyPage({ words, code: 'es', home: 'Inicio', keys, facts, saving: true });
   for (const key of keys) assert.ok(html.includes(`<code>${key}</code>`), key);
   assert.ok(html.includes(dayIn('es', source.as_of)) && html.includes(`${MARGIN_KEEPS.receipt} días`));
   assert.throws(() => privacyPage({ words, code: 'es', home: '', keys: [...keys, 'mindicraft-new'], facts }), /must name exactly/u);

@@ -65,6 +65,7 @@
         "description": "What is in the offline copy of Mindicraft, how old it can get, and how to save, renew, keep and remove it.",
         "lede": "You can keep the whole book in this browser and read it with no connection. This page says what the copy holds and how old it is.",
         "script": "Saving needs script, and script is off here. The plain text below works without it.",
+        "off": "Saving the book in the browser is switched off for now. If you had saved a copy, it is removed when you open a page here with a connection, together with the program that opened it. To keep the book, take the plain text.",
         "in_title": "What is in it",
         "in": [
           "All {guides} guides on {shelves} shelves, in English, whole, with their warnings.",
@@ -86,7 +87,7 @@
           "A page that is not in the copy says so, and leads to what is."
         ],
         "renew_title": "Renewing and removing",
-        "renew": "The first page and this page tell you when a newer edition is out. Nothing changes until you press, and the old copy stays until the new one is whole. Removing deletes the copy at once. With the last copy goes the small program that opens it.",
+        "renew": "The first page and this page tell you when a newer edition is out. Your copy does not change until you press, and it stays until the new one is whole. Removing deletes the copy at once. With the last copy goes the small program that opens it. If saving ever has to be switched off, the site removes saved copies too, when you next open a page with a connection.",
         "keep_title": "Make sure it is there when you need it",
         "keep": [
           "Try it now: turn on airplane mode and open the book.",
@@ -96,7 +97,8 @@
           "Paper needs no battery. Every guide has a button that prints its card. Print the ones you would want in the drawer."
         ],
         "plain_title": "The book as plain text",
-        "plain": "One file with every guide, whole, for any device and any printer. It can be copied to a memory stick or sent to a neighbour. Fetch it while you are online: it is not part of the saved copy."
+        "plain": "One file with every guide, whole, for any device and any printer. It can be copied to a memory stick or sent to a neighbour. Fetch it while you are online.",
+        "plain_apart": "It is not part of the saved copy."
       },
       "text": {
         "edition": "Edition of {date}. The newest is at {url}",
@@ -131,6 +133,7 @@
           },
           {
             "h": "Saving the book",
+            "saving": true,
             "p": [
               "When you press save, the page fetches the book as one file. While a copy is saved, the first page and [the page about the copy](/en/offline/) also fetch one small file, to see whether a newer edition is out. That request shows the language of the book, and nothing about what you read."
             ]
@@ -234,6 +237,7 @@
         "description": "Mindicraft 离线副本里有什么，会不会过时，怎样保存、更新、留住和删除。",
         "lede": "你可以把整本书存在这个浏览器里，没有网络也能读。这一页说明副本里有什么，是哪天的版本。",
         "script": "保存副本要用到脚本，而这里的脚本是关着的。下面的纯文本不需要脚本。",
+        "off": "把书存进浏览器的功能暂时关掉了。如果你以前存过副本，联网打开本站任何一页时，副本和打开它的程序都会一起删掉。想留一份书，请下载纯文本。",
         "in_title": "里面有什么",
         "in": [
           "{shelves} 个书架上的全部 {guides} 篇指南，中文，完整，连同注意事项。",
@@ -255,7 +259,7 @@
           "副本里没有的页面，会直接告诉你没有，并带你去看有的内容。"
         ],
         "renew_title": "更新和删除",
-        "renew": "有了新版本，首页和这一页会告诉你。你不按，什么都不会变；新副本存完整之前，旧副本一直留着。按删除，副本马上就没了；最后一份删掉时，打开副本用的那一小段程序也一起删掉。",
+        "renew": "有了新版本，首页和这一页会告诉你。你不按，副本就不会变；新副本存完整之前，旧副本一直留着。按删除，副本马上就没了；最后一份删掉时，打开副本用的那一小段程序也一起删掉。万一哪天必须关掉保存功能，你下次联网打开本站页面时，存下的副本也会被删掉。",
         "keep_title": "怎样保证用得上",
         "keep": [
           "现在就试：打开飞行模式，再打开这本书。",
@@ -265,7 +269,8 @@
           "纸不用电。每篇指南都有打印卡片的按钮，把想留在抽屉里的先打印出来。"
         ],
         "plain_title": "整本书的纯文本",
-        "plain": "一个文件，装着每一篇完整的指南，什么设备、什么打印机都能用，也可以拷进 U 盘，或者发给邻居。请在有网络时下载，它不在离线副本里。"
+        "plain": "一个文件，装着每一篇完整的指南，什么设备、什么打印机都能用，也可以拷进 U 盘，或者发给邻居。请在有网络时下载。",
+        "plain_apart": "它不在离线副本里。"
       },
       "text": {
         "edition": "{date}的版本。最新版本在 {url}",
@@ -300,6 +305,7 @@
           },
           {
             "h": "保存这本书",
+            "saving": true,
             "p": [
               "你按下保存时，页面会把整本书作为一个文件下载。存有副本期间，首页和[关于副本的那一页](/zh/offline/)还会取一个很小的文件，看看有没有新版本。这个请求只看得出是哪种语言的书，看不出你读了什么。"
             ]
@@ -403,6 +409,7 @@
         "description": "Mindicraft 離線副本入面有乜、會唔會過時，同埋點樣存低、更新、留住同刪除。",
         "lede": "你可以將成本書存喺呢個瀏覽器，冇網都睇到。呢頁講副本入面有乜，係邊日嘅版本。",
         "script": "存副本要用腳本，但呢度嘅腳本熄咗。下面嘅純文字唔使腳本都用到。",
+        "off": "將本書存入瀏覽器嘅功能暫時熄咗。如果你以前存過副本，有網嗰陣打開本站任何一頁，份副本同用嚟打開佢嘅程式就會一齊刪走。想留返本書，請下載純文字。",
         "in_title": "入面有乜",
         "in": [
           "{shelves} 個書架上面全部 {guides} 篇指南，廣東話，完整，連埋要小心嘅嘢。",
@@ -424,7 +431,7 @@
           "副本冇嘅頁，會直接話你知冇，再帶你去睇有嘅嘢。"
         ],
         "renew_title": "更新同刪除",
-        "renew": "有新版本，主頁同呢頁會話你知。你唔撳，乜都唔會變；新副本未存齊之前，舊副本會一直留住。撳刪除，份副本即刻冇咗；刪到最後一份，用嚟打開副本嘅小程式都會一齊刪走。",
+        "renew": "有新版本，主頁同呢頁會話你知。你唔撳，份副本就唔會變；新副本未存齊之前，舊副本會一直留住。撳刪除，份副本即刻冇咗；刪到最後一份，用嚟打開副本嘅小程式都會一齊刪走。萬一有日要熄咗呢個功能，你下次有網打開本站嘅頁，存低嘅副本都會俾網站刪走。",
         "keep_title": "點樣確保用得著",
         "keep": [
           "而家就試：開飛行模式，再打開本書。",
@@ -434,7 +441,8 @@
           "紙唔使電。每篇指南都有掣印卡，想放喺櫃桶嘅，趁早印定。"
         ],
         "plain_title": "成本書嘅純文字",
-        "plain": "一個檔案，裝晒每一篇完整嘅指南，乜機、乜打印機都用到，亦可以抄入 USB 手指，或者傳俾鄰居。請喺有網嗰陣下載，佢唔喺離線副本入面。"
+        "plain": "一個檔案，裝晒每一篇完整嘅指南，乜機、乜打印機都用到，亦可以抄入 USB 手指，或者傳俾鄰居。請喺有網嗰陣下載。",
+        "plain_apart": "佢唔喺離線副本入面。"
       },
       "text": {
         "edition": "{date}嘅版本。最新版本喺 {url}",
@@ -469,6 +477,7 @@
           },
           {
             "h": "將本書存低",
+            "saving": true,
             "p": [
               "你撳存低嗰陣，頁面會將成本書當一個檔案下載。有副本嘅時候，主頁同[關於副本嗰頁](/yue/offline/)仲會攞一個好細嘅檔案，睇吓有冇新版本。呢個請求只係睇得出係邊種語言嘅書，睇唔出你讀過乜。"
             ]
@@ -572,6 +581,7 @@
         "description": "Qué contiene la copia de Mindicraft para leer sin conexión, qué partes caducan y cómo guardarla, renovarla, conservarla y borrarla.",
         "lede": "Puedes tener el libro entero en este navegador y leerlo sin conexión. Esta página dice qué contiene la copia y de cuándo es.",
         "script": "Para guardar hace falta JavaScript, y aquí está desactivado. El texto sin formato de más abajo funciona sin él.",
+        "off": "Por ahora no se puede guardar el libro en el navegador. Si habías guardado una copia, se borra cuando abres aquí una página con conexión, junto con el programa que la abría. Para conservar el libro, descarga el texto sin formato.",
         "in_title": "Qué contiene",
         "in": [
           "Las {guides} guías de los {shelves} estantes, en español, enteras, con sus advertencias.",
@@ -593,7 +603,7 @@
           "Si una página no está en la copia, lo dice y te lleva a lo que sí está."
         ],
         "renew_title": "Renovar y borrar",
-        "renew": "La página de inicio y esta te avisan cuando hay una edición más nueva. No cambia nada hasta que pulses el botón, y la copia vieja se queda hasta que la nueva esté entera. Borrar elimina la copia al momento. Con la última copia se va también el pequeño programa que la abre.",
+        "renew": "La página de inicio y esta te avisan cuando hay una edición más nueva. Tu copia no cambia hasta que pulses el botón, y se queda hasta que la nueva esté entera. Borrar elimina la copia al momento. Con la última copia se va también el pequeño programa que la abre. Si algún día hay que desactivar esta función, el sitio borrará también las copias guardadas, la próxima vez que abras una página con conexión.",
         "keep_title": "Asegúrate de tenerla cuando haga falta",
         "keep": [
           "Pruébala ahora: activa el modo avión y abre el libro.",
@@ -603,7 +613,8 @@
           "El papel no necesita batería. Cada guía tiene un botón que imprime su ficha. Imprime las que querrías tener en el cajón."
         ],
         "plain_title": "El libro como texto sin formato",
-        "plain": "Un solo archivo con todas las guías, enteras, para cualquier aparato y cualquier impresora. Puedes copiarlo a una memoria USB o enviárselo a un vecino. Descárgalo mientras tengas conexión: no forma parte de la copia guardada."
+        "plain": "Un solo archivo con todas las guías, enteras, para cualquier aparato y cualquier impresora. Puedes copiarlo a una memoria USB o enviárselo a un vecino. Descárgalo mientras tengas conexión.",
+        "plain_apart": "No forma parte de la copia guardada."
       },
       "text": {
         "edition": "Edición del {date}. La más reciente está en {url}",
@@ -638,6 +649,7 @@
           },
           {
             "h": "Guardar el libro",
+            "saving": true,
             "p": [
               "Cuando pulsas guardar, la página descarga el libro en un solo archivo. Mientras haya una copia guardada, la página de inicio y [la página sobre la copia](/es/offline/) piden además un archivo pequeño, para ver si hay una edición más nueva. Esa petición muestra el idioma del libro y nada de lo que lees."
             ]

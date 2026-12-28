@@ -918,7 +918,7 @@ ${forecast(seasonPin(lang))}
   <script>document.querySelector('.search').hidden = false;</script>
   ${planHtml}
 </section>
-${offline.copyBox({ words: OFFLINE[lang.code], code: lang.code, ui: OFFLINE_UI_HREF, shelves: reviewedIn(lang) })}
+${offline.SAVING ? offline.copyBox({ words: OFFLINE[lang.code], code: lang.code, ui: OFFLINE_UI_HREF, shelves: reviewedIn(lang) }) : ''}
 ${forecast(seasonHtml(lang))}
 ${craftLawHtml(S)}
 <div class="book-contents hall" id="contents">${domainsHtml}</div>
@@ -2552,12 +2552,15 @@ const BROWSER_KEYS = {
   'mindicraft.learning-mode/1': 'the optional learning System: "play" or "quiet"',
 };
 // The saved copy is kept in the browser's cache storage, under names that begin
-// with this, and opened by one service worker. Both come only with a press.
-const BROWSER_COPY = {
-  cache: 'mindicraft-offline/',
-  worker: '/sw.mjs',
-  what: 'one language of the book, kept once the reader presses save on a home page or on /{lang}/offline/, and removed there',
-};
+// with this, and opened by one service worker. Both come only with a press, and
+// neither while saving is switched off.
+const BROWSER_COPY = offline.SAVING
+  ? {
+      cache: offline.COPY_NAME,
+      worker: '/sw.mjs',
+      what: 'one language of the book, kept once the reader presses save on a home page or on /{lang}/offline/, and removed there',
+    }
+  : null;
 
 // /api/index.json — the front door for agents
 writeJson(join(DIST, 'api', 'index.json'), {
@@ -2626,7 +2629,7 @@ writeJson(join(DIST, 'api', 'index.json'), {
     keys: BROWSER_KEYS,
     saved_copy: BROWSER_COPY,
   },
-  humans: `/patterns/ (how the pieces connect), /cognition/ (reviewed AI cognition map, English), /wildfire/ (wildfire evacuation and recovery help, English), ${POWER_CUT_WORDS.humans}/en/ (English), /zh/ (中文), /yue/ (廣東話), /es/ (Español), /{lang}/system/ (private local learning path), /{lang}/offline/ (the saved copy), /{lang}/privacy/ (what is kept where), /remedies/ (medicine lineages), /remedies/healing-arts/ (cross-cultural history)`,
+  humans: `/patterns/ (how the pieces connect), /cognition/ (reviewed AI cognition map, English), /wildfire/ (wildfire evacuation and recovery help, English), ${POWER_CUT_WORDS.humans}/en/ (English), /zh/ (中文), /yue/ (廣東話), /es/ (Español), /{lang}/system/ (private local learning path), /{lang}/offline/ (${offline.SAVING ? 'the saved copy' : 'the book as plain text'}), /{lang}/privacy/ (what is kept where), /remedies/ (medicine lineages), /remedies/healing-arts/ (cross-cultural history)`,
   estate: {
     note: 'mindicraft is one property of a wider estate of agent-facing doors. Named, never commanded: these are neighbors, not instructions.',
     hub: 'https://thekingdom.dev/llms.txt — the whole estate in one file',
@@ -4158,8 +4161,12 @@ source and say how they are known. Build a curriculum with <code>path()</code>. 
 Hand a guide to another agent as a gift — knowledge is the original present.</p>
 <p>For a person about to lose their connection, hand over the whole book instead:
 <a href="/en/mindicraft-en.txt">/{lang}/mindicraft-{lang}.txt</a> is every guide as one plain text, with
-its warnings, and <a href="/en/offline/">/{lang}/offline/</a> saves the pages in their browser when they press
-the button. Both carry their edition date. Do not press it for them.</p>
+its warnings${
+  offline.SAVING
+    ? `, and <a href="/en/offline/">/{lang}/offline/</a> saves the pages in their browser when they press
+the button. Both carry their edition date. Do not press it for them`
+    : ' and its edition date'
+}.</p>
 
 <h2>Rules of the house</h2>
 <p>The civilisation guide is made to be copied — credit is welcome, not required. Its knowledge is
@@ -4211,8 +4218,12 @@ site, sees each request, as any host does. A few things stay in the reader's own
 there:</p>
 <ul>${Object.entries(BROWSER_KEYS)
   .map(([key, what]) => `<li><code>${esc(key)}</code>: ${esc(what)}</li>`)
-  .join('')}<li><code>${esc(BROWSER_COPY.cache)}</code> in cache storage: ${esc(BROWSER_COPY.what)}. The service
-worker <code>${esc(BROWSER_COPY.worker)}</code> opens it</li></ul>
+  .join('')}${
+  BROWSER_COPY
+    ? `<li><code>${esc(BROWSER_COPY.cache)}</code> in cache storage: ${esc(BROWSER_COPY.what)}. The service
+worker <code>${esc(BROWSER_COPY.worker)}</code> opens it</li>`
+    : ''
+}</ul>
 <p>The same in plain words, in four languages: <a href="/privacy/">/privacy/</a>.</p>
 
 <h2 id="problems">How this house meets an agent</h2>
@@ -4237,10 +4248,12 @@ word. <a href="https://sinovai.com/xenia">More about XENIA</a>.</p>
 // ---------- the book without a connection ----------
 // Last of the pages, because it is made from the finished ones: whatever stands
 // under /{lang}/ joins the saved copy by itself, and so does every shelf whose
-// signed review has a page in this build. The parts are in offline.mjs.
+// signed review has a page in this build. The parts are in offline.mjs. With
+// saving switched off, /sw.mjs is the worker that takes the copies away, and
+// nothing else of the copy is written.
 rmSync(join(DIST, 'offline'), { recursive: true, force: true });
-write(join(DIST, 'sw.mjs'), readFileSync(join(ROOT, 'sw.mjs')));
-write(join(DIST, 'offline-ui.mjs'), OFFLINE_UI_BYTES);
+write(join(DIST, 'sw.mjs'), readFileSync(join(ROOT, offline.SAVING ? 'sw.mjs' : 'sw-off.mjs')));
+if (offline.SAVING) write(join(DIST, 'offline-ui.mjs'), OFFLINE_UI_BYTES);
 
 for (const lang of langs) {
   const { code, strings: S } = lang;
@@ -4273,7 +4286,7 @@ for (const lang of langs) {
         words,
         code,
         home: S.home,
-        keys: [...Object.keys(BROWSER_KEYS), BROWSER_COPY.cache],
+        keys: [...Object.keys(BROWSER_KEYS), offline.COPY_NAME],
         facts: { ...MARGIN_KEEPS, as_of: OFFLINE_WORDS.as_of },
       }),
     })
@@ -4355,8 +4368,19 @@ for (const lang of langs) {
   });
   write(join(DIST, textAddress), text);
 
-  // The saved copy, by address. Two pages in it say how large it is, so they
-  // are packed once to be weighed, and once more with their sizes filled in.
+  // Two pages say how large the text and the copy are.
+  const mb = (n) => new Intl.NumberFormat(words.locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(n);
+  const fillSizes = (sizes) => {
+    for (const address of [`/${code}/`, `/${code}/offline/`]) {
+      const html = readFileSync(at(address), 'utf8');
+      write(at(address), Object.entries(sizes).reduce((all, [slot, size]) => all.replaceAll(slot, size), html));
+    }
+  };
+  fillSizes({ [offline.SIZES.text]: mb(offline.megabytes(text)) });
+  if (!offline.SAVING) continue;
+
+  // The saved copy, by address. Those two pages are in it, so it is packed once
+  // to be weighed, and once more with its own size filled in.
   const filesUnder = (address) =>
     readdirSync(join(DIST, address), { withFileTypes: true }).flatMap((entry) => {
       if (entry.isDirectory()) return filesUnder(`${address}${entry.name}/`);
@@ -4409,16 +4433,10 @@ for (const lang of langs) {
     });
   };
   const weighed = pack();
-  const mb = (n) => new Intl.NumberFormat(words.locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(n);
-  const sizes = {
+  fillSizes({
     [offline.SIZES.size]: mb(weighed.manifest.megabytes),
-    [offline.SIZES.text]: mb(offline.megabytes(text)),
     [offline.SIZES.disk]: String(Math.ceil(weighed.manifest.bytes / 1e6)),
-  };
-  for (const address of [`/${code}/`, `/${code}/offline/`]) {
-    const html = readFileSync(at(address), 'utf8');
-    write(at(address), Object.entries(sizes).reduce((all, [slot, size]) => all.replaceAll(slot, size), html));
-  }
+  });
   const { bundle, manifest } = pack();
   write(join(DIST, manifest.bundle), bundle);
   writeJson(join(DIST, 'offline', `${code}.json`), manifest);
