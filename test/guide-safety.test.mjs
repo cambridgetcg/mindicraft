@@ -220,7 +220,6 @@ test('a choking baby is held head low, and gets five blows and five pushes on th
     yue: [/一歲以下嘅BB哽親，喊唔出聲又咳唔出/, /面向下放喺你前臂上面/, /個頭要低過個身，用手托實個頭/, /兩塊肩胛骨中間拍五下/, /面向上放喺你大髀上面/, /心口正中又快又夠力咁㩒五下/, /兩隻手圍住佢個胸，用兩隻手指公㩒；或者用一隻手嘅掌根㩒/, /輪住做，做到嗰嚿嘢出返嚟為止/, /千祈唔好㩒BB個肚/],
     es: [/Se atraganta un bebé de menos de un año, y no puede llorar ni toser/, /boca abajo a lo largo de tu antebrazo/, /la cabeza más baja que el cuerpo y sostenida con tu mano/, /Cinco golpes firmes entre los omóplatos/, /boca arriba sobre tus piernas/, /cinco empujones secos en el centro del pecho/, /los dos pulgares, rodeándole el pecho con las manos, o con el talón de una mano/, /cinco y cinco, hasta que salga/, /Nunca le aprietes la barriga a un bebé/],
   };
-  const older = { en: /Choking, over one year old.*five sharp pulls in and up above the navel/, zh: /一岁以上的人噎住了.*肚脐上方往里、往上猛拉五下/, yue: /一歲以上嘅人哽親.*肚臍上面大力向入向上抽五下/, es: /alguien de más de un año.*cinco tirones fuertes hacia adentro y hacia arriba, por encima del ombligo/ };
   const limp = {
     en: [/goes limp while choking/, /Push a baby's chest as above, with both thumbs or the heel of one hand/, /two small breaths after every thirty pushes/],
     zh: [/噎着噎着，人软了下去/, /婴儿的胸口照上面说的按，用两个大拇指或者一只手的掌根/, /每按三十下，就轻轻吹两口气/],
@@ -236,9 +235,56 @@ test('a choking baby is held head low, and gets five blows and five pushes on th
     const places = baby[code].map((words) => line.search(words));
     assert.ok(places.every((place) => place >= 0), `${code}: a part is missing (${places})`);
     assert.deepEqual(places, [...places].sort((a, b) => a - b), `${code}: in the order they are done`);
-    assert.ok(lines.some((text) => older[code].test(text)), `${code}: over one year old`);
     const next = lines.find((text) => limp[code][0].test(text));
     for (const words of limp[code]) assert.match(next ?? '', words, code);
     assert.doesNotMatch(lines.join('\n'), fingers[code], `${code}: two fingers do not press deep enough`);
   }
+});
+
+// Each part in the order it is done. Resuscitation Council UK 2025, NHS and
+// American Red Cross for the arms, the fist, the cough and the doctor; the
+// American Heart Association's 2025 algorithm for chest pulls in pregnancy.
+const inOrder = (line, parts, what) => {
+  assert.ok(line, `${what}: the line is there`);
+  const places = parts.map((words) => line.search(words));
+  assert.ok(places.every((place) => place >= 0), `${what}: a part is missing (${places})`);
+  assert.deepEqual(places, [...places].sort((a, b) => a - b), `${what}: in order`);
+};
+const signOf = (language, words) => front(language, 'staying-well/when-to-get-help', 'steps').split('\n').find((text) => words.test(text));
+
+test('choking over one year old: arms round them, fist above the navel, and never the belly of a pregnant woman', () => {
+  const pulls = {
+    en: [/Choking, over one year old, cannot cough or speak/, /Five hard blows between the shoulder blades/, /put your arms around them from behind/, /your fist just above the navel/, /five sharp pulls in and up/, /five and five, until it clears/, /If she is plainly pregnant, pull straight back on the middle of the chest, never the belly/],
+    zh: [/一岁以上的人噎住了，咳不出来，也说不了话/, /两块肩胛骨中间用力拍五下/, /从背后抱住他/, /一只手握成拳头，顶在肚脐上面一点的地方/, /往里、往上猛拉五下/, /轮流做，直到东西出来/, /看得出怀着孕的，要在胸口正中直直往后猛拉，绝不能勒肚子/],
+    yue: [/一歲以上嘅人哽親，咳唔出又講唔到嘢/, /兩塊肩胛骨中間大力拍背五下/, /由後面攬住佢/, /一隻手揸實拳頭，頂住肚臍上面少少嘅位/, /大力向入向上抽五下/, /輪住做，做到嗰嚿嘢出返嚟為止/, /睇得出懷咗孕嘅，要喺心口正中大力直直向後抽，千祈唔好抽個肚/],
+    es: [/alguien de más de un año, y no puede toser ni hablar/, /Cinco golpes fuertes entre los omóplatos/, /abrázalo por detrás/, /con el puño justo por encima del ombligo/, /cinco tirones fuertes hacia adentro y hacia arriba/, /cinco y cinco, hasta que salga/, /Si se le nota el embarazo, da los tirones rectos hacia atrás, sobre el centro del pecho, nunca sobre la barriga/],
+  };
+  const first = {
+    en: [/Breathing trouble/, /the people there have to act, as below, while someone calls for help/, /If they can still cough, let them cough/, /If you had to act, they must see a doctor afterwards, even if the thing has come out/],
+    zh: [/呼吸出问题/, /马上照下面的做，同时叫人去打电话求助/, /还咳得出来的，就让他咳/, /用过下面这些办法的，过后就算东西已经出来了，也一定要去看医生/],
+    yue: [/唞氣有問題/, /即刻照下面嘅做，同時叫人打電話求救/, /仲咳得出嘅，就由得佢咳/, /用過下面呢啲方法嘅，之後就算嗰嚿嘢已經出返嚟，都一定要去睇醫生/],
+    es: [/Problemas para respirar/, /tienen que actuar, como sigue, mientras alguien llama para pedir ayuda/, /Si todavía puede toser, déjalo toser/, /Si hubo que actuar, después tiene que verlo un médico, aunque ya haya salido lo que se atoró/],
+  };
+  for (const language of languages)
+    for (const parts of [first[language.code], pulls[language.code]]) inOrder(signOf(language, parts[0]), parts, `${language.code} ${parts[0]}`);
+});
+
+test('gasps are not breathing, and the head goes back before a breath goes in', () => {
+  const breath = {
+    en: [/Does not respond, and is not breathing or only gasps; or goes limp/, /two small breaths after every thirty pushes, just enough to lift the chest/, /Before you blow, tip the head back and lift the chin/, /a baby's only a little, face straight up/, /Blow into a baby's mouth and nose together/, /pinch a child's nose shut/],
+    zh: [/叫不醒，也不喘气，或者只是隔一会儿才抽一口气；或者/, /每按三十下，就轻轻吹两口气，看到胸口刚刚起来就够了/, /吹气之前，先让他的头往后仰，托起下巴/, /婴儿只要稍微仰一点，脸朝正上方/, /用嘴把他的嘴和鼻子一起罩住/, /给小孩吹气，要捏紧他的鼻子/],
+    yue: [/嗌極冇反應，又冇呼吸，或者淨係隔一陣先抽一啖氣；或者/, /每㩒三十下，就輕輕吹兩啖氣，見到心口啱啱升起就夠/, /吹氣之前，先將佢個頭向後仰，托高下巴/, /BB就仰少少，塊面向正上方/, /用個口冚住佢個口同個鼻/, /幫細路吹氣，要捏實佢個鼻/],
+    es: [/No responde, y no respira o solo da boqueadas; o se queda flojo/, /cada treinta empujones, dos soplos suaves, lo justo para que suba el pecho/, /Antes de soplar, échale la cabeza hacia atrás y levántale el mentón/, /a un bebé, solo un poco, hasta que la cara mire recto hacia arriba/, /sóplale en la boca y la nariz a la vez/, /a un niño, ciérrale la nariz con los dedos/],
+  };
+  for (const language of languages) inOrder(signOf(language, breath[language.code][0]), breath[language.code], language.code);
+});
+
+test('the line about blood that pours says to press, in every language', () => {
+  const press = {
+    en: [/Blood that pours or spurts/, /get help now, and keep pressing/],
+    zh: [/血往外涌或往外喷/, /马上求助，一直用力压住伤口，手别松开/],
+    yue: [/啲血湧出嚟或者噴出嚟/, /即刻搵人幫手，一路撳住，唔好鬆手/],
+    es: [/Sangre que brota o sale a chorros/, /pide ayuda ya, sin dejar de presionar/],
+  };
+  for (const language of languages) inOrder(signOf(language, press[language.code][0]), press[language.code], language.code);
 });
