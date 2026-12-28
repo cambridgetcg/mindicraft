@@ -444,10 +444,14 @@ test('from the day after, wildfire help says that its review ran out: after the 
   }
 });
 
-test('the words after the review date keep the reader moving in danger, and give no number', () => {
-  assert.match(PAST_REVIEW, /ran out on \{date\}\. In danger, still act on local orders and on the steps below\./u);
-  assert.match(PAST_REVIEW, /official sites it links to\.$/u);
-  assert.doesNotMatch(PAST_REVIEW, /\d|[<>&]/u);
+test('the words after the review date are these and no others', () => {
+  // Nobody signs them, so a change has to be made here too. They may say that the
+  // review ran out and that the steps still hold in danger. They give no number, and
+  // nothing in them may make someone wait.
+  assert.equal(
+    PAST_REVIEW,
+    'The review of this page ran out on {date}. In danger, still act on local orders and on the steps below. For the rest, go by the official sites it links to.'
+  );
 });
 
 test('the wildfire data says on each read whether its review has run out, and keeps every word', async (t) => {

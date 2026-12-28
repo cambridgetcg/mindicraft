@@ -2,13 +2,13 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { mock } from 'node:test';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 import { prepareWildfireHelp } from '../guide/wildfire.mjs';
 import { dayIn } from '../guide/offline.mjs';
 import { PAST_REVIEW } from '../guide/wildfire-frame.mjs';
 import { assertWildfireReading } from '../guide/wildfire-reading.mjs';
-import { WILDFIRE_STEPS } from '../guide/xenia-worker.js';
 
 const REPO = dirname(dirname(fileURLToPath(import.meta.url)));
 const GUIDE = join(REPO, 'guide');
@@ -36,17 +36,40 @@ assert.deepEqual(
   ['schema_version', 'review', 'edition', 'counts', 'links', 'provenance'].sort()
 );
 // The worker reads this on the day the page is opened. It needs the date, the words
-// that go with it, and the places where they go; test/xenia-worker.test.mjs tries it.
+// that go with it, and the places where they go.
 assert.deepEqual(api.review, {
   reviewed_at: source.reviewed_at,
   next_review_due: source.next_review_due,
   past: { en: PAST_REVIEW.replace('{date}', dayIn('en-GB', source.next_review_due)) },
 });
-assert.equal(html.split(WILDFIRE_STEPS).length, 2, 'one place for the notice on the page');
-assert.ok(!html.includes('wildfire-past'), 'and nothing there before the date');
-for (const [name, text] of [['leave-now.txt', leaveNow], ['quick.txt', quick]]) {
-  const last = `\n${source.page_words.top_box.call_elsewhere}\n`;
-  assert.equal(text.split(last).length, 2, `${name}: one place for the notice, after the numbers to call`);
+assert.ok(!html.includes('wildfire-past'), 'and nothing on the page before that date');
+// No build comes after that date, and nobody would see a mistake before a reader does.
+// So the day after it is tried here, on the finished files, through the finished worker:
+// the notice stands after the numbers to call and before the steps, and nothing else
+// has changed.
+{
+  const { default: worker } = await import(pathToFileURL(join(DIST, '_worker.js')));
+  const past = api.review.past.en;
+  const elsewhere = source.page_words.top_box.call_elsewhere;
+  const pages = {
+    '/wildfire/': [html, '<section class="wildfire-path wildfire-path-urgent" id="leave-now">', `<p class="wildfire-past" role="note">${past}</p>\n\n`],
+    '/wildfire/leave-now.txt': [leaveNow, `2. ${source.paths[0].steps[1].text}`, `${past}\n\n`],
+    '/wildfire/quick.txt': [quick, 'The steps are under ', `${past}\n\n`],
+  };
+  const ASSETS = {
+    fetch: async ({ url }) => {
+      const { pathname } = new URL(url);
+      return new Response(pathname === '/api/wildfire/index.json' ? JSON.stringify(api) : pages[pathname][0]);
+    },
+  };
+  mock.timers.enable({ apis: ['Date'], now: Date.parse(source.next_review_due) + 864e5 });
+  for (const [path, [built, steps, notice]] of Object.entries(pages)) {
+    const at = built.indexOf(steps);
+    assert.ok(built.indexOf(elsewhere) > 0 && built.indexOf(elsewhere) < at, `${path}: the numbers to call come before the steps`);
+    const answer = await worker.fetch(new Request(`https://mindicraft.com${path}`), { ASSETS }, {});
+    assert.equal(await answer.text(), built.slice(0, at) + notice + built.slice(at), `${path}: the day after its last day`);
+  }
+  mock.timers.reset();
 }
 assert.deepEqual(api.edition, source);
 assert.deepEqual(api.provenance, {
