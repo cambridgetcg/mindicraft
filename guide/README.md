@@ -664,11 +664,14 @@ Leave it so: someone may come back after months. Change it to `true` to bring
 the feature back.
 
 After a change here, try it in a real Chrome. It saves, stops the server, cuts a
-download half way, turns the clock past a review date, and more:
+download half way, slows the line, turns the clock past a review date, and more:
 
 ```sh
 node test/browse-offline.mjs guide/dist 8823 /some/scratch/folder
 ```
+
+A second `dist`, built with `SAVING` at `false`, can follow as a fourth argument.
+Then it also takes the feature away, from a good worker and from a broken one.
 
 ## Doors in the reader's language
 
