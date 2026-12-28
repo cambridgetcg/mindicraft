@@ -268,10 +268,14 @@ export function copyDoor(page, load) {
         state.hidden = false;
       })
   );
-  worker
-    .getRegistration('/')
-    .then((here) => (here || box.dataset.copyAll !== undefined) && load().then((ui) => ui.show()))
-    .catch(() => {});
+  const look = (always) =>
+    worker
+      .getRegistration('/')
+      .then((here) => (here || always) && load().then((ui) => ui.show()))
+      .catch(() => {});
+  look(box.dataset.copyAll !== undefined);
+  // Back can show this page as it was left, with a copy that is gone by now.
+  page.addEventListener('pageshow', ({ persisted }) => persisted && look(!state.hidden));
 }
 
 // The box on the first page and on the page about the copy. Sizes are filled in

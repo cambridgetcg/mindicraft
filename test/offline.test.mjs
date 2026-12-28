@@ -119,9 +119,12 @@ function pageWith({ worker: here = null, caches = {}, all = false } = {}) {
   for (const name of ['save', 'state', 'cannot'])
     parts[name] = { hidden: true, dataset: { trouble: 'no answer' }, listeners: {}, addEventListener(event, hear) { this.listeners[event] = hear; } };
   const box = { dataset: all ? { copyAll: '' } : {}, querySelector: (selector) => parts[selector.match(/data-copy-(\w+)/u)[1]] };
+  const heard = {};
   return {
     parts,
+    back: (persisted) => heard.pageshow?.({ persisted }),
     page: {
+      addEventListener: (event, hear) => { heard[event] = hear; },
       document: { querySelector: () => box },
       navigator: here === null ? {} : { serviceWorker: { getRegistration: async () => here || undefined } },
       caches,
@@ -149,6 +152,26 @@ test('with a copy here, or on the page about it, the page says so by itself', as
     await tick();
     assert.deepEqual(did, ['show']);
   }
+});
+
+test('a page that Back brings up as it was left looks again whether the copy is here', async () => {
+  const shown = async (options, said) => {
+    const did = [];
+    const { page, parts, back } = pageWith(options);
+    copyDoor(page, async () => ({ show: () => did.push('show') }));
+    await tick();
+    did.length = 0;
+    parts.state.hidden = !said;
+    back(false); // the first showing of every page
+    await tick();
+    assert.deepEqual(did, []);
+    back(true);
+    await tick();
+    return did;
+  };
+  assert.deepEqual(await shown({ worker: false }, true), ['show'], 'it said that a copy is saved, and the last one is gone');
+  assert.deepEqual(await shown({ worker: {} }, false), ['show'], 'a copy was saved on the page after it');
+  assert.deepEqual(await shown({ worker: false }, false), [], 'nothing was said and nothing is here');
 });
 
 test('a browser that cannot save says so, and keeps the button away', () => {

@@ -1,9 +1,10 @@
 // Saving the book in this browser, and what a reader can do with the copy.
 //
 // A home page loads this only when the reader presses save, or when a copy is
-// already here; the page about the copy, /{lang}/offline/, always does. It makes
-// two requests, both to this site: one small file that names the newest edition,
-// and, on a press, the book itself as one file.
+// already here; the page about the copy, /{lang}/offline/, always does. It asks
+// this site for three things and no other site for anything: one small file that
+// names the newest edition and, on a press, the book itself as one file and the
+// program that opens it, /sw.mjs.
 //
 // All or nothing: the book is fetched whole and checked against its digest,
 // written into a cache of its own, and gets its record last. Only then does the
@@ -51,7 +52,8 @@ async function everyCache() {
   for (const name of await caches.keys()) {
     if (!name.startsWith(PREFIX)) continue;
     const record = await caches.match(RECORD, { cacheName: name });
-    found.push({ name, record: record ? await record.json() : null });
+    // A record nobody can read is no record: sw.mjs cannot open that copy either.
+    found.push({ name, record: record ? await record.json().catch(() => null) : null });
   }
   return found.sort((a, b) => ((a.record?.saved_at ?? '') < (b.record?.saved_at ?? '') ? 1 : -1));
 }
@@ -67,7 +69,8 @@ const alone = (work) =>
     : work();
 
 // Clear what a cut-off save left behind, a copy that a newer one replaced, and
-// copies the browser took the opener from: without it no page can be read.
+// copies the browser took the opener from: without it no page can be read. An
+// opener with nothing left to open goes too.
 async function tidy() {
   const seen = new Set();
   const opened = await registration();
@@ -75,6 +78,7 @@ async function tidy() {
     if (record && opened && !seen.has(record.lang)) seen.add(record.lang);
     else await caches.delete(name);
   }
+  if (!seen.size) await opened?.unregister();
 }
 
 // ---------- fetching ----------
@@ -144,14 +148,25 @@ async function write(name, bundle) {
   await put(RECORD, JSON.stringify({ ...bundle.copy, saved_at: new Date().toISOString() }));
 }
 
+// The program that opens the copy comes last, and the line can drop just before
+// it. The browser's own error does not say whether the file did not come or was
+// not allowed, so the site is asked for it too. Only if it comes is it the browser.
 async function opener() {
-  const registered = await navigator.serviceWorker.register('/sw.mjs', { scope: '/', updateViaCache: 'none' });
+  const register = () => navigator.serviceWorker.register('/sw.mjs', { scope: '/', updateViaCache: 'none' });
+  let why = 'offline';
+  const ready = async () => {
+    await register().catch(async () => {
+      if (!(await fetch('/sw.mjs', { cache: 'no-store' }).catch(() => null))?.ok) throw new Trouble('offline');
+      await register();
+    });
+    why = 'blocked';
+    await navigator.serviceWorker.ready;
+  };
   let timer;
   const late = new Promise((_, refuse) => {
-    timer = setTimeout(() => refuse(new Trouble('blocked')), 20_000);
+    timer = setTimeout(() => refuse(new Trouble(why)), 20_000);
   });
-  await Promise.race([navigator.serviceWorker.ready, late]).finally(() => clearTimeout(timer));
-  return registered;
+  await Promise.race([ready(), late]).finally(() => clearTimeout(timer));
 }
 
 // ---------- the two things a reader can press ----------
@@ -196,6 +211,7 @@ async function keep() {
     if (space?.quota && space.quota - space.usage < edition.bytes * 1.5) throw new Trouble('room');
     const bundle = await download(edition, stopping);
     button.hidden = true;
+    meter.hidden = true;
     say(words.writing);
     name = `${PREFIX}${lang}/${edition.edition}/${Date.now()}`;
     await write(name, bundle);
@@ -215,13 +231,14 @@ async function keep() {
     const kind =
       error instanceof Trouble ? error.kind : /quota/i.test(`${error?.name} ${error?.message}`) ? 'room' : 'blocked';
     button.textContent = label;
+    button.hidden = false;
     say(
       fill(words.trouble[kind], { disk: words.disk }),
       before && fill(words.kept, { date: day(before.record.built) })
     );
   } finally {
+    // After a good save show() has set the button already.
     meter.hidden = true;
-    button.hidden = false;
   }
   return true;
 }
@@ -294,7 +311,7 @@ export async function show(news = '') {
   if (!own) {
     button.textContent = words.save;
     button.hidden = false;
-    return say(news, list && words.none);
+    return say(news, list && !all.length && words.none);
   }
   const here = fill(words.here, { date: day(own.record.built) });
   button.hidden = true;
@@ -304,7 +321,9 @@ export async function show(news = '') {
     if (edition.edition === own.record.edition) return say(news, here, list && words.newest);
     button.textContent = fill(words.renew, { size: number(edition.megabytes, 1) });
     button.hidden = false;
-    return say(news, here, fill(words.newer, { date: day(edition.built) }));
+    // The site can also go back to an earlier edition, or build twice in a day.
+    const other = edition.built > own.record.built ? words.newer : words.other;
+    return say(news, here, fill(other, { date: day(edition.built) }));
   } catch {
     return say(news, here, list && words.unasked);
   }
