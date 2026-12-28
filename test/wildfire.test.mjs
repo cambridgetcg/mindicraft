@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
-import { prepareWildfireHelp } from '../guide/wildfire.mjs';
+import { fillWildfireWords, prepareWildfireHelp } from '../guide/wildfire.mjs';
 
 const committed = JSON.parse(
   readFileSync(new URL('../guide/wildfire.json', import.meta.url))
@@ -512,6 +512,72 @@ test('an order to take shelter is followed instead of leaving, and leaving still
     ({ id }) => id !== 'take-shelter'
   );
   assert.throws(() => prepare(outOfOrder), /source\.paths\[0\]\.steps must remain/u);
+});
+
+test('every short word on the page that could kill keeps its exact words', () => {
+  const { page_words: words } = source;
+  for (const group of ['top_box', 'leave_steps', 'text_files', 'limits', 'get_found_page', 'tool_links']) {
+    for (const key of Object.keys(words[group])) {
+      const changed = copy();
+      changed.page_words[group][key] = 'Drive out anyway.';
+      assert.throws(
+        () => prepare(changed),
+        new RegExp(`page_words\\.${group}\\.${key} must remain: `, 'u'),
+        `${group}, ${key}`
+      );
+    }
+  }
+  assert.equal(words.top_box.heading, 'Leave now. Do not finish this page.');
+  assert.equal(words.top_box.shelter_answer, 'Take shelter now.');
+  assert.equal(words.top_box.call, 'Cannot get out? Call now:');
+  assert.equal(words.leave_steps['cannot-leave'], 'Cannot get out.');
+});
+
+test('page words are a closed set, and step numbers and card links lead to real places', () => {
+  for (const [mutate, reason] of [
+    [(words) => { words.labels.extra = 'More words'; }, /labels has unknown field extra/u],
+    [(words) => { delete words.labels.say; }, /labels is missing say/u],
+    [(words) => { words.labels.say = ''; }, /labels\.say must be 1-300 characters/u],
+    [(words) => { words.labels.say = 'Go to step {drive-out}.'; }, /leave-now has no drive-out step/u],
+    [(words) => { words.card_links.canada = 'us-fema-app'; }, /card_links\.canada must be one of the links/u],
+    [(words) => { delete words.card_links.australia; }, /card_links is missing australia/u],
+    [(words) => { words.card_notes = ['global']; }, /card_notes names no region global/u],
+  ]) {
+    const changed = copy();
+    mutate(changed.page_words);
+    assert.throws(() => prepare(changed), reason);
+  }
+  const { text_files: text } = source.page_words;
+  const step = (id) => source.paths[0].steps.findIndex((entry) => entry.id === id) + 1;
+  assert.equal(
+    fillWildfireWords(source, text.shelter),
+    `Told to take shelter, or too late to leave? Go to step ${step('take-shelter')}.`
+  );
+  assert.equal(
+    fillWildfireWords(source, text.cannot_leave),
+    `Cannot get out? Call now, then go to step ${step('cannot-leave')}.`
+  );
+  assert.match(fillWildfireWords(source, text.caught_outside), new RegExp(`step ${step('caught-outside')}\\.$`, 'u'));
+});
+
+test('the lost-person guide opens with these four wildfire warnings, and they are signed', () => {
+  const orders = {
+    en: 'Leave at once, or take shelter if local authorities tell you to.',
+    zh: '立即撤离；如果当地部门要你就地躲避，就照他们说的做。',
+    yue: '即刻撤離；如果當地部門叫你就地避難，就照佢哋講嘅做。',
+    es: 'Sal de inmediato o, si las autoridades locales te lo indican, refúgiate.',
+  };
+  assert.deepEqual(Object.keys(source.page_words.get_found_page), Object.keys(orders));
+  for (const [lang, order] of Object.entries(orders)) {
+    const warning = source.page_words.get_found_page[lang];
+    assert.ok(warning.includes(order), lang);
+    const guide = readFileSync(
+      new URL(`../guide/content/${lang}/begin/get-found.md`, import.meta.url),
+      'utf8'
+    );
+    const [, body] = guide.match(/^---\n[\s\S]*?\n---\n([\s\S]*)$/u);
+    assert.ok(body.trimStart().startsWith(`> ${warning}\n`), `${lang} opens with the signed warning`);
+  }
 });
 
 test('nothing in the edition says to leave people behind or that sealed food is safe', () => {
