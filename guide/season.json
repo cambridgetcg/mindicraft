@@ -65,7 +65,7 @@
             "cold",
             "dry"
           ],
-          "ahead": "The Met Office gives late winter and early spring about double the usual chance of being cold, with snow and ice more likely than normal. El Niño is one reason among several. Milder spells are still likely, and the chance of a cold January is close to normal. On rain the outlooks differ: the Met Office leans dry for the UK as a whole, while the World Meteorological Organization leans wet for northern and central Europe.",
+          "ahead": "The Met Office gives late winter and early spring about double the usual chance of being cold, with snow and ice more likely than normal. El Niño is one reason among several. The chance of a cold January is close to normal, and the month may swing between mild and cold. On rain the outlooks differ: the Met Office leans dry for the UK as a whole, while the World Meteorological Organization leans wet for northern and central Europe.",
           "so_far": "November was the first colder-than-average month since January, and much of England was still in drought as winter began.",
           "sources": [
             {
@@ -140,8 +140,8 @@
             "wet",
             "dry"
           ],
-          "ahead": "This region is split, and the outlooks differ. Until the end of February the ASEAN weather centre expects more rain than normal near the equator, above all in southern Sumatra and western Borneo. Malaysia’s weather service expects less in Perlis, Kedah, Penang, most of Perak, and Sabah: 20 to 40% below average in January and 40 to 60% in February. The World Meteorological Organization leans dry for Southeast Asia as a whole until March.",
-          "so_far": "On 15 December, 47 of the 58 Malaysian dams being watched were at normal levels. Three, in Kedah and Sabah, were at warning level.",
+          "ahead": "This region is split, and some places face both floods and water shortages. Until the end of February the ASEAN weather centre expects more rain than normal near the equator, above all in southern Sumatra and western Borneo. Malaysia’s weather service expects less in Perlis, Kedah, Penang, most of Perak, and Sabah: 20 to 40% below average in January and 40 to 60% in February.",
+          "so_far": "In late December monsoon rain flooded parts of Malaysia’s east coast, above all in Terengganu and Pahang, and thousands of people moved to relief centres. Yet three dams, in Kedah and Sabah, were already at warning level on 15 December.",
           "sources": [
             {
               "name": "ASEAN weather centre, 2 Dec",
@@ -152,8 +152,8 @@
               "url": "https://www.bernama.com/en/general/news.php?id=2650385"
             },
             {
-              "name": "WMO, 22 Dec",
-              "url": "https://wmo.int/media/news/exceptional-el-nino-nears-its-peak-impacts-will-persist-2027"
+              "name": "The Star, 27 Dec",
+              "url": "https://www.thestar.com.my/news/nation/2026/12/27/floods-more-evacuees-in-terengganu-pahang-while-perak-is-hit-again"
             }
           ],
           "guides": [
@@ -217,7 +217,7 @@
             "warm",
             "dry"
           ],
-          "ahead": "From January to March the Bureau of Meteorology expects days and nights very likely warmer than average almost everywhere. Rain is likely to be below average in most of the north, some central regions and parts of the east, and above it in parts of north-east New South Wales and south-east Queensland. The Bureau adds that a strong El Niño does not necessarily mean strong effects on Australia’s weather.",
+          "ahead": "From January to March the Bureau of Meteorology expects days and nights very likely warmer than average almost everywhere. Rain is likely to be below average in most of the north, some central regions and parts of the east, and above it in parts of north-east New South Wales and south-east Queensland. Heavy rain can still fall in the northern wet season. The Bureau adds that a strong El Niño does not necessarily mean strong effects on Australia’s weather.",
           "so_far": "Spring was wet, not dry: rain across the country was 55% above average.",
           "sources": [
             {
@@ -230,7 +230,8 @@
             }
           ],
           "guides": [
-            "carry-and-store-water"
+            "carry-and-store-water",
+            "spot-danger"
           ]
         },
         {
@@ -240,7 +241,7 @@
             "warm"
           ],
           "ahead": "Peru’s El Niño committee, ENFEN, expects rain far above normal along the coast through the southern summer, with new records mainly in the north. Northern rivers should stay very high until March, and those of Lima and Ica rise from January. It expects record heat too. Ecuador’s weather service expects a rainy coast through February, and asks people to watch for floods and landslides.",
-          "so_far": "Ecuador declared a national emergency on 13 December. By 22 December more than 60 people had died and more than 107,000 were affected. Peru declared a health emergency the same day, as rain and heat spread dengue.",
+          "so_far": "Floods have killed many people in Ecuador, which declared a national emergency on 13 December. Peru declared a national health emergency on the same day, as rain and heat spread dengue.",
           "sources": [
             {
               "name": "ENFEN, 14 Dec",
@@ -265,7 +266,7 @@
       "print_title": "Print these cards before you need them",
       "print_lede": "Paper still works when the power and the internet don't. Every guide has a Print this card button.",
       "co_lead": "Power cut at home?",
-      "co_text": "Use a barbecue, camping stove or generator only outdoors, at least 6 metres (20 feet) from windows and doors. Never use one indoors, in a tent or in a garage, never burn charcoal indoors to keep warm, never leave a car engine running in a garage, and never heat your home with a gas oven or hob. They give off carbon monoxide, which you cannot see or smell. A headache, dizziness or feeling sick that eases outside can mean poisoning: get everyone into fresh air, stay out, and get medical help.",
+      "co_text": "Use a barbecue, camping stove or generator only outdoors, at least 6 metres (20 feet) from windows and doors. Never use one indoors, in a tent or in a garage, never burn charcoal indoors, to keep warm or to cook, never leave a car engine running in a garage, and never heat your home with a gas oven or hob. They give off carbon monoxide, which you cannot see or smell. A headache, dizziness or feeling sick that eases outside can mean poisoning: get everyone into fresh air, stay out, and get medical help.",
       "source_line": "El Niño forecast: {outlook}, {published}; next update {next_update}. Each place names its own sources. Mindicraft does not know live conditions. This panel comes down after {check_by} unless it is checked against a newer forecast.",
       "stale": "This forecast was due to be checked by {check_by} and may be out of date. Read the latest from your weather service before relying on it."
     },
@@ -301,7 +302,7 @@
           "leans": [
             "wet"
           ],
-          "ahead": "冬春两季遇上厄尔尼诺，华南沿海的雨水通常比平常年份多。香港天文台预计，12月到2月香港雨量正常至偏多，气温正常至偏高，不过中间仍会有寒冷的日子。下一期季度预报在1月1日前后公布。",
+          "ahead": "冬春两季遇上厄尔尼诺，华南沿海的雨水通常比平常年份多。香港天文台预计，12月到2月香港雨量正常至偏多，气温正常至偏高，不过中间仍会有寒冷的日子。天文台在1月1日前后公布1月到3月的预报，请以最新一期为准。",
           "so_far": "12月9日，香港发出黄色暴雨警告，这是警告设立以来第一次在12月发出。",
           "sources": [
             {
@@ -328,7 +329,7 @@
             "cold",
             "wet"
           ],
-          "ahead": "中国气象局预计，这个冬天全国总体偏暖，雨雪偏多，但冷暖起伏大，寒潮也偏多：到1月上旬为止总体偏冷，1月中旬到2月总体偏暖。北方要防强降雪，南方要防阶段性的低温雨雪冰冻。开春以后，江南、华南的春汛风险也较高。",
+          "ahead": "中国气象局预计，这个冬天全国总体偏暖，雨雪偏多，但冷暖起伏大，寒潮也偏多：到1月上旬为止总体偏冷，1月中旬到2月总体偏暖。北方要防强降雪，南方要防阶段性的低温雨雪冰冻，强度可能接近2024年。开春以后，江南、华南的春汛风险也较高。",
           "so_far": "11月全国降水比常年同期多35.1%，华南西部和西南地区南部的旱情有效缓解。12月19日，广西桂林有102条输电线路覆冰。",
           "sources": [
             {
@@ -348,11 +349,12 @@
         {
           "place": "马来西亚",
           "leans": [
+            "wet",
             "dry",
             "warm"
           ],
-          "ahead": "马来西亚气象局预计，玻璃市、吉打、槟城、霹雳大部分地区和沙巴，1月的雨量会比平均少两到四成，2月少四到六成，热浪、烟霾和缺水的风险随之增加。砂拉越北部和纳闽1月也偏干。东盟气象中心则预计婆罗洲西部雨水偏多，所以各州情况会有出入。",
-          "so_far": "截至12月15日，受监测的58座水坝中，47座水位正常，8座处于戒备水平，3座处于警报水平。",
+          "ahead": "水灾和缺水要同时防。东盟气象中心预计，到2月底，东盟南部仍是雨季，婆罗洲西部雨水偏多。马来西亚气象局则预计，玻璃市、吉打、槟城、霹雳大部分地区和沙巴，1月的雨量会比平均少两到四成，2月少四到六成，热浪、烟霾和缺水的风险随之增加。砂拉越北部和纳闽1月也偏干。",
+          "so_far": "12月下旬东海岸下豪雨，彭亨等四个州发生水灾，有居民疏散。另一方面，截至12月15日，受监测的58座水坝中，已有8座处于戒备水平，3座处于警报水平。",
           "sources": [
             {
               "name": "《东方日报》，12月21日",
@@ -361,9 +363,15 @@
             {
               "name": "东盟气象中心，12月2日",
               "url": "https://asmc.asean.org/asmc-seasonal-outlook/"
+            },
+            {
+              "name": "《东方日报》，12月27日",
+              "url": "https://www.orientaldaily.com.my/news/nation/2026/12/27/873124"
             }
           ],
           "guides": [
+            "spot-danger",
+            "boil-water",
             "carry-and-store-water"
           ]
         },
@@ -422,7 +430,7 @@
           "leans": [
             "warm"
           ],
-          "ahead": "加拿大环境部预计，这个冬天比常年暖，雪少雨多。冰雪时化时冻会更频繁，雨后要小心积水和路面结冰。不列颠哥伦比亚省（卑诗省）南部沿海、安大略省东部和南部、魁北克省东部较可能雨雪偏多，西部内陆偏干。寒流和大雪仍然会有。",
+          "ahead": "加拿大环境部预计，这个冬天比常年暖，雪少雨多。冰雪时化时冻会更频繁，雨后要小心积水和路面结冰。不列颠哥伦比亚省（卑诗省）南部沿海、安大略省东部和南部、魁北克省东部较可能雨雪偏多，西部内陆偏干。冰雪可能提早融化。寒流仍然会有，大雪也仍可能出现。",
           "so_far": "刚过去的秋天，几乎全国各地都比平均暖，许多地方偏干，雪也少。",
           "sources": [
             {
@@ -444,7 +452,7 @@
             "warm",
             "dry"
           ],
-          "ahead": "澳大利亚气象局预计，1月到3月，几乎全国的白天和夜晚都很可能比平均热。北部大部分地区、中部一些地区和东部部分地区较可能少雨，新南威尔士州东北部和昆士兰州东南部的部分地区较可能多雨。该局提醒，强厄尔尼诺不一定给澳大利亚带来强烈影响。",
+          "ahead": "澳大利亚气象局预计，1月到3月，几乎全国的白天和夜晚都很可能比平均热。北部大部分地区、中部一些地区和东部部分地区较可能少雨，新南威尔士州东北部和昆士兰州东南部的部分地区较可能多雨。北部正值雨季，仍可能下大雨。该局提醒，强厄尔尼诺不一定给澳大利亚带来强烈影响。",
           "so_far": "刚过去的春天（9月到11月）其实不旱，全国雨量比平均多55%。",
           "sources": [
             {
@@ -457,7 +465,8 @@
             }
           ],
           "guides": [
-            "carry-and-store-water"
+            "carry-and-store-water",
+            "spot-danger"
           ]
         },
         {
@@ -466,7 +475,7 @@
             "cold",
             "dry"
           ],
-          "ahead": "英国气象局估计，冬末春初偏冷的可能性约为平常的两倍，下雪和结冰也比平常更可能，厄尔尼诺只是其中一个原因。中间仍很可能有比较暖的日子，单看1月，偏冷的可能性和平常差不多。雨水方面说法不一：英国气象局认为全国整体偏干，世界气象组织认为欧洲北部和中部偏湿。",
+          "ahead": "英国气象局估计，冬末春初偏冷的可能性约为平常的两倍，下雪和结冰也比平常更可能，厄尔尼诺只是其中一个原因。单看1月，偏冷的可能性和平常差不多，月内可能时暖时冷。雨水方面说法不一：英国气象局认为全国整体偏干，世界气象组织认为欧洲北部和中部偏湿。",
           "so_far": "11月是1月以来第一个比平均冷的月份。入冬时，英格兰许多地方仍然干旱。",
           "sources": [
             {
@@ -491,7 +500,7 @@
       "print_title": "在需要之前，先把这些卡打印出来",
       "print_lede": "停电、断网的时候，纸还能用。每篇指南都有“打印这张卡”按钮。",
       "co_lead": "在家停电？",
-      "co_text": "烧烤炉、卡式炉、露营炉和发电机只能在户外使用，并离门窗至少 6 米。不要在室内、帐篷里或车库里使用，也不要在屋里烧炭盆取暖；不要在车库里让汽车一直发动着，也不要用燃气灶或烤箱取暖。它们会产生一氧化碳，看不见，也闻不到。如果头痛、头晕、恶心，到户外后有所好转，可能是一氧化碳中毒（俗称煤气中毒）：让所有人马上到室外呼吸新鲜空气，先别回去，并尽快就医。",
+      "co_text": "烧烤炉、卡式炉、露营炉和发电机只能在户外使用，并离门窗至少 6 米。不要在室内、帐篷里或车库里使用，也不要在屋里用炭火取暖或做饭；不要在车库里让汽车一直发动着，也不要用燃气灶或烤箱取暖。它们会产生一氧化碳，看不见，也闻不到。如果头痛、头晕、恶心，到户外后有所好转，可能是一氧化碳中毒（俗称煤气中毒）：让所有人马上到室外呼吸新鲜空气，先别回去，并尽快就医。",
       "source_line": "厄尔尼诺预测来源：{outlook}，{published}；下次更新：{next_update}。各地的来源写在各条里。Mindicraft 不掌握实时情况。除非对照较新的预测重新核对，本栏会在{check_by}之后撤下。",
       "stale": "这则预测应在{check_by}之前重新核对，可能已经过时。依据它行动之前，请先查看当地气象部门的最新预报。"
     },
@@ -527,7 +536,7 @@
           "leans": [
             "wet"
           ],
-          "ahead": "冬春兩季撞正厄爾尼諾，華南沿岸嘅雨水通常多過平時。天文台預計，12月到2月香港雨量正常至偏多，氣溫正常至偏高，不過中間仲會有寒冷嘅日子。下一期季度預報會喺1月1日前後公布。",
+          "ahead": "冬春兩季撞正厄爾尼諾，華南沿岸嘅雨水通常多過平時。天文台預計，12月到2月香港雨量正常至偏多，氣溫正常至偏高，不過中間仲會有寒冷嘅日子。天文台喺1月1日前後公布1月到3月嘅預報，請以最新一期為準。",
           "so_far": "12月9日，天文台發出黃色暴雨警告，係設立暴雨警告以嚟第一次喺12月發出。12月3日，天文台總部錄得28.9度，係12月嘅最高紀錄。",
           "sources": [
             {
@@ -567,7 +576,7 @@
             "cold",
             "wet"
           ],
-          "ahead": "中國氣象局預計，今個冬天內地整體偏暖、雨雪偏多，但係忽冷忽熱，寒潮亦偏多：到1月上旬都偏冷，1月中到2月就偏暖。北方要防大雪，南方要防一陣陣嘅低溫、雨雪同結冰。返鄉或者北上之前，睇定當地嘅天氣同交通消息。",
+          "ahead": "中國氣象局預計，今個冬天內地整體偏暖、雨雪偏多，但係忽冷忽熱，寒潮亦偏多：到1月上旬都偏冷，1月中到2月就偏暖。北方要防大雪，南方要防一陣陣嘅低溫、雨雪同結冰，強度可能接近2024年。返鄉或者北上之前，睇定當地嘅天氣同交通消息。",
           "so_far": "12月19日，廣西桂林有102條輸電線路結冰。",
           "sources": [
             {
@@ -587,11 +596,12 @@
         {
           "place": "馬來西亞同新加坡",
           "leans": [
+            "wet",
             "dry",
             "warm"
           ],
-          "ahead": "馬來西亞氣象局預計，玻璃市、吉打、檳城、霹靂大部分地方同沙巴，1月雨量會比平均少兩至四成，2月少四至六成，熱浪、煙霞同缺水嘅風險都會高咗。東盟氣象中心就預計婆羅洲西部會多雨，所以各州未必一樣。新加坡氣象署就話，12月到3月，厄爾尼諾同新加坡嘅雨量關係唔大。",
-          "so_far": "截至12月15日，馬來西亞監測緊嘅58個水塘入面，47個水位正常，8個要戒備，3個去到警報水平。",
+          "ahead": "水浸同缺水要一齊防。東盟氣象中心預計，到2月底，東盟南部仲係雨季，赤道附近好多地方雨水偏多，婆羅洲西部最明顯。馬來西亞氣象局就預計，玻璃市、吉打、檳城、霹靂大部分地方同沙巴，1月雨量會比平均少兩至四成，2月少四至六成，熱浪、煙霞同缺水嘅風險都會高咗。",
+          "so_far": "12月下旬馬來西亞東岸落豪雨，彭亨等四個州水浸，有居民要疏散。另一方面，截至12月15日，監測緊嘅58個水塘入面，已經有8個要戒備，3個去到警報水平。",
           "sources": [
             {
               "name": "《東方日報》（馬來西亞），12月21日",
@@ -602,11 +612,13 @@
               "url": "https://asmc.asean.org/asmc-seasonal-outlook/"
             },
             {
-              "name": "新加坡氣象署",
-              "url": "https://www.weather.gov.sg/climate-el-la/"
+              "name": "《東方日報》（馬來西亞），12月27日",
+              "url": "https://www.orientaldaily.com.my/news/nation/2026/12/27/873124"
             }
           ],
           "guides": [
+            "spot-danger",
+            "boil-water",
             "carry-and-store-water"
           ]
         },
@@ -615,7 +627,7 @@
           "leans": [
             "warm"
           ],
-          "ahead": "加拿大環境部預計，今個冬天會暖過平時，落雪少咗，落雨多咗。融完又結冰嘅情況會密啲，落完雨要小心水浸同路面結冰。卑詩省南岸、安省東部同南部、魁北克省東部較大機會多雨雪，西部內陸就偏乾。寒流同大雪一樣會有。",
+          "ahead": "加拿大環境部預計，今個冬天會暖過平時，落雪少咗，落雨多咗。融完又結冰嘅情況會密啲，落完雨要小心水浸同路面結冰。卑詩省南岸、安省東部同南部、魁北克省東部較大機會多雨雪，西部內陸就偏乾。冰雪可能提早融化。寒流一樣會有，大雪亦仲有可能。",
           "so_far": "啱啱過咗嘅秋天，差唔多全國都暖過平均，好多地方偏乾，雪亦少。",
           "sources": [
             {
@@ -637,7 +649,7 @@
             "cold",
             "dry"
           ],
-          "ahead": "英國氣象局估計，冬末春初偏凍嘅機會大約係平時嘅兩倍，落雪同結冰都比平時易發生，厄爾尼諾只係其中一個原因。中間好大機會仲有暖啲嘅日子，單計1月，偏凍嘅機會同平時差唔多。雨水方面講法唔同：英國氣象局睇全國偏乾，世界氣象組織睇歐洲北部同中部偏濕。",
+          "ahead": "英國氣象局估計，冬末春初偏凍嘅機會大約係平時嘅兩倍，落雪同結冰都比平時易發生，厄爾尼諾只係其中一個原因。單計1月，偏凍嘅機會同平時差唔多，個月入面可能時暖時凍。雨水方面講法唔同：英國氣象局睇全國偏乾，世界氣象組織睇歐洲北部同中部偏濕。",
           "so_far": "11月係1月以嚟第一個凍過平均嘅月份。入冬嗰陣，英格蘭好多地方仲乾旱緊。",
           "sources": [
             {
@@ -686,7 +698,7 @@
             "warm",
             "dry"
           ],
-          "ahead": "澳洲氣象局預計，1月到3月，差唔多全國嘅日頭同夜晚都好大機會熱過平均。北部大部分地方、中部一啲地方同東部部分地方較大機會少雨，新南威爾士州東北同昆士蘭州東南有啲地方就較大機會多雨。佢哋亦提醒，強厄爾尼諾唔一定對澳洲有強烈影響。",
+          "ahead": "澳洲氣象局預計，1月到3月，差唔多全國嘅日頭同夜晚都好大機會熱過平均。北部大部分地方、中部一啲地方同東部部分地方較大機會少雨，新南威爾士州東北同昆士蘭州東南有啲地方就較大機會多雨。北部正值雨季，一樣可以落大雨。佢哋亦提醒，強厄爾尼諾唔一定對澳洲有強烈影響。",
           "so_far": "啱啱過咗嘅春天（9月到11月）其實唔旱，全國雨量比平均多55%。",
           "sources": [
             {
@@ -699,14 +711,15 @@
             }
           ],
           "guides": [
-            "carry-and-store-water"
+            "carry-and-store-water",
+            "spot-danger"
           ]
         }
       ],
       "print_title": "未用得著之前，先印好呢幾張卡",
       "print_lede": "停電、冇網嘅時候，紙仲用得。每篇指南都有「印呢張卡」掣。",
       "co_lead": "屋企停電？",
-      "co_text": "燒烤爐、露營爐、卡式爐同發電機只可以喺戶外用，仲要離門窗最少 6 米。唔好喺室內、帳篷入面或者車房用，唔好喺屋企燒炭取暖，唔好喺車房度開住汽車引擎，亦唔好用煤氣爐、石油氣爐或者焗爐嚟取暖。佢哋會產生一氧化碳，睇唔到，亦聞唔到。如果頭痛、頭暈、想嘔，一出到戶外就好返啲，可能係一氧化碳中毒：即刻帶所有人出去透氣，唔好返入去，盡快求醫。",
+      "co_text": "燒烤爐、露營爐、卡式爐同發電機只可以喺戶外用，仲要離門窗最少 6 米。唔好喺室內、帳篷入面或者車房用，唔好喺屋入面用炭爐取暖或者煮嘢食，唔好喺車房度開住汽車引擎，亦唔好用煤氣爐、石油氣爐或者焗爐嚟取暖。佢哋會產生一氧化碳，睇唔到，亦聞唔到。如果頭痛、頭暈、想嘔，一出到戶外就好返啲，可能係一氧化碳中毒：即刻帶所有人出去透氣，唔好返入去，盡快求醫。",
       "source_line": "厄爾尼諾預測來源：{outlook}，{published}；下次更新：{next_update}。每個地方嘅來源都寫喺嗰條入面。Mindicraft 唔知道實時情況。除非對照較新嘅預測再核對，呢欄會喺{check_by}之後撤走。",
       "stale": "呢個預測應該喺{check_by}之前再核對，可能已經過時。信佢之前，請先睇吓當地天文台或者氣象部門嘅最新預報。"
     },
@@ -743,7 +756,7 @@
             "wet",
             "warm"
           ],
-          "ahead": "El ENFEN mantiene la alerta de El Niño costero y calcula que este verano superará en intensidad a otros eventos extraordinarios. Prevé lluvias muy superiores a lo normal, con nuevos récords sobre todo en la costa norte, y ríos muy crecidos de Tumbes a Lambayeque hasta marzo y, desde enero, también en Lima e Ica. El calor también marcaría récords, y un mar más alto y con olas fuertes puede inundar las playas más planas. Su próximo comunicado está previsto para el 30 de diciembre.",
+          "ahead": "El ENFEN mantiene la alerta de El Niño costero y calcula que este verano superará en intensidad a otros eventos extraordinarios. Prevé lluvias muy superiores a lo normal, con nuevos récords sobre todo en la costa norte, y ríos muy crecidos de Tumbes a Lambayeque hasta marzo y, desde enero, también en Lima e Ica. El calor también marcaría récords, y un mar más alto y con olas fuertes puede inundar las playas más planas. El ENFEN anunció otro comunicado para el 30 de diciembre: busca siempre el más reciente.",
           "so_far": "A comienzos de diciembre había cientos de distritos en emergencia por lluvias e inundaciones. El 13 de diciembre se declaró la emergencia sanitaria en todo el país por el dengue.",
           "sources": [
             {
@@ -788,7 +801,7 @@
             "wet"
           ],
           "ahead": "El INAMHI prevé que siga lloviendo mucho en enero y febrero, por encima de lo normal en amplios sectores. Pide especial vigilancia en Los Ríos, Guayas, Manabí, Esmeraldas, El Oro y Santo Domingo de los Tsáchilas, sobre todo donde ya suele haber inundaciones, desbordes de ríos y deslizamientos.",
-          "so_far": "El país está en emergencia nacional desde el 13 de diciembre. Hasta el 22, la OMM contaba más de 60 muertos y más de 107 000 personas afectadas.",
+          "so_far": "El país está en emergencia nacional desde el 13 de diciembre, por 90 días. Las lluvias han causado inundaciones y deslizamientos mortales, sobre todo en la costa; en Nochebuena y Navidad golpearon Esmeraldas.",
           "sources": [
             {
               "name": "INAMHI, 18 dic.",
@@ -797,6 +810,10 @@
             {
               "name": "OMM, 22 dic.",
               "url": "https://wmo.int/media/news/exceptional-el-nino-nears-its-peak-impacts-will-persist-2027"
+            },
+            {
+              "name": "Infobae, 25 dic.",
+              "url": "https://www.infobae.com/america/america-latina/2026/12/25/al-menos-ocho-muertos-por-aludes-e-inundaciones-en-ecuador-tras-las-lluvias-asociadas-a-el-nino/"
             }
           ],
           "guides": [
@@ -811,7 +828,7 @@
             "dry",
             "warm"
           ],
-          "ahead": "El IDEAM prevé menos lluvia de lo habitual hasta febrero, sobre todo en las regiones Caribe, Andina y Pacífica, y desde enero también en el oriente, con más calor de lo normal. Aun así puede caer algún aguacero fuerte. El Gobierno pide ahorrar agua, energía y gas por lo menos hasta mayo. Hay un precedente: en 1992, El Niño secó los embalses y trajo cortes de luz diarios.",
+          "ahead": "El IDEAM prevé menos lluvia de lo habitual hasta febrero, sobre todo en las regiones Caribe, Andina y Pacífica, y desde enero también en el oriente, con más calor de lo normal y más riesgo de incendios forestales. Aun así puede caer algún aguacero fuerte. El Gobierno pide ahorrar agua, energía y gas por lo menos hasta mayo. Hay un precedente: en 1992, El Niño secó los embalses y trajo cortes de luz diarios.",
           "so_far": "Noviembre fue el mes con mayor déficit de lluvias desde que empezó este episodio. El 9 de diciembre los embalses de energía estaban al 75 %; la meta era llegar al 80 % el día 1.",
           "sources": [
             {
@@ -819,7 +836,7 @@
               "url": "https://www.ideam.gov.co/sala-de-prensa/noticia/fenomeno-de-el-nino-gobierno-nacional-actualiza-el-seguimiento-y-ratifica-la-necesidad-de-ahorro-y"
             },
             {
-              "name": "El Colombiano",
+              "name": "El Colombiano, mayo de 2012",
               "url": "https://www.elcolombiano.com/historico/hace_20_anos_colombia_sufrio_el_apagon-JVEC_180119"
             }
           ],
@@ -833,7 +850,7 @@
             "wet"
           ],
           "ahead": "En Paraguay, el Foro Hidroclimático Nacional espera hasta febrero más lluvia de la habitual en amplias zonas, y el río Paraguay puede seguir por encima de su nivel medio. En Argentina, también hasta febrero, el SMN ve más probable que llueva más de lo normal en el Litoral, Formosa y Chaco, entre otras zonas.",
-          "so_far": "En Nochebuena el río Paraguay superó en Asunción su récord de 1983, y el 27 de diciembre ya estaba en 9,17 metros. El Gobierno ha declarado la catástrofe climática: hay al menos 28 muertos y más de 45 000 familias afectadas.",
+          "so_far": "En Nochebuena el río Paraguay superó en Asunción su récord de 1983 (9,01 metros), y siguió subiendo. Las inundaciones han causado muertes y decenas de miles de evacuados. El 23 de diciembre el Gobierno declaró la catástrofe climática en todo el país, por 120 días.",
           "sources": [
             {
               "name": "La Nación (Paraguay), 22 dic.",
@@ -860,7 +877,7 @@
             "warm",
             "dry"
           ],
-          "ahead": "El Foro del Clima de América Central espera, hasta marzo, una temporada seca mucho más caliente de lo normal. En El Salvador, Panamá y el lado del Pacífico de Guatemala y Costa Rica llovería lo normal, que en estos meses es poco. En casi todo Belice, el norte y el Caribe de Guatemala, y el Caribe de Honduras y de Costa Rica llovería menos. Para Nicaragua no hay pronóstico. La OMM no coincide del todo: también ve más probable que falte lluvia en el sur del istmo.",
+          "ahead": "El Foro del Clima de América Central espera, hasta marzo, una temporada seca mucho más caliente de lo normal. En El Salvador, Panamá y el lado del Pacífico de Guatemala y Costa Rica llovería lo normal, que en estos meses es poco. En casi todo Belice, buena parte del norte y el Caribe de Guatemala, y el Caribe de Honduras y de Costa Rica llovería menos. Podrían aumentar los incendios forestales. Para Nicaragua no hay pronóstico. La OMM no coincide del todo: también ve más probable que falte lluvia en el sur del istmo.",
           "so_far": "La temporada de lluvias fue irregular en el Corredor Seco, y el déficit empeora en partes de El Salvador, Guatemala y Nicaragua. En el canal de Panamá falta agua y se ha restringido el paso.",
           "sources": [
             {
@@ -882,7 +899,7 @@
             "wet"
           ],
           "ahead": "De enero a marzo, la NOAA ve más probable que llueva y nieve más de lo normal en California y buena parte del suroeste, en el centro y el este de la costa del Golfo y en casi toda la costa este. En el norte, lo más probable es un tiempo más templado de lo habitual.",
-          "so_far": "Del 30 de noviembre al 2 de diciembre, un temporal inundó muchas zonas del sur de California. El condado de Ventura fue el que más avisos registró.",
+          "so_far": "Del 30 de noviembre al 2 de diciembre, un temporal inundó muchas zonas del sur de California. El condado de Ventura concentró el mayor número de reportes de inundación.",
           "sources": [
             {
               "name": "NOAA, 17 dic.",
@@ -905,7 +922,7 @@
             "wet"
           ],
           "ahead": "La AEMET da más de un 70 % de probabilidad a que el periodo de enero a marzo esté entre el 20 % más cálido registrado, aunque puede haber días de mucho frío, sobre todo en enero. Ve más probable que llueva más de lo normal en la vertiente atlántica y en Canarias, y menos de lo normal en Baleares. Según su portavoz, es probable que El Niño explique una parte de esa lluvia.",
-          "so_far": "El otoño fue el más cálido desde, al menos, 1869. También fue seco: cayó el 85 % de la lluvia normal.",
+          "so_far": "El otoño fue el más cálido desde, al menos, 1869. También fue seco en conjunto (cayó el 85 % de la lluvia normal), aunque en octubre hubo lluvias torrenciales en el Mediterráneo.",
           "sources": [
             {
               "name": "AEMET, 16 dic.",
@@ -928,7 +945,7 @@
       "print_title": "Imprime estas fichas antes de necesitarlas",
       "print_lede": "El papel sigue sirviendo cuando faltan la luz e internet. Cada guía tiene un botón «Imprimir esta ficha».",
       "co_lead": "¿Apagón en casa?",
-      "co_text": "Usa la barbacoa o parrilla, el hornillo o estufa de camping y el generador solo al aire libre, a no menos de 6 metros de puertas y ventanas. Nunca los uses dentro de casa, en una carpa o tienda de campaña ni en un garaje; no quemes carbón dentro de casa para calentarte, no dejes un vehículo encendido en un garaje, y no calientes la casa con la cocina o el horno de gas. Desprenden monóxido de carbono, que no se ve ni se huele. Si alguien tiene dolor de cabeza, mareo o náuseas que mejoran al salir, puede ser una intoxicación: saca a todos al aire libre, que nadie vuelva a entrar, y busca atención médica.",
+      "co_text": "Usa la barbacoa o parrilla, el hornillo o estufa de camping y el generador solo al aire libre, a no menos de 6 metros de puertas y ventanas. Nunca los uses dentro de casa, en una carpa o tienda de campaña ni en un garaje; nunca quemes carbón ni enciendas un brasero dentro de casa, no dejes un vehículo encendido en un garaje, y no calientes la casa con la cocina o el horno de gas. Desprenden monóxido de carbono, que no se ve ni se huele. Si alguien tiene dolor de cabeza, mareo o náuseas que mejoran al salir, puede ser una intoxicación: saca a todos al aire libre, que nadie vuelva a entrar, y busca atención médica.",
       "source_line": "Pronóstico de El Niño: {outlook}, {published}; próxima actualización: {next_update}. Cada lugar cita sus propias fuentes. Mindicraft no conoce las condiciones en tiempo real. Este aviso se retira después del {check_by} salvo que se revise con un pronóstico más reciente.",
       "stale": "Este pronóstico debía revisarse antes del {check_by} y puede estar desactualizado. Consulta el pronóstico más reciente de tu servicio meteorológico antes de guiarte por él."
     }
