@@ -217,9 +217,10 @@ in order, with every link. A new or moved line needs both files changed, and new
 need a new signature. The warning at the top of `begin/get-found.md` is there too, in
 four languages.
 
-This covers the page inside `<main>`, its title, and its descriptions. It does not
-cover the site's shared header and footer, the style sheet, or what other pages say
-about wildfire.
+This covers the whole page file, with its title, its descriptions, and the site's own
+line above and below it. So a new site name or English footer needs a new signature
+too. It does not cover the look of the page: the build cannot see a line that
+`style.css` hides or paints over, so open the page after every change of style.
 
 ### Reviewing a changed edition
 

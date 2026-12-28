@@ -215,7 +215,8 @@ const PAGE_LOCKS = Object.freeze({
 
 // Headings, labels, and file notes. A person reads them; only the keys are fixed.
 const PAGE_LABELS = Object.freeze([
-  'site_name', 'search_description', 'share_description', 'say', 'step', 'cited', 'source',
+  'site_name', 'site_footer',
+  'search_description', 'share_description', 'say', 'step', 'cited', 'source',
   'checked', 'greeting_above', 'limits_heading', 'choices_spoken', 'choices_heading',
   'path_above', 'needs_heading', 'needs_note', 'official_heading', 'official_site',
   'review_heading', 'review_dates', 'carry_heading', 'carry_card', 'carry_full',
