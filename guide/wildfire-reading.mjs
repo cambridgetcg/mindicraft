@@ -363,6 +363,13 @@ function readPage(html) {
       said.push(`${decode(content)}\n`);
     } else if (tag !== 'title') fail(`cannot read ${whole} in the head`);
   }
+  // A link without words cannot be tapped, and one that never ends takes the next words in.
+  for (const link of body.split(/<a\s[^>]*>/u).slice(1)) {
+    const [inside, after] = link.split('</a>');
+    if (after === undefined || !/[\p{L}\p{N}]/u.test(inside.replaceAll(/<[^>]*>/gu, ''))) {
+      fail(`a link on the page has no words or no end: ${link.slice(0, 60)}`);
+    }
+  }
   for (const [whole, tag, attributes, words] of body.matchAll(HTML)) {
     if (words) said.push(decode(words));
     else if (!TAGS.has(tag)) fail(`cannot read ${whole} on the page`);
@@ -371,7 +378,8 @@ function readPage(html) {
       if (name === 'href') said.push(written(to(decode(value))));
       else if (name === 'id') said.push(written(place(value)));
       else if (name === 'aria-labelledby') said.push(written(namedBy(value)));
-      else if (name === 'aria-label') said.push(`\n${decode(value)}\n`);
+      // Spoken in place of the words that are seen, so a dash alone would silence them.
+      else if (name === 'aria-label' && /\p{L}/u.test(value)) said.push(`\n${decode(value)}\n`);
       else if (name !== 'class' || !CLASSES.test(value)) {
         fail(`${name}="${value}" is not expected on the page`);
       }
