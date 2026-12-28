@@ -10,8 +10,9 @@
 //      reader notes into the MARGINS KV, guarded against floods and giants
 //   5. the season on the day it is read, because a forecast goes stale between
 //      builds: /api/season.json says so, and the pages give the forecast up
-//   6. power cut at home on the day it is read: once its review has run out, the
-//      page, its plain text and its data say so
+//   6. the two emergency shelves, wildfire help and power cut at home, on the day
+//      they are read: once a review has run out, the page, its plain texts and its
+//      data say so
 // Everything not special-cased falls through to the static assets untouched.
 // Reviewed by a three-lens adversarial panel on 2026-07-13; the guards below
 // (body cap, rate caps, slug cache, allSettled, sanitization) are its findings.
@@ -34,7 +35,8 @@ const RESOURCES = {
   '/api/castle/index.json': { reps: ['application/json'], def: 'application/json' },
   '/api/frontier/index.json': { reps: ['application/json'], def: 'application/json' },
   '/api/learning-system.json': { reps: ['application/json'], def: 'application/json' },
-  '/wildfire/': { reps: ['text/html', 'application/json'], def: 'text/html', jsonAsset: '/api/wildfire/index.json' },
+  // Help for people first: whatever shape is asked for, nobody is turned away.
+  '/wildfire/': { reps: ['text/html', 'application/json'], def: 'text/html', jsonAsset: '/api/wildfire/index.json', neverRefuse: true },
   '/api/wildfire/index.json': { reps: ['application/json'], def: 'application/json' },
   '/remedies/': { reps: ['text/html', 'application/json'], def: 'text/html', jsonAsset: '/api/remedies/index.json' },
   '/api/remedies/index.json': { reps: ['application/json'], def: 'application/json' },
@@ -59,8 +61,8 @@ const OPEN_PAGES = {
 const GUIDE_PAGE = /^\/(en|zh|yue|es)\/([a-z0-9-]+)\/([a-z0-9-]+)\/$/;
 const LANGUAGE_HOME = /^\/(en|zh|yue|es)\/$/;
 const POWER_CUT_PAGE = /^\/(en|zh|yue|es)\/power-cut\/$/;
-const POWER_CUT_TEXT = /^\/(en|zh|yue|es)\/power-cut\/quick\.txt$/;
 const POWER_CUT_DATA = '/api/power-cut/index.json';
+const WILDFIRE_DATA = '/api/wildfire/index.json';
 const LEARNING_SYSTEM_PAGE = /^\/(en|zh|yue|es)\/system\/$/;
 export const FRONTIER_TRAIL_IDS = new Set([
   'hands-words-learners',
@@ -948,12 +950,13 @@ async function handleMargin(request, env, url, ctx) {
       });
     }
     if (slug) {
-      if (!SLUG_RE.test(slug))
-        return problem({
+      const noSuchGuide = () =>
+        problem({
           status: 404, code: 'unknown_guide', title: 'No such guide',
           detail: `"${slug.slice(0, 64)}" is not a guide slug.`,
           next_actions: [{ rel: 'discover', href: ORIGIN + '/api/tree.json', method: 'GET', accept: 'application/json', description: 'Every guide and its slug.' }],
         });
+      if (!SLUG_RE.test(slug)) return noSuchGuide();
       const chosen = negotiate(
         request.headers.get('accept'),
         ['application/json'],
@@ -986,6 +989,9 @@ async function handleMargin(request, env, url, ctx) {
         await env.MARGINS.list({ prefix, limit: 1 });
         return strangeCursor();
       }
+      // No notes is a true answer only about a guide that exists. When the list
+      // of guides cannot be read (null), nobody can say that it does not.
+      if (!listed.keys.length && cursor === null && (await slugExists(env, url.origin, slug)) === false) return noSuchGuide();
       const settled = await Promise.allSettled(listed.keys.map((k) => env.MARGINS.get(k.name, 'json')));
       const notes = settled
         .filter((result) => result.status === 'fulfilled')
@@ -1156,53 +1162,104 @@ async function rewritten(page, change) {
 }
 const withoutSeason = (text) => text.replace(SEASON_PIECE, '');
 
-// ---- power cut at home, on the day it is read ----
-// A person signed this page until a date. The next build after it leaves the
-// page out, but there may be no next build. So from the day after, the page and
-// its plain text open with a notice, and the data has a state. The words, and
-// the links to them, stay: in the dark, an old page that says it is old is
-// better than none.
+// ---- the emergency shelves, on the day they are read ----
+// Wildfire help and power cut at home were reviewed until a date. The next build
+// after it stops, or leaves the page out, but there may be no next build. So from
+// the day after, the page and its plain texts carry a notice, and the data has a
+// state. The words, and the links to them, stay: in danger, an old page that says
+// it is old is better than none.
 
 // Where power-cut.mjs leaves room for the notice, under the first heading.
 export const POWER_CUT_MARK = '<!--power-cut-review-->';
+// The wildfire page is signed whole and holds no such mark. Its notice comes after
+// the red box and before the steps, so nobody has to read past it to be told to
+// leave, to take shelter, or whom to call.
+export const WILDFIRE_STEPS = '<section class="wildfire-path wildfire-path-urgent" id="leave-now">';
 
-export function powerCutNow({ schema_version, review, ...rest }, today) {
+// The data of a shelf as it stands today.
+const withState = ({ schema_version, review, ...rest }, today, { current, past }) => {
   const { next_review_due: due } = review;
-  const current = today <= due;
+  const good = today <= due;
   return {
     schema_version,
     review: {
-      state: current ? 'current' : 'past_review',
+      state: good ? 'current' : 'past_review',
       read_on: today,
-      means: current
-        ? `A person has signed this page until ${due}. It is static: it does not know when the power will come back.`
-        : `The review of this page ran out on ${due}. If you repeat it, say so, and go by the official pages it links to.`,
+      means: good ? current(due) : past(due),
       ...review,
     },
     ...rest,
   };
-}
+};
+export const powerCutNow = (data, today) =>
+  withState(data, today, {
+    current: (due) => `A person has signed this page until ${due}. It is static: it does not know when the power will come back.`,
+    past: (due) => `The review of this page ran out on ${due}. If you repeat it, say so, and go by the official pages it links to.`,
+  });
+export const wildfireNow = (data, today) =>
+  withState(data, today, {
+    current: (due) => `The review of this edition runs to ${due}. It is static: it knows no live fire, road, shelter or order. Local orders override it.`,
+    past: (due) =>
+      `The review of this edition ran out on ${due}. If you repeat it, say so. In danger, local orders and its leave-now steps still hold. For the rest, go by the official sites it links to.`,
+  });
 
-// The signed edition this deployment was built with, or null when it has none.
-async function readPowerCut(env, url) {
-  const asset = await env.ASSETS.fetch(new Request(url.origin + POWER_CUT_DATA, { method: 'GET' }));
+const escapeHtml = (text) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const onTop = (notice, text) => `${notice}\n\n${text}`;
+
+// page and text match the addresses of a shelf. Each notice is already filled in
+// by the build, with its date, in review.past.
+const DATED_SHELVES = [
+  {
+    data: POWER_CUT_DATA,
+    page: POWER_CUT_PAGE,
+    text: /^\/(en|zh|yue|es)\/power-cut\/quick\.txt$/,
+    now: powerCutNow,
+    onPage: (notice, html) => html.replace(POWER_CUT_MARK, () => `<p class="power-cut-past" role="note">${escapeHtml(notice)}</p>`),
+    onText: onTop,
+    unreadable: {
+      code: 'power_cut_unreadable',
+      title: 'Help for a power cut could not be read',
+      detail: 'Nothing is known about its review date either. In danger, call the local emergency number.',
+    },
+  },
+  {
+    data: WILDFIRE_DATA,
+    page: /^\/wildfire\/$/,
+    text: /^\/wildfire\/(?:leave-now|quick)\.txt$/,
+    now: wildfireNow,
+    onPage: (notice, html) => html.replace(WILDFIRE_STEPS, (steps) => `<p class="wildfire-past" role="note">${escapeHtml(notice)}</p>\n\n${steps}`),
+    // The same place as on the page: after the numbers to call, before the steps.
+    onText: (notice, text, { edition }) => {
+      const last = `\n${edition?.page_words?.top_box?.call_elsewhere}\n`;
+      return text.includes(last) ? text.replace(last, () => `${last}\n${notice}\n`) : onTop(notice, text);
+    },
+    unreadable: {
+      code: 'wildfire_unreadable',
+      title: 'The wildfire data could not be read',
+      detail:
+        'Nothing is known about its review date either. In danger, follow local orders and call the local emergency number. The first steps are also at /wildfire/leave-now.txt.',
+    },
+  },
+];
+
+// The edition this deployment was built with, or null when it has none.
+async function readShelf(env, url, { data }) {
+  const asset = await env.ASSETS.fetch(new Request(url.origin + data, { method: 'GET' }));
   if (asset.status === 404) return null;
-  if (!asset.ok) throw new Error('the power-cut data could not be read');
+  if (!asset.ok) throw new Error(`${data} could not be read`);
   return asset.json();
 }
 
-async function powerCutAnswer(env, url, path) {
+async function shelfAnswer(env, url, path, shelf) {
   let data;
   try {
-    data = await readPowerCut(env, url);
-    data &&= powerCutNow(data, today());
+    data = await readShelf(env, url, shelf);
+    data &&= shelf.now(data, today());
   } catch {
     return problem({
       status: 503,
-      code: 'power_cut_unreadable',
-      title: 'Help for a power cut could not be read',
+      ...shelf.unreadable,
       retryable: true,
-      detail: 'Nothing is known about its review date either. In danger, call the local emergency number.',
       next_actions: [{ rel: 'retry', href: ORIGIN + path, method: 'GET', accept: 'application/json', description: 'Try again shortly.' }],
     });
   }
@@ -1218,37 +1275,47 @@ async function powerCutAnswer(env, url, path) {
   });
 }
 
-// The notice for one language from the day after the last day, else null. The
-// date cannot change within a deployment, so it is read once. When it cannot be
-// read the page goes out as it is: its footer carries the date.
-const powerCutReviews = new WeakMap();
-async function powerCutNotice(env, url, lang) {
+// A saved copy that was opened asks for its live page once more, to see whether
+// the words have changed (askAgain in sw.mjs). It has already said that its own
+// review ran out. With the notice in this answer the two would always differ, and
+// it would send its reader to a page that says nothing new. Nobody reads this
+// answer; everyone who does read gets the notice.
+const isSavedCopyComparing = ({ headers }) =>
+  headers.get('accept') === 'text/html' && headers.get('sec-fetch-dest') === 'empty' && headers.get('sec-fetch-site') === 'same-origin';
+
+// What has to change in a page of such a shelf from the day after its last day,
+// else null. The date cannot change within a deployment, so it is read once. When
+// it cannot be read the page goes out as it is: its own words carry the date.
+const shelfData = new WeakMap();
+async function noticeFor(env, url, path, shelf) {
+  const kept = shelfData.get(env.ASSETS) ?? new Map();
+  shelfData.set(env.ASSETS, kept);
   try {
-    if (!powerCutReviews.has(env.ASSETS)) powerCutReviews.set(env.ASSETS, (await readPowerCut(env, url))?.review ?? null);
+    if (!kept.has(shelf)) kept.set(shelf, await readShelf(env, url, shelf));
+    const data = kept.get(shelf);
+    if (!data || today() <= data.review.next_review_due) return null;
+    const [, lang = 'en'] = path.match(shelf.page) ?? path.match(shelf.text);
+    const notice = data.review.past[lang];
+    const add = shelf.page.test(path) ? shelf.onPage : shelf.onText;
+    return notice ? (text) => add(notice, text, data) : null;
   } catch {
     return null;
   }
-  const review = powerCutReviews.get(env.ASSETS);
-  return review && today() > review.next_review_due ? review.past[lang] : null;
 }
-const escapeHtml = (text) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const noticeOnPage = (notice) => (text) =>
-  text.replace(POWER_CUT_MARK, () => `<p class="power-cut-past" role="note">${escapeHtml(notice)}</p>`);
-const noticeOnText = (notice) => (text) => `${notice}\n\n${text}`;
+
+const datedShelf = (path) => DATED_SHELVES.find(({ page, text }) => page.test(path) || text.test(path));
 
 // What has to change today in a page that carries a date, or null.
-async function changeFor(env, url, path) {
+async function changeFor(env, url, path, request) {
   if (SEASON_PAGE.test(path)) return (await seasonIsOver(env, url)) ? withoutSeason : null;
-  const [, page] = path.match(POWER_CUT_PAGE) ?? [];
-  const [, plain] = path.match(POWER_CUT_TEXT) ?? [];
-  const notice = page || plain ? await powerCutNotice(env, url, page ?? plain) : null;
-  return notice && (page ? noticeOnPage(notice) : noticeOnText(notice));
+  const shelf = datedShelf(path);
+  return shelf && !isSavedCopyComparing(request) ? noticeFor(env, url, path, shelf) : null;
 }
 
 // Once something has to change, the page is read whole, whatever the reader
 // already has: a 304 would tell a browser to go on showing the old one.
 async function readToday(env, url, path, plain) {
-  const change = await changeFor(env, url, path);
+  const change = await changeFor(env, url, path, plain);
   return change ? rewritten(await env.ASSETS.fetch(new Request(url.origin + path, { method: 'GET' })), change) : env.ASSETS.fetch(plain);
 }
 
@@ -1347,8 +1414,9 @@ const house = {
       if (!chosen) return forRequest(request, notAcceptable(ORIGIN + path));
       if (path === '/api/season.json') return forRequest(request, await seasonAnswer(env, url));
       const assetPath = chosen === 'application/json' ? (res.jsonAsset || path) : path;
-      if (assetPath === POWER_CUT_DATA) return forRequest(request, await powerCutAnswer(env, url, path));
-      const dated = chosen === 'text/html' && (SEASON_PAGE.test(path) || POWER_CUT_PAGE.test(path));
+      const shelf = DATED_SHELVES.find(({ data }) => data === assetPath);
+      if (shelf) return forRequest(request, await shelfAnswer(env, url, path, shelf));
+      const dated = chosen === 'text/html' && (SEASON_PAGE.test(path) || !!datedShelf(path));
       const plain = new Request(url.origin + assetPath, { method: request.method, headers: request.headers });
       const asset = dated ? await readToday(env, url, path, plain) : await env.ASSETS.fetch(plain);
       if (asset.status === 404 && chosen === 'application/json') {
@@ -1370,7 +1438,7 @@ const house = {
     }
 
     // everything else: static assets, with dignity on the way out
-    const dated = POWER_CUT_TEXT.test(path);
+    const dated = !!datedShelf(path);
     const asset = dated ? await readToday(env, url, path, request) : await env.ASSETS.fetch(request);
     if (asset.status === 404) {
       // An advertised API route stays machine-readable even when the named

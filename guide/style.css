@@ -1594,6 +1594,11 @@ html[data-learning-mode="quiet"] .learning-card-mark { display: none !important;
   :root:not([data-theme="day"]) .wildfire-now-actions .wildfire-primary-action { color: #1b100c; }
 }
 :root[data-theme="night"] .wildfire-now-actions .wildfire-primary-action { color: #1b100c; }
+/* xenia-worker.js puts this after the box, from the day after the review date. */
+.wildfire-past {
+  margin: 0 0 1.2rem; padding: 0.7rem 0.9rem; border: 2px solid var(--wildfire-gold);
+  border-radius: 0.55rem; background: var(--panel); font-weight: 650; line-height: 1.5;
+}
 .wildfire-boundary {
   margin: 1.2rem 0 1.6rem; padding: 0.9rem 1rem;
   border: 1px solid var(--line); border-left: 4px solid var(--wildfire-gold);
@@ -1751,6 +1756,7 @@ html[data-learning-mode="quiet"] .learning-card-mark { display: none !important;
   .wildfire-now-call { margin-top: 0.35rem; }
   .wildfire-now-call ul { grid-template-columns: repeat(3, 1fr); gap: 0.2rem 0.4rem; }
   .wildfire-now-call li a { min-height: 0; padding: 0.1rem 0.4rem; }
+  .wildfire-past { margin: 0 0 0.4rem; padding: 0.2rem 0.6rem; line-height: 1.35; break-inside: avoid; }
   .wildfire-path-urgent { break-inside: auto; margin-top: 0.5rem; }
   .wildfire-path-urgent .wildfire-path-heading { padding: 0.35rem 0.8rem; }
   .wildfire-path-urgent .wildfire-path-heading h2 { margin: 0; font-size: 1.15rem; }

@@ -5,7 +5,10 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { prepareWildfireHelp } from '../guide/wildfire.mjs';
+import { dayIn } from '../guide/offline.mjs';
+import { PAST_REVIEW } from '../guide/wildfire-frame.mjs';
 import { assertWildfireReading } from '../guide/wildfire-reading.mjs';
+import { WILDFIRE_STEPS } from '../guide/xenia-worker.js';
 
 const REPO = dirname(dirname(fileURLToPath(import.meta.url)));
 const GUIDE = join(REPO, 'guide');
@@ -30,8 +33,21 @@ const digest = `sha256:${createHash('sha256').update(sourceBytes).digest('hex')}
 assert.equal(api.schema_version, 'mindicraft.wildfire-api/1');
 assert.deepEqual(
   Object.keys(api).sort(),
-  ['schema_version', 'edition', 'counts', 'links', 'provenance'].sort()
+  ['schema_version', 'review', 'edition', 'counts', 'links', 'provenance'].sort()
 );
+// The worker reads this on the day the page is opened. It needs the date, the words
+// that go with it, and the places where they go; test/xenia-worker.test.mjs tries it.
+assert.deepEqual(api.review, {
+  reviewed_at: source.reviewed_at,
+  next_review_due: source.next_review_due,
+  past: { en: PAST_REVIEW.replace('{date}', dayIn('en-GB', source.next_review_due)) },
+});
+assert.equal(html.split(WILDFIRE_STEPS).length, 2, 'one place for the notice on the page');
+assert.ok(!html.includes('wildfire-past'), 'and nothing there before the date');
+for (const [name, text] of [['leave-now.txt', leaveNow], ['quick.txt', quick]]) {
+  const last = `\n${source.page_words.top_box.call_elsewhere}\n`;
+  assert.equal(text.split(last).length, 2, `${name}: one place for the notice, after the numbers to call`);
+}
 assert.deepEqual(api.edition, source);
 assert.deepEqual(api.provenance, {
   source: 'guide/wildfire.json',
@@ -286,6 +302,13 @@ for (const name of ['top', 'foot', 'wildfire-choices', 'wildfire-now-actions']) 
   const places = html.match(new RegExp(`class="(?:[^"]* )?${name}(?: [^"]*)?"`, 'gu'));
   assert.equal(places?.length, 1, `one place for the class ${name}`);
 }
+// And each holds only what paper can do without: buttons that jump down the page, and
+// the list of paths. A number to call or a step inside one would be missing on paper.
+assert.match(html, /<div class="wildfire-now-actions">(?:\s*<a (?:class="wildfire-primary-action" )?href="#[a-z-]+">[^<]*<\/a>)+\s*<\/div>/u);
+assert.match(
+  html,
+  /<nav class="wildfire-choices"[^>]*>\s*<h2>[^<]*<\/h2>\s*<div>(?:\s*<a (?:class="urgent" )?href="#[a-z-]+">\s*<strong>[^<]*<\/strong><span>[^<]*<\/span>\s*<\/a>)+\s*<\/div>\s*<\/nav>/u
+);
 assert.match(style, /min-height: 3\.1rem/u);
 // A style sheet can print words and numbers too: in any quoted string, with escaped
 // letters, from a variable, a picture, a font, or a second sheet. Only the door on the

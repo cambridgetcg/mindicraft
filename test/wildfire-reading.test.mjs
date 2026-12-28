@@ -116,6 +116,12 @@ test('nothing hides outside the main part, in the head, in a class, or in a clos
   }
   // The style sheet hides .sr-only from everyone who can see.
   refuses('html', '<p>Take shelter now.</p>', '<p class="wildfire-now-shelter sr-only">Take shelter now.</p>', /is not expected/u);
+  // It prints words of its own beside the doors on other pages ("Open now →"), and the
+  // frame's classes are the frame's.
+  for (const name of ['wildfire-entry', 'wildfire-home-door', 'wildfire-past', 'top', 'foot', 'brand']) {
+    refuses('html', '<p>Take shelter now.</p>', `<p class="wildfire-path ${name}">Take shelter now.</p>`, /is not expected/u);
+  }
+  assert.doesNotThrow(() => check({ html: files.html.replace('<p>Take shelter now.</p>', '<p class="wildfire-path urgent">Take shelter now.</p>') }));
   // A link holds words, a spoken name has words, and both end where they should.
   const shelter = '<a href="#leave-now-take-shelter">';
   refuses('html', shelter, `${shelter}</a>`, /a link on the page has no words or no end/u);

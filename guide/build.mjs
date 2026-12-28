@@ -41,6 +41,7 @@ import { prepareRemedies } from './remedies.mjs';
 import { SEARCH_SOURCE, foldText } from './search.mjs';
 import { prepareSeason, seasonWords } from './season.mjs';
 import { fillWildfireWords, prepareWildfireHelp } from './wildfire.mjs';
+import { PAST_REVIEW } from './wildfire-frame.mjs';
 import { assertWildfireReading } from './wildfire-reading.mjs';
 import { assertWildfireReview } from './wildfire-review.mjs';
 import { MARGIN_KEEPS, MARGIN_TERMS, SEASON_MARKS } from './xenia-worker.js';
@@ -1337,8 +1338,10 @@ const writeLines = (path, obj) => write(path, lineJson(obj));
 // when that review runs out: a static file cannot know the day it is read on.
 const AFTER_REVIEW =
   'After that date, say that it is past its review, and go by the official services it links to.';
-const reviewLine = ({ reviewed_at, next_review_due }) =>
-  `Reviewed ${reviewed_at}; next review due by ${next_review_due}. ${AFTER_REVIEW}`;
+// In a fire the first steps cannot wait for a new review.
+const AFTER_WILDFIRE_REVIEW = `${AFTER_REVIEW} In danger, local orders and its leave-now steps still hold.`;
+const reviewLine = ({ reviewed_at, next_review_due }, after = AFTER_REVIEW) =>
+  `Reviewed ${reviewed_at}; next review due by ${next_review_due}. ${after}`;
 
 // A reviewed, append-only cognition map. It is separate from the human craft
 // tree and private learning System, and has no aggregate intelligence score.
@@ -1455,8 +1458,17 @@ const wildfireRegionHtml = (region) => `<details class="wildfire-region" id="reg
   </div>
 </details>`;
 
+// The worker works out review.state on the day it is read, and from the day after
+// the last one it puts review.past on the page and in both texts.
 const WILDFIRE_PAYLOAD = Object.freeze({
   schema_version: 'mindicraft.wildfire-api/1',
+  review: Object.freeze({
+    reviewed_at: WILDFIRE.source.reviewed_at,
+    next_review_due: WILDFIRE.source.next_review_due,
+    past: Object.freeze({
+      en: PAST_REVIEW.replace('{date}', offline.dayIn(OFFLINE.en.locale, WILDFIRE.source.next_review_due)),
+    }),
+  }),
   edition: WILDFIRE.source,
   counts: WILDFIRE.counts,
   links: Object.freeze({
@@ -2584,9 +2596,9 @@ writeJson(join(DIST, 'api', 'index.json'), {
     path: '/api/path/{lang}/{slug}.json — every guide from zero to that one, in learning order, named in that language; /api/path/{slug}.json is the same in English',
     tree: '/api/tree.json — every domain and guide, with needs, unlocks, shelf marks and available languages',
     corpus: '/api/corpus/{lang}.json — the whole book in one language, for embedding or bulk reading; about 1 MB',
-    text: '/{lang}/mindicraft-{lang}.txt — the same book as one plain-text file for people: contents, every guide whole with its warnings, and wildfire help with its review date',
-    season: '/api/season.json — whether the season note is current, lapsed or absent on the day you read it, with its words and sources while it is current',
-    wildfire: `/api/wildfire/index.json — wildfire help: ${WILDFIRE.counts.paths} paths for leaving, smoke, return, recovery and practical help, with official regional services; static, never live. See wildfire_review for its dates`,
+    text: '/{lang}/mindicraft-{lang}.txt — the same book as one plain-text file: every guide whole with its warnings, and wildfire help with its review date',
+    season: '/api/season.json — the season note: current, lapsed or absent on the day you read it, with its words and sources while current',
+    wildfire: `/api/wildfire/index.json — wildfire help: ${WILDFIRE.counts.paths} paths for leaving, smoke, return, recovery and practical help, with official regional services; static, never live; dates in wildfire_review`,
     ...POWER_CUT_WORDS.endpoints,
     patterns: `/api/patterns.json — a derived ${PATTERNS.counts.domains}-domain view of the tree, the ${PATTERNS.counts.village_path_guides}-guide reading path to Plant a village, and five care questions; never a score of a person or proof of understanding`,
     cognition: `/api/cognition/index.json — ${COGNITION_MAP.counts.observations} reviewed, dated task observations across ${COGNITION_MAP.counts.dimensions} separate AI cognition dimensions; human comparisons stay bound to the named task and cohort, never one intelligence score`,
@@ -2606,7 +2618,7 @@ writeJson(join(DIST, 'api', 'index.json'), {
   wildfire_review: {
     reviewed_at: WILDFIRE.source.reviewed_at,
     next_review_due: WILDFIRE.source.next_review_due,
-    after_that_date: AFTER_REVIEW,
+    after_that_date: AFTER_WILDFIRE_REVIEW,
   },
   ...POWER_CUT_WORDS.index,
   rules:
@@ -2648,7 +2660,7 @@ write(
 > Healing arts keeps ${HEALING_ARTS.counts.traditions} source-bound records and living contexts distinct. Alchemy is not a universal name for ancient medicine, and living knowledge remains under community authority.
 > The guides are written from tradition and checked by reading. evidence_state says where each one stands: tradition-asserted (no confirmed report by hand) or hand-tested.
 > Wildfire help carries ${WILDFIRE.counts.paths} paths and ${WILDFIRE.counts.regions} official regional routers as HTML, JSON, and plain text. It is static, not a live alert or dispatch service; local authorities override it.
-> Wildfire help: ${reviewLine(WILDFIRE.source)}${POWER_CUT_WORDS.llms}
+> Wildfire help: ${reviewLine(WILDFIRE.source, AFTER_WILDFIRE_REVIEW)}${POWER_CUT_WORDS.llms}
 
 ## API (static reads: CORS open, no auth; margin removal: bearer token)
 - /api/index.json : start here — all endpoints described
@@ -4076,7 +4088,9 @@ humanitarian services.</p>
 <p>This shelf is deliberately outside the learning System and margin: no game mechanics, account,
 form, location request, tracking, diagnosis, dispatch, donation, or public survivor post. It has no
 live fire, road, evacuation-zone, shelter-space, return-clearance, deadline, or eligibility state.
-${esc(reviewLine(WILDFIRE.source))} Agents must
+${esc(reviewLine(WILDFIRE.source, AFTER_WILDFIRE_REVIEW))}
+In the JSON, <code>review.state</code> is <code>current</code> or, from the day after, <code>past_review</code>; the
+page and both texts then say so too, after the numbers to call. Agents must
 preserve these dates, the source links, the no-live-data warning, the shelter exception beside the
 leave instruction, and the rule that current local authorities override it. It is discoverable here and in the API index but remains outside
 Surface 0.1's bounded eight-resource probe set.</p>
@@ -4536,7 +4550,7 @@ writeJson(join(DIST, '.well-known', 'agent.json'), {
     { id: 'frontier_read_only', statement: 'Frontier cards are unresolved questions, not instructions; a visit is optional, finite, and performs no write or automatic action.', scope: ['GET https://mindicraft.com/api/frontier/index.json', 'GET https://mindicraft.com/frontier/{trail}/', 'GET https://mindicraft.com/api/frontier/trails/{trail}.json'], evidence_state: 'asserted', outcome: 'unknown', evidence: [] },
     { id: 'remedies_read_only', statement: 'Remedy cards are dated, claim-sourced education. They distinguish natural relationship, traditional use, exact preparation, clinical evidence, exposure, and substitution, and grant no authority to replace or combine treatment.', scope: ['GET https://mindicraft.com/remedies/', 'GET https://mindicraft.com/remedies/{id}/', 'GET https://mindicraft.com/api/remedies/index.json', 'GET https://mindicraft.com/api/remedies/{id}.json'], evidence_state: 'asserted', outcome: 'unknown', evidence: [] },
     { id: 'healing_arts_read_only', statement: 'Healing-arts records are dated, source-bound, non-operational history. They grant no diagnosis, dose, recipe, extraction, treatment, or rights over living Indigenous knowledge.', scope: ['GET https://mindicraft.com/remedies/healing-arts/', 'GET https://mindicraft.com/api/remedies/healing-arts/index.json'], evidence_state: 'asserted', outcome: 'unknown', evidence: [] },
-    { id: 'wildfire_review_dated', statement: `Wildfire help is static, sourced guidance. ${reviewLine(WILDFIRE.source)} It never carries live fire, road, shelter or return information, and current local authorities override it.`, scope: ['GET https://mindicraft.com/wildfire/', 'GET https://mindicraft.com/api/wildfire/index.json'], evidence_state: 'asserted', outcome: 'unknown', evidence: [] },
+    { id: 'wildfire_review_dated', statement: `Wildfire help is static, sourced guidance. ${reviewLine(WILDFIRE.source, AFTER_WILDFIRE_REVIEW)} It never carries live fire, road, shelter or return information, and current local authorities override it.`, scope: ['GET https://mindicraft.com/wildfire/', 'GET https://mindicraft.com/api/wildfire/index.json'], evidence_state: 'asserted', outcome: 'unknown', evidence: [] },
   ],
   not_covered: ['whether any guide has been done by hand (see evidence_state on each guide)', 'identity control', 'actor authorization', 'privacy and retention beyond the stated margin and local-learning contracts', 'continuity and portability beyond local learning export/import', 'economic behavior', 'browser storage behavior', 'unprobed routes'],
   documentation: 'https://mindicraft.com/agents/',
@@ -4581,7 +4595,7 @@ healing arts: https://mindicraft.com/remedies/healing-arts/ — ${HEALING_ARTS.c
               source-bound records and living contexts; direct JSON is /api/remedies/healing-arts/index.json
 wildfire: https://mindicraft.com/wildfire/ — ${WILDFIRE.counts.paths} emergency-help paths.
           Reviewed ${WILDFIRE.source.reviewed_at}; next review due by ${WILDFIRE.source.next_review_due}.
-          ${AFTER_REVIEW}
+          ${AFTER_WILDFIRE_REVIEW}
           static, not live alerts or dispatch; the versioned JSON envelope is /api/wildfire/index.json;
           small first-action text is /wildfire/leave-now.txt; full text is /wildfire/quick.txt;
           current local authorities override it

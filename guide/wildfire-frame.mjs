@@ -18,3 +18,10 @@ export const ABOVE = `<a class="skip" href="#main">Skip to the text</a>
 
 export const BELOW = `</main>
 <footer class="foot">Made to be copied. Take it, print it, translate it, pass it on.<span class="foot-doors"><a href="/en/offline/">Saved copy</a> · <a href="/en/privacy/">Privacy</a></span></footer>`;
+
+// One line that is not signed comes to stand on the page itself, and in its two
+// texts, but only from the day after the review date: nobody can sign the words
+// that say a signature ran out. xenia-worker.js puts it after the red box and
+// before the steps. It may not weaken them: in danger they still hold.
+export const PAST_REVIEW =
+  'The review of this page ran out on {date}. In danger, still act on local orders and on the steps below. For the rest, go by the official sites it links to.';

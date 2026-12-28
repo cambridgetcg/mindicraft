@@ -75,8 +75,8 @@ the whole thing — content, builder, and site.
 - `sw-off.mjs` — the worker that takes every saved copy away, and then itself.
   The build puts it in the place of `sw.mjs` when saving is switched off.
 - `xenia-worker.js` — the thin worker in front of the static files: JSON at a
-  page's own address, typed refusals, the season and the review of the
-  power-cut page on the day they are read, and the public margin.
+  page's own address, typed refusals, the season and the reviews of the two
+  emergency shelves on the day they are read, and the public margin.
 - `build.mjs` — turns all of the above into a static site in `dist/`.
 - `style.css` — the one stylesheet.
 - `emblems.mjs` — the drawn emblem of each shelf and of the rooms that had an
@@ -229,6 +229,20 @@ check after the build holds the words of the doors to this page.
 The look of the page is not covered. A check stops words and numbers that `style.css`
 would print, but it cannot see a line that a style hides or paints over. So open the
 page, and print it, after every change of style.
+
+### After the review date
+
+A review that ran out stops every build, so nothing new can go out, and the page
+stays on the site. From the day after `next_review_due` (in UTC) the worker puts
+one short notice on it, right after the red box and before the steps, and in both
+texts right after the numbers. The order to leave, the way to shelter and the
+numbers stay where they were: look at 360 x 640 after any change. `review.state`
+in the data turns from `current` to `past_review`. When the worker cannot read the
+date, the page goes out as it was built.
+
+The words are `PAST_REVIEW` in `wildfire-frame.mjs`. They are not signed. They may
+say that the review ran out and that the steps still hold in danger, and nothing
+that would make someone wait.
 
 ### Reviewing a changed edition
 
@@ -657,6 +671,8 @@ once, when the connection comes back, and when the reader comes back to it. When
 the live one comes and is not the same, a line at the top says so and leads to
 it. The page does not change by itself under someone who is reading. That line
 needs script; the worker adds it to the saved page, and the live page has none.
+For that question the site's worker leaves out its own notice of a review that ran
+out, because the saved page says so itself.
 
 **Honest dates.** A page read from the copy says so in one line, with its
 edition date. A shelf past its review date says that above it, and the words
