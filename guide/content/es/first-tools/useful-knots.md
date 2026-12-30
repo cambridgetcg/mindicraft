@@ -47,7 +47,7 @@ Dos palabras primero. La **punta de trabajo** es el extremo que estás moviendo.
 - **Las colas cortas se escapan caminando.** Con tirones repetidos, una punta de trabajo demasiado corta se va escurriendo de vuelta a través del nudo. Deja una cola del ancho de una mano en todo.
 - **La cuerda mojada o lisa se resbala más y se atora más.** Agrega un cote extra cuando la cuerda esté resbalosa, y no aprietes de más los nudos que vas a necesitar desatar.
 - **Las vueltas flojas hacen un amarre bamboleante.** Cada vuelta debe quedar apretada en el momento en que la colocas; un amarre flojo no se puede apretar después. Las vueltas de ajuste no son opcionales.
-- **Nunca pongas un lazo que pueda cerrarse alrededor de una persona o un animal.** Usa el as de guía — su lazo se queda del tamaño que le diste.
+- **Nunca pongas un lazo que pueda cerrarse alrededor de una persona o un animal.** Usa el as de guía — su lazo se queda del tamaño que le diste. Pero nunca subas ni bajes a una persona en un lazo de cuerda: para eso hace falta un arnés de cuerpo entero comprado.
 - **No le confíes una vida a un solo nudo.** Ponle respaldo: un cote extra, una segunda cuerda. Pero el respaldo no basta: nadie se para, se sienta ni pasa debajo de una carga colgada, por bien atada que esté.
 
 ## Cómo funciona

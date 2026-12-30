@@ -611,6 +611,13 @@ html:is([lang="zh"], [lang="yue"]) .guide h1 { line-height: 1.22; }
   :root:not([data-theme="day"]) :is(.plate, .plate-wall) img { filter: invert(1); mix-blend-mode: multiply; }
 }
 :root[data-theme="night"] :is(.plate, .plate-wall) img { filter: invert(1); mix-blend-mode: multiply; }
+/* A photograph is never turned into its negative: at night it is only dimmed. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="day"]) :is(.plate.tonal > div, .plate-cell.tonal) { background: var(--vat); }
+  :root:not([data-theme="day"]) .tonal img { filter: brightness(0.8); mix-blend-mode: screen; }
+}
+:root[data-theme="night"] :is(.plate.tonal > div, .plate-cell.tonal) { background: var(--vat); }
+:root[data-theme="night"] .tonal img { filter: brightness(0.8); mix-blend-mode: screen; }
 
 .prevnext { display: flex; justify-content: space-between; gap: 1rem 2rem; margin-top: 2rem; }
 .prevnext .next { margin-left: auto; text-align: right; }

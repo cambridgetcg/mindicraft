@@ -13211,14 +13211,14 @@
     {
      "work": "osha-1910-146",
      "at": "1910.146(k)(3)(i)",
-     "relation": "supports",
-     "claim": "whoever is below wears a harness with the rope high on the back",
+     "relation": "differs",
+     "claim": "only a bought full-body harness, with the rope high on the back",
      "quote": "Each authorized entrant shall use a chest or full body harness, with a retrieval line attached at the center of the entrant's back near shoulder level, above the entrant's head,",
      "says": {
-      "en": "A person going down must wear a chest or full-body harness, with the rescue line fixed high on the back or above the head.",
-      "zh": "下去的人必须穿胸式或全身式安全带，救命绳要拴在背部靠上的地方，或者头顶上方。",
-      "yue": "落井嘅人一定要着胸帶或者全身安全帶，救命繩要扣喺背脊高位或者頭頂上面。",
-      "es": "La persona que baja debe llevar un arnés de pecho o de cuerpo entero, con la cuerda de rescate sujeta en lo alto de la espalda o por encima de la cabeza."
+      "en": "The US rule allows a chest or a full-body harness, with the rescue line high on the back or above the head; this guide asks for a full-body one only.",
+      "zh": "美国的规定允许胸式或全身式安全带，救命绳拴在背部靠上的地方，或者头顶上方；本指南只认全身式的。",
+      "yue": "美國嘅規定准用胸帶或者全身安全帶，救命繩扣喺背脊高位或者頭頂上面；呢本書淨係認全身嗰種。",
+      "es": "La norma de Estados Unidos admite un arnés de pecho o de cuerpo entero, con la cuerda de rescate en lo alto de la espalda o por encima de la cabeza; esta guía pide solo el de cuerpo entero."
      }
     },
     {
@@ -13254,10 +13254,10 @@
      "claim": "a rope on the person below and a watcher above",
      "quote": "下井人以長繩系腰...腰帶一巨鈴，空氣逼不得過，則急搖其鈴，井上人引緪提上。",
      "says": {
-      "en": "In 1637 gem diggers went down with a long rope and a big bell at the waist, and rang it to be pulled up when the air overcame them.",
-      "zh": "1637 年，采宝石的人腰上系着长绳和一只大铃下井，空气逼得人受不了时就摇铃，让上面的人拉上去。",
-      "yue": "1637 年，掘寶石嘅人腰間綁住長繩同一個大鈴落去，俾啲空氣搞到頂唔順嗰陣就搖鈴，等人拉佢上去。",
-      "es": "En 1637 los buscadores de gemas bajaban con una cuerda larga y una campana grande en la cintura, y la hacían sonar para que los subieran cuando el aire los vencía."
+      "en": "In 1637 gem diggers went down with a long rope and a big bell at the waist, and rang it to be pulled up when the air overcame them. This guide forbids a rope round the waist: it crushes the chest.",
+      "zh": "1637 年，采宝石的人腰上系着长绳和一只大铃下井，空气逼得人受不了时就摇铃，让上面的人拉上去。本指南不许只在腰上拴绳：它会勒坏胸口。",
+      "yue": "1637 年，掘寶石嘅人腰間綁住長繩同一個大鈴落去，俾啲空氣搞到頂唔順嗰陣就搖鈴，等人拉佢上去。呢本書唔准淨係綁條繩喺腰：佢會㩒爆個胸口。",
+      "es": "En 1637 los buscadores de gemas bajaban con una cuerda larga y una campana grande en la cintura, y la hacían sonar para que los subieran cuando el aire los vencía. Esta guía prohíbe la cuerda a la cintura: aplasta el pecho."
      }
     }
    ],

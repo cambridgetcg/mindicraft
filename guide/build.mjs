@@ -464,7 +464,14 @@ ${card.back.map(section).join('\n')}
   button.addEventListener('click', function () {
     cardOnly = true;
     root.classList.add('print-card');
-    window.print();
+    // The picture loads late on screen; on paper it must be there first.
+    var picture = document.querySelector('.plate img');
+    var print = function () { if (print) { print = null; window.print(); } };
+    if (picture && !picture.complete) {
+      picture.loading = 'eager';
+      picture.addEventListener('load', function () { if (print) print(); }, { once: true });
+      setTimeout(function () { if (print) print(); }, 2500);
+    } else print();
     // Not every browser sends afterprint; the next touch or key ends it too.
     setTimeout(function () {
       window.addEventListener('pointerdown', reset, { once: true });
@@ -499,6 +506,22 @@ const domainTitle = (lang, domain) =>
   (lang.code !== 'en' && domain.i18n?.[lang.code]?.title) || domain.title;
 const markHtml = (domain, gi) => `<span class="shelfmark">${shelfMark(domain, gi)}</span>`;
 // The mark as search compares it: IV·3, IV.3 and iv 3 all become iv.3.
+// Words people type that no title or summary holds. A frightened reader must
+// find the birth guide by "birth" and the breathing steps by "CPR".
+const SEARCH_WORDS = {
+  'help-a-birth': { en: 'birth labour labor baby pregnant pregnancy midwife', zh: '接生 生孩子 分娩 临产 孕妇 产妇', yue: '接生 生仔 生BB 分娩 作動 陀仔 孕婦', es: 'parto parir dar a luz nacimiento embarazo embarazada partera' },
+  'when-to-get-help': { en: 'first aid cpr not breathing unconscious choking heart attack stroke allergy snake bite emergency', zh: '急救 心肺复苏 没呼吸 昏迷 噎住 心脏病 中风 过敏 蛇咬 紧急电话', yue: '急救 心肺復甦 心外壓 冇呼吸 昏迷 哽親 心臟病 中風 敏感 蛇咬 緊急電話', es: 'primeros auxilios rcp no respira inconsciente atragantamiento asfixia infarto derrame alergia mordedura serpiente emergencia' },
+  'treat-cuts': { en: 'bleeding wound tourniquet stitches', zh: '止血 流血 伤口 止血带', yue: '止血 流血 傷口 止血帶', es: 'sangrado hemorragia herida torniquete' },
+  'burns-breaks-sprains': { en: 'burn scald fracture broken bone splint', zh: '烫伤 烧伤 骨折 扭伤 夹板', yue: '燙傷 燒傷 熱親 骨折 扭傷 夾板', es: 'quemadura fractura hueso roto esguince' },
+  'fever-and-belly-care': { en: 'diarrhoea diarrhea dehydration rehydration vomiting', zh: '发烧 腹泻 拉肚子 脱水 呕吐', yue: '發燒 肚屙 肚瀉 脫水 嘔', es: 'fiebre diarrea deshidratacion vomito suero' },
+  'boil-water': { en: 'clean water safe drinking water', zh: '干净的水 饮用水 开水', yue: '乾淨水 飲用水 滾水', es: 'agua limpia agua potable' },
+  'filter-water': { en: 'clean water safe drinking water', zh: '干净的水 饮用水 净水', yue: '乾淨水 飲用水', es: 'agua limpia agua potable' },
+  'find-water': { en: 'drinking water thirst', zh: '饮用水 口渴', yue: '飲用水 口渴', es: 'agua potable sed' },
+};
+// Accents are dropped on both sides, so "jabon" finds "jabón".
+const searchable = (words) => words.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/gu, '');
+const searchText = (lang, guide, local) =>
+  searchable(`${local.title || guide.title} ${local.summary || guide.summary} ${SEARCH_WORDS[guide.slug]?.[lang.code] ?? ''}`.trim());
 const markKey = (domain, gi) => `${shelfOf.get(domain.key).toLowerCase()}.${gi + 1}`;
 // Chinese takes a full-width colon after a label; the others a colon and a space.
 const labelSep = (lang) => (lang.code === 'zh' || lang.code === 'yue' ? '：' : ': ');
@@ -518,7 +541,7 @@ const guideCard = (lang, domain, guide, gi) => {
   )}" data-domain-id="${esc(domain.key)}" data-difficulty="${esc(
     guide.difficulty
   )}" data-mark="${markKey(domain, gi)}" data-search="${esc(
-    `${local.title || guide.title} ${local.summary || guide.summary}`.toLowerCase()
+    searchText(lang, guide, local)
   )}">
   ${markHtml(domain, gi)}
   <strong>${esc(local.title || guide.title)}</strong>
@@ -537,7 +560,7 @@ const tocRow = (lang, domain, guide, gi) => {
   )}" data-domain-id="${esc(domain.key)}" data-difficulty="${esc(
     guide.difficulty
   )}" data-mark="${markKey(domain, gi)}" data-search="${esc(
-    `${local.title || guide.title} ${local.summary || guide.summary}`.toLowerCase()
+    searchText(lang, guide, local)
   )}">
   ${markHtml(domain, gi)}
   <strong>${esc(local.title || guide.title)}</strong>
@@ -559,11 +582,18 @@ const PLATE_OF_ITS_TIME = new Set([
   'smelt-copper', 'melt-glass', 'make-iron-tools', 'harden-and-temper', 'ash-lye',
   'burns-breaks-sprains', 'stop-sickness-spreading', 'find-shelter-now',
 ]);
+// Photographs and paintings keep their light and dark at night; a drawing is
+// turned round, black lines to light ones, and reads as well.
+const PLATE_TONAL = new Set([
+  'keep-clean', 'spot-danger', 'share-work-fairly', 'ferment-vegetables', 'animal-health', 'ash-lye', 'render-fat',
+  'compost', 'learn-letters', 'keep-chickens', 'smelt-copper', 'butter-and-cheese', 'build-fences', 'milk-an-animal',
+  'plant-fibers', 'common-works', 'teach-children', 'make-charcoal', 'read-the-weather', 'treat-cuts',
+]);
 function plateHtml(lang, slug) {
   const { plate } = SOURCES.forGuide(slug, lang.code);
   const W = lang.strings.sources;
   return plate
-    ? `<figure class="plate"><div style="width: min(100%, ${plate.width}px, calc(30rem * ${(plate.width / plate.height).toFixed(4)}))"><img src="${esc(plate.file)}" width="${plate.width}" height="${plate.height}" alt="${esc(plate.shows)}" loading="lazy"></div>
+    ? `<figure class="plate${PLATE_TONAL.has(slug) ? ' tonal' : ''}"><div style="width: min(100%, ${plate.width}px, calc(30rem * ${(plate.width / plate.height).toFixed(4)}))"><img src="${esc(plate.file)}" width="${plate.width}" height="${plate.height}" alt="${esc(plate.shows)}" loading="lazy"></div>
 <figcaption>${esc(plate.shows)} ${PLATE_OF_ITS_TIME.has(slug) ? `<strong>${esc(W.plateThen)}</strong> ` : ''}<a href="${esc(plate.page_url)}" rel="external">${esc(plate.title)}</a>, ${esc(plate.creator)}, ${esc(plate.year)}. ${esc(rightsWords(W, plate.rights))}.</figcaption></figure>\n`
     : '';
 }
@@ -806,7 +836,7 @@ ${craftLawHtml(S)}
 <script>
 const q = document.getElementById('q');
 q.addEventListener('input', () => {
-  const t = q.value.trim().toLowerCase();
+  const t = q.value.trim().toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g, '');
   let any = false;
   // a shelf mark finds its one guide, so IV·3 never also finds XIV·3
   const mark = t.match(/^([ivx]+)\\s*[·.\\-\\s]?\\s*(\\d+)$/);
@@ -1070,7 +1100,7 @@ ${
     ? `<h2>Plates</h2>
 <div class="plate-wall">${libraryPlates
         .map(
-          ({ slug, plate }) => `<a href="/en/${bySlug.get(slug).domain.key}/${slug}/#sources"><span class="plate-cell"><img src="${esc(plate.file)}" width="${plate.width}" height="${plate.height}" alt="${esc(plate.shows)}" loading="lazy"></span><strong>${esc(titleIn('en', slug))}</strong><small>${esc(plate.creator)}, ${esc(plate.year)}</small></a>`
+          ({ slug, plate }) => `<a href="/en/${bySlug.get(slug).domain.key}/${slug}/#sources"><span class="plate-cell${PLATE_TONAL.has(slug) ? ' tonal' : ''}"><img src="${esc(plate.file)}" width="${plate.width}" height="${plate.height}" alt="${esc(plate.shows)}" loading="lazy"></span><strong>${esc(titleIn('en', slug))}</strong><small>${esc(plate.creator)}, ${esc(plate.year)}</small></a>`
         )
         .join('\n')}</div>`
     : ''
@@ -1136,7 +1166,7 @@ ${
         SEASON.languages.en.title
       )}</strong><span>${esc(SEASON.languages.en.where)}, and the cards to print first. Forecast of ${esc(
         seasonWords(SEASON, 'en').published
-      )}; it comes down after ${esc(seasonWords(SEASON, 'en').checkBy)}.</span></p>
+      )}; after ${esc(seasonWords(SEASON, 'en').checkBy)}, look for a newer one.</span></p>
   <p class="season-entry-langs">${langs
     .map((language) => `<a href="/${language.code}/#season" hreflang="${esc(language.code)}">${esc(language.name)}</a>`)
     .join('')}</p>

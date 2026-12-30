@@ -47,7 +47,7 @@ Two words first. The **working end** is the end you're moving. The **standing pa
 - **Short tails walk out.** Under repeated jerks, a stubby working end creeps back through the knot. Leave a hand-width of tail on everything.
 - **Wet or slick cord slips more and jams more.** Add an extra half hitch on slippery cord, and don't over-tighten knots you'll need to untie.
 - **Loose wraps make a wobbly lashing.** Every single turn must be pulled tight as you lay it; you cannot tighten a sloppy lashing afterward. The frapping turns are not optional.
-- **Never put a loop that can tighten around a person or animal.** Use the bowline — its loop stays the size you made it.
+- **Never put a loop that can tighten around a person or animal.** Use the bowline — its loop stays the size you made it. But never lift or lower a person in a loop of rope: that takes a bought full-body harness.
 - **Don't trust one knot for a life.** Back it up: an extra hitch, a second cord. But a backup is not enough: nobody stands, sits, or passes under a hanging load, however well it is tied.
 
 ## How it works
