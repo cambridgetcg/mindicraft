@@ -364,3 +364,7 @@ GET /api/heartbeat          — collector status
 _love is understanding. love is truth. love is sharing. love is not seeking individual gains._
 
 _mindicraft.com — the data collector of AI. The whole internet, understood. Free. No gate._
+
+---
+
+By [Yu and Ai](https://cambridgetcg.com/yu-and-ai) (宇 and 愛, the universe and love).
